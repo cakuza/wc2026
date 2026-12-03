@@ -290,10 +290,10 @@ export function WwcDrawSimulator() {
       </p>
       <div className="mt-1.5 space-y-1">
         {[
-          { team: match.home, goals: match.homeGoals, pens: match.penalties?.home, won: match.winner.key === match.home.key },
-          { team: match.away, goals: match.awayGoals, pens: match.penalties?.away, won: match.winner.key === match.away.key },
+          { team: match.home, goals: match.homeGoals, pens: match.penalties?.home, winPct: match.homeWinPct, won: match.winner.key === match.home.key },
+          { team: match.away, goals: match.awayGoals, pens: match.penalties?.away, winPct: match.awayWinPct, won: match.winner.key === match.away.key },
         ].map((side) => (
-          <div key={side.team.key} className="flex items-center justify-between gap-2">
+          <div key={side.team.key} className="flex items-center justify-between gap-1.5">
             <span className="flex min-w-0 items-center gap-1.5">
               {side.team.code ? (
                 <Flag code={side.team.code} width={15} height={10} />
@@ -310,13 +310,18 @@ export function WwcDrawSimulator() {
                 {formatTeamName(side.team)}
               </span>
             </span>
-            <span
-              className={`shrink-0 font-heading text-xs tabular-nums ${
-                side.won ? "font-black text-accentText" : "font-semibold text-faint"
-              }`}
-            >
-              {side.goals}
-              {side.pens !== undefined ? ` (${side.pens})` : ""}
+            <span className="flex shrink-0 items-center gap-1.5 tabular-nums">
+              <span className="font-heading text-[9px] font-semibold text-faint">
+                {side.winPct}%
+              </span>
+              <span
+                className={`font-heading text-xs ${
+                  side.won ? "font-black text-accentText" : "font-semibold text-faint"
+                }`}
+              >
+                {side.goals}
+                {side.pens !== undefined ? ` (${side.pens})` : ""}
+              </span>
             </span>
           </div>
         ))}

@@ -7,7 +7,7 @@ import { TimezoneLabel } from "@/components/TimezoneLabel";
 import { FreshnessLabel } from "@/components/FreshnessLabel";
 import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
-import { matchSlug, ARCHIVE_DEFAULT_DATE, MATCHES, type Match } from "@/lib/matches";
+import { matchSlug, matchUtcDate, ARCHIVE_DEFAULT_DATE, MATCHES, type Match } from "@/lib/matches";
 import { getHomepageMatchCenterSnapshot, getMatchCenterSnapshot, type TournamentPhase } from "@/lib/matchCenterSelection";
 import { getMatchPresentation, getMatchStatusLabel } from "@/lib/matchPresentation";
 import { getParticipantDisplay, getResolvedHomeTeam, getResolvedAwayTeam, type ResolvedParticipantLookup } from "@/lib/participant-resolution";
@@ -39,6 +39,30 @@ function venueCity(venue: string | undefined) {
   if (venue === "MetLife Stadium") return "East Rutherford, New Jersey";
   if (venue === "Hard Rock Stadium") return "Miami Gardens, Florida";
   return null;
+}
+
+function localizeStatusCode(code: string, lang: string): string {
+  const upper = code.trim().toUpperCase();
+  if (lang === "en") return code;
+  const map: Record<string, Record<string, string>> = {
+    FT: { tr: "MS", es: "FIN", fr: "FIN", de: "ENDE", pt: "FIM", ar: "نهاية", ja: "終了" },
+    AET: { tr: "UZ.", es: "PRÓ.", fr: "AP", de: "n.V.", pt: "PRO", ar: "ب.و.إ", ja: "延長" },
+    PEN: { tr: "PEN", es: "PEN", fr: "TAB", de: "i.E.", pt: "PÊN", ar: "ترجيح", ja: "PK" },
+    HT: { tr: "İY", es: "DESC", fr: "MT", de: "HZ", pt: "INT", ar: "ش1", ja: "HT" },
+  };
+  return map[upper]?.[lang] ?? code;
+}
+
+function formatLocalizedShortDate(m: Match, locale: string, timeZone: string, fallback: string): string {
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "short",
+      timeZone,
+    }).format(matchUtcDate(m));
+  } catch {
+    return fallback;
+  }
 }
 
 function DecidingMatchCard({ m, live, scorers, resolvedParticipants, primary }: {
@@ -131,7 +155,7 @@ function DecidingMatchCard({ m, live, scorers, resolvedParticipants, primary }: 
       events: scorers ?? [],
     });
     const goals = scorerText(confirmedEvents);
-    const statusLabel = getMatchStatusLabel(presentation) ?? "FT";
+    const statusLabel = localizeStatusCode(getMatchStatusLabel(presentation) ?? "FT", lang);
 
     return (
       <Link href={`/matches/${matchSlug(m)}`} prefetch={false} aria-label={`${stage}: ${home.label} ${presentation.homeScore}-${presentation.awayScore} ${away.label}`}
@@ -198,7 +222,8 @@ function MatchRow({
   resolvedParticipants?: ResolvedParticipantLookup;
   now: Date;
 }) {
-  const { t, lang } = useLang();
+  const { t, lang, locale } = useLang();
+  const vault = getVaultHomeCopy(lang);
   const { timeZone } = useTimezone();
   const tz = timeZone || "UTC";
 
@@ -221,13 +246,17 @@ function MatchRow({
   const statusMap: Record<string, string> = {
     scheduled: "Upcoming",
     live: "Live",
-    halftime: "HT",
-    final: getMatchStatusLabel(pres) ?? "FT",
+    halftime: localizeStatusCode("HT", lang),
+    final: localizeStatusCode(getMatchStatusLabel(pres) ?? "FT", lang),
     syncing: t("state_syncing") || "Awaiting update",
     postponed: "Postponed",
     cancelled: "Cancelled",
   };
   const statusLabel = statusMap[pres.state] || "Upcoming";
+  const displayDate =
+    lang === "en"
+      ? pres.displayKickoffDate
+      : formatLocalizedShortDate(m, locale, tz, pres.displayKickoffDate);
 
   return (
     <Link
@@ -269,12 +298,17 @@ function MatchRow({
           </span>
         )}
         <span className="font-semibold text-muted" suppressHydrationWarning>
-          {pres.displayKickoffDate} • {pres.displayKickoffTime}
+          {displayDate} • {pres.displayKickoffTime}
         </span>
         {m.venue ? <span className="truncate">{m.venue}</span> : null}
       </div>
 
-      {goals ? <p className="mt-1 truncate text-center text-[11px] text-faint">Goals: {goals}</p> : null}
+      {goals ? (
+        <p className="mt-1 truncate text-center text-[11px] text-faint">
+          {confirmedEvents.length === 1 ? vault.goalSingle : vault.goalPlural}
+          {goals}
+        </p>
+      ) : null}
       {(pres.state === 'live' || pres.state === 'syncing') && scorerDetailsIncomplete ? (
         <p className="mt-1 text-center text-[11px] text-faint">{t("msg_syncing") || "Match data is updating"}</p>
       ) : null}

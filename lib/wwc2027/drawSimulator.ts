@@ -61,6 +61,8 @@ export interface KnockoutMatchSim {
   label: string;
   home: SimTeam;
   away: SimTeam;
+  homeWinPct: number;
+  awayWinPct: number;
   homeGoals: number;
   awayGoals: number;
   penalties?: { home: number; away: number };
@@ -335,6 +337,8 @@ function simulateSingleMatch(
 ): KnockoutMatchSim {
   const eloH = rankToElo(home.rank, home.isHost);
   const eloA = rankToElo(away.rank, away.isHost);
+  const homeWinPct = Math.max(5, Math.min(95, Math.round((1 / (1 + Math.pow(10, (eloA - eloH) / 360))) * 100)));
+  const awayWinPct = 100 - homeWinPct;
   const diff = (eloH - eloA) / 220;
   const lambdaH = Math.max(0.35, Math.min(3.4, 1.32 * Math.exp(diff * 0.55)));
   const lambdaA = Math.max(0.35, Math.min(3.4, 1.32 * Math.exp(-diff * 0.55)));
@@ -342,10 +346,10 @@ function simulateSingleMatch(
   const awayGoals = samplePoisson(lambdaA, rng);
 
   if (homeGoals > awayGoals) {
-    return { id, label, home, away, homeGoals, awayGoals, winner: home, loser: away };
+    return { id, label, home, away, homeWinPct, awayWinPct, homeGoals, awayGoals, winner: home, loser: away };
   }
   if (awayGoals > homeGoals) {
-    return { id, label, home, away, homeGoals, awayGoals, winner: away, loser: home };
+    return { id, label, home, away, homeWinPct, awayWinPct, homeGoals, awayGoals, winner: away, loser: home };
   }
   // Tied -> penalty shootout (slight Elo edge)
   const pHomeWin = 1 / (1 + Math.pow(10, (eloA - eloH) / 900));
@@ -360,6 +364,8 @@ function simulateSingleMatch(
     label,
     home,
     away,
+    homeWinPct,
+    awayWinPct,
     homeGoals,
     awayGoals,
     penalties,

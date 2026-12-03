@@ -82,8 +82,8 @@ export function WwcStadiumsView() {
         <h1 className="mt-2 text-balance font-heading text-3xl font-black uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl">
           {wwc.stadiumsH1}
         </h1>
-        <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.65] text-muted sm:text-base">
-          {wwc.stadiumsLead(totalCapacity.toLocaleString(locale))}
+        <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.65] text-muted sm:text-base" suppressHydrationWarning>
+          {wwc.stadiumsLead(new Intl.NumberFormat(locale).format(totalCapacity))}
         </p>
       </header>
 

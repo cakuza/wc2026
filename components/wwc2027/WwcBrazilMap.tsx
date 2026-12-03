@@ -75,12 +75,12 @@ export function WwcBrazilMap() {
                 const isHostState = HOST_STATE_UFS.has(st.uf);
                 const isSelectedState = st.uf === activeStadium.state;
                 const fill = isSelectedState
-                  ? "rgb(var(--color-accent) / 0.24)"
+                  ? "rgb(var(--color-accent) / 0.28)"
                   : isHostState
-                    ? "rgb(var(--color-wwc-emerald) / 0.22)"
+                    ? "rgb(var(--color-wwc-emerald) / 0.28)"
                     : isNorth
-                      ? "rgb(var(--color-surface-subtle) / 0.45)"
-                      : "rgb(var(--color-surface-raised) / 0.9)";
+                      ? "rgb(var(--color-surface-subtle) / 0.42)"
+                      : "rgb(var(--color-wwc-emerald) / 0.11)";
                 const stroke = isSelectedState
                   ? "rgb(var(--color-accent) / 0.9)"
                   : isNorth

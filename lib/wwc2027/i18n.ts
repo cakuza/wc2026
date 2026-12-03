@@ -391,7 +391,7 @@ const TR: WwcCopy = {
   spotMeta: "Brezilya · 24 Haziran – 25 Temmuz 2027",
   spotTitle: "2027 FIFA Kadınlar Dünya Kupası Brezilya",
   spotDesc: (c, t) =>
-    `Final Kurası 11 Aralık 2026 Cuma günü Rio de Janeiro'daki MAM Rio'da (FIFA+ canlı) çekiliyor. Brezilya, İspanya, ABD, Kanada, Almanya, Fransa ve Japonya dahil ${c}/${t} takım kesinleşti; 7 Avrupa bileti 5 Aralık'ta belli oluyor. 64 maçlık tam fikstür ve yerel saatler kuradan hemen sonra yayınlanacak.`,
+    `Final Kurası 11 Aralık 2026 Cuma günü Rio de Janeiro'daki MAM Rio'da (FIFA+'ta canlı) çekiliyor. Brezilya, İspanya, ABD, Kanada, Almanya, Fransa ve Japonya dahil ${c}/${t} takım kesinleşti; 7 Avrupa bileti 5 Aralık'ta belli oluyor. 64 maçlık tam fikstür ve yerel saatler kuradan hemen sonra yayınlanacak.`,
   spotProgressLabel: "Kesinleşen Takımlar",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Takım (%${pct})`,
   spotCtaHub: "2027 Brezilya Rehberi",

@@ -500,6 +500,7 @@ export interface WwcInteractiveCopy {
   calcUpsetBadge: string;
   calcFavoriteBadge: string;
   calcLaunchSimCta: string;
+  calcUefaRankFootnote: string;
 }
 
 const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
@@ -550,7 +551,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     mapTitle: "Brazil 2027 Host Map · 8 Cities Across 4 Regions",
     mapSubtitle: "Select a city pin to inspect venue photo, climate & role",
-    mapLegendHostRegion: "4 Host Regions (NE · CW · SE · S)",
+    mapLegendHostRegion: "8 Host States across 4 Regions (NE · CW · SE · S)",
     mapLegendNorthZero: "North (0 host venues)",
     mapCapacityLabel: "Capacity",
     mapRoleLabel: "Tournament Role",
@@ -595,6 +596,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "Upset",
     calcFavoriteBadge: "1st-leg leader",
     calcLaunchSimCta: "Run Draw Simulator →",
+    calcUefaRankFootnote: "Note: UEFA decides the 7 direct spots vs 8th play-off spot via overall European Qualifiers phase ranking (approximated here by FIFA World Ranking).",
   },
   tr: {
     simDrawCta: "11 Aralık Kura Simülatörü →",
@@ -643,7 +645,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     mapTitle: "Brezilya 2027 Stadyum Haritası · 4 Bölgede 8 Şehir",
     mapSubtitle: "Stadyum fotoğrafı, iklim ve maç rolü için şehir pini seçin",
-    mapLegendHostRegion: "4 Ev Sahibi Bölge (KD · OB · GD · G)",
+    mapLegendHostRegion: "8 Ev Sahibi Eyalet · 4 Bölge (KD · OB · GD · G)",
     mapLegendNorthZero: "Kuzey (0 ev sahibi şehir)",
     mapCapacityLabel: "Kapasite",
     mapRoleLabel: "Turnuva Rolü",
@@ -677,10 +679,10 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcEyebrow: "Etkileşimli 5 Aralık Senaryo Laboratuvarı",
     calcTitle: "UEFA Play-Off Torba Kayması Hesaplayıcısı",
     calcSub:
-      "Cumartesi günkü 8 UEFA rövanşından dilediğini değiştirerek hangi 7 ülkenin doğrudan gideceğini, kimin kıtalararası play-off'a düşeceğini ve sürprizlerin 1. Torbayı nasıl değiştireceğini anında gör.",
+      "Cumartesi günkü 8 UEFA rövanşından dilediğinizi değiştirerek hangi 7 ülkenin doğrudan gideceğini, kimin kıtalararası play-off'a düşeceğini ve sürprizlerin 1. Torbayı nasıl değiştireceğini anında görün.",
     calcPresetChalk: "Favoriler Geçerse (İlk Maç Liderleri)",
     calcPresetUpset: "İsveç Sürprizi (Kanada → 1. Torba)",
-    calcPresetChaos: "Çifte Sürpriz (İngiltere & İsveç Elense)",
+    calcPresetChaos: "Çifte Sürpriz (İngiltere ve İsveç Elenirse)",
     calcDirect7Label: "Doğrudan Giden 7 UEFA Takımı",
     calcGlobal8thLabel: "8. Galip → Kıtalararası Play-Off",
     calcPot1Heading: "Senaryonuza Göre 1. Torba",
@@ -688,6 +690,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "Sürpriz",
     calcFavoriteBadge: "İlk maç lideri",
     calcLaunchSimCta: "Kura Simülatörünü Aç →",
+    calcUefaRankFootnote: "Not: UEFA, doğrudan giden 7 ve play-off'a kalan 8. galibi genel Avrupa Elemeleri sıralamasına göre belirler (burada FIFA sıralaması ile modellenmiştir).",
   },
   es: {
     simDrawCta: "Simular Sorteo 11 Dic →",
@@ -781,6 +784,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "Sorpresa",
     calcFavoriteBadge: "Líder de ida",
     calcLaunchSimCta: "Abrir Simulador de Sorteo →",
+    calcUefaRankFootnote: "Nota: La UEFA define los 7 cupos directos y el 8º según la clasificación general europea (aproximada aquí por el ranking FIFA).",
   },
   fr: {
     simDrawCta: "Simuler le Tirage 11 Déc →",
@@ -874,6 +878,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "Surprise",
     calcFavoriteBadge: "Leader aller",
     calcLaunchSimCta: "Lancer le Simulateur →",
+    calcUefaRankFootnote: "Note : L'UEFA attribue les 7 billets directs selon le classement général des qualifications européennes (approché ici par le classement FIFA).",
   },
   de: {
     simDrawCta: "Auslosung 11. Dez simulieren →",
@@ -967,6 +972,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "Überraschung",
     calcFavoriteBadge: "Hinspiel-Führender",
     calcLaunchSimCta: "Auslosung simulieren →",
+    calcUefaRankFootnote: "Hinweis: Die UEFA ermittelt die 7 direkten Plätze über die Gesamtrangliste der Europa-Qualifikation (hier per FIFA-Rangliste angenähert).",
   },
   pt: {
     simDrawCta: "Simular Sorteio 11 Dez →",
@@ -1060,6 +1066,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "Zebra",
     calcFavoriteBadge: "Líder da ida",
     calcLaunchSimCta: "Abrir Simulador de Sorteio →",
+    calcUefaRankFootnote: "Nota: A UEFA define as 7 vagas diretas pelo ranking geral das Eliminatórias Europeias (aproximado aqui pelo ranking da FIFA).",
   },
   ar: {
     simDrawCta: "محاكاة قرعة 11 ديسمبر ←",
@@ -1153,6 +1160,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "مفاجأة",
     calcFavoriteBadge: "متصدر الذهاب",
     calcLaunchSimCta: "افتح محاكي القرعة ←",
+    calcUefaRankFootnote: "ملاحظة: يعتمد الاتحاد الأوروبي الترتيب العام للتصفيات الأوروبية لتحديد المتأهلين الـ7 مباشرة (مُقرّب هنا بتصنيف الفيفا).",
   },
   ja: {
     simDrawCta: "12/11 抽選シミュレーター →",
@@ -1246,6 +1254,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     calcUpsetBadge: "番狂わせ",
     calcFavoriteBadge: "第1戦リード",
     calcLaunchSimCta: "抽選シミュレーターへ →",
+    calcUefaRankFootnote: "※UEFAの直接出場7カ国と8番目のPO枠は欧州予選総合順位で決定（ここではFIFAランキングで近似）。",
   },
 };
 
@@ -1323,7 +1332,7 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
       keyMatches: "Açılış Maçı (24 Haz), Yarı Final ve Final (25 Tem)",
       description: "Turnuvanın en büyük stadyumu olan Maracanã, Brezilya'nın 24 Haziran'daki A Grubu açılış maçına, bir yarı finale ve 25 Temmuz Finaline ev sahipliği yapacak.",
       womensFootballNote: "2016 Rio Olimpiyatları kadın futbol finalini ve Brezilya'nın yarı finalini 70.000'den fazla seyirci önünde ağırladı.",
-      climateNote: "21–25°C · Ilık kıyı kışı, düşük yağış",
+      climateNote: "21–25°C · Ilıman kıyı kışı, düşük yağış",
     },
     es: {
       keyMatches: "Partido Inaugural (24 jun), Semifinal y Final (25 jul)",

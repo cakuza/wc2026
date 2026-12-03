@@ -143,7 +143,7 @@ export function HomeWwcSpotlight() {
               }`}
             >
               <span className="truncate">{item.label}</span>
-              <span className="ms-1 text-accentText" aria-hidden="true">→</span>
+              <span className="ms-1 text-faint" aria-hidden="true">›</span>
             </Link>
           ))}
         </nav>

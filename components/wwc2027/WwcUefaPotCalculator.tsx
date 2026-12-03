@@ -11,24 +11,26 @@ interface CalcTie {
   id: string;
   favKey: string;
   favName: string;
+  favAbbr: string;
   favCode: string;
   favRank: number;
   dogKey: string;
   dogName: string;
+  dogAbbr: string;
   dogCode: string;
   dogRank: number;
   firstLeg: string;
 }
 
 const CALC_TIES: CalcTie[] = [
-  { id: "eng-ukr", favKey: "england", favName: "England", favCode: "gb-eng", favRank: 4, dogKey: "ukraine", dogName: "Ukraine", dogCode: "ua", dogRank: 34, firstLeg: "0–4" },
-  { id: "swe-sco", favKey: "sweden", favName: "Sweden", favCode: "se", favRank: 5, dogKey: "scotland", dogName: "Scotland", dogCode: "gb-sct", dogRank: 24, firstLeg: "0–2" },
-  { id: "ned-svn", favKey: "netherlands", favName: "Netherlands", favCode: "nl", favRank: 11, dogKey: "slovenia", dogName: "Slovenia", dogCode: "si", dogRank: 40, firstLeg: "1–4" },
-  { id: "ita-fin", favKey: "italy", favName: "Italy", favCode: "it", favRank: 13, dogKey: "finland", dogName: "Finland", dogCode: "fi", dogRank: 26, firstLeg: "0–1" },
-  { id: "nor-wal", favKey: "norway", favName: "Norway", favCode: "no", favRank: 15, dogKey: "wales", dogName: "Wales", dogCode: "gb-wls", dogRank: 29, firstLeg: "1–2" },
-  { id: "isl-por", favKey: "iceland", favName: "Iceland", favCode: "is", favRank: 16, dogKey: "portugal", dogName: "Portugal", dogCode: "pt", dogRank: 22, firstLeg: "1–2" },
-  { id: "aut-sui", favKey: "austria", favName: "Austria", favCode: "at", favRank: 18, dogKey: "switzerland", dogName: "Switzerland", dogCode: "ch", dogRank: 23, firstLeg: "0–1" },
-  { id: "irl-pol", favKey: "ireland", favName: "Republic of Ireland", favCode: "ie", favRank: 25, dogKey: "poland", dogName: "Poland", dogCode: "pl", dogRank: 28, firstLeg: "0–1" },
+  { id: "eng-ukr", favKey: "england", favName: "England", favAbbr: "ENG", favCode: "gb-eng", favRank: 4, dogKey: "ukraine", dogName: "Ukraine", dogAbbr: "UKR", dogCode: "ua", dogRank: 34, firstLeg: "0–4" },
+  { id: "swe-sco", favKey: "sweden", favName: "Sweden", favAbbr: "SWE", favCode: "se", favRank: 5, dogKey: "scotland", dogName: "Scotland", dogAbbr: "SCO", dogCode: "gb-sct", dogRank: 24, firstLeg: "0–2" },
+  { id: "ned-svn", favKey: "netherlands", favName: "Netherlands", favAbbr: "NED", favCode: "nl", favRank: 11, dogKey: "slovenia", dogName: "Slovenia", dogAbbr: "SVN", dogCode: "si", dogRank: 40, firstLeg: "1–4" },
+  { id: "ita-fin", favKey: "italy", favName: "Italy", favAbbr: "ITA", favCode: "it", favRank: 13, dogKey: "finland", dogName: "Finland", dogAbbr: "FIN", dogCode: "fi", dogRank: 26, firstLeg: "0–1" },
+  { id: "nor-wal", favKey: "norway", favName: "Norway", favAbbr: "NOR", favCode: "no", favRank: 15, dogKey: "wales", dogName: "Wales", dogAbbr: "WAL", dogCode: "gb-wls", dogRank: 29, firstLeg: "1–2" },
+  { id: "isl-por", favKey: "iceland", favName: "Iceland", favAbbr: "ISL", favCode: "is", favRank: 16, dogKey: "portugal", dogName: "Portugal", dogAbbr: "POR", dogCode: "pt", dogRank: 22, firstLeg: "1–2" },
+  { id: "aut-sui", favKey: "austria", favName: "Austria", favAbbr: "AUT", favCode: "at", favRank: 18, dogKey: "switzerland", dogName: "Switzerland", dogAbbr: "SUI", dogCode: "ch", dogRank: 23, firstLeg: "0–1" },
+  { id: "irl-pol", favKey: "ireland", favName: "Republic of Ireland", favAbbr: "IRL", favCode: "ie", favRank: 25, dogKey: "poland", dogName: "Poland", dogAbbr: "POL", dogCode: "pl", dogRank: 28, firstLeg: "0–1" },
 ];
 
 interface ConfirmedRankedTeam {
@@ -180,7 +182,7 @@ export function WwcUefaPotCalculator() {
                   className="rounded-md border border-line bg-surfaceRaised p-2.5"
                 >
                   <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-faint">
-                    <span>{firstLegShort}: {tie.firstLeg}</span>
+                    <span>{firstLegShort}: {tie.dogAbbr} {tie.firstLeg} {tie.favAbbr}</span>
                     <span className={isUpset ? "text-accentText" : "wwc-emerald-text"}>
                       {isUpset ? ui.calcUpsetBadge : ui.calcFavoriteBadge}
                     </span>
@@ -280,6 +282,9 @@ export function WwcUefaPotCalculator() {
             <p className="mt-2 border-t border-line pt-2 text-[11px] text-muted">
               <strong className="text-ink">{ui.calcDirect7Label}:</strong>{" "}
               {direct7.map((t) => wwcCountryName(t.key, lang, t.name)).join(" · ")}
+            </p>
+            <p className="mt-1.5 text-[10px] leading-relaxed text-faint">
+              {ui.calcUefaRankFootnote}
             </p>
           </div>
         </div>
