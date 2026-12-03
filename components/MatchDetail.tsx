@@ -331,7 +331,14 @@ export function MatchDetail({
     awayTeamName: awayEnglish,
     events: goalEventsSource as any[],
   });
-  const scorers = buildScorerSentence(confirmedGoals.map(toLiveGoalEvent), homeName, awayName, goalCompleteness);
+  const scorers = buildScorerSentence(confirmedGoals.map(toLiveGoalEvent), homeEnglish, awayEnglish, goalCompleteness);
+  const localizeEventTeam = (rawTeam: string) => {
+    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const rawNorm = norm(rawTeam);
+    if (rawNorm && rawNorm === norm(homeEnglish)) return homeName;
+    if (rawNorm && rawNorm === norm(awayEnglish)) return awayName;
+    return country(rawTeam);
+  };
 
   const staticCards = allStaticEvents
     .filter(e => e.eventType === 'yellow_card' || e.eventType === 'red_card' || e.eventType === 'second_yellow')
@@ -487,7 +494,7 @@ export function MatchDetail({
                       </span>
                       <span className="font-semibold text-ink">{g.playerName ?? "Scorer pending"}</span>
                       {g.teamName && (
-                        <span className="text-muted mx-1">— {country(g.teamName)}</span>
+                        <span className="text-muted mx-1">— {localizeEventTeam(g.teamName)}</span>
                       )}
                       {g.assistName && (
                         <span className="text-[11px] text-faint">(ast: {g.assistName})</span>
@@ -638,7 +645,7 @@ export function MatchDetail({
                         {b.minute != null ? (b.stoppageTime ? `${b.minute}+${b.stoppageTime}'` : `${b.minute}'`) : "—"}
                       </span>
                       {b.teamName && (
-                        <span className="text-muted mr-1">{country(b.teamName)} — </span>
+                        <span className="text-muted mr-1">{localizeEventTeam(b.teamName)} — </span>
                       )}
                       <span
                         className={`h-4 w-3 shrink-0 rounded-sm ${
@@ -670,7 +677,7 @@ export function MatchDetail({
                         {s.minute != null ? (s.stoppageTime ? `${s.minute}+${s.stoppageTime}'` : `${s.minute}'`) : "—"}
                       </span>
                       {s.teamName && (
-                        <span className="text-muted mr-1">{country(s.teamName)} — </span>
+                        <span className="text-muted mr-1">{localizeEventTeam(s.teamName)} — </span>
                       )}
                       <span className="text-green-400">↑</span>
                       <span className="font-semibold text-ink">{s.playerName ?? "—"}</span>
@@ -695,7 +702,7 @@ export function MatchDetail({
                       <span className="text-ink mx-2 shrink-0">{s.playerName}</span>
                       {s.teamName && (
                         <span className="font-normal text-muted ml-1 truncate">
-                          — {country(s.teamName)}
+                          — {localizeEventTeam(s.teamName)}
                         </span>
                       )}
                       <span className={`ml-auto font-medium ${s.type === 'PENALTY_SHOOTOUT_SCORED' ? 'text-green-400' : 'text-red-400'}`}>

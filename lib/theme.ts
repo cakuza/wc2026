@@ -3,7 +3,8 @@ export type Theme = "light" | "dark";
 export const THEME_STORAGE_KEY = "wcmd-theme";
 
 export const DARK_THEME_COLOR = "#0a1628";
-export const LIGHT_THEME_COLOR = "#f5f4f0";
+export const LIGHT_THEME_COLOR = "#f4f5f7";
+export const DEFAULT_THEME: Theme = "dark";
 
 export function isTheme(value: unknown): value is Theme {
   return value === "light" || value === "dark";
@@ -42,7 +43,7 @@ export function getSystemTheme(): Theme {
 export function resolveInitialTheme(): Theme {
   const stored = getStoredTheme();
   if (stored) return stored;
-  return getSystemTheme();
+  return DEFAULT_THEME;
 }
 
 export function applyThemeToDOM(theme: Theme): void {

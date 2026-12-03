@@ -93,7 +93,7 @@ export const metadata: Metadata = {
   }
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("wcmd-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;var c=t==="light"?"#f5f4f0":"#0a1628";var m=document.querySelector('meta[name="theme-color"]');if(m){m.content=c}}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("wcmd-theme");if(t!=="light"&&t!=="dark"){t="dark"}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;var c=t==="light"?"#f4f5f7":"#0a1628";var m=document.querySelector('meta[name="theme-color"]');if(m){m.content=c}if(localStorage.getItem("wc2026-lang-set")==="1"){var l=localStorage.getItem("wc2026-lang");if(l==="en"||l==="tr"||l==="es"||l==="fr"||l==="de"||l==="pt"||l==="ar"||l==="ja"){r.lang=l;r.dir=l==="ar"?"rtl":"ltr"}}}catch(e){}})()`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const snapshot = await getTournamentLiveSnapshot();

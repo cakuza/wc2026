@@ -3,9 +3,9 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
 import {
   Theme,
+  DEFAULT_THEME,
   getStoredTheme,
   setStoredTheme,
-  getSystemTheme,
   resolveInitialTheme,
   applyThemeToDOM,
 } from "@/lib/theme";
@@ -85,7 +85,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     changeThemeWithTransition(newTheme);
   }, [changeThemeWithTransition]);
 
-  // Sync with localStorage across tabs & listen for system theme changes when no saved preference exists
+  // Sync explicit theme preference across tabs; default to Dark when unset
   useEffect(() => {
     // Ensure DOM attributes match resolved initial theme upon hydration
     applyThemeToDOM(theme);
@@ -93,36 +93,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     function handleStorageChange(e: StorageEvent) {
       if (e.key === "wcmd-theme") {
         const stored = getStoredTheme();
-        const targetTheme = stored ?? getSystemTheme();
+        const targetTheme = stored ?? DEFAULT_THEME;
         applyThemeToDOM(targetTheme);
         setThemeState(targetTheme);
       }
     }
 
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
-    function handleSystemThemeChange(e: MediaQueryListEvent) {
-      // Only follow OS changes if the user has NOT set an explicit preference
-      if (getStoredTheme() === null) {
-        const systemTheme: Theme = e.matches ? "light" : "dark";
-        applyThemeToDOM(systemTheme);
-        setThemeState(systemTheme);
-      }
-    }
-
     window.addEventListener("storage", handleStorageChange);
-    try {
-      mediaQuery.addEventListener("change", handleSystemThemeChange);
-    } catch (e) {
-      mediaQuery.addListener(handleSystemThemeChange);
-    }
 
     return () => {
       window.removeEventListener("storage", handleStorageChange);
-      try {
-        mediaQuery.removeEventListener("change", handleSystemThemeChange);
-      } catch (e) {
-        mediaQuery.removeListener(handleSystemThemeChange);
-      }
     };
   }, [theme]);
 

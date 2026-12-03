@@ -96,6 +96,8 @@ export function Ticker({
     return () => cancelAnimationFrame(rafRef.current);
   }, [t, formatDate, dupeReady]);
 
+  if (items.length === 0) return null;
+
   return (
     <div className="overflow-hidden border-b border-line bg-accent text-onAccent">
       <div className="flex items-stretch">

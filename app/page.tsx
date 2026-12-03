@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Ticker } from "@/components/Ticker";
 import { Hero } from "@/components/Hero";
+import { HomeVaultDirectory } from "@/components/HomeVaultDirectory";
 import { HomeTrivia } from "@/components/HomeTrivia";
 import { TeamsByConfederationPreview } from "@/components/TeamsByConfederation";
-import { HomeWwcSpotlight } from "@/components/wwc2027/HomeWwcSpotlight";
 import { ARCHIVE_DEFAULT_DATE, matchUtcDate, MATCHES } from "@/lib/matches";
 import { getDisplayMatchdayForTimeZone } from "@/lib/todaySelection";
 import { DEFAULT_TIMEZONE } from "@/lib/timezone";
@@ -82,34 +81,24 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
-      {archiveState.isComplete ? <HomeWwcSpotlight /> : null}
       <Ticker items={tickerMatches} resolvedParticipants={resolvedParticipants} />
       {snapshot.isFallback ? <div className="mx-auto max-w-7xl px-4 pt-6"><LiveDataUnavailableNotice show /></div> : null}
       <Hero initialMatchday={initialMatchday} snapshot={snapshot} resolvedParticipants={resolvedParticipants} tournamentPhase={tournamentPhase} countdownTarget={countdownTarget} archiveState={archiveState} />
       {archiveState.isComplete ? (
-        <div className="mx-auto max-w-7xl px-4 py-8">
-          <h2 className="mb-3 font-heading text-lg font-bold uppercase tracking-wide text-ink">Explore the 2026 World Cup Vault</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {[
-              { href: "/world-cup-2026", label: "2026 Vault Hub" },
-              {
-                href: "/matches/match-104",
-                label: archiveState.finalResult
-                  ? `Final: ${archiveState.champion} ${archiveState.finalResult.homeScore}–${archiveState.finalResult.awayScore} ${archiveState.runnerUp}`
-                  : "2026 Final Report",
-              },
-              { href: "/world-cup-2026/results", label: "Full Results" },
-              { href: "/bracket", label: "Bracket" },
-              { href: "/stats", label: "Statistics" },
-              { href: "/stats/top-scorers", label: "Top Scorers" },
-              { href: "/teams", label: "Teams" },
-              { href: "/groups", label: "Groups" },
-              { href: "/schedule", label: "2026 Schedule" },
-            ].map((link) => (
-              <Link key={link.href} href={link.href} className="rounded-lg border border-line bg-surface px-4 py-3 text-center font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:border-lineStrong hover:text-ink">{link.label}</Link>
-            ))}
-          </div>
-        </div>
+        <HomeVaultDirectory
+          championKey={archiveState.champion?.toLowerCase().replace(/\s+/g, "") ?? ""}
+          runnerUpKey={archiveState.runnerUp?.toLowerCase().replace(/\s+/g, "") ?? ""}
+          championFallback={archiveState.champion ?? "Spain"}
+          runnerUpFallback={archiveState.runnerUp ?? "Argentina"}
+          finalScore={
+            archiveState.finalResult
+              ? {
+                  homeScore: archiveState.finalResult.homeScore,
+                  awayScore: archiveState.finalResult.awayScore,
+                }
+              : null
+          }
+        />
       ) : null}
       <HomeTrivia />
       <TeamsByConfederationPreview />

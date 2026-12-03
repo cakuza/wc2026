@@ -129,6 +129,8 @@ function MatchRow({
   const live = m.providerIds?.footballData ? snapshot.liveDataByProviderId[String(m.providerIds.footballData)] : undefined;
   const homeDisplay = getParticipantDisplay(m, "home", snapshot.resolvedParticipants);
   const awayDisplay = getParticipantDisplay(m, "away", snapshot.resolvedParticipants);
+  const homeDisplayEn = getParticipantDisplay(m, "home", snapshot.resolvedParticipants, "en");
+  const awayDisplayEn = getParticipantDisplay(m, "away", snapshot.resolvedParticipants, "en");
 
   const pres = getMatchPresentation({
     match: m,
@@ -140,8 +142,8 @@ function MatchRow({
   const { confirmedEvents, scorerDetailsIncomplete } = reconcileGoalEvents({
     homeScore: pres.homeScore,
     awayScore: pres.awayScore,
-    homeTeamName: homeDisplay.label,
-    awayTeamName: awayDisplay.label,
+    homeTeamName: homeDisplayEn.label,
+    awayTeamName: awayDisplayEn.label,
     events: snapshot.scorersByMatchId[matchSlug(m)] ?? [],
   });
   const goals = liveDataUnavailable ? null : scorerText(confirmedEvents);

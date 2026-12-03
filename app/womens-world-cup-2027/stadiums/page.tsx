@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2027 Women's World Cup Stadiums — All 8 Brazil Host Cities & Venues",
     description:
-      "All 8 official Brazil host cities, stadium capacities, and marquee matches for the 2027 FIFA Women's World Cup.",
+      "All 8 official Brazil host cities, stadium capacities, and key matches for the 2027 FIFA Women's World Cup.",
     url: URL,
     type: "website",
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2027 Women's World Cup: 8 Brazil Stadiums",
     description:
-      "Capacities, women's football history, and marquee matches for all 8 Brazil 2027 Women's World Cup stadiums.",
+      "Capacities, women's football history, and key matches for all 8 Brazil 2027 Women's World Cup stadiums.",
   },
 };
 

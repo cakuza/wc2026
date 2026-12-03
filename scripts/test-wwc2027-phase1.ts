@@ -69,18 +69,33 @@ for (const r of wwcRoutes) {
   check(sitemapXml.includes(`<loc>${BASE}${r}</loc>`), `sitemap.xml includes ${r}`);
 }
 
-// 3. Hybrid homepage spotlight
+// 3. Hybrid homepage spotlight & ESPN 2-column front page
 const homeHtml = readRoute("/");
 check(homeHtml.includes("2027 FIFA Women") && homeHtml.includes("December 11, 2026"), "Homepage surfaces 2027 Women's World Cup Brazil and Dec 11 Final Draw");
 check(homeHtml.includes("22 of 32 teams") || homeHtml.includes("22 / 32"), "Homepage reflects verified 22/32 qualified team count");
-check(homeHtml.includes("unlock right after the draw"), "Homepage truthfully states 64-match schedule unlocks after Dec 11 Draw");
+check(homeHtml.includes("publishes the full 64-match schedule"), "Homepage truthfully states FIFA publishes the 64-match schedule after Dec 11 Draw");
+check(homeHtml.includes("Ferran Torres") && homeHtml.includes("106"), "Homepage Final card surfaces canonical goalscorer Ferran Torres (106')");
+check(!homeHtml.includes("Every defining moment"), "Homepage removes LLM triadic tagline ('Every defining moment')");
 for (const r of wwcRoutes) {
   check(homeHtml.includes(`href="${r}"`), `Homepage directly links ${r}`);
 }
 const homeH1Count = (homeHtml.replace(/<script[\s\S]*?<\/script>/gi, "").match(/<h1\b/g) || []).length;
 check(homeH1Count === 1, `Homepage keeps exactly 1 <h1> (got ${homeH1Count})`);
 
-// 4. All 4 WWC 2027 pages SEO + content parity
+// 4. All 4 WWC 2027 pages SEO + content parity + De-AI regression guard
+const BANNED_AI_PHRASES = [
+  "cathedral of football",
+  "sets the stage",
+  "marquee",
+  "wwc-brazil-stripe",
+  "unlock right after",
+  "unlocking the full",
+  "pairs tropical warmth",
+  "crisp southern-hemisphere winter conditions",
+];
+for (const phrase of BANNED_AI_PHRASES) {
+  check(!homeHtml.toLowerCase().includes(phrase), `/ contains zero AI cliché or stripe token ('${phrase}')`);
+}
 for (const r of wwcRoutes) {
   const html = readRoute(r);
   const noScript = html.replace(/<script[\s\S]*?<\/script>/gi, "");
@@ -93,12 +108,15 @@ for (const r of wwcRoutes) {
   check(!bodyOnly.includes(`>${WWC2027_META.registryUpdatedDate}<`), `${r} does not render raw ISO updated date in visible text`);
   check(!bodyOnly.includes(`>${WWC2027_META.drawDateIso}<`), `${r} does not render raw ISO draw date in pre-hydration countdown`);
   check(!html.includes("USA 2026") && !html.includes("Mexico 2026"), `${r} overrides 2026 layout meta keywords (no 2026 keyword bleed)`);
+  for (const phrase of BANNED_AI_PHRASES) {
+    check(!html.toLowerCase().includes(phrase), `${r} contains zero AI cliché or stripe token ('${phrase}')`);
+  }
 }
 
 // 5. Domain-specific content verification
 const hubHtml = readRoute("/womens-world-cup-2027");
 check(hubHtml.includes("Defending champions"), "/womens-world-cup-2027 highlights defending champions Spain");
-check(hubHtml.includes("32 nations in 8 groups of 4"), "/womens-world-cup-2027 explains clean 32-team format vs 2026");
+check(hubHtml.includes("32-nation format: 8 groups of 4"), "/womens-world-cup-2027 explains clean 32-team format vs 2026");
 
 const teamsHtml = readRoute("/womens-world-cup-2027/teams");
 for (const t of WWC2027_QUALIFIED_TEAMS) {
@@ -115,11 +133,13 @@ const stadiumsBodyNoScript = stadiumsHtml.replace(/<script[\s\S]*?<\/script>/gi,
 check(!stadiumsBodyNoScript.includes("20271-130"), "/womens-world-cup-2027/stadiums keeps postal zip codes out of visible cards (JSON-LD only)");
 check(stadiumsHtml.includes('"@type":"StadiumOrArena"') || stadiumsHtml.includes('"@type": "StadiumOrArena"'), "/womens-world-cup-2027/stadiums emits StadiumOrArena JSON-LD");
 check(stadiumsHtml.includes("22/32"), "/womens-world-cup-2027/stadiums uses dynamic 22/32 count");
+check(stadiumsHtml.includes("Brazil 2027 Host Map"), "/womens-world-cup-2027/stadiums renders interactive Brazil 8-city SVG map");
 
 const drawHtml = readRoute("/womens-world-cup-2027/draw");
 check(drawHtml.includes("MAM Rio") && drawHtml.includes("December 7, 2026") && drawHtml.includes("December 10, 2026"), "/womens-world-cup-2027/draw includes MAM Rio, Dec 7 Ranking pots, and Dec 10 Play-Off Draw");
 check(drawHtml.includes("FIFA+") && drawHtml.includes("4:30 PM") && drawHtml.includes("10:30 AM"), "/womens-world-cup-2027/draw includes FIFA+ stream, UK GMT, and US CT start times");
-check(drawHtml.includes("Group H") && drawHtml.includes("Projected Pot 1 Watchlist"), "/womens-world-cup-2027/draw includes Groups A–H board and Projected Pot 1 Watchlist");
+check(drawHtml.includes("Group H") && drawHtml.includes("Projected Pot 1 Seeds"), "/womens-world-cup-2027/draw includes Groups A–H board and Projected Pot 1 Seeds");
+check(drawHtml.includes('id="draw-simulator"') && drawHtml.includes("Simulate Full Draw"), "/womens-world-cup-2027/draw includes interactive FIFA Draw Simulator");
 
 // 6. 8-Language i18n parity check (en, tr, es, fr, de, pt, ar, ja)
 const enCopy = getWwcCopy("en");
@@ -138,6 +158,17 @@ for (const l of LANGUAGES) {
     check(copy.filterNoMatch("xyz") !== enCopy.filterNoMatch("xyz"), `${l.code} translates filterNoMatch (no EN fallback)`);
   }
 }
+
+const trCopy = getWwcCopy("tr");
+check(!trCopy.hubLead(22).includes("ikonik"), "TR hubLead omits 'ikonik' AI cliché");
+check(!trCopy.cdYourTime.includes("Senin saatinle"), "TR countdown uses neutral sports-desk register ('Yerel saatiniz:')");
+check(trCopy.statVenues === "Ev Sahibi Stadyum", "TR statVenues uses 'Ev Sahibi Stadyum'");
+check(!trCopy.drawWatchBody.includes("canlı ekran getirecek"), "TR drawWatchBody uses natural Turkish ('canlı yayınlayacak')");
+check(!trCopy.drawPlayoffBody.includes("bileti dolduracak"), "TR drawPlayoffBody avoids broken idiom ('bileti dolduracak')");
+check(!trCopy.drawRules[1].body.includes("boşaltır"), "TR drawRules uses natural Turkish ('Önce 1. Torba çekilir')");
+check(!trCopy.hubFormatHeading.includes("Sade 32"), "TR hubFormatHeading uses 'Klasik 32 Takımlı Format'");
+check(!trCopy.drawBoardLead.includes("slot"), "TR drawBoardLead avoids anglicism 'slot'");
+check(!trCopy.stadiumsH1.includes("8 Resmi Brezilya Ev Sahibi Stadyumu"), "TR stadiumsH1 uses natural Turkish noun order");
 
 console.log(`\nWWC 2027 Phase 1 Summary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

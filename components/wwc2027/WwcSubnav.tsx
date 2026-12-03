@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import { WWC2027_META, WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
@@ -22,25 +23,31 @@ export function WwcSubnav() {
   return (
     <nav
       aria-label="2027 Women's World Cup sections"
-      className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1 whitespace-nowrap sm:gap-2"
+      className="mb-6 flex items-center gap-4 overflow-x-auto border-b border-line whitespace-nowrap sm:gap-6"
     >
-      {links.map((link) => {
-        const active = pathname === link.href;
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={active ? "page" : undefined}
-            className={`shrink-0 rounded-lg border px-2.5 py-2 font-heading text-[11px] font-bold uppercase tracking-wide transition sm:px-3.5 sm:text-xs ${
-              active
-                ? "border-accent bg-accent text-onAccent shadow-sm"
-                : "border-line bg-surface text-muted hover:border-lineStrong hover:text-ink"
-            }`}
-          >
-            {link.label}
-          </Link>
-        );
-      })}
+      <span className="hidden shrink-0 items-center gap-1.5 border-e border-line pe-4 pb-2.5 font-heading text-xs font-extrabold uppercase tracking-[0.16em] text-ink sm:inline-flex">
+        <Flag code="br" width={18} height={12} />
+        {wwc.navLabel}
+      </span>
+      <div className="flex items-center gap-5 sm:gap-6">
+        {links.map((link) => {
+          const active = pathname === link.href;
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              className={`shrink-0 border-b-2 pb-2.5 font-heading text-xs font-extrabold uppercase tracking-wider transition sm:text-[13px] ${
+                active
+                  ? "border-accent text-ink"
+                  : "border-transparent text-muted hover:border-lineStrong hover:text-ink"
+              }`}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }

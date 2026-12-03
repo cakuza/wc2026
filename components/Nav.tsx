@@ -236,14 +236,14 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
 
   return (
     <header className="sticky top-0 z-40 border-b-[3px] border-accent bg-header">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1.5 px-3 sm:gap-4 sm:px-4">
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2" onClick={closeMenu}>
-            <span className="truncate font-heading text-base font-extrabold tracking-tight text-ink sm:text-xl">WorldCupMatchDay</span>
+            <span className="truncate font-heading text-[15px] font-extrabold tracking-tight text-ink sm:text-xl">WorldCupMatchDay</span>
             {isWwc2027Route ? (
-              <span className="shrink-0 font-sans text-[11px] font-black tracking-widest bg-accent text-onAccent px-1.5 py-0.5 rounded">2027</span>
+              <span className="shrink-0 font-sans text-[10px] font-black tracking-wider bg-accent text-onAccent px-1.5 py-0.5 rounded sm:text-[11px] sm:tracking-widest">2027</span>
             ) : (
-              <span className="shrink-0 font-sans text-[11px] font-black tracking-widest bg-red-600 text-white px-1.5 py-0.5 rounded">2026</span>
+              <span className="shrink-0 font-sans text-[10px] font-black tracking-wider bg-red-600 text-white px-1.5 py-0.5 rounded sm:text-[11px] sm:tracking-widest">2026</span>
             )}
           </Link>
           {/* Desktop nav */}
@@ -253,26 +253,30 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
               const active = isActive(pathname, l.href);
               const isWwc2027 = l.href === "/womens-world-cup-2027";
               return (
-                <Link
-                  key={l.href}
-                  href={actualHref}
-                  aria-current={active ? "page" : undefined}
-                  className={`whitespace-nowrap rounded px-2.5 py-2 font-heading text-sm font-bold uppercase tracking-wide transition ${
-                    active
-                      ? "bg-accent text-onAccent"
-                      : isWwc2027
-                        ? "border border-accent/50 text-accentText hover:bg-hover hover:text-ink"
-                        : "text-muted hover:bg-hover hover:text-ink"
-                  }`}
-                >
-                  {navText(l)}
-                </Link>
+                <span key={l.href} className="inline-flex items-center">
+                  {isWwc2027 ? (
+                    <span className="mx-1.5 h-4 w-px bg-lineStrong" aria-hidden="true" />
+                  ) : null}
+                  <Link
+                    href={actualHref}
+                    aria-current={active ? "page" : undefined}
+                    className={`whitespace-nowrap rounded px-2.5 py-2 font-heading text-sm font-bold uppercase tracking-wide transition ${
+                      active
+                        ? "bg-accent text-onAccent"
+                        : isWwc2027
+                          ? "border border-accent/60 text-accentText hover:bg-hover hover:text-ink"
+                          : "text-muted hover:bg-hover hover:text-ink"
+                    }`}
+                  >
+                    {navText(l)}
+                  </Link>
+                </span>
               );
             })}
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <ThemeToggle />
           <LanguageSwitcher />
           {/* Hamburger button — mobile only, opens the secondary drawer */}
