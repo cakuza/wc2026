@@ -10,6 +10,12 @@ export const metadata: Metadata = {
   title: "2027 Women's World Cup: 8 Brazil Stadiums",
   description:
     "All 8 Brazil host stadiums for the 2027 Women's World Cup: Maracanã (Opener & Final), São Paulo (Semi-final), Brasília, Belo Horizonte, Fortaleza & more.",
+  keywords: [
+    "2027 Women's World Cup stadiums",
+    "Brazil 2027 host cities",
+    "Maracana 2027 Women's World Cup Final",
+    "Arena Itaquera Sao Paulo 2027",
+  ],
   alternates: { canonical: URL },
   openGraph: {
     title: "2027 Women's World Cup Stadiums — All 8 Brazil Host Cities & Venues",

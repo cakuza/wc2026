@@ -52,7 +52,13 @@ export async function generateMetadata(): Promise<Metadata> {
       ? `${finalTeams} in the 2026 World Cup Final. England secured third place with a 6–4 victory over France. See kickoff times, venues, Final preview and the full bracket.`
       : `${finalTeams} in the 2026 World Cup Final, with ${thirdHome && thirdAway ? `${countryName(thirdHome, "en")} vs ${countryName(thirdAway, "en")}` : "the Third-place playoff"}. See kickoff times, venues, semifinal results and the full bracket.`;
 
-  return { title, description, alternates: { canonical: BASE_URL }, openGraph: { title: ogTitle, description, url: BASE_URL, type: "website" } };
+  return {
+    title,
+    description,
+    alternates: { canonical: BASE_URL },
+    openGraph: { title: ogTitle, description, url: BASE_URL, type: "website" },
+    twitter: { card: "summary_large_image", title: ogTitle, description },
+  };
 }
 
 export const revalidate = 3600;

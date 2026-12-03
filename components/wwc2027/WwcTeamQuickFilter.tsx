@@ -110,7 +110,7 @@ export function WwcTeamQuickFilter() {
   const matches = useMemo(() => {
     if (!trimmed) return [];
     const alias =
-      trimmed === "usa" || trimmed === "uswnt" || trimmed === "abd"
+      trimmed === "usa" || trimmed === "uswnt" || trimmed === "abd" || trimmed === "eua" || trimmed === "ee. uu." || trimmed === "eeuu"
         ? "united states"
         : trimmed === "uk"
           ? "england"

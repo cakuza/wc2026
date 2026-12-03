@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "2027 Women's World Cup Draw: Dec 11 & Pots",
   description:
     "2027 FIFA Women's World Cup Draw is Dec 11, 2026 in Rio at 1:30 PM BRT (11:30 AM ET / 4:30 PM GMT). Live stream on FIFA+, Pots 1–4, Brazil A1 & draw rules.",
+  keywords: [
+    "2027 Women's World Cup draw",
+    "Women's World Cup 2027 draw date time",
+    "MAM Rio draw",
+    "WWC 2027 pots",
+    "how to watch Women's World Cup draw FIFA+",
+  ],
   alternates: { canonical: URL },
   openGraph: {
     title: "2027 Women's World Cup Draw — Dec 11 Time, How to Watch & Pots",

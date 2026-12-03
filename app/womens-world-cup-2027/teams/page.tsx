@@ -10,6 +10,13 @@ export const metadata: Metadata = {
   title: "2027 Women's World Cup Teams (22/32)",
   description:
     "22 of 32 teams confirmed for Brazil 2027 — Brazil, Spain, USA, Canada, Germany, France & Japan — plus Dec 5 UEFA play-offs (England, Sweden, Netherlands).",
+  keywords: [
+    "2027 Women's World Cup qualified teams",
+    "WWC 2027 qualification",
+    "UEFA Women's World Cup play-offs December 5",
+    "USWNT 2027 Women's World Cup",
+    "England Lionesses 2027 qualification",
+  ],
   alternates: { canonical: URL },
   openGraph: {
     title: "2027 Women's World Cup Qualified Teams (22/32 Confirmed)",

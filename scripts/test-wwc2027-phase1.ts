@@ -92,6 +92,7 @@ for (const r of wwcRoutes) {
   check(!/\btbd\b/i.test(noScript), `${r} contains zero raw TBD placeholders`);
   check(!bodyOnly.includes(`>${WWC2027_META.registryUpdatedDate}<`), `${r} does not render raw ISO updated date in visible text`);
   check(!bodyOnly.includes(`>${WWC2027_META.drawDateIso}<`), `${r} does not render raw ISO draw date in pre-hydration countdown`);
+  check(!html.includes("USA 2026") && !html.includes("Mexico 2026"), `${r} overrides 2026 layout meta keywords (no 2026 keyword bleed)`);
 }
 
 // 5. Domain-specific content verification
@@ -121,11 +122,21 @@ check(drawHtml.includes("FIFA+") && drawHtml.includes("4:30 PM") && drawHtml.inc
 check(drawHtml.includes("Group H") && drawHtml.includes("Projected Pot 1 Watchlist"), "/womens-world-cup-2027/draw includes Groups A–H board and Projected Pot 1 Watchlist");
 
 // 6. 8-Language i18n parity check (en, tr, es, fr, de, pt, ar, ja)
+const enCopy = getWwcCopy("en");
 for (const l of LANGUAGES) {
   const copy = getWwcCopy(l.code);
   check(Boolean(T[l.code]?.nav_wwc2027), `lib/i18n.ts defines nav_wwc2027 for ${l.code}`);
   check(Boolean(copy.hubH1 && copy.drawH1 && copy.stadiumsH1 && copy.spotTitle), `lib/wwc2027/i18n.ts defines core copy for ${l.code}`);
   check(Boolean(wwcCountryName("brazil", l.code, "")), `WWC country name for Brazil defined in ${l.code}`);
+  if (l.code !== "en") {
+    check(copy.hubLead(22) !== enCopy.hubLead(22), `${l.code} translates hubLead (no EN fallback)`);
+    check(copy.drawLead !== enCopy.drawLead, `${l.code} translates drawLead (no EN fallback)`);
+    check(copy.drawRules[0].title !== enCopy.drawRules[0].title, `${l.code} translates drawRules (no EN fallback)`);
+    check(copy.drawPots[0].pot !== enCopy.drawPots[0].pot, `${l.code} translates drawPots (no EN fallback)`);
+    check(copy.teamsLeadBeforeLink(22, 10) !== enCopy.teamsLeadBeforeLink(22, 10), `${l.code} translates teamsLead (no EN fallback)`);
+    check(copy.stadiumsLead("469,718") !== enCopy.stadiumsLead("469,718"), `${l.code} translates stadiumsLead (no EN fallback)`);
+    check(copy.filterNoMatch("xyz") !== enCopy.filterNoMatch("xyz"), `${l.code} translates filterNoMatch (no EN fallback)`);
+  }
 }
 
 console.log(`\nWWC 2027 Phase 1 Summary: ${passed} passed, ${failed} failed.`);

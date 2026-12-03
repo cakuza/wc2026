@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   title: "2027 Women's World Cup Brazil — Draw & Teams",
   description:
     "2027 FIFA Women's World Cup in Brazil (Jun 24–Jul 25, 2027): Dec 11 Rio Draw, 22 of 32 teams qualified (USA, Spain, Brazil), 8 stadiums & 32-team format.",
+  keywords: [
+    "2027 FIFA Women's World Cup",
+    "Women's World Cup 2027 Brazil",
+    "WWC 2027",
+    "2027 Women's World Cup draw",
+    "2027 Women's World Cup qualified teams",
+    "Brazil 2027 stadiums",
+  ],
   alternates: { canonical: URL },
   openGraph: {
     title: "2027 Women's World Cup Brazil — Draw, Teams & Stadiums",
