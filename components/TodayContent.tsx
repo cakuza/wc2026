@@ -149,7 +149,7 @@ export function TodayContent({
             Just after midnight — view the previous matchday&apos;s completed matches.
           </span>
           <span className="shrink-0 font-heading text-xs font-bold uppercase tracking-wide text-accentText">
-            {longDate(previousMatchday)} ?
+            {longDate(previousMatchday)} →
           </span>
         </Link>
       )}

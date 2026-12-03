@@ -128,77 +128,104 @@ export function WwcCountdown({
 
   if (compact) {
     return (
-      <div className="overflow-hidden rounded-xl border border-lineStrong bg-surfaceRaised shadow-sm">
-        <div className="wwc-brazil-stripe" aria-hidden="true" />
-        <div className="px-4 py-4">
-          <p className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-faint">
-            {label}
+      <div className="rounded-lg border border-lineStrong bg-surfaceRaised px-4 py-4">
+        <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-faint">
+          {label}
+        </p>
+        {snap === null ? (
+          <p className="mt-1.5 font-heading text-xl font-extrabold text-ink">
+            <time dateTime={utcIso}>{fallbackDateLabel}</time>
           </p>
-          {snap === null ? (
-            <p className="mt-1.5 font-heading text-xl font-extrabold text-ink">
-              <time dateTime={utcIso}>{fallbackDateLabel}</time>
-            </p>
-          ) : snap.expired ? (
-            <p className="mt-1.5 font-heading text-xl font-extrabold text-accentText">{expiredLabel}</p>
-          ) : (
-            <p className="mt-1.5 font-heading text-2xl font-black tracking-tight text-ink tabular-nums">
-              <time dateTime={snap.isoDuration}>{snap.formatted}</time>
-            </p>
-          )}
-          {localTimeText ? (
-            <p className="mt-1 text-xs text-muted">
-              {wwc.cdYourTime} <span className="font-medium text-ink">{localTimeText}</span>
-            </p>
-          ) : (
-            <p className="mt-1 text-xs text-faint">{wwc.cdFallbackHint}</p>
-          )}
-        </div>
+        ) : snap.expired ? (
+          <p className="mt-1.5 font-heading text-xl font-extrabold text-accentText">{expiredLabel}</p>
+        ) : (
+          <p className="mt-1.5 font-heading text-2xl font-black tracking-tight text-ink tabular-nums">
+            <time dateTime={snap.isoDuration}>{snap.formatted}</time>
+          </p>
+        )}
+        {localTimeText ? (
+          <p className="mt-1 text-xs text-muted">
+            {wwc.cdYourTime} <span className="font-medium text-ink">{localTimeText}</span>
+          </p>
+        ) : (
+          <p className="mt-1 text-xs text-faint">{wwc.cdFallbackHint}</p>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface">
-      <div className="wwc-brazil-stripe" aria-hidden="true" />
-      <div className="p-5 sm:p-6">
-        <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-accentText">
-          {label}
+    <div className="rounded-lg border border-line bg-surface p-5">
+      <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-accentText">
+        {label}
+      </p>
+      {snap === null ? (
+        <p className="mt-2 font-heading text-xl font-black text-ink sm:text-2xl">
+          <time dateTime={utcIso}>{fallbackDateLabel}</time>
         </p>
-        {snap === null ? (
-          <p className="mt-2.5 font-heading text-xl font-black text-ink sm:text-2xl">
-            <time dateTime={utcIso}>{fallbackDateLabel}</time>
+      ) : snap.expired ? (
+        <p className="mt-2 font-heading text-2xl font-black text-accentText">{expiredLabel}</p>
+      ) : (
+        <>
+          <div
+            className="mt-3 grid grid-cols-3 divide-x divide-line rounded-md border border-line bg-surfaceRaised text-center"
+            aria-label={snap.formatted}
+          >
+            {[
+              {
+                key: "d",
+                value: snap.days,
+                unit:
+                  snap.days === 1
+                    ? lang === "en"
+                      ? "Day"
+                      : lang === "de"
+                        ? "Tag"
+                        : lang === "es"
+                          ? "Día"
+                          : lang === "pt"
+                            ? "Dia"
+                            : lang === "fr"
+                              ? "Jour"
+                              : wwc.cdDays
+                    : wwc.cdDays,
+              },
+              {
+                key: "h",
+                value: snap.hours,
+                unit:
+                  snap.hours === 1
+                    ? lang === "en"
+                      ? "Hour"
+                      : lang === "es" || lang === "pt"
+                        ? "Hora"
+                        : lang === "fr"
+                          ? "Heure"
+                          : wwc.cdHours
+                    : wwc.cdHours,
+              },
+              { key: "m", value: snap.minutes, unit: wwc.cdMin },
+            ].map((cell) => (
+              <div key={cell.key} className="px-2 py-2.5">
+                <p className="font-heading text-2xl font-black leading-none text-ink tabular-nums sm:text-3xl">
+                  {cell.value}
+                </p>
+                <p className="mt-1 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                  {cell.unit}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="sr-only">
+            <time dateTime={snap.isoDuration}>{snap.formatted}</time>
           </p>
-        ) : snap.expired ? (
-          <p className="mt-2.5 font-heading text-2xl font-black text-accentText">{expiredLabel}</p>
-        ) : (
-          <>
-            <div className="mt-3.5 grid grid-cols-3 gap-2.5 text-center" aria-label={snap.formatted}>
-              {[
-                { value: snap.days, unit: wwc.cdDays },
-                { value: snap.hours, unit: wwc.cdHours },
-                { value: snap.minutes, unit: wwc.cdMin },
-              ].map((cell) => (
-                <div key={cell.unit} className="rounded-lg border border-line bg-surfaceRaised px-2 py-3">
-                  <p className="font-heading text-3xl font-black leading-none text-ink tabular-nums sm:text-4xl">
-                    {cell.value}
-                  </p>
-                  <p className="mt-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
-                    {cell.unit}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="sr-only">
-              <time dateTime={snap.isoDuration}>{snap.formatted}</time>
-            </p>
-          </>
-        )}
-        {localTimeText ? (
-          <p className="mt-3.5 text-xs text-muted">
-            {wwc.cdInYourTz} <span className="font-medium text-ink">{localTimeText}</span>
-          </p>
-        ) : null}
-      </div>
+        </>
+      )}
+      {localTimeText ? (
+        <p className="mt-3 text-xs text-muted">
+          {wwc.cdInYourTz} <span className="font-medium text-ink">{localTimeText}</span>
+        </p>
+      ) : null}
     </div>
   );
 }

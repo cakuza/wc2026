@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { MatchCenterContent, type MatchCenterLiveSnapshot } from "@/components/MatchCenterContent";
+import { HomeWwcSpotlight } from "@/components/wwc2027/HomeWwcSpotlight";
+import { useLang } from "@/components/LanguageProvider";
 import type { DisplayMatchday } from "@/lib/matches";
 import type { TournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import type { ResolvedParticipantLookup } from "@/lib/participant-resolution";
 import type { TournamentPhase } from "@/lib/matchCenterSelection";
 import type { ArchiveState } from "@/lib/archiveLifecycle";
+import { getVaultHomeCopy } from "@/lib/wwc2027/interactiveI18n";
 
 function toMatchCenterLiveSnapshot(snapshot: TournamentLiveSnapshot, resolvedParticipants: ResolvedParticipantLookup): MatchCenterLiveSnapshot {
   const scorersByMatchId: Record<string, MatchCenterLiveSnapshot["scorersByMatchId"][string]> = {};
@@ -24,6 +27,11 @@ function toMatchCenterLiveSnapshot(snapshot: TournamentLiveSnapshot, resolvedPar
   };
 }
 
+function toCountryKey(name: string | null | undefined): string {
+  if (!name) return "";
+  return name.trim().toLowerCase().replace(/\s+/g, "");
+}
+
 export function Hero({
   initialMatchday: _initialMatchday,
   snapshot,
@@ -39,59 +47,96 @@ export function Hero({
   countdownTarget: string | null;
   archiveState: ArchiveState;
 }) {
+  const { lang, country } = useLang();
+  const vault = getVaultHomeCopy(lang);
   const isComplete = archiveState.isComplete;
 
+  const champName = archiveState.champion
+    ? lang === "en"
+      ? archiveState.champion
+      : country(toCountryKey(archiveState.champion))
+    : "";
+  const runnerUpName = archiveState.runnerUp
+    ? lang === "en"
+      ? archiveState.runnerUp
+      : country(toCountryKey(archiveState.runnerUp))
+    : "";
+
   return (
-    <section className="relative overflow-hidden border-b border-line bg-canvas">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{ backgroundImage: "radial-gradient(60% 70% at 20% 0%, rgba(232,0,28,0.22), transparent 60%), radial-gradient(50% 60% at 90% 100%, rgba(232,0,28,0.14), transparent 60%)" }}
-      />
-      <div className="relative mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-8">
-        <header className="mb-3 max-w-4xl sm:mb-6">
-          <p className="font-heading text-[10px] font-bold uppercase tracking-[0.24em] text-accentText sm:text-xs sm:tracking-[0.3em]">
-            {isComplete ? "The 2026 World Cup Vault" : "2026 World Cup · Final Weekend"}
-          </p>
-          <h1 className="mt-2 font-heading text-3xl font-extrabold uppercase leading-[0.9] tracking-tight text-ink sm:mt-3 sm:text-5xl lg:text-6xl">
-            {isComplete ? "THE 2026 WORLD CUP VAULT" : "World Cup 2026 Final Weekend"}
-          </h1>
+    <section className="border-b border-line bg-canvas">
+      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-6">
+        <div className={isComplete ? "grid gap-6 lg:grid-cols-12 lg:items-start" : ""}>
+          {/* Active-first December 2026 priority: 2027 Brazil Lead Desk renders first on mobile & leads left 5 cols on desktop */}
           {isComplete ? (
-            <>
-              <p className="mt-2 text-base font-semibold text-accentText sm:text-lg">
-                Every result. Every scorer. Every defining moment.
-              </p>
-              {archiveState.finalResult ? (
-                <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-                  <span className="font-bold text-ink">{archiveState.champion}</span> won the Final {archiveState.finalResult.homeScore}–{archiveState.finalResult.awayScore} over {archiveState.runnerUp}. Explore the complete 2026 FIFA World Cup archive — all 104 results, final standings, the full bracket, statistics and match reports.
-                </p>
-              ) : (
-                <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-                  Explore the complete 2026 FIFA World Cup archive — all 104 results, final standings, the full bracket, statistics and match reports.
-                </p>
-              )}
-            </>
+            <aside
+              aria-label="2027 FIFA Women's World Cup Brazil"
+              className="min-w-0 lg:col-span-5"
+            >
+              <HomeWwcSpotlight />
+            </aside>
           ) : null}
-          {!isComplete ? (
-            <div className="mt-3 flex flex-wrap gap-2 sm:mt-5 sm:gap-3">
-              <Link href="/matches/match-104" className="rounded-lg bg-accent px-3 py-2.5 font-heading text-[10px] font-bold uppercase tracking-widest text-onAccent transition hover:bg-surface sm:px-4 sm:text-xs">
-                View the Final
-              </Link>
-              <Link href="/schedule" className="rounded-lg border border-lineStrong bg-surface px-3 py-2.5 font-heading text-[10px] font-bold uppercase tracking-widest text-ink transition hover:border-lineStrong sm:px-4 sm:text-xs">
-                Kickoff times
-              </Link>
-              <Link href="/bracket" className="hidden rounded-lg border border-line px-4 py-3 font-heading text-xs font-bold uppercase tracking-widest text-muted transition hover:text-ink sm:block">
-                Complete bracket
-              </Link>
-            </div>
-          ) : null}
-        </header>
-        <MatchCenterContent
-          liveSnapshot={toMatchCenterLiveSnapshot(snapshot, resolvedParticipants)}
-          mode="homepage"
-          tournamentPhase={tournamentPhase}
-          countdownTarget={countdownTarget}
-          isTournamentComplete={archiveState.isComplete}
-        />
+
+          <div className={isComplete ? "min-w-0 lg:col-span-7" : ""}>
+            <header className="mb-4 border-b border-line pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-heading text-[11px] font-extrabold uppercase tracking-[0.2em] text-accentText">
+                  {isComplete ? vault.eyebrowComplete : vault.eyebrowFinalWeekend}
+                </p>
+                {isComplete ? (
+                  <div className="flex flex-wrap items-center gap-3 font-heading text-[11px] font-bold uppercase tracking-wider text-muted">
+                    <Link href="/world-cup-2026/results" className="hover:text-ink">{vault.link104Results}</Link>
+                    <Link href="/bracket" className="hover:text-ink">{vault.linkBracket}</Link>
+                    <Link href="/stats/top-scorers" className="hover:text-ink">{vault.linkTopScorers}</Link>
+                    <Link href="/teams" className="hover:text-ink">{vault.link48Teams}</Link>
+                  </div>
+                ) : null}
+              </div>
+
+              <h1 className="mt-1.5 font-heading text-3xl font-black uppercase leading-[0.94] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
+                {isComplete ? vault.h1Complete : vault.h1FinalWeekend}
+              </h1>
+
+              {isComplete ? (
+                archiveState.finalResult ? (
+                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted sm:text-[15px]">
+                    {vault.summaryBeat(
+                      champName,
+                      runnerUpName,
+                      archiveState.finalResult.homeScore,
+                      archiveState.finalResult.awayScore,
+                    )}
+                  </p>
+                ) : (
+                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted sm:text-[15px]">
+                    {vault.summaryFallback}
+                  </p>
+                )
+              ) : null}
+
+              {!isComplete ? (
+                <div className="mt-3 flex flex-wrap gap-2 sm:mt-5 sm:gap-3">
+                  <Link href="/matches/match-104" className="rounded-md bg-accent px-3 py-2.5 font-heading text-[10px] font-bold uppercase tracking-widest text-onAccent transition hover:opacity-90 sm:px-4 sm:text-xs">
+                    View the Final
+                  </Link>
+                  <Link href="/schedule" className="rounded-md border border-lineStrong bg-surface px-3 py-2.5 font-heading text-[10px] font-bold uppercase tracking-widest text-ink transition hover:border-accent sm:px-4 sm:text-xs">
+                    Kickoff times
+                  </Link>
+                  <Link href="/bracket" className="hidden rounded-md border border-line px-4 py-3 font-heading text-xs font-bold uppercase tracking-widest text-muted transition hover:text-ink sm:block">
+                    Complete bracket
+                  </Link>
+                </div>
+              ) : null}
+            </header>
+
+            <MatchCenterContent
+              liveSnapshot={toMatchCenterLiveSnapshot(snapshot, resolvedParticipants)}
+              mode="homepage"
+              tournamentPhase={tournamentPhase}
+              countdownTarget={countdownTarget}
+              isTournamentComplete={archiveState.isComplete}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

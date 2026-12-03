@@ -1,11 +1,13 @@
 "use client";
 
+import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import { WwcTeamQuickFilter } from "@/components/wwc2027/WwcTeamQuickFilter";
+import { WwcUefaPotCalculator } from "@/components/wwc2027/WwcUefaPotCalculator";
 import {
   WWC2027_CONFEDERATIONS,
   WWC2027_META,
@@ -13,6 +15,7 @@ import {
   WWC2027_UEFA_PLAYOFF_TIES,
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
 
 const UEFA_KEY_MAP: Record<string, string> = {
   England: "england",
@@ -36,14 +39,29 @@ const UEFA_KEY_MAP: Record<string, string> = {
 export function WwcTeamsView() {
   const { lang } = useLang();
   const wwc = getWwcCopy(lang);
+  const ui = getWwcInteractiveCopy(lang);
+  const [expandedTieId, setExpandedTieId] = useState<string | null>("eng-ukr");
   const confirmed = WWC2027_QUALIFIED_TEAMS.length;
   const remaining = WWC2027_META.totalTeams - confirmed;
+
+  function parseLeadMargin(firstLegResult: string): number {
+    const match = firstLegResult.match(/(\d+)\s*[–-]\s*(\d+)/);
+    if (!match) return 0;
+    return Math.abs(Number(match[1]) - Number(match[2]));
+  }
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
     { label: wwc.crumbHub, href: "/womens-world-cup-2027" },
     { label: wwc.crumbTeams },
   ];
+
+  const confedTableVars = {
+    "--wwc-col-2": JSON.stringify(wwc.colRegion),
+    "--wwc-col-3": JSON.stringify(wwc.colSlots),
+    "--wwc-col-4": JSON.stringify(wwc.colConfirmed),
+    "--wwc-col-5": JSON.stringify(wwc.colStatusDate),
+  } as CSSProperties;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
@@ -69,47 +87,84 @@ export function WwcTeamsView() {
       {/* Instant country status lookup */}
       <WwcTeamQuickFilter />
 
-      {/* Dec 5 UEFA Round 2 Play-Off Deciders */}
-      <section className="mt-9 rounded-xl border border-lineStrong bg-surface p-5 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+      {/* Interactive Dec 5 UEFA Play-Off Pot-Shift Scenario Calculator */}
+      <WwcUefaPotCalculator />
+
+      {/* Dec 5 UEFA Round 2 Play-Off Deciders — interactive expandable match sheets */}
+      <section
+        id="uefa-playoffs"
+        className="mt-8 overflow-hidden rounded-lg border border-lineStrong bg-surface"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line bg-surfaceRaised px-5 py-4">
           <div>
             <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl">
               {wwc.uefaHeading}
             </h2>
-            <p className="mt-1.5 max-w-[68ch] text-sm leading-[1.6] text-muted">{wwc.uefaLead}</p>
+            <p className="mt-1 max-w-[68ch] text-sm leading-[1.6] text-muted">{wwc.uefaLead}</p>
           </div>
-          <span className="rounded-md border border-line bg-surfaceRaised px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-accentText">
+          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
             {wwc.uefaBadge}
           </span>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-px bg-line sm:grid-cols-2">
           {WWC2027_UEFA_PLAYOFF_TIES.map((tie) => {
             const homeName = wwcCountryName(UEFA_KEY_MAP[tie.homeSecondLeg] ?? tie.homeSecondLeg, lang, tie.homeSecondLeg);
             const awayName = wwcCountryName(UEFA_KEY_MAP[tie.awaySecondLeg] ?? tie.awaySecondLeg, lang, tie.awaySecondLeg);
+            const isOpen = expandedTieId === tie.id;
+            const margin = parseLeadMargin(tie.firstLegResult);
+
             return (
-              <div
-                key={tie.id}
-                className="rounded-xl border border-line bg-surfaceRaised p-4 transition hover:border-lineStrong"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-heading text-sm font-extrabold uppercase text-ink">
-                    <Flag code={tie.homeCode} width={22} height={15} />
-                    <span>{homeName}</span>
-                    <span className="text-xs font-normal text-faint">vs</span>
-                    <Flag code={tie.awayCode} width={22} height={15} />
-                    <span>{awayName}</span>
+              <div key={tie.id} className="bg-surface">
+                <button
+                  type="button"
+                  data-testid={`uefa-tie-btn-${tie.id}`}
+                  aria-expanded={isOpen}
+                  onClick={() => setExpandedTieId(isOpen ? null : tie.id)}
+                  className="w-full px-5 py-4 text-start transition hover:bg-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2 font-heading text-sm font-extrabold uppercase text-ink">
+                      <Flag code={tie.homeCode} width={22} height={15} />
+                      <span>{homeName}</span>
+                      <span className="text-xs font-normal text-faint">vs</span>
+                      <Flag code={tie.awayCode} width={22} height={15} />
+                      <span>{awayName}</span>
+                    </div>
+                    <span
+                      className="shrink-0 font-heading text-[11px] font-bold uppercase tracking-wider text-accentText"
+                      aria-hidden="true"
+                    >
+                      {isOpen ? ui.uefaClose : ui.uefaOpen}
+                    </span>
                   </div>
-                </div>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  <span className="rounded bg-surface px-2 py-0.5 text-xs font-bold text-accentText tabular-nums">
+                  <p className="mt-2 text-xs font-bold text-accentText tabular-nums">
                     {wwc.uefaFirstLeg} {tie.firstLegResult}
-                  </span>
-                </div>
-                <p className="mt-2 text-xs text-faint">
-                  {wwc.uefaSecondLeg} {tie.secondLegDate}
-                  {tie.secondLegVenue ? ` · ${tie.secondLegVenue}` : ""}
-                </p>
+                  </p>
+                  <p className="mt-1 text-xs text-faint">
+                    {wwc.uefaSecondLeg} {tie.secondLegDate}
+                    {tie.secondLegVenue ? ` · ${tie.secondLegVenue}` : ""}
+                  </p>
+                </button>
+
+                {isOpen ? (
+                  <div
+                    data-testid={`uefa-tie-panel-${tie.id}`}
+                    className="border-t border-line bg-surfaceRaised px-5 py-3.5 text-xs leading-[1.6] text-muted"
+                  >
+                    <p>
+                      <strong className="text-ink">{ui.uefaEqLabel}</strong>{" "}
+                      {ui.uefaEqSentence(homeName, awayName, margin, tie.firstLegResult)}
+                    </p>
+                    <p className="mt-1.5 text-[11px] text-faint">{ui.uefaRuleNote}</p>
+                    <Link
+                      href="/womens-world-cup-2027/draw#draw-simulator"
+                      className="mt-2 inline-block font-heading text-[11px] font-extrabold uppercase tracking-wider text-accentText hover:underline"
+                    >
+                      {ui.uefaTestSimCta}
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             );
           })}
@@ -117,14 +172,17 @@ export function WwcTeamsView() {
       </section>
 
       {/* Semantic responsive confederation table (modern-web-guidance: responsive-table) */}
-      <section className="mt-9">
+      <section className="mt-8">
         <div
           tabIndex={0}
           role="region"
           aria-labelledby="wwc-confed-caption"
-          className="wwc-table-wrapper rounded-xl border border-line bg-surface"
+          className="wwc-table-wrapper rounded-lg border border-line bg-surface"
         >
-          <table className="wwc-confed-table w-full text-start text-sm">
+          <table
+            className="wwc-confed-table w-full text-start text-sm"
+            style={confedTableVars}
+          >
             <caption
               id="wwc-confed-caption"
               className="border-b border-line bg-surfaceRaised px-4 py-3.5 text-start font-heading text-sm font-extrabold uppercase tracking-wider text-ink"
@@ -162,35 +220,35 @@ export function WwcTeamsView() {
       </section>
 
       {/* Confirmed Teams grouped by region */}
-      <section className="mt-10">
+      <section className="mt-9">
         <h2 className="font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
           {wwc.confirmedByRegionHeading}
         </h2>
-        <div className="mt-5 space-y-5">
+        <div className="mt-4 space-y-4">
           {WWC2027_CONFEDERATIONS.map((conf) => {
             const confTeams = WWC2027_QUALIFIED_TEAMS.filter((t) => t.confederation === conf.id);
             return (
-              <div key={conf.id} className="rounded-xl border border-line bg-surface p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div key={conf.id} className="rounded-lg border border-line bg-surface p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink">
                     {conf.region} ({conf.label})
                   </h3>
                   <span
-                    className={`rounded-md border border-line bg-surfaceRaised px-2.5 py-1 font-heading text-xs font-bold uppercase tracking-wider ${
+                    className={`font-heading text-xs font-extrabold uppercase tracking-wider ${
                       conf.pendingCount === 0 ? "wwc-status-ok" : "text-accentText"
                     }`}
                   >
                     {wwc.confirmedCountLabel(conf.confirmedCount, conf.totalSlots, conf.decisionDateLabel)}
                   </span>
                 </div>
-                <p className="mt-2 max-w-[70ch] text-sm leading-[1.6] text-muted">{conf.details}</p>
+                <p className="mt-1.5 max-w-[70ch] text-sm leading-[1.6] text-muted">{conf.details}</p>
 
                 {confTeams.length > 0 ? (
-                  <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                     {confTeams.map((team) => (
                       <div
                         key={team.key}
-                        className="flex items-center gap-3 rounded-lg border border-line bg-surfaceRaised px-3 py-2.5"
+                        className="flex items-center gap-3 rounded-md border border-line bg-surfaceRaised px-3 py-2.5"
                       >
                         <Flag code={team.code} width={28} height={20} />
                         <div className="min-w-0">

@@ -42,7 +42,7 @@ const breadcrumbs = [
 const DRAW_FAQS = [
   {
     q: "What date and time is the 2027 FIFA Women's World Cup Final Draw?",
-    a: "The Final Draw begins on Friday, December 11, 2026 at 1:30 PM Brasília Time (BRT / UTC-3) — which is 11:30 AM ET, 10:30 AM CT, 8:30 AM PT, 4:30 PM GMT in the UK, and 5:30 PM CET in Central Europe.",
+    a: "The Final Draw begins on Friday, December 11, 2026 at 1:30 PM Brasília Time (BRT / UTC-3), which is 11:30 AM ET, 10:30 AM CT, 8:30 AM PT, 4:30 PM GMT in the UK, and 5:30 PM CET in Central Europe.",
   },
   {
     q: "How can I watch the 2027 Women's World Cup Draw live?",
@@ -50,7 +50,7 @@ const DRAW_FAQS = [
   },
   {
     q: "Can two teams from the same confederation be drawn into the same group?",
-    a: "No — except for Europe (UEFA). FIFA separates confederations so no group contains two teams from the same region, while UEFA's 11–12 qualified teams mean up to two European nations can share a group.",
+    a: "No, except for Europe (UEFA). FIFA separates confederations so no group contains two teams from the same region, while UEFA's 11–12 qualified teams mean up to two European nations can share a group.",
   },
   {
     q: "How are the four seeding pots decided and what about the 3 play-off winners?",

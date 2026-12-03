@@ -60,18 +60,32 @@ export interface WwcProjectedPotEntry {
   note: string;
 }
 
+export type WwcBrazilHostRegion = "northeast" | "central-west" | "southeast" | "south";
+
 export interface WwcStadium {
   slug: string;
   name: string;
   officialTournamentName: string;
   city: string;
   state: string;
+  regionId: WwcBrazilHostRegion;
+  lat: number;
+  lon: number;
   capacity: number;
   keyMatches: string;
   streetAddress: string;
   postalCode: string;
   description: string;
   womensFootballNote: string;
+  image: string;
+  imageCredit: string;
+  imageLicense: string;
+  avgTempC: number;
+  avgLowC: number;
+  avgHighC: number;
+  humidityPct: number;
+  elevationM: number;
+  climateNote: string;
 }
 
 export interface WwcMilestone {
@@ -353,7 +367,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "All 4 direct spots were clinched via the 2026 CONCACAF W Championship quarterfinals in Texas by Canada, Jamaica, Mexico, and the United States. Canada play Jamaica in the Dec 5 Final (after Jamaica's historic 1–0 semi-final upset of the USA), while El Salvador and Haiti won the Dec 2 play-ins to reach the global play-offs.",
+      "All 4 direct spots were clinched via the 2026 CONCACAF W Championship quarter-finals in Texas by Canada, Jamaica, Mexico, and the United States. Canada play Jamaica in the Dec 5 Final (after Jamaica's historic 1–0 semi-final upset of the USA), while El Salvador and Haiti won the Dec 2 play-ins to reach the global play-offs.",
   },
   {
     id: "AFC",
@@ -365,7 +379,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "All 6 direct Asian places are locked in. Uzbekistan and Chinese Taipei moved on to the Rabat preliminary round of the global play-offs.",
+      "All 6 direct Asian places are confirmed. Uzbekistan and Chinese Taipei moved on to the Rabat preliminary round of the inter-confederation play-offs.",
   },
   {
     id: "CAF",
@@ -534,14 +548,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Maracanã Stadium",
     city: "Rio de Janeiro",
     state: "RJ",
+    regionId: "southeast",
+    lat: -22.9122,
+    lon: -43.2302,
     capacity: 78838,
-    keyMatches: "Opening Match (Jun 24), Semi-final, Final (Jul 25)",
+    keyMatches: "Opening Match (Jun 24), Semi-final & Final (Jul 25)",
     streetAddress: "Av. Pres. Castelo Branco, Portão 3 — Maracanã",
     postalCode: "20271-130",
     description:
-      "Rio's cathedral of football sets the stage for Brazil's June 24 tournament opener and the July 25 Women's World Cup Final.",
+      "Brazil's largest tournament stadium hosts Brazil's June 24 opening match in Group A, one semi-final, and the July 25 Final.",
     womensFootballNote:
-      "Hosted the 2016 Olympic Women's Football gold-medal match and Marta's dramatic Rio semi-final in front of over 70,000 fans.",
+      "Hosted the 2016 Olympic Women's Football gold-medal final and Brazil's semi-final in front of more than 70,000 spectators.",
+    image: "/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg",
+    imageCredit: "Arne Müseler",
+    imageLicense: "CC BY-SA 3.0",
+    avgTempC: 23,
+    avgLowC: 20,
+    avgHighC: 26,
+    humidityPct: 76,
+    elevationM: 11,
+    climateNote: "21–25°C · Mild coastal winter, low rainfall",
   },
   {
     slug: "arena-itaquera-sao-paulo",
@@ -549,14 +575,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "São Paulo Stadium",
     city: "São Paulo",
     state: "SP",
+    regionId: "southeast",
+    lat: -23.5453,
+    lon: -46.4743,
     capacity: 49205,
-    keyMatches: "Group stage, Semi-final, Third-place Match",
+    keyMatches: "Group stage, Semi-final & Third-place Match",
     streetAddress: "Av. Miguel Ignácio Curi, 111 — Artur Alvim",
     postalCode: "08295-005",
     description:
-      "São Paulo's modern eastern arena stages a marquee semi-final and the third-place playoff with steep, noisy stands close to the pitch.",
+      "Located in eastern São Paulo, this 2014 World Cup venue has steep stands close to the touchline and stages one semi-final plus the third-place match.",
     womensFootballNote:
-      "Home of South American powerhouse Corinthians Feminino, regularly setting Brasileirão Feminino attendance records above 40,000.",
+      "Home ground of Corinthians Feminino, whose matches regularly draw Brasileirão Feminino crowds above 40,000.",
+    image: "/images/wwc2027/stadiums/arena-itaquera-sao-paulo.jpg",
+    imageCredit: "Wikimedia Commons",
+    imageLicense: "CC0 Public Domain",
+    avgTempC: 18,
+    avgLowC: 14,
+    avgHighC: 23,
+    humidityPct: 74,
+    elevationM: 775,
+    climateNote: "16–22°C · Cool, crisp evening football",
   },
   {
     slug: "mane-garrincha-brasilia",
@@ -564,14 +602,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Estádio Nacional de Brasília",
     city: "Brasília",
     state: "DF",
+    regionId: "central-west",
+    lat: -15.7835,
+    lon: -47.8992,
     capacity: 72788,
-    keyMatches: "Group stage & Knockout matches",
+    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
     streetAddress: "SRPN — Asa Norte",
     postalCode: "70070-701",
     description:
-      "Brazil's second-largest tournament venue brings major group-stage and knockout clashes to the nation's central highlands capital.",
+      "Second-largest ground in the 2027 lineup by capacity, sitting in central Brasília at 1,100 m elevation with dry June–July weather.",
     womensFootballNote:
-      "Previously staged 2016 Olympic women's football matches and high-profile Seleção Feminina friendlies.",
+      "Hosted 2016 Olympic women's tournament fixtures along with senior Brazil women's internationals.",
+    image: "/images/wwc2027/stadiums/mane-garrincha-brasilia.jpg",
+    imageCredit: "Danilo Borges / Portal da Copa",
+    imageLicense: "CC BY 3.0 BR",
+    avgTempC: 21,
+    avgLowC: 15,
+    avgHighC: 26,
+    humidityPct: 48,
+    elevationM: 1120,
+    climateNote: "18–25°C · Dry air, 1,120 m altitude",
   },
   {
     slug: "mineirao-belo-horizonte",
@@ -579,14 +629,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Estádio Mineirão",
     city: "Belo Horizonte",
     state: "MG",
+    regionId: "southeast",
+    lat: -19.8659,
+    lon: -43.9711,
     capacity: 61927,
-    keyMatches: "Group stage & Knockout matches",
+    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
     streetAddress: "Av. Antônio Abrahão Caram, 1001 — São José",
     postalCode: "31275-000",
     description:
-      "Minas Gerais' famous bowl offers crisp sightlines, cool winter evenings, and passionate local support in southeastern Brazil.",
+      "Belo Horizonte's two-tier stadium sits in the Pampulha district and typically sees mild, dry evening conditions in June and July.",
     womensFootballNote:
-      "Staged both the 2016 Olympic women's semi-final and unforgettable quarterfinal drama between Brazil and Australia.",
+      "Hosted the 2016 Olympic women's quarter-final between Brazil and Australia (decided on penalties) and a semi-final.",
+    image: "/images/wwc2027/stadiums/mineirao-belo-horizonte.jpg",
+    imageCredit: "Governo Federal Brasileiro",
+    imageLicense: "CC BY-SA 3.0",
+    avgTempC: 20,
+    avgLowC: 15,
+    avgHighC: 25,
+    humidityPct: 60,
+    elevationM: 850,
+    climateNote: "17–24°C · Mild, dry, 850 m elevation",
   },
   {
     slug: "arena-castelao-fortaleza",
@@ -594,14 +656,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Estádio Castelão",
     city: "Fortaleza",
     state: "CE",
+    regionId: "northeast",
+    lat: -3.8072,
+    lon: -38.5224,
     capacity: 63903,
-    keyMatches: "Group stage & Knockout matches",
+    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
     streetAddress: "Av. Alberto Craveiro, 2901 — Castelão",
     postalCode: "60861-211",
     description:
-      "Ceará's coastal fortress pairs tropical warmth with one of the loudest matchday atmospheres in northeastern Brazil.",
+      "Fortaleza's 63,903-seat ground is the largest host venue in northeastern Brazil and brings warm, humid coastal weather during group play.",
     womensFootballNote:
-      "Anchors the Northeast football heartland, bringing top-tier international women's football to Fortaleza.",
+      "One of three northeastern host grounds bringing senior FIFA women's tournament fixtures to Ceará.",
+    image: "/images/wwc2027/stadiums/arena-castelao-fortaleza.jpg",
+    imageCredit: "Brazilian Government",
+    imageLicense: "CC BY 3.0 BR",
+    avgTempC: 29,
+    avgLowC: 24,
+    avgHighC: 31,
+    humidityPct: 79,
+    elevationM: 28,
+    climateNote: "27–30°C · Warm tropical coastal breeze",
   },
   {
     slug: "beira-rio-porto-alegre",
@@ -609,14 +683,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Estádio Beira-Rio",
     city: "Porto Alegre",
     state: "RS",
+    regionId: "south",
+    lat: -30.0655,
+    lon: -51.2361,
     capacity: 50842,
-    keyMatches: "Group stage & Knockout matches",
+    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
     streetAddress: "Av. Padre Cacique, 891 — Praia de Belas",
     postalCode: "90810-240",
     description:
-      "Set along the Guaíba waterfront in southern Brazil, Beira-Rio delivers crisp southern-hemisphere winter conditions for high-tempo matches.",
+      "Set beside Lake Guaíba in Porto Alegre, Beira-Rio is the coolest venue on the map, with southern-hemisphere winter temperatures often in the low teens Celsius.",
     womensFootballNote:
-      "Home ground of Internacional Feminino and a cornerstone of women's club growth in Rio Grande do Sul.",
+      "Home stadium of Internacional Feminino and a regular host for women's domestic knockout matches in Rio Grande do Sul.",
+    image: "/images/wwc2027/stadiums/beira-rio-porto-alegre.jpg",
+    imageCredit: "Luciano Lanes / PMPA",
+    imageLicense: "CC BY",
+    avgTempC: 14,
+    avgLowC: 10,
+    avgHighC: 19,
+    humidityPct: 81,
+    elevationM: 10,
+    climateNote: "12–17°C · Coolest venue (austral winter)",
   },
   {
     slug: "arena-de-pernambuco-recife",
@@ -624,14 +710,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Arena de Pernambuco",
     city: "Recife",
     state: "PE",
+    regionId: "northeast",
+    lat: -8.0406,
+    lon: -35.0082,
     capacity: 44300,
-    keyMatches: "Group stage & Knockout matches",
+    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
     streetAddress: "Av. Deus é Fiel, 1 — Penedo, São Lourenço da Mata",
     postalCode: "54710-010",
     description:
-      "Greater Recife's compact, purpose-built football arena brings fans right over the touchline on Brazil's Atlantic coast.",
+      "Built for the 2014 World Cup in São Lourenço da Mata outside Recife, this 44,300-seat ground is the most compact stadium of the eight.",
     womensFootballNote:
-      "Previously hosted Seleção Feminina international fixtures in Pernambuco, one of Brazil's most passionate football states.",
+      "Previously hosted senior Brazil women's national team internationals in Pernambuco.",
+    image: "/images/wwc2027/stadiums/arena-de-pernambuco-recife.jpg",
+    imageCredit: "Arne Müseler",
+    imageLicense: "CC BY-SA 3.0",
+    avgTempC: 26,
+    avgLowC: 22,
+    avgHighC: 29,
+    humidityPct: 83,
+    elevationM: 35,
+    climateNote: "25–28°C · Humid tropical, passing showers",
   },
   {
     slug: "arena-fonte-nova-salvador",
@@ -639,14 +737,26 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     officialTournamentName: "Arena Fonte Nova",
     city: "Salvador",
     state: "BA",
+    regionId: "northeast",
+    lat: -12.9788,
+    lon: -38.5044,
     capacity: 47915,
-    keyMatches: "Group stage & Knockout matches",
+    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
     streetAddress: "Ladeira da Fonte das Pedras — Nazaré",
     postalCode: "40050-565",
     description:
-      "Overlooking the Dique do Tororó in Bahia's historic capital, Fonte Nova offers an open-end horseshoe design and iconic carnival-like support.",
+      "Located next to Dique do Tororó in central Salvador, Fonte Nova has an open-ended horseshoe layout facing the lagoon.",
     womensFootballNote:
-      "Hosted multiple 2016 Olympic women's football fixtures and sits in the Northeast region that raised Brazilian legend Formiga.",
+      "Hosted 2016 Olympic women's football matches in Salvador, home state of seven-time World Cup midfielder Formiga.",
+    image: "/images/wwc2027/stadiums/arena-fonte-nova-salvador.jpg",
+    imageCredit: "Faquini / Portal da Copa",
+    imageLicense: "CC BY 3.0 BR",
+    avgTempC: 25,
+    avgLowC: 22,
+    avgHighC: 28,
+    humidityPct: 80,
+    elevationM: 18,
+    climateNote: "24–27°C · Warm Atlantic trade winds",
   },
 ];
 
@@ -690,7 +800,7 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "2027 Women's World Cup Final Group Stage Draw",
     location: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
     summary:
-      "Draws all 32 teams (29 confirmed + 3 global play-off placeholders in Pot 4) into Groups A–H live on FIFA+, unlocking the full 64-match schedule and local kickoff times.",
+      "Draws all 32 teams (29 confirmed + 3 global play-off placeholders in Pot 4) into Groups A–H live on FIFA+. FIFA publishes the full 64-match schedule and local kickoff times right after the ceremony.",
     status: "upcoming",
   },
   {
@@ -700,7 +810,7 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "Global Play-Off Final Phase (Final 3 Spots)",
     location: "Host venues announced by FIFA",
     summary:
-      "The last 3 places in Brazil are won on the pitch, completing the 32-nation field before June kickoff.",
+      "The final 3 tournament places are decided across two-legged and knockout play-off fixtures, completing the 32-nation field.",
     status: "upcoming",
   },
   {
@@ -720,7 +830,7 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "2027 FIFA Women's World Cup Final",
     location: "Estádio do Maracanã, Rio de Janeiro",
     summary:
-      "Match 64 crowns the 2027 FIFA Women's World Cup champion at the Maracanã.",
+      "Match 64 decides the 2027 FIFA Women's World Cup champion at the Maracanã.",
     status: "upcoming",
   },
 ];

@@ -18,6 +18,7 @@ import { formatGoalEventDisplay } from "@/lib/canonicalArchiveEvents";
 import { CountdownClient } from "@/components/CountdownClient";
 import { getDecidingMatchRecap } from "@/lib/resultSummary";
 import { getKnockoutWinnerAndLoser, getWinnerSide } from "@/lib/teamTournamentStatus";
+import { getVaultHomeCopy } from "@/lib/wwc2027/interactiveI18n";
 
 export type MatchCenterLiveSnapshot = {
   snapshotId: string;
@@ -40,19 +41,23 @@ function venueCity(venue: string | undefined) {
   return null;
 }
 
-function DecidingMatchCard({ m, live, resolvedParticipants, primary }: {
+function DecidingMatchCard({ m, live, scorers, resolvedParticipants, primary }: {
   m: Match;
   live: LiveMatchData | undefined;
+  scorers?: GoalScorerEvent[];
   resolvedParticipants: ResolvedParticipantLookup;
   primary: boolean;
 }) {
   const { lang, country } = useLang();
+  const vault = getVaultHomeCopy(lang);
   const { timeZone } = useTimezone();
   const home = getParticipantDisplay(m, "home", resolvedParticipants, lang);
   const away = getParticipantDisplay(m, "away", resolvedParticipants, lang);
+  const homeEn = getParticipantDisplay(m, "home", resolvedParticipants, "en");
+  const awayEn = getParticipantDisplay(m, "away", resolvedParticipants, "en");
   const presentation = getMatchPresentation({ match: m, liveData: live, timeZone: timeZone || "UTC", now: new Date(ARCHIVE_DEFAULT_DATE) });
   const isFinal = "stage" in m && m.stage === "F";
-  const stage = isFinal ? "2026 World Cup Final" : "Third-place playoff";
+  const stage = isFinal ? vault.stageFinal : vault.stageThirdPlace;
   const city = venueCity(m.venue);
 
   const isFinished = presentation.state === "final";
@@ -70,7 +75,7 @@ function DecidingMatchCard({ m, live, resolvedParticipants, primary }: {
       penaltyShootoutScore: live?.penaltyShootoutScore,
     });
 
-    const { subTitle, winNote } = getDecidingMatchRecap({
+    const fallbackRecap = getDecidingMatchRecap({
       stage: isThird ? "3P" : "F",
       homeName: country(homeKey),
       awayName: country(awayKey),
@@ -80,30 +85,90 @@ function DecidingMatchCard({ m, live, resolvedParticipants, primary }: {
       penaltyShootoutScore: live?.penaltyShootoutScore,
     });
 
+    let subTitle = fallbackRecap.subTitle;
+    let winNote = fallbackRecap.winNote;
+    if (hScore !== null && aScore !== null && winnerSide) {
+      const winnerName = winnerSide === "home" ? country(homeKey) : country(awayKey);
+      const loserName = winnerSide === "home" ? country(awayKey) : country(homeKey);
+      const wScore = winnerSide === "home" ? hScore : aScore;
+      const lScore = winnerSide === "home" ? aScore : hScore;
+      const shootout = live?.penaltyShootoutScore;
+      const isPens =
+        shootout?.home !== null &&
+        shootout?.home !== undefined &&
+        shootout?.away !== null &&
+        shootout?.away !== undefined;
+      if (isThird) {
+        subTitle = vault.recapThirdSub(winnerName, loserName);
+        winNote = isPens
+          ? vault.recapThirdPens(
+              winnerName,
+              (winnerSide === "home" ? shootout.home : shootout.away) ?? 0,
+              (winnerSide === "home" ? shootout.away : shootout.home) ?? 0,
+              wScore,
+              lScore,
+            )
+          : vault.recapThirdWin(winnerName, wScore, lScore);
+      } else {
+        subTitle = vault.recapChampSub(winnerName, loserName);
+        winNote = isPens
+          ? vault.recapChampPens(
+              winnerName,
+              (winnerSide === "home" ? shootout.home : shootout.away) ?? 0,
+              (winnerSide === "home" ? shootout.away : shootout.home) ?? 0,
+              wScore,
+              lScore,
+            )
+          : vault.recapChampWin(winnerName, wScore, lScore);
+      }
+    }
+
+    const { confirmedEvents } = reconcileGoalEvents({
+      homeScore: presentation.homeScore,
+      awayScore: presentation.awayScore,
+      homeTeamName: homeEn.label,
+      awayTeamName: awayEn.label,
+      events: scorers ?? [],
+    });
+    const goals = scorerText(confirmedEvents);
+    const statusLabel = getMatchStatusLabel(presentation) ?? "FT";
+
     return (
-      <Link href={`/matches/${matchSlug(m)}`} prefetch={false} aria-label={`View ${stage} report: ${home.label} ${presentation.homeScore}-${presentation.awayScore} ${away.label}`}
-        className="block rounded-xl border border-line bg-surface/60 p-4 transition hover:border-accent/80 sm:p-5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.18em] text-faint">
-            {isFinal ? "FINAL" : "THIRD-PLACE PLAYOFF"} · FT
+      <Link href={`/matches/${matchSlug(m)}`} prefetch={false} aria-label={`${stage}: ${home.label} ${presentation.homeScore}-${presentation.awayScore} ${away.label}`}
+        className={`block rounded-lg border bg-surfaceRaised p-4 transition hover:border-accent sm:p-5 ${primary ? "border-lineStrong border-t-2 border-t-accent" : "border-line"}`}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.16em] text-faint">
+            {isFinal ? vault.stageFinal : vault.stageThirdPlace} · {statusLabel}
           </span>
-          <span className="text-[11px] font-bold text-accentText">{subTitle}</span>
+          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">{subTitle}</span>
         </div>
-        <div className="mt-4 flex items-center justify-center gap-6">
+        <div className="mt-3.5 flex items-center justify-center gap-4 sm:gap-6">
           <div className="flex items-center gap-2">
-            {home.teamCode ? <Flag code={home.teamCode} alt="" width={24} height={18} className="shadow-sm" /> : null}
-            <span className="font-heading font-bold text-ink text-sm sm:text-base">{home.label}</span>
+            {home.teamCode ? <Flag code={home.teamCode} alt="" width={28} height={20} /> : null}
+            <span className="font-heading text-base font-extrabold uppercase text-ink sm:text-lg">{home.label}</span>
           </div>
-          <span className="font-heading font-black text-ink text-lg sm:text-xl">
+          <span className="rounded bg-surface px-3 py-1 font-heading text-xl font-black tabular-nums text-ink border border-line sm:text-2xl">
             {presentation.homeScore}–{presentation.awayScore}
           </span>
           <div className="flex items-center gap-2">
-            <span className="font-heading font-bold text-ink text-sm sm:text-base">{away.label}</span>
-            {away.teamCode ? <Flag code={away.teamCode} alt="" width={24} height={18} className="shadow-sm" /> : null}
+            <span className="font-heading text-base font-extrabold uppercase text-ink sm:text-lg">{away.label}</span>
+            {away.teamCode ? <Flag code={away.teamCode} alt="" width={28} height={20} /> : null}
           </div>
         </div>
-        <div className="mt-4 text-center text-xs text-faint border-t border-line pt-2">
-          {winNote}
+        {goals ? (
+          <p className="mt-3 text-center text-xs font-medium text-muted">
+            <span className="font-heading font-bold uppercase tracking-wider text-faint">
+              {confirmedEvents.length === 1 ? vault.goalSingle : vault.goalPlural}
+            </span>
+            {goals}
+          </p>
+        ) : null}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5 text-xs text-faint">
+          <span>
+            {winNote.replace(/\.$/, "")}
+            {m.venue ? ` · ${m.venue}` : ""}
+          </span>
+          <span className="font-heading font-bold uppercase tracking-wider text-accentText">{vault.matchReportCta}</span>
         </div>
       </Link>
     );
@@ -139,14 +204,16 @@ function MatchRow({
 
   const home = getParticipantDisplay(m, "home", resolvedParticipants, lang);
   const away = getParticipantDisplay(m, "away", resolvedParticipants, lang);
+  const homeEn = getParticipantDisplay(m, "home", resolvedParticipants, "en");
+  const awayEn = getParticipantDisplay(m, "away", resolvedParticipants, "en");
 
   const pres = getMatchPresentation({ match: m, liveData: live, timeZone: tz, now });
 
   const { confirmedEvents, scorerDetailsIncomplete } = reconcileGoalEvents({
     homeScore: pres.homeScore,
     awayScore: pres.awayScore,
-    homeTeamName: home.label,
-    awayTeamName: away.label,
+    homeTeamName: homeEn.label,
+    awayTeamName: awayEn.label,
     events: scorers ?? [],
   });
   const goals = scorerText(confirmedEvents);
@@ -230,6 +297,7 @@ export function MatchCenterContent({
   isTournamentComplete?: boolean;
 }) {
   const { t, lang } = useLang();
+  const vault = getVaultHomeCopy(lang);
   const { timeZone } = useTimezone();
   const tz = timeZone || "UTC";
 
@@ -274,8 +342,8 @@ export function MatchCenterContent({
     const finalMatch = decidingMatches.find((m) => "stage" in m && m.stage === "F");
     const thirdPlaceMatch = decidingMatches.find((m) => "stage" in m && m.stage === "3P");
     return (
-      <div className="rounded-xl border border-line bg-surface p-4 shadow-2xl sm:p-6">
-        <div className="space-y-4 sm:space-y-6">
+      <div className="rounded-lg border border-line bg-surface p-4 sm:p-5">
+        <div className="space-y-4 sm:space-y-5">
           {false && tournamentPhase === "tournament_complete" && archivedDestinations.length > 0 && (
             <section>
               <h2 className="mb-3 font-heading text-[11px] font-bold uppercase tracking-widest text-faint">Tournament Final</h2>
@@ -291,26 +359,55 @@ export function MatchCenterContent({
 
           {(finalMatch || thirdPlaceMatch) && <section aria-labelledby="deciding-matches-heading">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="deciding-matches-heading" className="font-heading text-sm font-extrabold uppercase tracking-[0.18em] text-accentText">
-                {isTournamentComplete ? "Tournament Complete" : "Final Weekend"}
+              <h2 id="deciding-matches-heading" className="font-heading text-sm font-extrabold uppercase tracking-[0.16em] text-accentText">
+                {isTournamentComplete ? vault.tournamentComplete : vault.finalWeekend}
               </h2>
-              <Link href="/bracket" className="text-xs font-bold uppercase tracking-wider text-muted hover:text-ink">Complete bracket →</Link>
+              <Link href="/bracket" className="font-heading text-xs font-bold uppercase tracking-wider text-muted hover:text-ink">{vault.completeBracketCta}</Link>
             </div>
             <div className="space-y-3">
-              {finalMatch ? <DecidingMatchCard m={finalMatch} live={finalMatch.providerIds?.footballData ? liveSnapshot.liveDataByProviderId[String(finalMatch.providerIds.footballData)] : undefined} resolvedParticipants={liveSnapshot.resolvedParticipants} primary /> : null}
-              {thirdPlaceMatch ? <DecidingMatchCard m={thirdPlaceMatch} live={thirdPlaceMatch.providerIds?.footballData ? liveSnapshot.liveDataByProviderId[String(thirdPlaceMatch.providerIds.footballData)] : undefined} resolvedParticipants={liveSnapshot.resolvedParticipants} primary={false} /> : null}
+              {finalMatch ? (
+                <DecidingMatchCard
+                  m={finalMatch}
+                  live={finalMatch.providerIds?.footballData ? liveSnapshot.liveDataByProviderId[String(finalMatch.providerIds.footballData)] : undefined}
+                  scorers={liveSnapshot.scorersByMatchId[matchSlug(finalMatch)]}
+                  resolvedParticipants={liveSnapshot.resolvedParticipants}
+                  primary
+                />
+              ) : null}
+              {thirdPlaceMatch ? (
+                <DecidingMatchCard
+                  m={thirdPlaceMatch}
+                  live={thirdPlaceMatch.providerIds?.footballData ? liveSnapshot.liveDataByProviderId[String(thirdPlaceMatch.providerIds.footballData)] : undefined}
+                  scorers={liveSnapshot.scorersByMatchId[matchSlug(thirdPlaceMatch)]}
+                  resolvedParticipants={liveSnapshot.resolvedParticipants}
+                  primary={false}
+                />
+              ) : null}
             </div>
           </section>}
 
-          {mode === "homepage" && <section className="rounded-xl border border-line bg-canvas/40 px-4 py-3" aria-label="Countdown to the next deciding match">
-            <p className="font-heading text-[11px] font-bold uppercase tracking-widest text-faint">
-              {isTournamentComplete ? "Tournament complete" : "Next deciding match"}
-            </p>
-            <CountdownClient tournamentPhase={tournamentPhase ?? "pre_tournament"} target={countdownTarget ?? null} isComplete={isTournamentComplete} />
-          </section>}
+          {mode === "homepage" && !isTournamentComplete && (
+            <section className="rounded-lg border border-line bg-canvas/40 px-4 py-3" aria-label="Countdown to the next deciding match">
+              <p className="font-heading text-[11px] font-bold uppercase tracking-widest text-faint">
+                Next deciding match
+              </p>
+              <CountdownClient tournamentPhase={tournamentPhase ?? "pre_tournament"} target={countdownTarget ?? null} isComplete={isTournamentComplete} />
+            </section>
+          )}
+          {mode === "homepage" && isTournamentComplete && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surfaceRaised px-4 py-2.5">
+              <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.16em] text-faint">
+                {vault.fullArchiveBanner}
+              </span>
+              <div className="flex flex-wrap items-center gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+                <Link href="/bracket" className="text-ink hover:text-accentText">{vault.resultsAndBracket}</Link>
+                <Link href="/groups" className="text-muted hover:text-ink">{vault.finalStandings}</Link>
+              </div>
+            </div>
+          )}
 
           <section>
-            <h2 className="mb-3 font-heading text-[11px] font-bold uppercase tracking-widest text-faint">Semifinal results</h2>
+            <h2 className="mb-3 font-heading text-[11px] font-bold uppercase tracking-widest text-faint">{vault.semifinalResults}</h2>
             <div className="flex flex-col gap-1">
               {phaseSnapshot.completedCurrentRound.map(renderRow)}
               {phaseSnapshot.upcomingCurrentRound.map(renderRow)}

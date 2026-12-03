@@ -46,14 +46,34 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
+function singularizeUnit(unit: string, count: number, lang: string): string {
+  if (count !== 1) return unit;
+  if (lang === "en") {
+    if (unit === "Days") return "Day";
+    if (unit === "Hours") return "Hour";
+    if (unit === "Minutes") return "Minute";
+    if (unit === "Seconds") return "Second";
+  }
+  if (lang === "es" || lang === "pt" || lang === "fr") {
+    if (unit.endsWith("s")) return unit.slice(0, -1);
+  }
+  if (lang === "de") {
+    if (unit === "Tage") return "Tag";
+    if (unit === "Stunden") return "Stunde";
+    if (unit === "Minuten") return "Minute";
+    if (unit === "Sekunden") return "Sekunde";
+  }
+  return unit;
+}
+
 export function CountdownTimer({ target }: { target: string | null }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { parts } = useCountdown(target);
   const cells: { value: string; label: string }[] = [
-    { value: pad(parts.days), label: t("cd_days") },
-    { value: pad(parts.hours), label: t("cd_hrs") },
-    { value: pad(parts.minutes), label: t("cd_min") },
-    { value: pad(parts.seconds), label: t("cd_sec") }
+    { value: pad(parts.days), label: singularizeUnit(t("cd_days"), parts.days, lang) },
+    { value: pad(parts.hours), label: singularizeUnit(t("cd_hrs"), parts.hours, lang) },
+    { value: pad(parts.minutes), label: singularizeUnit(t("cd_min"), parts.minutes, lang) },
+    { value: pad(parts.seconds), label: singularizeUnit(t("cd_sec"), parts.seconds, lang) }
   ];
 
   return (

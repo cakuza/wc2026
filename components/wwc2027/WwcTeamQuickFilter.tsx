@@ -123,7 +123,7 @@ export function WwcTeamQuickFilter() {
   return (
     <section
       aria-label={wwc.filterHeading}
-      className="mt-7 rounded-xl border border-lineStrong bg-surface p-5 shadow-sm"
+      className="mt-7 rounded-lg border border-lineStrong bg-surface p-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>

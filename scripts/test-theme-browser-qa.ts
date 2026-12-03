@@ -300,9 +300,9 @@ async function runBrowserThemeQA() {
     // -------------------------------------------------------------
     console.log("\n--- Scenario 1-4: Pre-Hydration Zero-Flash Tests ---");
     const preHydrationPermutations = [
-      { name: "System Light (No Stored Preference)", sys: "light", stored: null, expTheme: "light", expMeta: "#f5f4f0", expBg: "rgb(245, 244, 240)" },
-      { name: "System Dark (No Stored Preference)", sys: "dark", stored: null, expTheme: "dark", expMeta: "#0a1628", expBg: "rgb(10, 22, 40)" },
-      { name: "Saved Light Overriding System Dark", sys: "dark", stored: "light", expTheme: "light", expMeta: "#f5f4f0", expBg: "rgb(245, 244, 240)" },
+      { name: "System Light (No Stored Preference -> Defaults Dark)", sys: "light", stored: null, expTheme: "dark", expMeta: "#0a1628", expBg: "rgb(10, 22, 40)" },
+      { name: "System Dark (No Stored Preference -> Defaults Dark)", sys: "dark", stored: null, expTheme: "dark", expMeta: "#0a1628", expBg: "rgb(10, 22, 40)" },
+      { name: "Saved Light Overriding System Dark", sys: "dark", stored: "light", expTheme: "light", expMeta: "#f4f5f7", expBg: "rgb(244, 245, 247)" },
       { name: "Saved Dark Overriding System Light", sys: "light", stored: "dark", expTheme: "dark", expMeta: "#0a1628", expBg: "rgb(10, 22, 40)" },
     ] as const;
 
