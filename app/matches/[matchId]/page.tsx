@@ -137,18 +137,23 @@ export async function generateMetadata({
   const match = matchBySlug(matchId);
   if (!match) return {};
 
-  const titleSeg = matchTitleSegment(match);
-  const ogTitle  = matchOgTitle(match);
-  const BASE     = "https://www.worldcupmatchday.com";
+  const snapshot = await getTournamentLiveSnapshot();
+  const snap = snapshot.matches[matchId];
+  const isCompleted =
+    snap?.status === "FINISHED" &&
+    snap.homeScore !== null &&
+    snap.awayScore !== null;
 
   const roundLabel = isKnockoutMatch(match)
     ? (ROUND_DISPLAY[match.stage] ?? match.stage)
     : match.group ? `Group ${match.group}` : "";
 
   const venueStr = match.venue ?? "";
-  // ogTitle already contains "FIFA World Cup 2026"; roundLabel is appended plain
-  // to avoid repeating the tournament name in the description.
-  const desc = [
+  const BASE     = "https://www.worldcupmatchday.com";
+
+  let titleSeg = matchTitleSegment(match);
+  let ogTitle  = matchOgTitle(match);
+  let desc     = [
     ogTitle,
     roundLabel && !isStageLevel(match) ? roundLabel : "",
     match.date,
@@ -157,6 +162,30 @@ export async function generateMetadata({
   ]
     .filter(Boolean)
     .join(" – ");
+  let ogDesc   = [roundLabel, match.date, venueStr].filter(Boolean).join(" – ");
+
+  if (isCompleted) {
+    const homeName = resolvedTeamName(match, "home");
+    const awayName = resolvedTeamName(match, "away");
+    const scoreStr = `${snap.homeScore}–${snap.awayScore}`;
+    const durSuffix =
+      snap.live?.scoreDuration === "EXTRA_TIME"
+        ? " (AET)"
+        : snap.live?.scoreDuration === "PENALTY_SHOOTOUT"
+          ? " (PEN)"
+          : "";
+    const durProse =
+      snap.live?.scoreDuration === "EXTRA_TIME"
+        ? " after extra time"
+        : snap.live?.scoreDuration === "PENALTY_SHOOTOUT"
+          ? " on penalties"
+          : "";
+    const stageSuffix = roundLabel ? ` ${roundLabel}` : "";
+    titleSeg = `${homeName} ${scoreStr} ${awayName}${durSuffix} — 2026 World Cup${stageSuffix} Result`;
+    ogTitle  = `${homeName} ${scoreStr} ${awayName}${durSuffix} — FIFA World Cup 2026${stageSuffix}`;
+    desc     = `Final score: ${homeName} ${scoreStr} ${awayName}${durProse} in the 2026 FIFA World Cup${stageSuffix} on ${longDate(match.date)}${venueStr ? ` at ${venueStr}` : ""}. View goalscorers, match report and stats.`;
+    ogDesc   = desc;
+  }
 
   const imageUrl = `${BASE}/matches/${matchId}/opengraph-image`;
 
@@ -166,7 +195,7 @@ export async function generateMetadata({
     alternates: { canonical: `${BASE}/matches/${matchId}` },
     openGraph: {
       title: ogTitle,
-      description: [roundLabel, match.date, venueStr].filter(Boolean).join(" – "),
+      description: ogDesc,
       url: `${BASE}/matches/${matchId}`,
       type: "website",
       images: [
@@ -181,7 +210,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
-      description: [roundLabel, match.date, venueStr].filter(Boolean).join(" – "),
+      description: ogDesc,
       images: [imageUrl],
     },
   };
@@ -268,23 +297,27 @@ export default async function MatchPage({
     mainEntity: [
       {
         "@type": "Question",
-        name: `When is ${faqRef}?`,
+        name: isCompleted ? `When was ${faqRef} played?` : `When is ${faqRef}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `${faqRef} is on ${dateStr}${timeStr}.`,
+          text: isCompleted
+            ? `${faqRef} was played on ${dateStr}${timeStr}.`
+            : `${faqRef} is on ${dateStr}${timeStr}.`,
         },
       },
       {
         "@type": "Question",
-        name: `Where is ${faqRef} played?`,
+        name: isCompleted ? `Where was ${faqRef} played?` : `Where is ${faqRef} played?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `The match is played at ${venueStr}.`,
+          text: isCompleted
+            ? `The match was played at ${venueStr}.`
+            : `The match is played at ${venueStr}.`,
         },
       },
       {
         "@type": "Question",
-        name: `What stage is ${faqRef}?`,
+        name: isCompleted ? `What stage was ${faqRef}?` : `What stage is ${faqRef}?`,
         acceptedAnswer: {
           "@type": "Answer",
           text: `${groupOrStage ? `${groupOrStage} – ` : ""}${faqRef} at the 2026 FIFA World Cup.`,

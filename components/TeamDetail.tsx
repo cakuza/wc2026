@@ -15,6 +15,7 @@ import type { StandingRow } from "@/lib/groupStandings";
 import { pathSlotsForGroup, slotLabel } from "@/lib/knockoutBracket2026";
 import { firstMatchResultSentence, playedGroupSummary } from "@/lib/teamCopy";
 import { formatCanonicalGoalEvents, getCanonicalArchiveEventsForMatch } from "@/lib/canonicalArchiveEvents";
+import { normalizeTeamName } from "@/lib/scoreReconciliation";
 import { getResolvedAwayTeam, getResolvedHomeTeam, knockoutSlotLabel, type ResolvedParticipantLookup } from "@/lib/participant-resolution";
 import { getMatchPresentation, getMatchStatusLabel } from "@/lib/matchPresentation";
 import { getTeamTournamentStatus } from "@/lib/teamTournamentStatus";
@@ -143,8 +144,9 @@ export function TeamDetail({
     if (theirs === 0) acc.cleanSheets++;
     return acc;
   }, { wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, cleanSheets: 0 });
+  const normalizedTeamName = normalizeTeamName(teamDisplayName);
   const leadingScorers = Object.entries(completedMatches.flatMap((match) => getCanonicalArchiveEventsForMatch(eventsArchive, matchSlug(match)))
-    .filter((event) => (event.eventType === "goal" || event.eventType === "penalty_goal") && event.teamKey?.toLowerCase() === teamDisplayName.toLowerCase())
+    .filter((event) => (event.eventType === "goal" || event.eventType === "penalty_goal") && event.teamKey && normalizeTeamName(event.teamKey) === normalizedTeamName)
     .reduce<Record<string, number>>((totals, event) => ({ ...totals, [event.playerName]: (totals[event.playerName] ?? 0) + 1 }), {}))
     .sort(([, left], [, right]) => right - left).slice(0, 3);
 

@@ -16,9 +16,19 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "World Cup 2026 Top Scorers — Golden Boot Standings",
-  description: "Final 2026 FIFA World Cup top scorers and Golden Boot standings. Track leading scorers, goals, penalties and team by team in the completed tournament.",
+  description: "Kylian Mbappé won the 2026 FIFA World Cup Golden Boot with 10 goals. See the complete final top scorers table, goals, assists and team totals across all 104 matches.",
   alternates: { canonical: `${BASE}/stats/top-scorers` },
-  openGraph: { title: "World Cup 2026 Top Scorers — Golden Boot Standings", description: "Final 2026 FIFA World Cup top scorers and Golden Boot standings. Track leading scorers, goals, penalties and team.", url: `${BASE}/stats/top-scorers`, type: "website" },
+  openGraph: {
+    title: "World Cup 2026 Top Scorers — Golden Boot Standings",
+    description: "Kylian Mbappé won the 2026 FIFA World Cup Golden Boot with 10 goals. See the complete final top scorers table, goals, assists and team totals across all 104 matches.",
+    url: `${BASE}/stats/top-scorers`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "World Cup 2026 Top Scorers — Golden Boot Standings",
+    description: "Kylian Mbappé won the 2026 FIFA World Cup Golden Boot with 10 goals. See the complete final top scorers table, goals, assists and team totals across all 104 matches.",
+  },
 };
 
 const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Stats", href: "/stats" }, { label: "Top Scorers" }];

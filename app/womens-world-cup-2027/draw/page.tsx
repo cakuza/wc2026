@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import { breadcrumbLd } from "@/components/BreadcrumbNav";
+import { WwcDrawView } from "@/components/wwc2027/WwcDrawView";
+import { WWC2027_META } from "@/lib/wwc2027/data";
+
+const BASE = "https://www.worldcupmatchday.com";
+const URL = `${BASE}/womens-world-cup-2027/draw`;
+
+export const metadata: Metadata = {
+  title: "2027 Women's World Cup Draw: Dec 11 & Pots",
+  description:
+    "2027 FIFA Women's World Cup Draw is Dec 11, 2026 in Rio at 1:30 PM BRT (11:30 AM ET / 4:30 PM GMT). Live stream on FIFA+, Pots 1–4, Brazil A1 & draw rules.",
+  keywords: [
+    "2027 Women's World Cup draw",
+    "Women's World Cup 2027 draw date time",
+    "MAM Rio draw",
+    "WWC 2027 pots",
+    "how to watch Women's World Cup draw FIFA+",
+  ],
+  alternates: { canonical: URL },
+  openGraph: {
+    title: "2027 Women's World Cup Draw — Dec 11 Time, How to Watch & Pots",
+    description:
+      "Friday, December 11, 2026 at MAM Rio. Local start times (ET, CT, PT, GMT, CET, BRT), FIFA+ stream, seeding pots (Dec 7 FIFA Ranking), and confederation rules.",
+    url: URL,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2027 Women's World Cup Draw: Dec 11 & Pots",
+    description:
+      "Complete guide to the Brazil 2027 Final Draw: Dec 11, 2026 at MAM Rio, how to watch on FIFA+, Pots 1–4, and draw rules.",
+  },
+};
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "2027 Women's World Cup", href: "/womens-world-cup-2027" },
+  { label: "Final Draw" },
+];
+
+const DRAW_FAQS = [
+  {
+    q: "What date and time is the 2027 FIFA Women's World Cup Final Draw?",
+    a: "The Final Draw begins on Friday, December 11, 2026 at 1:30 PM Brasília Time (BRT / UTC-3) — which is 11:30 AM ET, 10:30 AM CT, 8:30 AM PT, 4:30 PM GMT in the UK, and 5:30 PM CET in Central Europe.",
+  },
+  {
+    q: "How can I watch the 2027 Women's World Cup Draw live?",
+    a: "FIFA streams the Final Draw live worldwide on FIFA+ (web and app), alongside FIFA's official regional broadcast partners in the US, UK, Europe, Brazil, and Asia-Pacific.",
+  },
+  {
+    q: "Can two teams from the same confederation be drawn into the same group?",
+    a: "No — except for Europe (UEFA). FIFA separates confederations so no group contains two teams from the same region, while UEFA's 11–12 qualified teams mean up to two European nations can share a group.",
+  },
+  {
+    q: "How are the four seeding pots decided and what about the 3 play-off winners?",
+    a: "Pots 1 through 4 (8 teams per pot) lock using the FIFA/Coca-Cola Women's World Ranking published December 7, 2026. Host Brazil automatically take Pot 1, Group A (Position A1). The 3 winners of the February 23 – March 6, 2027 global play-offs go into Pot 4 as three placeholders during the December 11 ceremony.",
+  },
+];
+
+export default function Wwc2027DrawPage() {
+  const drawEventLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: "2027 FIFA Women's World Cup Final Draw",
+    startDate: WWC2027_META.drawUtcIso,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url: URL,
+    location: {
+      "@type": "Place",
+      name: "Museum of Modern Art (MAM Rio)",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Av. Infante Dom Henrique, 85 — Parque do Flamengo",
+        addressLocality: "Rio de Janeiro",
+        addressRegion: "RJ",
+        postalCode: "20021-140",
+        addressCountry: "BR",
+      },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "FIFA",
+      url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027",
+    },
+  };
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: DRAW_FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(drawEventLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <WwcDrawView faqs={DRAW_FAQS} />
+    </>
+  );
+}

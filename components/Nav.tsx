@@ -76,6 +76,19 @@ function PrimaryIcon({ href }: { href: string }) {
           <path d="M9 11l2 2 4-4M4 4h16v16H4z" />
         </svg>
       );
+    case "/stats":
+      return (
+        <svg {...common} xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20h16M7 20v-7M12 20V7M17 20v-4" />
+        </svg>
+      );
+    case "/womens-world-cup-2027":
+      return (
+        <svg {...common} xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -85,6 +98,7 @@ function MobileDrawer({
   open,
   onClose,
   pathname,
+  lang,
   t,
   todayHref,
   isTournamentComplete,
@@ -92,6 +106,7 @@ function MobileDrawer({
   open: boolean;
   onClose: () => void;
   pathname: string;
+  lang: string;
   t: (key: string) => string;
   todayHref: string;
   isTournamentComplete: boolean;
@@ -190,7 +205,7 @@ function MobileDrawer({
                   active ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
                 }`}
               >
-                {l.label ?? t(l.key)}
+                {lang === "en" ? (l.label ?? t(l.key)) : t(l.key)}
               </Link>
             );
           })}
@@ -201,10 +216,14 @@ function MobileDrawer({
 }
 
 export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean }) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const navText = useCallback(
+    (l: { key: string; label?: string }) => (lang === "en" ? (l.label ?? t(l.key)) : t(l.key)),
+    [lang, t],
+  );
 
   useEffect(() => {
     setMenuOpen(false);
@@ -213,6 +232,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   const { timeZone } = useTimezone();
   const tz = timeZone || "UTC";
   const todayHref = getTodayHref(tz);
+  const isWwc2027Route = pathname?.startsWith("/womens-world-cup-2027") ?? false;
 
   return (
     <header className="sticky top-0 z-40 border-b-[3px] border-accent bg-header">
@@ -220,23 +240,32 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
         <div className="flex min-w-0 items-center gap-6">
           <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2" onClick={closeMenu}>
             <span className="truncate font-heading text-base font-extrabold tracking-tight text-ink sm:text-xl">WorldCupMatchDay</span>
-            <span className="shrink-0 font-sans text-[11px] font-black tracking-widest bg-red-600 text-white px-1.5 py-0.5 rounded">2026</span>
+            {isWwc2027Route ? (
+              <span className="shrink-0 font-sans text-[11px] font-black tracking-widest bg-accent text-onAccent px-1.5 py-0.5 rounded">2027</span>
+            ) : (
+              <span className="shrink-0 font-sans text-[11px] font-black tracking-widest bg-red-600 text-white px-1.5 py-0.5 rounded">2026</span>
+            )}
           </Link>
           {/* Desktop nav */}
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {getDesktopLinks(isTournamentComplete).map((l) => {
               const actualHref = l.href;
               const active = isActive(pathname, l.href);
+              const isWwc2027 = l.href === "/womens-world-cup-2027";
               return (
                 <Link
                   key={l.href}
                   href={actualHref}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded px-3 py-2 font-heading text-sm font-bold uppercase tracking-wide transition ${
-                    active ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
+                  className={`whitespace-nowrap rounded px-2.5 py-2 font-heading text-sm font-bold uppercase tracking-wide transition ${
+                    active
+                      ? "bg-accent text-onAccent"
+                      : isWwc2027
+                        ? "border border-accent/50 text-accentText hover:bg-hover hover:text-ink"
+                        : "text-muted hover:bg-hover hover:text-ink"
                   }`}
                 >
-                  {l.label ?? t(l.key)}
+                  {navText(l)}
                 </Link>
               );
             })}
@@ -280,7 +309,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                 }`}
               >
                 <PrimaryIcon href={l.href} />
-                <span className="w-full truncate text-center">{l.label ?? t(l.key)}</span>
+                <span className="w-full truncate text-center">{navText(l)}</span>
                 <span
                   aria-hidden
                   className={`h-0.5 w-6 rounded-full ${active ? "bg-accent" : "bg-transparent"}`}
@@ -291,7 +320,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
         </div>
       </nav>
 
-      <MobileDrawer open={menuOpen} onClose={closeMenu} pathname={pathname} t={t} todayHref={todayHref} isTournamentComplete={isTournamentComplete} />
+      <MobileDrawer open={menuOpen} onClose={closeMenu} pathname={pathname} lang={lang} t={t} todayHref={todayHref} isTournamentComplete={isTournamentComplete} />
     </header>
   );
 }

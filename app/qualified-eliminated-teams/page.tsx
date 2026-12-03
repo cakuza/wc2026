@@ -10,6 +10,9 @@ import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { SourcesAndMethodology } from "@/components/SourcesAndMethodology";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { getLiveRefreshPolicy } from "@/lib/liveRefreshPolicy";
+import { buildKnockoutResolution } from "@/lib/knockoutResolution";
+import { getResolvedHomeTeam, getResolvedAwayTeam, isKnockoutMatch } from "@/lib/participant-resolution";
+import { MATCHES } from "@/lib/matches";
 import { GROUP_LETTERS, teamsInGroup, slugFor, TEAMS } from "@/lib/teams";
 import { countryName } from "@/lib/i18n";
 
@@ -19,14 +22,14 @@ const BASE = "https://www.worldcupmatchday.com";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Qualified & Eliminated Teams — Live Tracker",
+  title: "World Cup 2026 Qualified & Eliminated Teams — Final Group Outcomes",
   description:
-    "Track which teams have qualified for the Round of 32, which are still alive, and which have been eliminated from the 2026 FIFA World Cup.",
+    "Complete 2026 FIFA World Cup group-stage outcomes: all 32 teams that qualified for the Round of 32 (24 top-two plus 8 best third-placed teams) and the 16 eliminated teams.",
   alternates: { canonical: `${BASE}/qualified-eliminated-teams` },
   openGraph: {
-    title: "World Cup 2026 Qualified & Eliminated Teams — Live Tracker",
+    title: "World Cup 2026 Qualified & Eliminated Teams — Final Group Outcomes",
     description:
-      "Track qualified, still alive, and eliminated teams at the 2026 FIFA World Cup.",
+      "All 32 qualified teams and 16 eliminated teams from the 2026 FIFA World Cup group stage.",
     url: `${BASE}/qualified-eliminated-teams`,
     type: "website",
   },
@@ -110,6 +113,22 @@ function Section({
 export default async function QualifiedEliminatedPage() {
   const snapshot = await getTournamentLiveSnapshot();
   const refreshPolicy = getLiveRefreshPolicy(Object.values(snapshot.matches));
+  const resolvedParticipants = buildKnockoutResolution(snapshot.matches);
+
+  // Authoritative set of teams that reached the Round of 32 (resolves the 8 best third-placed qualifiers truthfully)
+  const r32TeamKeys = new Set<string>();
+  for (const m of MATCHES) {
+    if (isKnockoutMatch(m) && m.stage === "R32") {
+      const h = getResolvedHomeTeam(m, resolvedParticipants);
+      const a = getResolvedAwayTeam(m, resolvedParticipants);
+      if (h) r32TeamKeys.add(h);
+      if (a) r32TeamKeys.add(a);
+    }
+  }
+  const allGroupsComplete = GROUP_LETTERS.every((g) => {
+    const rows = snapshot.standingsByGroup[g] ?? [];
+    return rows.length === 4 && rows.every((r) => r.played === 3);
+  });
 
   const entries: TeamEntry[] = [];
 
@@ -126,8 +145,10 @@ export default async function QualifiedEliminatedPage() {
 
       let status: TeamStatus;
 
-      if (snapshot.isFallback || matchesPlayed === 0) {
+      if (matchesPlayed === 0) {
         status = "pending";
+      } else if (allGroupsComplete && r32TeamKeys.size === 32) {
+        status = r32TeamKeys.has(team.key) ? "qualified" : "eliminated";
       } else if (teamMatchesPlayed === 3) {
         // All 3 group matches played — final standing is known
         if (rank <= 2) {
@@ -186,21 +207,22 @@ export default async function QualifiedEliminatedPage() {
           Qualified &amp; Eliminated Teams
         </h1>
         <p className="mb-4 text-sm text-faint">
-          Live tracker — updates as group-stage results are confirmed.
+          {allGroupsComplete
+            ? "Final group-stage archive — 32 teams advanced to the Round of 32 and 16 were eliminated."
+            : "Live tracker — updates as group-stage results are confirmed."}
         </p>
 
-        {snapshot.isFallback && (
+        {snapshot.isFallback && !allGroupsComplete && (
           <div className="mb-4">
             <LiveDataUnavailableNotice show />
           </div>
         )}
 
         {totalKnownQualified > 0 && (
-          <QuickAnswer label="Qualification progress">
-            {totalKnownQualified} team{totalKnownQualified !== 1 ? "s have" : " has"} confirmed a
-            place in the Round of 32 so far. {eliminated.length > 0 ? `${eliminated.length} team${eliminated.length !== 1 ? "s are" : " is"} eliminated. ` : ""}
-            Third-place qualification (8 best third-placed teams) is determined once all group
-            matches are complete.
+          <QuickAnswer label={allGroupsComplete ? "Final group-stage summary" : "Qualification progress"}>
+            {allGroupsComplete
+              ? `The 2026 FIFA World Cup group stage is complete. ${totalKnownQualified} teams qualified for the Round of 32 (24 group top-two finishers plus the 8 best third-placed teams), and ${eliminated.length} teams were eliminated in the group stage.`
+              : `${totalKnownQualified} team${totalKnownQualified !== 1 ? "s have" : " has"} confirmed a place in the Round of 32 so far. ${eliminated.length > 0 ? `${eliminated.length} team${eliminated.length !== 1 ? "s are" : " is"} eliminated. ` : ""}Third-place qualification (8 best third-placed teams) is determined once all group matches are complete.`}
           </QuickAnswer>
         )}
 

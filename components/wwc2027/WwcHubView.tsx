@@ -1,0 +1,309 @@
+"use client";
+
+import Link from "next/link";
+import { Flag } from "@/components/Flag";
+import { BreadcrumbNav } from "@/components/BreadcrumbNav";
+import { useLang } from "@/components/LanguageProvider";
+import { WwcCountdown } from "@/components/wwc2027/WwcCountdown";
+import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
+import {
+  WWC2027_CONFEDERATIONS,
+  WWC2027_META,
+  WWC2027_MILESTONES,
+  WWC2027_QUALIFIED_TEAMS,
+  WWC2027_STADIUMS,
+} from "@/lib/wwc2027/data";
+import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+
+export interface WwcFaqItem {
+  q: string;
+  a: string;
+}
+
+export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
+  const { lang, locale } = useLang();
+  const wwc = getWwcCopy(lang);
+  const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
+  const pct = Math.round((confirmedCount / WWC2027_META.totalTeams) * 100);
+
+  const breadcrumbs = [
+    { label: wwc.crumbHome, href: "/" },
+    { label: wwc.crumbHub },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
+      <BreadcrumbNav items={breadcrumbs} />
+      <WwcSubnav />
+
+      {/* Editorial Hero with subtle Brazil emerald-gold atmosphere */}
+      <header className="relative mb-10 overflow-hidden rounded-2xl border border-lineStrong bg-surface shadow-sm">
+        <div className="wwc-brazil-stripe" aria-hidden="true" />
+        <div className="wwc-hero-atmosphere pointer-events-none absolute inset-0" aria-hidden="true" />
+
+        <div className="relative p-6 sm:p-9">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Flag code="br" width={26} height={18} />
+            <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.22em]">
+              {wwc.hubEyebrow}
+            </p>
+          </div>
+          <h1 className="mt-3 text-balance font-heading text-3xl font-black uppercase leading-[0.94] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+            {wwc.hubH1}
+          </h1>
+          <p className="mt-3.5 max-w-[66ch] text-[15px] leading-[1.65] text-muted sm:text-base">
+            {wwc.hubLead(confirmedCount)}
+          </p>
+
+          {/* Elevated 4-stat KPI dashboard */}
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div className="rounded-xl border border-line bg-surfaceRaised/90 p-4">
+              <p className="font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                {wwc.statTeams}
+              </p>
+              <p className="mt-1.5 font-heading text-3xl font-black leading-none text-ink tabular-nums sm:text-4xl">
+                {confirmedCount}
+                <span className="text-xl font-bold text-faint"> / {WWC2027_META.totalTeams}</span>
+              </p>
+              <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-surfaceSubtle">
+                <div className="wwc-progress-fill h-full rounded-full" style={{ width: `${pct}%` }} />
+              </div>
+              <p className="mt-1.5 text-xs text-faint">{wwc.statTeamsSub}</p>
+            </div>
+
+            {[
+              { label: wwc.statFormat, value: "8 × 4", sub: wwc.statFormatSub },
+              { label: wwc.statMatches, value: String(WWC2027_META.totalMatches), sub: wwc.statMatchesSub },
+              { label: wwc.statVenues, value: String(WWC2027_STADIUMS.length), sub: wwc.statVenuesSub },
+            ].map((stat) => (
+              <div key={stat.label} className="rounded-xl border border-line bg-surfaceRaised/90 p-4">
+                <p className="font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-faint">
+                  {stat.label}
+                </p>
+                <p className="mt-1.5 font-heading text-3xl font-black leading-none text-ink tabular-nums sm:text-4xl">
+                  {stat.value}
+                </p>
+                <p className="mt-3 text-xs text-faint">{stat.sub}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      {/* Dual Countdowns */}
+      <section aria-label="Tournament Countdowns" className="mb-12 grid gap-4 md:grid-cols-2">
+        <WwcCountdown
+          dateIso={WWC2027_META.drawDateIso}
+          timeLocal={WWC2027_META.drawTimeBrt}
+          eventTimeZone={WWC2027_META.hostTimeZone}
+          utcIso={WWC2027_META.drawUtcIso}
+          fallbackDateLabel="Dec 11, 2026 · 1:30 PM BRT"
+          label={wwc.hubCdDrawLabel}
+          expiredLabel={wwc.hubCdDrawExpired}
+        />
+        <WwcCountdown
+          dateIso={WWC2027_META.openerDateIso}
+          timeLocal={WWC2027_META.openerTimeBrt}
+          eventTimeZone={WWC2027_META.hostTimeZone}
+          utcIso={WWC2027_META.openerUtcIso}
+          fallbackDateLabel="June 24, 2027 · Maracanã"
+          label={wwc.hubCdOpenerLabel}
+          expiredLabel={wwc.hubCdOpenerExpired}
+        />
+      </section>
+
+      {/* Format comparison editorial callout */}
+      <section className="mb-12 rounded-xl border border-line border-s-4 border-s-accent bg-surface p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink sm:text-xl">
+            {wwc.hubFormatHeading}
+          </h2>
+          <Link
+            href="/womens-world-cup-2027/draw"
+            className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
+          >
+            {wwc.hubFormatLink}
+          </Link>
+        </div>
+        <p className="mt-2 max-w-[70ch] text-sm leading-[1.65] text-muted sm:text-[15px]">
+          {wwc.hubFormatBody}
+        </p>
+      </section>
+
+      {/* Qualified teams preview */}
+      <section className="mb-12">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
+              {wwc.hubConfirmedHeading(confirmedCount, WWC2027_META.totalTeams)}
+            </h2>
+            <p className="mt-1 text-sm text-faint">{wwc.hubConfirmedSub}</p>
+          </div>
+          <Link
+            href="/womens-world-cup-2027/teams"
+            className="rounded-lg border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-accentText transition hover:border-accent"
+          >
+            {wwc.hubConfirmedLink}
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {WWC2027_QUALIFIED_TEAMS.map((team) => {
+            const name = wwcCountryName(team.key, lang, team.name);
+            const subLabel = team.isHost
+              ? wwc.tagHostGroupA
+              : team.isDefendingChampion
+                ? wwc.tagDefendingChamp
+                : team.isDebut
+                  ? `${team.confederation} · ${wwc.tagDebut}`
+                  : team.key === "united-states"
+                    ? wwc.tagFourTime
+                    : team.key === "germany"
+                      ? wwc.tagTwoTime
+                      : team.key === "japan"
+                        ? wwc.tag2011Winners
+                        : `${team.regionLabel} (${team.confederation})`;
+            const highlight = team.isHost || team.isDefendingChampion || team.isDebut;
+
+            return (
+              <div
+                key={team.key}
+                className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3.5 py-3 transition hover:border-lineStrong"
+              >
+                <Flag code={team.code} width={28} height={20} />
+                <div className="min-w-0">
+                  <p className="truncate font-heading text-sm font-extrabold uppercase tracking-wide text-ink">
+                    {name}
+                  </p>
+                  <p
+                    className={`truncate text-[11px] ${
+                      team.isHost
+                        ? "wwc-emerald-text font-bold"
+                        : highlight
+                          ? "font-semibold text-accentText"
+                          : "text-faint"
+                    }`}
+                  >
+                    {subLabel}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Key Milestones */}
+      <section className="mb-12">
+        <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
+          {wwc.hubMilestonesHeading}
+        </h2>
+        <ol className="space-y-3">
+          {WWC2027_MILESTONES.map((ms, idx) => (
+            <li
+              key={ms.id}
+              className="rounded-xl border border-line bg-surface p-4 sm:flex sm:items-start sm:justify-between sm:gap-6 sm:p-5"
+            >
+              <div className="flex items-start gap-3 sm:w-64 sm:shrink-0">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-lineStrong bg-surfaceRaised font-heading text-[11px] font-extrabold text-accentText tabular-nums">
+                  {idx + 1}
+                </span>
+                <div>
+                  <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
+                    {ms.displayDate}
+                  </p>
+                  <p className="mt-0.5 text-xs text-faint">{ms.location}</p>
+                </div>
+              </div>
+              <div className="mt-2.5 sm:mt-0 sm:flex-1">
+                <h3 className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
+                  {ms.title}
+                </h3>
+                <p className="mt-1 text-sm leading-[1.6] text-muted">{ms.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 8 Host Cities quick cards */}
+      <section className="mb-12">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
+              {wwc.hubStadiumsHeading}
+            </h2>
+            <p className="mt-1 text-sm text-faint">{wwc.hubStadiumsSub}</p>
+          </div>
+          <Link
+            href="/womens-world-cup-2027/stadiums"
+            className="rounded-lg border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-accentText transition hover:border-accent"
+          >
+            {wwc.hubStadiumsLink}
+          </Link>
+        </div>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {WWC2027_STADIUMS.map((st) => (
+            <div key={st.slug} className="rounded-xl border border-line bg-surface p-4 transition hover:border-lineStrong">
+              <p className="wwc-emerald-text font-heading text-[11px] font-extrabold uppercase tracking-widest">
+                {st.city}, {st.state}
+              </p>
+              <h3 className="mt-1 font-heading text-base font-extrabold uppercase tracking-wide text-ink">
+                {st.name}
+              </h3>
+              <p className="mt-1.5 text-xs font-medium text-faint tabular-nums">
+                {wwc.hubCapacityLabel} {st.capacity.toLocaleString(locale)}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-muted">{st.keyMatches}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Remaining slots */}
+      <section className="mb-12 rounded-xl border border-line bg-surface p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink">
+            {wwc.hubRemainingHeading}
+          </h2>
+          <Link
+            href="/womens-world-cup-2027/teams"
+            className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
+          >
+            {wwc.hubRemainingLink}
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
+          {WWC2027_CONFEDERATIONS.filter((c) => c.pendingCount > 0).map((c) => (
+            <div key={c.id} className="rounded-xl border border-line bg-surfaceRaised p-4">
+              <p className="font-heading text-xs font-bold uppercase tracking-widest text-accentText">
+                {c.label} · {c.decisionDateLabel}
+              </p>
+              <p className="mt-1 font-heading text-2xl font-black text-ink">
+                {wwc.hubSpotsRemaining(c.pendingCount)}
+              </p>
+              <p className="mt-1.5 text-xs leading-[1.6] text-muted">{c.details}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mb-6">
+        <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
+          {wwc.hubFaqHeading}
+        </h2>
+        <div className="space-y-3">
+          {faqs.map((f) => (
+            <div key={f.q} className="rounded-xl border border-line bg-surface p-5">
+              <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                {f.q}
+              </h3>
+              <p className="mt-2 text-sm leading-[1.65] text-muted">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

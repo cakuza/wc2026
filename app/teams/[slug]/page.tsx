@@ -249,8 +249,13 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
   };
 
   const allMatchEvents = readStaticMatchEvents();
-  const teamProviderMatchIds = teamMatches.map(m => m.providerIds?.footballData).filter(Boolean).map(String);
-  const teamEvents = allMatchEvents.filter((e) => e.providerMatchId !== undefined && teamProviderMatchIds.includes(String(e.providerMatchId)));
+  const teamProviderMatchIds = new Set(teamMatches.map(m => m.providerIds?.footballData).filter(Boolean).map(String));
+  const teamMatchSlugs = new Set(teamMatches.map((m) => matchSlug(m)));
+  const teamEvents = allMatchEvents.filter(
+    (e) =>
+      (e.providerMatchId !== undefined && teamProviderMatchIds.has(String(e.providerMatchId))) ||
+      (e.matchId !== undefined && teamMatchSlugs.has(e.matchId)),
+  );
 
   return (
     <>

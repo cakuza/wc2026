@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import { breadcrumbLd } from "@/components/BreadcrumbNav";
+import { WwcHubView } from "@/components/wwc2027/WwcHubView";
+import { WWC2027_META } from "@/lib/wwc2027/data";
+
+const BASE = "https://www.worldcupmatchday.com";
+const URL = `${BASE}/womens-world-cup-2027`;
+
+export const metadata: Metadata = {
+  title: "2027 Women's World Cup Brazil — Draw & Teams",
+  description:
+    "2027 FIFA Women's World Cup in Brazil (Jun 24–Jul 25, 2027): Dec 11 Rio Draw, 22 of 32 teams qualified (USA, Spain, Brazil), 8 stadiums & 32-team format.",
+  keywords: [
+    "2027 FIFA Women's World Cup",
+    "Women's World Cup 2027 Brazil",
+    "WWC 2027",
+    "2027 Women's World Cup draw",
+    "2027 Women's World Cup qualified teams",
+    "Brazil 2027 stadiums",
+  ],
+  alternates: { canonical: URL },
+  openGraph: {
+    title: "2027 Women's World Cup Brazil — Draw, Teams & Stadiums",
+    description:
+      "Track Brazil 2027: December 11 Final Draw in Rio (1:30 PM BRT / 11:30 AM ET / 4:30 PM GMT), 22 of 32 confirmed teams, 8 host stadiums, and key dates.",
+    url: URL,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2027 Women's World Cup Brazil — Draw & Teams",
+    description:
+      "June 24 – July 25, 2027 across 8 Brazil host cities. Follow the Dec 11 Final Draw, 22 confirmed teams, and stadiums.",
+  },
+};
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "2027 Women's World Cup" },
+];
+
+const FAQS = [
+  {
+    q: "When is the 2027 FIFA Women's World Cup?",
+    a: "The 2027 FIFA Women's World Cup runs from June 24 to July 25, 2027 in Brazil. Both host Brazil's opening match and the Final take place at Estádio do Maracanã in Rio de Janeiro.",
+  },
+  {
+    q: "When is the 2027 Women's World Cup Final Draw and how can I watch?",
+    a: "The Final Draw takes place on Friday, December 11, 2026 at 1:30 PM Brasília Time (BRT / UTC-3), which is 11:30 AM ET, 10:30 AM CT, 8:30 AM PT, 4:30 PM GMT in the UK, and 5:30 PM CET in Central Europe. It streams live globally on FIFA+.",
+  },
+  {
+    q: "How does the 2027 format compare to the 2026 Men's World Cup?",
+    a: "Brazil 2027 uses the classic 32-team format: 8 groups of 4 teams and 64 total matches, where the top two from each group go straight to the Round of 16. Unlike the expanded 48-team 2026 Men's World Cup, there is no Round of 32 and no third-place qualification tiebreaker.",
+  },
+  {
+    q: "How many teams have qualified for Brazil 2027 so far?",
+    a: "22 of 32 teams are confirmed as of December 3, 2026: host Brazil, 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), 1 from Oceania (OFC), and 4 European League A winners (Spain, Germany, France, Denmark). Seven more European spots finish December 5, 2026, and the final 3 spots are decided in the global play-offs (February 23 – March 6, 2027).",
+  },
+];
+
+export default function WomensWorldCup2027HubPage() {
+  const collectionLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "2027 FIFA Women's World Cup Brazil Hub",
+    url: URL,
+    description:
+      "Guide and tournament tracker for the 10th FIFA Women's World Cup hosted in Brazil from June 24 to July 25, 2027.",
+    inLanguage: "en",
+  };
+
+  const eventLd = {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: "2027 FIFA Women's World Cup",
+    startDate: WWC2027_META.startDateIso,
+    endDate: WWC2027_META.endDateIso,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    sport: "Soccer",
+    url: URL,
+    location: {
+      "@type": "Place",
+      name: "Estádio do Maracanã & 7 Host Stadiums across Brazil",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Rio de Janeiro",
+        addressRegion: "RJ",
+        addressCountry: "BR",
+      },
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "FIFA",
+      url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027",
+    },
+  };
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <WwcHubView faqs={FAQS} />
+    </>
+  );
+}

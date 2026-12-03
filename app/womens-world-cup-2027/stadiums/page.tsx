@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import { breadcrumbLd } from "@/components/BreadcrumbNav";
+import { WwcStadiumsView } from "@/components/wwc2027/WwcStadiumsView";
+import { WWC2027_STADIUMS } from "@/lib/wwc2027/data";
+
+const BASE = "https://www.worldcupmatchday.com";
+const URL = `${BASE}/womens-world-cup-2027/stadiums`;
+
+export const metadata: Metadata = {
+  title: "2027 Women's World Cup: 8 Brazil Stadiums",
+  description:
+    "All 8 Brazil host stadiums for the 2027 Women's World Cup: Maracanã (Opener & Final), São Paulo (Semi-final), Brasília, Belo Horizonte, Fortaleza & more.",
+  keywords: [
+    "2027 Women's World Cup stadiums",
+    "Brazil 2027 host cities",
+    "Maracana 2027 Women's World Cup Final",
+    "Arena Itaquera Sao Paulo 2027",
+  ],
+  alternates: { canonical: URL },
+  openGraph: {
+    title: "2027 Women's World Cup Stadiums — All 8 Brazil Host Cities & Venues",
+    description:
+      "All 8 official Brazil host cities, stadium capacities, and marquee matches for the 2027 FIFA Women's World Cup.",
+    url: URL,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "2027 Women's World Cup: 8 Brazil Stadiums",
+    description:
+      "Capacities, women's football history, and marquee matches for all 8 Brazil 2027 Women's World Cup stadiums.",
+  },
+};
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "2027 Women's World Cup", href: "/womens-world-cup-2027" },
+  { label: "Host Stadiums" },
+];
+
+export default function Wwc2027StadiumsPage() {
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "2027 FIFA Women's World Cup Official Host Stadiums (Brazil)",
+    url: URL,
+    numberOfItems: WWC2027_STADIUMS.length,
+    itemListElement: WWC2027_STADIUMS.map((st, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "StadiumOrArena",
+        name: st.name,
+        maximumAttendeeCapacity: st.capacity,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: st.streetAddress,
+          addressLocality: st.city,
+          addressRegion: st.state,
+          postalCode: st.postalCode,
+          addressCountry: "BR",
+        },
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+      <WwcStadiumsView />
+    </>
+  );
+}

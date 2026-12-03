@@ -4,6 +4,7 @@ import { Ticker } from "@/components/Ticker";
 import { Hero } from "@/components/Hero";
 import { HomeTrivia } from "@/components/HomeTrivia";
 import { TeamsByConfederationPreview } from "@/components/TeamsByConfederation";
+import { HomeWwcSpotlight } from "@/components/wwc2027/HomeWwcSpotlight";
 import { ARCHIVE_DEFAULT_DATE, matchUtcDate, MATCHES } from "@/lib/matches";
 import { getDisplayMatchdayForTimeZone } from "@/lib/todaySelection";
 import { DEFAULT_TIMEZONE } from "@/lib/timezone";
@@ -34,18 +35,30 @@ export async function generateMetadata(): Promise<Metadata> {
   const isThirdPlaceFinished = snapshot.matches["match-103"]?.status === "FINISHED";
 
   const title = archive.isComplete
-    ? "World Cup 2026 Vault — Results, Bracket & Statistics"
+    ? { absolute: "World Cup 2026 Vault — Results, Bracket & Statistics" }
     : isThirdPlaceFinished
       ? `2026 World Cup Final: ${finalTeams} (England Clinch Third)`
       : `2026 World Cup Final: ${finalTeams} & ${thirdTeams}`;
 
+  const ogTitle = archive.isComplete
+    ? "World Cup 2026 Vault — Results, Bracket & Statistics"
+    : typeof title === "string"
+      ? title
+      : title.absolute;
+
   const description = archive.isComplete
-    ? `Explore the complete 2026 FIFA World Cup archive with all 104 results, ${archive.champion}’s title run, final standings, the full bracket, statistics and match reports.`
+    ? `Explore the complete 2026 FIFA World Cup archive with all 104 results, plus 2027 Women's World Cup Brazil draw, qualified teams & stadiums.`
     : isThirdPlaceFinished
       ? `${finalTeams} in the 2026 World Cup Final. England secured third place with a 6–4 victory over France. See kickoff times, venues, Final preview and the full bracket.`
       : `${finalTeams} in the 2026 World Cup Final, with ${thirdHome && thirdAway ? `${countryName(thirdHome, "en")} vs ${countryName(thirdAway, "en")}` : "the Third-place playoff"}. See kickoff times, venues, semifinal results and the full bracket.`;
 
-  return { title, description, alternates: { canonical: BASE_URL }, openGraph: { title, description, url: BASE_URL, type: "website" } };
+  return {
+    title,
+    description,
+    alternates: { canonical: BASE_URL },
+    openGraph: { title: ogTitle, description, url: BASE_URL, type: "website" },
+    twitter: { card: "summary_large_image", title: ogTitle, description },
+  };
 }
 
 export const revalidate = 3600;
@@ -69,21 +82,29 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
+      {archiveState.isComplete ? <HomeWwcSpotlight /> : null}
       <Ticker items={tickerMatches} resolvedParticipants={resolvedParticipants} />
       {snapshot.isFallback ? <div className="mx-auto max-w-7xl px-4 pt-6"><LiveDataUnavailableNotice show /></div> : null}
       <Hero initialMatchday={initialMatchday} snapshot={snapshot} resolvedParticipants={resolvedParticipants} tournamentPhase={tournamentPhase} countdownTarget={countdownTarget} archiveState={archiveState} />
       {archiveState.isComplete ? (
         <div className="mx-auto max-w-7xl px-4 py-8">
           <h2 className="mb-3 font-heading text-lg font-bold uppercase tracking-wide text-ink">Explore the 2026 World Cup Vault</h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {[
+              { href: "/world-cup-2026", label: "2026 Vault Hub" },
+              {
+                href: "/matches/match-104",
+                label: archiveState.finalResult
+                  ? `Final: ${archiveState.champion} ${archiveState.finalResult.homeScore}–${archiveState.finalResult.awayScore} ${archiveState.runnerUp}`
+                  : "2026 Final Report",
+              },
               { href: "/world-cup-2026/results", label: "Full Results" },
               { href: "/bracket", label: "Bracket" },
               { href: "/stats", label: "Statistics" },
               { href: "/stats/top-scorers", label: "Top Scorers" },
               { href: "/teams", label: "Teams" },
               { href: "/groups", label: "Groups" },
-              { href: "/schedule", label: "Schedule" },
+              { href: "/schedule", label: "2026 Schedule" },
             ].map((link) => (
               <Link key={link.href} href={link.href} className="rounded-lg border border-line bg-surface px-4 py-3 text-center font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:border-lineStrong hover:text-ink">{link.label}</Link>
             ))}

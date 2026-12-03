@@ -8,6 +8,7 @@ const TEAM_NAME_ALIASES: Record<string, string> = {
   democraticrepublicofthecongo: "drcongo",
   congodr: "drcongo",
   korearepublic: "southkorea",
+  turkiye: "turkey",
 };
 
 export function normalizeTeamName(name: string): string {

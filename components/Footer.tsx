@@ -5,9 +5,11 @@ import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import { TIMEZONES } from "@/lib/timezones";
 import { getTodayHref } from "@/lib/todaySelection";
+import { getWwcCopy } from "@/lib/wwc2027/i18n";
 
 export function Footer() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const wwc = getWwcCopy(lang);
   const { timeZone } = useTimezone();
   const tz = timeZone || "UTC";
   const todayHref = getTodayHref(tz);
@@ -19,6 +21,8 @@ export function Footer() {
   ];
 
   const NAV_LINKS = [
+    { href: "/womens-world-cup-2027", label: wwc.crumbHub },
+    { href: "/womens-world-cup-2027/draw", label: wwc.subDraw },
     { href: "/today",    label: t("nav_today")    },
     { href: "/teams",    label: t("nav_teams")    },
     { href: "/groups",   label: t("nav_groups")   },
@@ -35,10 +39,10 @@ export function Footer() {
           <div className="flex flex-col items-center gap-2 sm:items-start">
             <Link href="/" className="flex items-center gap-2">
               <span className="font-heading text-lg font-extrabold tracking-tight text-ink">WorldCupMatchDay</span>
-              <span className="rounded bg-accent px-1.5 py-0.5 font-heading text-xs font-extrabold leading-none text-onAccent">2026</span>
+              <span className="rounded bg-accent px-1.5 py-0.5 font-heading text-xs font-extrabold leading-none text-onAccent">2026 · 2027</span>
             </Link>
             <p className="font-heading text-sm font-extrabold uppercase tracking-wide text-muted">
-              FIFA World Cup <span className="text-accentText">2026</span> · {t("footer_dates")}
+              2026 Men&apos;s Vault &amp; <span className="text-accentText">2027 Women&apos;s WC Brazil</span>
             </p>
           </div>
 
