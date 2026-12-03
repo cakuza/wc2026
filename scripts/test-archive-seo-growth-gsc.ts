@@ -273,7 +273,42 @@ async function main(): Promise<void> {
   {
     const home = readOut("/");
     const homeLinks = new Set(getInternalLinks(home));
-    check(homeLinks.has("/world-cup-2026") || homeLinks.has("/world-cup-2026/results"), "homepage links the archive hub or full results");
+    check(homeLinks.has("/world-cup-2026"), "homepage links the /world-cup-2026 archive hub directly");
+    check(homeLinks.has("/world-cup-2026/results"), "homepage links full results");
+    check(homeLinks.has("/matches/match-104"), "homepage links the Final (/matches/match-104) directly");
+
+    if (existsSync(urlToFilePath(`${BASE}/stats/top-scorers`))) {
+      const tsDesc = getMetaDescription(readOut("/stats/top-scorers")) ?? "";
+      check(/Mbapp[eé]/i.test(tsDesc) && /10 goals/i.test(tsDesc), "/stats/top-scorers meta description surfaces direct Golden Boot answer (Mbappé, 10 goals)");
+    }
+
+    // Regression checks for the 3 archived data/link bugfixes
+    if (existsSync(urlToFilePath(`${BASE}/qualified-eliminated-teams`))) {
+      const qeHtml = readOut("/qualified-eliminated-teams");
+      check(!qeHtml.includes("Yet to Play (48)") && !qeHtml.includes("have not started"), "/qualified-eliminated-teams does not show stale Yet to Play (48) state");
+      check(qeHtml.includes("Round of 32 (32)") && qeHtml.includes("Out (16)"), "/qualified-eliminated-teams shows 32 Qualified and 16 Eliminated teams");
+    }
+
+    if (existsSync(urlToFilePath(`${BASE}/stats/matches`))) {
+      const smHtml = readOut("/stats/matches");
+      check(!smHtml.includes("/matches/group-B-canada-qatar"), "/stats/matches does not emit broken /matches/group-B-canada-qatar 404 link");
+      check(smHtml.includes("/matches/canada-vs-qatar-jun18"), "/stats/matches links canonical /matches/canada-vs-qatar-jun18 slug");
+    }
+
+    if (existsSync(urlToFilePath(`${BASE}/stats`))) {
+      const stHtml = readOut("/stats");
+      check(!stHtml.includes("/matches/group-B-canada-qatar"), "/stats does not emit broken /matches/group-B-canada-qatar 404 link");
+    }
+
+    if (existsSync(urlToFilePath(`${BASE}/teams/spain`))) {
+      const spainHtml = readOut("/teams/spain");
+      check(spainHtml.includes("Oyarzabal"), "/teams/spain renders real leading scorer data from static match archive");
+    }
+
+    if (existsSync(urlToFilePath(`${BASE}/teams/turkey/qualification`))) {
+      const trQualHtml = readOut("/teams/turkey/qualification");
+      check(trQualHtml.includes("finished 4th in Group D") || trQualHtml.includes("eliminated"), "/teams/turkey/qualification surfaces final Group D outcome");
+    }
 
     if (existsSync(urlToFilePath(`${BASE}/world-cup-2026`))) {
       const hub = readOut("/world-cup-2026");
@@ -286,6 +321,11 @@ async function main(): Promise<void> {
 
     if (existsSync(urlToFilePath(`${BASE}/matches/match-104`))) {
       const finalPage = readOut("/matches/match-104");
+      const finalTitle = getTitle(finalPage) ?? "";
+      const finalDesc = getMetaDescription(finalPage) ?? "";
+      check(/Spain 1–0 Argentina/.test(finalTitle) && /2026 World Cup Final/i.test(finalTitle), `Match 104 <title> includes final score and tournament stage (got "${finalTitle}")`);
+      check(/1–0/.test(finalDesc) && /Spain/.test(finalDesc) && /Argentina/.test(finalDesc), `Match 104 meta description includes final score and teams`);
+      check(finalPage.includes("When was Spain vs Argentina played?") && !finalPage.includes("When is Spain vs Argentina?"), "Match 104 FAQ JSON-LD uses past tense for completed match");
       check(/Spain/i.test(finalPage) && /Argentina/i.test(finalPage), "Match 104 page mentions both Spain and Argentina");
       const finalLinks = new Set(getInternalLinks(finalPage));
       check(finalLinks.has("/teams/spain"), "Match 104 links the Spain team page");

@@ -1,0 +1,122 @@
+/**
+ * Deterministic verification suite for FIFA Women's World Cup 2027 Phase 1
+ * and the hybrid homepage (/).
+ *
+ * Run after `npm run build`:
+ *   npx tsx scripts/test-wwc2027-phase1.ts
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  WWC2027_CONFEDERATIONS,
+  WWC2027_META,
+  WWC2027_QUALIFIED_TEAMS,
+  WWC2027_STADIUMS,
+  WWC2027_UEFA_PLAYOFF_TIES,
+} from "../lib/wwc2027/data";
+import { ARCHIVE_PRIMARY_LINKS } from "../lib/navLinks";
+
+const OUT_DIR = join(process.cwd(), "out");
+const BASE = "https://www.worldcupmatchday.com";
+
+let passed = 0;
+let failed = 0;
+
+function check(cond: boolean, msg: string) {
+  if (cond) {
+    passed++;
+    console.log(`  PASS  ${msg}`);
+  } else {
+    failed++;
+    console.error(`  FAIL  ${msg}`);
+  }
+}
+
+function readRoute(route: string): string {
+  const file = route === "/" ? join(OUT_DIR, "index.html") : join(OUT_DIR, `${route.replace(/^\//, "")}.html`);
+  check(existsSync(file), `${route} static HTML exists`);
+  return existsSync(file) ? readFileSync(file, "utf8").replace(/<!-- -->/g, "") : "";
+}
+
+console.log("=== WWC 2027 Phase 1 & Hybrid Homepage Audit ===\n");
+
+// 1. Data invariants
+const totalSlots = WWC2027_CONFEDERATIONS.reduce((s, c) => s + c.totalSlots, 0);
+const totalConfirmed = WWC2027_CONFEDERATIONS.reduce((s, c) => s + c.confirmedCount, 0);
+const totalPending = WWC2027_CONFEDERATIONS.reduce((s, c) => s + c.pendingCount, 0);
+check(totalSlots === 32, `Confederation slot sum is exactly 32 (got ${totalSlots})`);
+check(totalConfirmed === WWC2027_QUALIFIED_TEAMS.length, `Confirmed count (${totalConfirmed}) matches team registry (${WWC2027_QUALIFIED_TEAMS.length})`);
+check(totalConfirmed === 22, `Confirmed count is 22 as of Dec 3, 2026 (got ${totalConfirmed})`);
+check(totalConfirmed + totalPending === 32, `Confirmed + Pending = 32`);
+check(WWC2027_STADIUMS.length === 8, `Exactly 8 official Brazil stadiums registered`);
+check(WWC2027_UEFA_PLAYOFF_TIES.length === 8, `All 8 UEFA Round 2 play-off ties registered`);
+check(
+  ARCHIVE_PRIMARY_LINKS.some((l) => l.href === "/womens-world-cup-2027"),
+  "Mobile primary nav (ARCHIVE_PRIMARY_LINKS) exposes /womens-world-cup-2027 directly",
+);
+
+// 2. Sitemap inclusion
+const sitemapXml = readFileSync(join(OUT_DIR, "sitemap.xml"), "utf8");
+const wwcRoutes = [
+  "/womens-world-cup-2027",
+  "/womens-world-cup-2027/draw",
+  "/womens-world-cup-2027/teams",
+  "/womens-world-cup-2027/stadiums",
+];
+for (const r of wwcRoutes) {
+  check(sitemapXml.includes(`<loc>${BASE}${r}</loc>`), `sitemap.xml includes ${r}`);
+}
+
+// 3. Hybrid homepage spotlight
+const homeHtml = readRoute("/");
+check(homeHtml.includes("2027 FIFA Women") && homeHtml.includes("December 11, 2026"), "Homepage surfaces 2027 Women's World Cup Brazil and Dec 11 Final Draw");
+check(homeHtml.includes("22 of 32 teams") || homeHtml.includes("22 / 32"), "Homepage reflects verified 22/32 qualified team count");
+check(homeHtml.includes("unlock right after the draw"), "Homepage truthfully states 64-match schedule unlocks after Dec 11 Draw");
+for (const r of wwcRoutes) {
+  check(homeHtml.includes(`href="${r}"`), `Homepage directly links ${r}`);
+}
+const homeH1Count = (homeHtml.replace(/<script[\s\S]*?<\/script>/gi, "").match(/<h1\b/g) || []).length;
+check(homeH1Count === 1, `Homepage keeps exactly 1 <h1> (got ${homeH1Count})`);
+
+// 4. All 4 WWC 2027 pages SEO + content parity
+for (const r of wwcRoutes) {
+  const html = readRoute(r);
+  const noScript = html.replace(/<script[\s\S]*?<\/script>/gi, "");
+  const bodyOnly = noScript.replace(/^[\s\S]*?<body[^>]*>/i, "");
+  const h1Count = (noScript.match(/<h1\b/g) || []).length;
+  check(h1Count === 1, `${r} has exactly 1 <h1> (got ${h1Count})`);
+  check(html.includes(`<link rel="canonical" href="${BASE}${r}"`), `${r} is self-canonical`);
+  check(html.includes('"@type":"BreadcrumbList"') || html.includes('"@type": "BreadcrumbList"'), `${r} emits BreadcrumbList JSON-LD`);
+  check(!/\btbd\b/i.test(noScript), `${r} contains zero raw TBD placeholders`);
+  check(!bodyOnly.includes(`>${WWC2027_META.registryUpdatedDate}<`), `${r} does not render raw ISO updated date in visible text`);
+  check(!bodyOnly.includes(`>${WWC2027_META.drawDateIso}<`), `${r} does not render raw ISO draw date in pre-hydration countdown`);
+}
+
+// 5. Domain-specific content verification
+const hubHtml = readRoute("/womens-world-cup-2027");
+check(hubHtml.includes("Defending champions"), "/womens-world-cup-2027 highlights defending champions Spain");
+check(hubHtml.includes("32 nations in 8 groups of 4"), "/womens-world-cup-2027 explains clean 32-team format vs 2026");
+
+const teamsHtml = readRoute("/womens-world-cup-2027/teams");
+for (const t of WWC2027_QUALIFIED_TEAMS) {
+  check(teamsHtml.includes(t.name), `/womens-world-cup-2027/teams includes confirmed team ${t.name}`);
+}
+check(teamsHtml.includes("Ukraine 0–4 England") && teamsHtml.includes("Scotland 0–2 Sweden"), "/womens-world-cup-2027/teams lists verified Dec 1 UEFA 1st-leg scores");
+check(teamsHtml.includes('role="region"') && teamsHtml.includes('tabindex="0"'), "/womens-world-cup-2027/teams uses accessible scrollable table wrapper");
+
+const stadiumsHtml = readRoute("/womens-world-cup-2027/stadiums");
+for (const st of WWC2027_STADIUMS) {
+  check(stadiumsHtml.includes(st.city), `/womens-world-cup-2027/stadiums includes host city ${st.city}`);
+}
+const stadiumsBodyNoScript = stadiumsHtml.replace(/<script[\s\S]*?<\/script>/gi, "");
+check(!stadiumsBodyNoScript.includes("20271-130"), "/womens-world-cup-2027/stadiums keeps postal zip codes out of visible cards (JSON-LD only)");
+check(stadiumsHtml.includes('"@type":"StadiumOrArena"') || stadiumsHtml.includes('"@type": "StadiumOrArena"'), "/womens-world-cup-2027/stadiums emits StadiumOrArena JSON-LD");
+check(stadiumsHtml.includes("22/32"), "/womens-world-cup-2027/stadiums uses dynamic 22/32 count");
+
+const drawHtml = readRoute("/womens-world-cup-2027/draw");
+check(drawHtml.includes("MAM Rio") && drawHtml.includes("December 7, 2026") && drawHtml.includes("December 10, 2026"), "/womens-world-cup-2027/draw includes MAM Rio, Dec 7 Ranking pots, and Dec 10 Play-Off Draw");
+check(drawHtml.includes("FIFA+") && drawHtml.includes("4:30 PM") && drawHtml.includes("10:30 AM"), "/womens-world-cup-2027/draw includes FIFA+ stream, UK GMT, and US CT start times");
+check(drawHtml.includes("Group H") && drawHtml.includes("Projected Pot 1 Watchlist"), "/womens-world-cup-2027/draw includes Groups A–H board and Projected Pot 1 Watchlist");
+
+console.log(`\nWWC 2027 Phase 1 Summary: ${passed} passed, ${failed} failed.`);
+if (failed > 0) process.exit(1);

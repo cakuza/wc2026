@@ -42,8 +42,8 @@ export async function generateMetadata({
 
   const name = countryName(team.key, "en");
   const url = `${BASE}/teams/${slug}/qualification`;
-  const title = `${name} World Cup 2026 Qualification — Group ${team.group} Path`;
-  const description = `Track ${name}'s World Cup 2026 qualification path. Current Group ${team.group} standing, remaining fixtures, and what ${name} needs to reach the Round of 32.`;
+  const title = `${name} World Cup 2026 Group ${team.group} Qualification Outcome`;
+  const description = `Final World Cup 2026 Group ${team.group} standings, match results and qualification outcome for ${name}.`;
 
   return {
     title,
@@ -99,18 +99,18 @@ export default async function TeamQualificationPage({
   let qualState: QualState = "unknown";
   let qualText = "";
 
-  if (!snapshot.isFallback && teamRow) {
+  if (teamRow && teamMatchesPlayed > 0) {
     if (teamMatchesPlayed === 3 && teamRank !== null) {
       if (teamRank <= 2) {
         qualState = "qualified";
-        qualText = `${name} have qualified for the Round of 32 by finishing ${teamRank === 1 ? "1st" : "2nd"} in Group ${group}.`;
+        qualText = `${name} qualified for the Round of 32 by finishing ${teamRank === 1 ? "1st" : "2nd"} in Group ${group} with ${teamPoints} points.`;
       } else if (teamRank === 4) {
         qualState = "eliminated";
-        qualText = `${name} have been eliminated after finishing 4th in Group ${group}.`;
+        qualText = `${name} were eliminated in the group stage after finishing 4th in Group ${group} with ${teamPoints} points.`;
       } else {
         // 3rd — need full third-place ranking
         qualState = "alive_third";
-        qualText = `${name} finished 3rd in Group ${group} and are in contention as one of the best third-placed teams. Final status depends on the full third-place ranking once all groups complete.`;
+        qualText = `${name} finished 3rd in Group ${group} with ${teamPoints} points. See the final third-place table for Round of 32 qualification status.`;
       }
     } else if (teamMatchesPlayed > 0) {
       if (maxAchievable < secondPlacePoints) {

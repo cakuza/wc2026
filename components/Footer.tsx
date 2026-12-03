@@ -19,6 +19,8 @@ export function Footer() {
   ];
 
   const NAV_LINKS = [
+    { href: "/womens-world-cup-2027", label: "2027 Women's WC" },
+    { href: "/womens-world-cup-2027/draw", label: "2027 Draw" },
     { href: "/today",    label: t("nav_today")    },
     { href: "/teams",    label: t("nav_teams")    },
     { href: "/groups",   label: t("nav_groups")   },
@@ -35,10 +37,10 @@ export function Footer() {
           <div className="flex flex-col items-center gap-2 sm:items-start">
             <Link href="/" className="flex items-center gap-2">
               <span className="font-heading text-lg font-extrabold tracking-tight text-ink">WorldCupMatchDay</span>
-              <span className="rounded bg-accent px-1.5 py-0.5 font-heading text-xs font-extrabold leading-none text-onAccent">2026</span>
+              <span className="rounded bg-accent px-1.5 py-0.5 font-heading text-xs font-extrabold leading-none text-onAccent">2026 · 2027</span>
             </Link>
             <p className="font-heading text-sm font-extrabold uppercase tracking-wide text-muted">
-              FIFA World Cup <span className="text-accentText">2026</span> · {t("footer_dates")}
+              2026 Men&apos;s Vault &amp; <span className="text-accentText">2027 Women&apos;s WC Brazil</span>
             </p>
           </div>
 

@@ -3,7 +3,7 @@
  * Player stats only computed when provider event data is available.
  */
 
-import { MATCHES, type Match } from "./matches";
+import { MATCHES, matchSlug, type Match } from "./matches";
 import type { LiveMatchData } from "./liveMatchData";
 import { buildKnockoutResolution, buildKnockoutResolutionFromLiveData } from "./knockoutResolution";
 import { getResolvedAwayTeam, getResolvedHomeTeam } from "./participant-resolution";
@@ -178,7 +178,7 @@ export function computeTournamentStats(
 
     const resolvedHomeKey = getResolvedHomeTeam(match, resolvedParticipants) ?? match.homeKey;
     const resolvedAwayKey = getResolvedAwayTeam(match, resolvedParticipants) ?? match.awayKey;
-    const matchId = 'matchNumber' in match ? `match-${match.matchNumber}` : `group-${match.group}-${match.homeKey}-${match.awayKey}`;
+    const matchId = matchSlug(match);
     const stage = 'matchNumber' in match ? getStageDisplay(match.stage) : `Group ${match.group}`;
 
     if (!highestScoringMatch || total > highestScoringMatch.totalGoals) {

@@ -55,16 +55,18 @@ export const ARCHIVE_DESKTOP_LINKS: NavLink[] = [
   { href: "/groups", key: "nav_groups" },
   { href: "/today", key: "nav_today" },
   { href: "/schedule", key: "nav_schedule" },
+  { href: "/womens-world-cup-2027", key: "nav_wwc2027", label: "2027 Brazil" },
 ];
 
 export const ARCHIVE_PRIMARY_LINKS: NavLink[] = [
   { href: "/world-cup-2026", key: "nav_archive", label: "2026 Vault" },
   { href: "/world-cup-2026/results", key: "nav_results", label: "Results" },
   { href: "/stats", key: "nav_stats" },
-  { href: "/bracket", key: "nav_bracket" },
+  { href: "/womens-world-cup-2027", key: "nav_wwc2027", label: "2027 Brazil" },
 ];
 
 export const ARCHIVE_SECONDARY_LINKS: NavLink[] = [
+  { href: "/bracket", key: "nav_bracket" },
   { href: "/teams", key: "nav_teams" },
   { href: "/groups", key: "nav_groups" },
   { href: "/today", key: "nav_today" },
