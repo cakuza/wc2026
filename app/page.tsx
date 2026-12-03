@@ -76,16 +76,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
-      {archiveState.isComplete ? (
-        <>
-          <HomeWwcSpotlight />
-          <div className="border-b border-line bg-surfaceSubtle px-4 py-2 text-center">
-            <p className="font-heading text-[11px] font-extrabold uppercase tracking-[0.22em] text-faint">
-              2026 Men&apos;s World Cup Vault · Final Results &amp; Complete Tournament Archive
-            </p>
-          </div>
-        </>
-      ) : null}
+      {archiveState.isComplete ? <HomeWwcSpotlight /> : null}
       <Ticker items={tickerMatches} resolvedParticipants={resolvedParticipants} />
       {snapshot.isFallback ? <div className="mx-auto max-w-7xl px-4 pt-6"><LiveDataUnavailableNotice show /></div> : null}
       <Hero initialMatchday={initialMatchday} snapshot={snapshot} resolvedParticipants={resolvedParticipants} tournamentPhase={tournamentPhase} countdownTarget={countdownTarget} archiveState={archiveState} />

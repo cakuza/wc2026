@@ -2,136 +2,183 @@
 
 import { useMemo, useState } from "react";
 import { Flag } from "@/components/Flag";
+import { useLang } from "@/components/LanguageProvider";
 import {
   WWC2027_CONFEDERATIONS,
   WWC2027_QUALIFIED_TEAMS,
   WWC2027_UEFA_PLAYOFF_TIES,
 } from "@/lib/wwc2027/data";
+import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 
-interface SearchableEntry {
-  id: string;
-  name: string;
-  code?: string;
-  status: "qualified" | "uefa_playoff" | "global_playoff";
-  statusLabel: string;
-  detail: string;
-  searchText: string;
-}
-
-const ALL_ENTRIES: SearchableEntry[] = [
-  ...WWC2027_QUALIFIED_TEAMS.map((t) => ({
-    id: `q-${t.key}`,
-    name: t.name,
-    code: t.code,
-    status: "qualified" as const,
-    statusLabel: "Qualified",
-    detail: t.note ? `${t.regionLabel} · ${t.note}` : `${t.regionLabel} (${t.confederation})`,
-    searchText: `${t.name} ${t.key} ${t.confederation} ${t.regionLabel} ${t.note ?? ""}`.toLowerCase(),
-  })),
-  ...WWC2027_UEFA_PLAYOFF_TIES.flatMap((tie) => [
-    {
-      id: `uefa-${tie.id}-h`,
-      name: tie.homeSecondLeg,
-      code: tie.homeCode,
-      status: "uefa_playoff" as const,
-      statusLabel: "Dec 5 UEFA Play-Off",
-      detail: `vs ${tie.awaySecondLeg} · 1st leg: ${tie.firstLegResult} · 2nd leg: ${tie.secondLegDate}`,
-      searchText: `${tie.homeSecondLeg} ${tie.awaySecondLeg} uefa europe playoff`.toLowerCase(),
-    },
-    {
-      id: `uefa-${tie.id}-a`,
-      name: tie.awaySecondLeg,
-      code: tie.awayCode,
-      status: "uefa_playoff" as const,
-      statusLabel: "Dec 5 UEFA Play-Off",
-      detail: `at ${tie.homeSecondLeg} · 1st leg: ${tie.firstLegResult} · 2nd leg: ${tie.secondLegDate}`,
-      searchText: `${tie.awaySecondLeg} ${tie.homeSecondLeg} uefa europe playoff`.toLowerCase(),
-    },
-  ]),
-  ...(WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF")?.activeContenders ?? [])
-    .filter((name) => !name.includes("UEFA"))
-    .map((name) => ({
-      id: `gp-${name}`,
-      name: name.replace(/\s*\(.*?\)/g, ""),
-      status: "global_playoff" as const,
-      statusLabel: "Global Play-Offs",
-      detail: name.includes("final phase")
-        ? "Qualified for Feb–Mar 2027 Global Play-Off final phase (Dec 10 draw)"
-        : "Competing in Rabat preliminary round through Dec 5 for a Feb–Mar 2027 play-off spot",
-      searchText: `${name} playoff global inter-confederation rabat`.toLowerCase(),
-    })),
+const QUICK_KEYS = [
+  { key: "united-states", fallback: "USA" },
+  { key: "england", fallback: "England" },
+  { key: "brazil", fallback: "Brazil" },
+  { key: "spain", fallback: "Spain" },
+  { key: "canada", fallback: "Canada" },
+  { key: "sweden", fallback: "Sweden" },
+  { key: "netherlands", fallback: "Netherlands" },
+  { key: "japan", fallback: "Japan" },
 ];
 
-const QUICK_PICKS = ["USA", "England", "Brazil", "Spain", "Canada", "Sweden", "Netherlands", "Japan"];
-
 export function WwcTeamQuickFilter() {
+  const { lang } = useLang();
+  const wwc = getWwcCopy(lang);
   const [query, setQuery] = useState("");
+
+  const entries = useMemo(() => {
+    const uefaKeyMap: Record<string, string> = {
+      England: "england",
+      Ukraine: "ukraine",
+      Netherlands: "netherlands",
+      Slovenia: "slovenia",
+      Sweden: "sweden",
+      Scotland: "scotland",
+      Italy: "italy",
+      Finland: "finland",
+      Norway: "norway",
+      Wales: "wales",
+      Iceland: "iceland",
+      Portugal: "portugal",
+      Austria: "austria",
+      Switzerland: "switzerland",
+      "Republic of Ireland": "ireland",
+      Poland: "poland",
+    };
+
+    const qualified = WWC2027_QUALIFIED_TEAMS.map((t) => {
+      const localName = wwcCountryName(t.key, lang, t.name);
+      return {
+        id: `q-${t.key}`,
+        name: localName,
+        code: t.code,
+        status: "qualified" as const,
+        statusLabel: wwc.statusQualified,
+        detail: t.note ? `${t.regionLabel} · ${t.note}` : `${t.regionLabel} (${t.confederation})`,
+        searchText: `${t.name} ${localName} ${t.key} ${t.confederation} ${t.regionLabel} ${t.note ?? ""}`.toLowerCase(),
+      };
+    });
+
+    const uefa = WWC2027_UEFA_PLAYOFF_TIES.flatMap((tie) => {
+      const hk = uefaKeyMap[tie.homeSecondLeg] ?? tie.homeSecondLeg.toLowerCase();
+      const ak = uefaKeyMap[tie.awaySecondLeg] ?? tie.awaySecondLeg.toLowerCase();
+      const homeLocal = wwcCountryName(hk, lang, tie.homeSecondLeg);
+      const awayLocal = wwcCountryName(ak, lang, tie.awaySecondLeg);
+      return [
+        {
+          id: `uefa-${tie.id}-h`,
+          name: homeLocal,
+          code: tie.homeCode,
+          status: "uefa_playoff" as const,
+          statusLabel: wwc.statusUefaPlayoff,
+          detail: `vs ${awayLocal} · ${wwc.uefaFirstLeg} ${tie.firstLegResult} · ${wwc.uefaSecondLeg} ${tie.secondLegDate}`,
+          searchText: `${tie.homeSecondLeg} ${homeLocal} ${tie.awaySecondLeg} ${awayLocal} uefa europe playoff`.toLowerCase(),
+        },
+        {
+          id: `uefa-${tie.id}-a`,
+          name: awayLocal,
+          code: tie.awayCode,
+          status: "uefa_playoff" as const,
+          statusLabel: wwc.statusUefaPlayoff,
+          detail: `vs ${homeLocal} · ${wwc.uefaFirstLeg} ${tie.firstLegResult} · ${wwc.uefaSecondLeg} ${tie.secondLegDate}`,
+          searchText: `${tie.awaySecondLeg} ${awayLocal} ${tie.homeSecondLeg} ${homeLocal} uefa europe playoff`.toLowerCase(),
+        },
+      ];
+    });
+
+    const globalPo = (WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF")?.activeContenders ?? [])
+      .filter((name) => !name.includes("UEFA"))
+      .map((name) => {
+        const clean = name.replace(/\s*\(.*?\)/g, "");
+        return {
+          id: `gp-${name}`,
+          name: clean,
+          code: undefined,
+          status: "global_playoff" as const,
+          statusLabel: wwc.statusGlobalPlayoff,
+          detail: name.includes("final phase")
+            ? "Feb–Mar 2027 Global Play-Off final phase (Dec 10 draw)"
+            : "Rabat preliminary round through Dec 5 for Feb–Mar 2027 play-off",
+          searchText: `${name} playoff global inter-confederation rabat`.toLowerCase(),
+        };
+      });
+
+    return [...qualified, ...uefa, ...globalPo];
+  }, [lang, wwc]);
 
   const trimmed = query.trim().toLowerCase();
   const matches = useMemo(() => {
     if (!trimmed) return [];
-    const alias = trimmed === "usa" || trimmed === "uswnt" ? "united states" : trimmed === "uk" ? "england" : trimmed;
-    return ALL_ENTRIES.filter((entry) => entry.searchText.includes(alias) || entry.name.toLowerCase().includes(alias)).slice(0, 8);
-  }, [trimmed]);
+    const alias =
+      trimmed === "usa" || trimmed === "uswnt" || trimmed === "abd"
+        ? "united states"
+        : trimmed === "uk"
+          ? "england"
+          : trimmed;
+    return entries
+      .filter((entry) => entry.searchText.includes(alias) || entry.searchText.includes(trimmed))
+      .slice(0, 8);
+  }, [trimmed, entries]);
 
   return (
     <section
-      aria-label="Check your country's 2027 qualification status"
-      className="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-5"
+      aria-label={wwc.filterHeading}
+      className="mt-7 rounded-xl border border-lineStrong bg-surface p-5 shadow-sm"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
-            Check Your Country&apos;s Status
+            {wwc.filterHeading}
           </h2>
-          <p className="text-xs text-faint">
-            Search any confirmed nation, Dec 5 UEFA play-off team, or global play-off contender.
-          </p>
+          <p className="mt-0.5 text-xs text-faint">{wwc.filterSub}</p>
         </div>
-        <div className="relative w-full sm:w-72">
+        <div className="relative w-full sm:w-80">
           <label htmlFor="wwc-team-search" className="sr-only">
-            Search country name
+            {wwc.filterHeading}
           </label>
           <input
             id="wwc-team-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. England, USA, Sweden, Spain..."
-            className="w-full rounded-lg border border-lineStrong bg-surfaceRaised px-3.5 py-2 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none"
+            placeholder={wwc.filterPlaceholder}
+            className="w-full rounded-lg border border-lineStrong bg-surfaceRaised px-3.5 py-2.5 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-faint">Quick check:</span>
-        {QUICK_PICKS.map((pick) => (
-          <button
-            key={pick}
-            type="button"
-            onClick={() => setQuery(pick)}
-            className="rounded-md border border-line bg-surfaceRaised px-2 py-0.5 font-heading text-[11px] font-bold uppercase tracking-wide text-muted transition hover:border-accent hover:text-ink"
-          >
-            {pick}
-          </button>
-        ))}
+      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-faint">
+          {wwc.filterQuickCheck}
+        </span>
+        {QUICK_KEYS.map((pick) => {
+          const display = pick.key === "united-states" && lang === "en" ? "USA" : wwcCountryName(pick.key, lang, pick.fallback);
+          return (
+            <button
+              key={pick.key}
+              type="button"
+              onClick={() => setQuery(display)}
+              className="rounded-md border border-line bg-surfaceRaised px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wide text-muted transition hover:border-accent hover:text-ink"
+            >
+              {display}
+            </button>
+          );
+        })}
         {query ? (
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="ml-1 text-[11px] font-semibold text-accentText hover:underline"
+            className="ms-1 text-xs font-semibold text-accentText hover:underline"
           >
-            Clear
+            {wwc.filterClear}
           </button>
         ) : null}
       </div>
 
       {trimmed ? (
-        <div className="mt-3 space-y-2 border-t border-line pt-3">
+        <div className="mt-4 space-y-2 border-t border-line pt-4">
           {matches.length === 0 ? (
-            <p className="text-sm text-muted">
-              No active 2027 qualifier or play-off contender matched &ldquo;{query.trim()}&rdquo;.
-            </p>
+            <p className="text-sm text-muted">{wwc.filterNoMatch(query.trim())}</p>
           ) : (
             matches.map((item) => (
               <div

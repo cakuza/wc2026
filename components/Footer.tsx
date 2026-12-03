@@ -5,9 +5,11 @@ import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import { TIMEZONES } from "@/lib/timezones";
 import { getTodayHref } from "@/lib/todaySelection";
+import { getWwcCopy } from "@/lib/wwc2027/i18n";
 
 export function Footer() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const wwc = getWwcCopy(lang);
   const { timeZone } = useTimezone();
   const tz = timeZone || "UTC";
   const todayHref = getTodayHref(tz);
@@ -19,8 +21,8 @@ export function Footer() {
   ];
 
   const NAV_LINKS = [
-    { href: "/womens-world-cup-2027", label: "2027 Women's WC" },
-    { href: "/womens-world-cup-2027/draw", label: "2027 Draw" },
+    { href: "/womens-world-cup-2027", label: wwc.crumbHub },
+    { href: "/womens-world-cup-2027/draw", label: wwc.subDraw },
     { href: "/today",    label: t("nav_today")    },
     { href: "/teams",    label: t("nav_teams")    },
     { href: "/groups",   label: t("nav_groups")   },

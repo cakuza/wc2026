@@ -14,6 +14,8 @@ import {
   WWC2027_STADIUMS,
   WWC2027_UEFA_PLAYOFF_TIES,
 } from "../lib/wwc2027/data";
+import { getWwcCopy, wwcCountryName } from "../lib/wwc2027/i18n";
+import { LANGUAGES, T } from "../lib/i18n";
 import { ARCHIVE_PRIMARY_LINKS } from "../lib/navLinks";
 
 const OUT_DIR = join(process.cwd(), "out");
@@ -117,6 +119,14 @@ const drawHtml = readRoute("/womens-world-cup-2027/draw");
 check(drawHtml.includes("MAM Rio") && drawHtml.includes("December 7, 2026") && drawHtml.includes("December 10, 2026"), "/womens-world-cup-2027/draw includes MAM Rio, Dec 7 Ranking pots, and Dec 10 Play-Off Draw");
 check(drawHtml.includes("FIFA+") && drawHtml.includes("4:30 PM") && drawHtml.includes("10:30 AM"), "/womens-world-cup-2027/draw includes FIFA+ stream, UK GMT, and US CT start times");
 check(drawHtml.includes("Group H") && drawHtml.includes("Projected Pot 1 Watchlist"), "/womens-world-cup-2027/draw includes Groups A–H board and Projected Pot 1 Watchlist");
+
+// 6. 8-Language i18n parity check (en, tr, es, fr, de, pt, ar, ja)
+for (const l of LANGUAGES) {
+  const copy = getWwcCopy(l.code);
+  check(Boolean(T[l.code]?.nav_wwc2027), `lib/i18n.ts defines nav_wwc2027 for ${l.code}`);
+  check(Boolean(copy.hubH1 && copy.drawH1 && copy.stadiumsH1 && copy.spotTitle), `lib/wwc2027/i18n.ts defines core copy for ${l.code}`);
+  check(Boolean(wwcCountryName("brazil", l.code, "")), `WWC country name for Brazil defined in ${l.code}`);
+}
 
 console.log(`\nWWC 2027 Phase 1 Summary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

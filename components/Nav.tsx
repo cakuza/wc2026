@@ -98,6 +98,7 @@ function MobileDrawer({
   open,
   onClose,
   pathname,
+  lang,
   t,
   todayHref,
   isTournamentComplete,
@@ -105,6 +106,7 @@ function MobileDrawer({
   open: boolean;
   onClose: () => void;
   pathname: string;
+  lang: string;
   t: (key: string) => string;
   todayHref: string;
   isTournamentComplete: boolean;
@@ -203,7 +205,7 @@ function MobileDrawer({
                   active ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
                 }`}
               >
-                {l.label ?? t(l.key)}
+                {lang === "en" ? (l.label ?? t(l.key)) : t(l.key)}
               </Link>
             );
           })}
@@ -214,10 +216,14 @@ function MobileDrawer({
 }
 
 export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean }) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const navText = useCallback(
+    (l: { key: string; label?: string }) => (lang === "en" ? (l.label ?? t(l.key)) : t(l.key)),
+    [lang, t],
+  );
 
   useEffect(() => {
     setMenuOpen(false);
@@ -259,7 +265,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                         : "text-muted hover:bg-hover hover:text-ink"
                   }`}
                 >
-                  {l.label ?? t(l.key)}
+                  {navText(l)}
                 </Link>
               );
             })}
@@ -303,7 +309,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                 }`}
               >
                 <PrimaryIcon href={l.href} />
-                <span className="w-full truncate text-center">{l.label ?? t(l.key)}</span>
+                <span className="w-full truncate text-center">{navText(l)}</span>
                 <span
                   aria-hidden
                   className={`h-0.5 w-6 rounded-full ${active ? "bg-accent" : "bg-transparent"}`}
@@ -314,7 +320,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
         </div>
       </nav>
 
-      <MobileDrawer open={menuOpen} onClose={closeMenu} pathname={pathname} t={t} todayHref={todayHref} isTournamentComplete={isTournamentComplete} />
+      <MobileDrawer open={menuOpen} onClose={closeMenu} pathname={pathname} lang={lang} t={t} todayHref={todayHref} isTournamentComplete={isTournamentComplete} />
     </header>
   );
 }
