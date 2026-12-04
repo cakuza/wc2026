@@ -96,7 +96,7 @@ const CRITERIA = [
   {
     step: "4",
     title: "Overall goal difference",
-    body: "Goal difference across all three group-stage matches. If a team won 4–0 and lost 1–2 and drew 1–1, their overall goal difference is +4 −2 +0 = +2.",
+    body: "Goal difference across all three group-stage matches. If a team won 4–0, lost 1–2, and drew 1–1, their overall goal difference is +4 −1 +0 = +3 (6 scored − 3 conceded).",
   },
   {
     step: "5",
@@ -105,8 +105,8 @@ const CRITERIA = [
   },
   {
     step: "6",
-    title: "Disciplinary record (team conduct score)",
-    body: "FIFA applies a disciplinary points system based on yellow and red cards received across all group matches. The team with the better (less negative) disciplinary record advances. This criterion rewards clean play throughout the group stage.",
+    title: "Disciplinary record (fair-play card points)",
+    body: "Each card carries negative points across all group matches: Yellow card = −1, Indirect red (second yellow) = −3, Direct red = −4, Yellow + direct red = −5. The team with the higher (closer to zero) total advances.",
   },
   {
     step: "7",
@@ -173,19 +173,14 @@ export default function GroupTiebreakersPage() {
           <h2 className="mb-3 font-heading text-xl font-extrabold uppercase tracking-wide text-ink">
             Three-Way Ties
           </h2>
-          <div className="space-y-3 text-sm leading-relaxed text-muted">
-            <p>
-              When three teams finish level on points, the tiebreaker criteria are applied among all
-              three simultaneously. FIFA only considers results from matches played between the tied
-              teams — not against the fourth team in the group.
-            </p>
-            <p>
-              If the three-way tie is partially resolved (for example, one team separates from the other
-              two on head-to-head points), the remaining pair restart the criteria from the beginning
-              as a two-way tie. This can mean a team&apos;s position in a three-way tie is determined
-              by different criteria than their position in the full group table.
-            </p>
-          </div>
+          <ul className="space-y-2 text-sm leading-relaxed text-muted">
+            <li>
+              <strong className="text-ink">Mini-table among tied teams only:</strong> FIFA ignores results against the fourth team and compares only the matches played between the three tied nations.
+            </li>
+            <li>
+              <strong className="text-ink">Worked example:</strong> Suppose Teams A, B, and C each beat Team D and finish on 6 points, while among themselves A beat B (2–1), B beat C (1–0), and C beat A (2–1). In the 3-team mini-table, all three have 3 points and 0 goal difference, so goals scored puts A 1st (3 goals). Teams B and C stay tied (2 goals each), so the tiebreaker restarts between B and C alone — and B takes 2nd because B beat C 1–0.
+            </li>
+          </ul>
         </section>
 
         {/* Third-place ranking */}
@@ -244,17 +239,18 @@ export default function GroupTiebreakersPage() {
           ))}
         </div>
 
-        {/* FAQ */}
+        {/* FAQ — Collapsible native accordions */}
         <section className="mt-10">
           <h2 className="mb-3 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink">FAQ</h2>
-          <div className="space-y-3">
-            {FAQS.map((f) => (
-              <div key={f.q} className="rounded-xl border border-line bg-surface p-4">
-                <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
-                  {f.q}
-                </h3>
+          <div className="divide-y divide-line rounded-xl border border-line bg-surface">
+            {FAQS.map((f, idx) => (
+              <details key={f.q} open={idx === 0} className="group p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                  <span>{f.q}</span>
+                  <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+                </summary>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{f.a}</p>
-              </div>
+              </details>
             ))}
           </div>
         </section>

@@ -613,7 +613,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 26,
     humidityPct: 76,
     elevationM: 11,
-    climateNote: "21–25°C · Mild coastal winter, low rainfall",
+    climateNote: "20–26°C · Mild coastal winter, low rainfall",
   },
   {
     slug: "arena-itaquera-sao-paulo",
@@ -640,7 +640,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 23,
     humidityPct: 74,
     elevationM: 775,
-    climateNote: "16–22°C · Cool, crisp evening football",
+    climateNote: "14–23°C · Cool, crisp evening football",
   },
   {
     slug: "mane-garrincha-brasilia",
@@ -656,7 +656,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     streetAddress: "SRPN — Asa Norte",
     postalCode: "70070-701",
     description:
-      "Second-largest ground in the 2027 lineup by capacity, sitting in central Brasília at 1,100 m elevation with dry June–July weather.",
+      "Second-largest ground in the 2027 lineup by capacity, sitting in central Brasília at 1,120 m elevation with dry June–July weather.",
     womensFootballNote:
       "Hosted 2016 Olympic women's tournament fixtures along with senior Brazil women's internationals.",
     image: "/images/wwc2027/stadiums/mane-garrincha-brasilia.jpg",
@@ -667,7 +667,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 26,
     humidityPct: 48,
     elevationM: 1120,
-    climateNote: "18–25°C · Dry air, 1,120 m altitude",
+    climateNote: "15–26°C · Dry air, 1,120 m altitude",
   },
   {
     slug: "mineirao-belo-horizonte",
@@ -694,7 +694,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 25,
     humidityPct: 60,
     elevationM: 850,
-    climateNote: "17–24°C · Mild, dry, 850 m elevation",
+    climateNote: "15–25°C · Mild, dry, 850 m elevation",
   },
   {
     slug: "arena-castelao-fortaleza",
@@ -721,7 +721,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 31,
     humidityPct: 79,
     elevationM: 28,
-    climateNote: "27–30°C · Warm tropical coastal breeze",
+    climateNote: "24–31°C · Warm tropical coastal breeze",
   },
   {
     slug: "beira-rio-porto-alegre",
@@ -748,7 +748,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 19,
     humidityPct: 81,
     elevationM: 10,
-    climateNote: "12–17°C · Coolest venue (austral winter)",
+    climateNote: "10–19°C · Coolest venue (austral winter)",
   },
   {
     slug: "arena-de-pernambuco-recife",
@@ -775,7 +775,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 29,
     humidityPct: 83,
     elevationM: 35,
-    climateNote: "25–28°C · Humid tropical, passing showers",
+    climateNote: "22–29°C · Humid tropical, passing showers",
   },
   {
     slug: "arena-fonte-nova-salvador",
@@ -802,7 +802,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     avgHighC: 28,
     humidityPct: 80,
     elevationM: 18,
-    climateNote: "24–27°C · Warm Atlantic trade winds",
+    climateNote: "22–28°C · Warm Atlantic trade winds",
   },
 ];
 

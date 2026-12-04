@@ -503,8 +503,11 @@ export function WwcDrawSimulator() {
                             <Flag code="br" width={16} height={11} />
                             <span className="truncate">{wwcCountryName("brazil", lang, "Brazil")}</span>
                           </span>
-                          <span className="ms-auto shrink-0 font-heading text-[10px] font-bold text-faint tabular-nums">
-                            #7
+                          <span
+                            title="FIFA Women's World Ranking #7"
+                            className="ms-auto shrink-0 font-heading text-[10px] font-bold text-faint tabular-nums"
+                          >
+                            FIFA #7
                           </span>
                         </li>
                       );

@@ -11,6 +11,16 @@ const COLS = ["P", "W", "D", "L", "GF", "GA", "GD"] as const;
 
 type ColKey = (typeof COLS)[number];
 
+const COL_TITLES: Record<ColKey, string> = {
+  P: "Matches Played",
+  W: "Won",
+  D: "Drawn",
+  L: "Lost",
+  GF: "Goals For (Scored)",
+  GA: "Goals Against (Conceded)",
+  GD: "Goal Difference (GF − GA)",
+};
+
 function colValue(col: ColKey, row: ThirdPlaceRow): number {
   switch (col) {
     case "P": return row.played;
@@ -34,17 +44,22 @@ interface ThirdPlaceTableProps {
 export function ThirdPlaceTable({ rows }: ThirdPlaceTableProps) {
   const { t, country } = useLang();
   const legend = getThirdPlaceLegendCopy(rows);
-  const statusText = (status: ThirdPlaceRow["status"]) => {
-    if (status === "not_started") return "Not started";
-    if (status === "qualifying") return "Qualified for Round of 32";
-    if (status === "outside") return "Did not qualify";
-    if (status === "boundary") return "Tied final position";
+  const isRowQualifying = (row: ThirdPlaceRow) =>
+    row.status === "qualifying" || (row.status === "unresolved" && row.rank <= 8);
+
+  const statusText = (row: ThirdPlaceRow) => {
+    if (row.status === "not_started") return "Not started";
+    if (row.status === "qualifying") return "Qualified for Round of 32";
+    if (row.status === "unresolved" && row.rank <= 8) return "Qualified for R32 (tied)";
+    if (row.status === "unresolved" && row.rank > 8) return "Did not qualify (tied)";
+    if (row.status === "outside") return "Did not qualify";
+    if (row.status === "boundary") return "Tied final position";
     return "Tied final position";
   };
-  const statusClass = (status: ThirdPlaceRow["status"]) => {
-    if (status === "not_started") return "bg-surface-subtle text-faint";
-    if (status === "qualifying") return "bg-green-500/15 text-green-400";
-    if (status === "outside") return "bg-red-500/10 text-red-400/80";
+  const statusClass = (row: ThirdPlaceRow) => {
+    if (row.status === "not_started") return "bg-surface-subtle text-faint";
+    if (isRowQualifying(row)) return "bg-green-500/15 text-green-400";
+    if (row.status === "outside" || (row.status === "unresolved" && row.rank > 8)) return "bg-red-500/10 text-red-400/80";
     return "bg-amber-500/15 text-amber-300";
   };
 
@@ -58,7 +73,7 @@ export function ThirdPlaceTable({ rows }: ThirdPlaceTableProps) {
               <th className="px-2 py-3 text-start font-semibold" />
               <th className="px-2 py-3 text-center font-semibold">{t("lbl_group")}</th>
               {COLS.map((c) => (
-                <th key={c} className="px-2 py-3 text-center font-semibold">
+                <th key={c} title={COL_TITLES[c]} className="px-2 py-3 text-center font-semibold">
                   {c}
                 </th>
               ))}
@@ -69,7 +84,7 @@ export function ThirdPlaceTable({ rows }: ThirdPlaceTableProps) {
           <tbody>
             {rows.map((row) => {
               const team = teamByKey(row.teamKey);
-              const isQualifying = row.status === "qualifying";
+              const isQualifying = isRowQualifying(row);
               return (
                 <tr
                   key={row.teamKey}
@@ -134,10 +149,10 @@ export function ThirdPlaceTable({ rows }: ThirdPlaceTableProps) {
                   <td className="px-3 py-3">
                     <span
                       className={`rounded-full px-2.5 py-1 font-heading text-[10px] font-bold uppercase tracking-wider ${
-                        statusClass(row.status)
+                        statusClass(row)
                       }`}
                     >
-                      {statusText(row.status)}
+                      {statusText(row)}
                     </span>
                   </td>
                 </tr>
@@ -147,8 +162,11 @@ export function ThirdPlaceTable({ rows }: ThirdPlaceTableProps) {
         </table>
       </div>
 
-      {/* Legend */}
+      {/* Legend & Abbreviation Key */}
       <div className="space-y-1.5 border-t border-line bg-canvas/60 px-4 py-3">
+        <p className="text-[11px] font-medium text-faint">
+          <strong className="text-muted">Key:</strong> P = Played · W = Won · D = Drawn · L = Lost · GF = Goals Scored · GA = Goals Conceded · GD = Goal Difference · Pts = Points
+        </p>
         <div className="flex items-start gap-2 text-xs text-muted">
           <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-green-500" aria-hidden="true" />
           <span>{legend.primary}</span>

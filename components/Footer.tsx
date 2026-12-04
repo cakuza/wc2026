@@ -84,14 +84,21 @@ export function Footer() {
     ...TIMEZONES.map((z) => ({ href: `/schedule/${z.slug}`, label: t(`tz_${z.slug}`) })),
   ];
 
-  const NAV_LINKS = [
+  const WWC_2027_LINKS = [
     { href: "/womens-world-cup-2027", label: wwc.crumbHub },
     { href: "/womens-world-cup-2027/draw", label: wwc.subDraw },
+    { href: "/womens-world-cup-2027/teams", label: wwc.subTeams(22, 32) },
+    { href: "/womens-world-cup-2027/stadiums", label: wwc.subStadiums },
+  ];
+
+  const VAULT_2026_LINKS = [
+    { href: "/world-cup-2026", label: fc.vault26 },
     { href: "/today",    label: t("nav_today")    },
     { href: "/teams",    label: t("nav_teams")    },
     { href: "/groups",   label: t("nav_groups")   },
     { href: "/schedule", label: t("nav_schedule") },
     { href: "/bracket",  label: t("nav_bracket")  },
+    { href: "/stats",    label: t("nav_stats")    },
     { href: "/quiz",     label: t("nav_quiz")     },
   ];
 
@@ -110,18 +117,37 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Nav links */}
-          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 sm:justify-end">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:text-ink"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Edition-separated Nav links (2027 Brazil vs 2026 Men's Vault) */}
+          <div className="flex flex-col items-center gap-2.5 sm:items-end">
+            <nav aria-label={fc.wwc27} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-end">
+              <span className="wwc-emerald-text font-heading text-[10px] font-extrabold uppercase tracking-widest">
+                2027:
+              </span>
+              {WWC_2027_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:text-ink"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label={fc.vault26} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-end">
+              <span className="font-heading text-[10px] font-extrabold uppercase tracking-widest text-accentText">
+                2026:
+              </span>
+              {VAULT_2026_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:text-ink"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
 
         {/* Popular guides — time-zone schedule landing pages */}
