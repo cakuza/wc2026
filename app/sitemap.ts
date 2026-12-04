@@ -7,6 +7,7 @@ import { MATCHES, matchSlug, ARCHIVE_DEFAULT_DATE } from "@/lib/matches";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { isDateFullyResolved } from "@/lib/archiveLifecycle";
 import { CANDIDATE_ARCHIVE_DATES } from "@/lib/archiveDates";
+import { LOCALIZED_LANGS, WWC_SECTION_PATHS } from "@/lib/wwc2027/multilingualSeo";
 
 const BASE = "https://www.worldcupmatchday.com";
 
@@ -77,6 +78,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
+  const localizedWwcPages: MetadataRoute.Sitemap = LOCALIZED_LANGS.flatMap((lang) =>
+    WWC_SECTION_PATHS.map((sectionPath) => ({
+      url: `${BASE}/${lang}${sectionPath}`,
+      lastModified: SITEMAP_DATES.WWC2027_PHASE1_LAUNCH,
+      changeFrequency: "weekly" as const,
+      priority: sectionPath === "/womens-world-cup-2027" ? 0.9 : 0.85,
+    })),
+  );
+
   return [
     // Verified PR #38 / PR #39 closeout routes + WWC 2027 Phase 1 routes
     { url: BASE,                                     lastModified: SITEMAP_DATES.WWC2027_PHASE1_LAUNCH, changeFrequency: "weekly",  priority: 1.0 },
@@ -84,6 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/womens-world-cup-2027/draw`,     lastModified: SITEMAP_DATES.WWC2027_PHASE1_LAUNCH, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/teams`,    lastModified: SITEMAP_DATES.WWC2027_PHASE1_LAUNCH, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/stadiums`, lastModified: SITEMAP_DATES.WWC2027_PHASE1_LAUNCH, changeFrequency: "weekly",  priority: 0.85 },
+    ...localizedWwcPages,
     { url: `${BASE}/world-cup-2026`,                  lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "weekly",  priority: 0.95 },
     { url: `${BASE}/schedule`,                       lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/stats/matches`,                  lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "monthly", priority: 0.65 },

@@ -1,12 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import { LANGUAGES } from "@/lib/i18n";
+import {
+  extractLangFromPathname,
+  localizedWwcHref,
+  stripLangPrefix,
+  WWC_SECTION_PATHS,
+  type WwcSectionPath,
+} from "@/lib/wwc2027/multilingualSeo";
 
 export function LanguageSwitcher() {
   const { lang, setLang } = useLang();
+  const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const current = LANGUAGES.find((l) => l.code === lang)!;
@@ -45,6 +55,12 @@ export function LanguageSwitcher() {
                 onClick={() => {
                   setLang(l.code);
                   setOpen(false);
+                  if (extractLangFromPathname(pathname)) {
+                    const stripped = stripLangPrefix(pathname);
+                    if ((WWC_SECTION_PATHS as readonly string[]).includes(stripped)) {
+                      router.push(localizedWwcHref(stripped as WwcSectionPath, l.code));
+                    }
+                  }
                 }}
                 className={`flex w-full items-center gap-3 px-3 py-2.5 text-start transition hover:bg-hover ${
                   l.code === lang ? "bg-surface-subtle" : ""

@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcCountdown } from "@/components/wwc2027/WwcCountdown";
+import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import {
   WWC2027_CONFEDERATIONS,
@@ -15,6 +17,7 @@ import {
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getLocalizedStadiumCopy } from "@/lib/wwc2027/interactiveI18n";
+import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 
 export interface WwcFaqItem {
   q: string;
@@ -23,6 +26,9 @@ export interface WwcFaqItem {
 
 export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
   const { lang, locale } = useLang();
+  const pathname = usePathname();
+  const routeLang = extractLangFromPathname(pathname);
+  const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
   const pct = Math.round((confirmedCount / WWC2027_META.totalTeams) * 100);
@@ -33,7 +39,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
+    <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
       <WwcSubnav />
 
@@ -117,7 +123,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             {wwc.hubFormatHeading}
           </h2>
           <Link
-            href="/womens-world-cup-2027/draw"
+            href={wwcHref("/womens-world-cup-2027/draw")}
             className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
           >
             {wwc.hubFormatLink}
@@ -138,7 +144,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             <p className="mt-1 text-sm text-faint">{wwc.hubConfirmedSub}</p>
           </div>
           <Link
-            href="/womens-world-cup-2027/teams"
+            href={wwcHref("/womens-world-cup-2027/teams")}
             className="rounded-md border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
           >
             {wwc.hubConfirmedLink}
@@ -234,7 +240,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             <p className="mt-1 text-sm text-faint">{wwc.hubStadiumsSub}</p>
           </div>
           <Link
-            href="/womens-world-cup-2027/stadiums"
+            href={wwcHref("/womens-world-cup-2027/stadiums")}
             className="rounded-md border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
           >
             {wwc.hubStadiumsLink}
@@ -251,7 +257,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             return (
               <Link
                 key={st.slug}
-                href="/womens-world-cup-2027/stadiums"
+                href={wwcHref("/womens-world-cup-2027/stadiums")}
                 className="group overflow-hidden rounded-lg border border-line bg-surface transition hover:border-lineStrong"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-surfaceRaised">
@@ -292,7 +298,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             {wwc.hubRemainingHeading}
           </h2>
           <Link
-            href="/womens-world-cup-2027/teams"
+            href={wwcHref("/womens-world-cup-2027/teams")}
             className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
           >
             {wwc.hubRemainingLink}
@@ -330,6 +336,8 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
           ))}
         </div>
       </section>
+
+      <WwcLanguageBar basePath="/womens-world-cup-2027" />
     </div>
   );
 }

@@ -170,5 +170,43 @@ check(!trCopy.hubFormatHeading.includes("Sade 32"), "TR hubFormatHeading uses 'K
 check(!trCopy.drawBoardLead.includes("slot"), "TR drawBoardLead avoids anglicism 'slot'");
 check(!trCopy.stadiumsH1.includes("8 Resmi Brezilya Ev Sahibi Stadyumu"), "TR stadiumsH1 uses natural Turkish noun order");
 
+// 7. Multilingual localized WWC 2027 SSR routes & bidirectional hreflang (28 localized + 4 EN = 32)
+const LOCALIZED_LANGS = ["tr", "es", "fr", "de", "pt", "ar", "ja"] as const;
+const NATIVE_SSR_MARKERS: Record<(typeof LOCALIZED_LANGS)[number], string> = {
+  tr: "Brezilya",
+  es: "Brasil",
+  fr: "Brésil",
+  de: "Brasilien",
+  pt: "Brasil",
+  ar: "البرازيل",
+  ja: "ブラジル",
+};
+
+for (const baseRoute of wwcRoutes) {
+  const enHtml = readRoute(baseRoute);
+  const enHreflangMatches = [...enHtml.matchAll(/<link[^>]+rel="alternate"[^>]+href[Ll]ang="([^"]+)"[^>]+href="([^"]+)"/g)];
+  check(
+    enHreflangMatches.length === 9,
+    `${baseRoute} emits all 9 hreflang alternates (x-default + 8 languages; got ${enHreflangMatches.length})`,
+  );
+
+  for (const langCode of LOCALIZED_LANGS) {
+    const locRoute = `/${langCode}${baseRoute}`;
+    check(sitemapXml.includes(`<loc>${BASE}${locRoute}</loc>`), `sitemap.xml includes ${locRoute}`);
+    const locHtml = readRoute(locRoute);
+    const locNoScript = locHtml.replace(/<script[\s\S]*?<\/script>/gi, "");
+    const locBody = locNoScript.replace(/^[\s\S]*?<body[^>]*>/i, "");
+    const locHreflangs = [...locHtml.matchAll(/<link[^>]+rel="alternate"[^>]+href[Ll]ang="([^"]+)"[^>]+href="([^"]+)"/g)];
+    check(locHreflangs.length === 9, `${locRoute} emits all 9 bidirectional hreflang alternates (got ${locHreflangs.length})`);
+    check(locHtml.includes(`<link rel="canonical" href="${BASE}${locRoute}"`), `${locRoute} is self-canonical`);
+    check(locHtml.includes("og:image"), `${locRoute} emits og:image`);
+    check(locBody.includes(NATIVE_SSR_MARKERS[langCode]), `${locRoute} renders native ${langCode} SSR HTML`);
+    check(!locHtml.includes("USA 2026") && !locHtml.includes("Mexico 2026"), `${locRoute} has zero 2026 keyword bleed`);
+    if (langCode === "ar") {
+      check(locBody.includes('dir="rtl"'), `${locRoute} sets dir="rtl" in static SSR HTML`);
+    }
+  }
+}
+
 console.log(`\nWWC 2027 Phase 1 Summary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

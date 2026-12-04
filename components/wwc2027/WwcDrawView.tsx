@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcCountdown } from "@/components/wwc2027/WwcCountdown";
 import { WwcDrawSimulator } from "@/components/wwc2027/WwcDrawSimulator";
+import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import {
   WWC2027_META,
@@ -13,6 +15,7 @@ import {
   WWC2027_QUALIFIED_TEAMS,
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 import type { WwcFaqItem } from "@/components/wwc2027/WwcHubView";
 
 const POT1_KEY_MAP: Record<string, string> = {
@@ -28,16 +31,19 @@ const POT1_KEY_MAP: Record<string, string> = {
 
 export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
   const { lang } = useLang();
+  const pathname = usePathname();
+  const routeLang = extractLangFromPathname(pathname);
+  const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
-    { label: wwc.crumbHub, href: "/womens-world-cup-2027" },
+    { label: wwc.crumbHub, href: wwcHref("/womens-world-cup-2027") },
     { label: wwc.crumbDraw },
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
+    <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
       <WwcSubnav />
 
@@ -209,13 +215,13 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
         <p className="mt-2 text-sm leading-[1.65] text-muted">{wwc.drawPlayoffBody}</p>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link
-            href="/womens-world-cup-2027/teams"
+            href={wwcHref("/womens-world-cup-2027/teams")}
             className="rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
           >
             {wwc.drawCtaTeams(WWC2027_QUALIFIED_TEAMS.length)}
           </Link>
           <Link
-            href="/womens-world-cup-2027/stadiums"
+            href={wwcHref("/womens-world-cup-2027/stadiums")}
             className="rounded-md border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
           >
             {wwc.drawCtaStadiums}
@@ -240,6 +246,8 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
           ))}
         </div>
       </section>
+
+      <WwcLanguageBar basePath="/womens-world-cup-2027/draw" />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { stripLangPrefix } from "@/lib/wwc2027/multilingualSeo";
 
 export type TournamentEdition = "2027" | "2026";
 
@@ -17,8 +18,9 @@ const NEUTRAL_PATHS = new Set([
 
 function routeEdition(pathname: string | null): TournamentEdition | "home" | "neutral" {
   if (!pathname || pathname === "/") return "home";
-  if (pathname.startsWith("/womens-world-cup-2027")) return "2027";
-  if (NEUTRAL_PATHS.has(pathname)) return "neutral";
+  const stripped = stripLangPrefix(pathname);
+  if (stripped.startsWith("/womens-world-cup-2027")) return "2027";
+  if (NEUTRAL_PATHS.has(stripped)) return "neutral";
   return "2026";
 }
 

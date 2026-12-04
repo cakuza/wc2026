@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcDrawView } from "@/components/wwc2027/WwcDrawView";
 import { WWC2027_META } from "@/lib/wwc2027/data";
+import { buildWwcAlternates } from "@/lib/wwc2027/multilingualSeo";
 
 const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/draw`;
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     "WWC 2027 pots",
     "how to watch Women's World Cup draw FIFA+",
   ],
-  alternates: { canonical: URL },
+  alternates: buildWwcAlternates("/womens-world-cup-2027/draw", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Draw — Dec 11 Time, How to Watch & Pots",
