@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { MatchCenterContent, type MatchCenterLiveSnapshot } from "@/components/MatchCenterContent";
 import { HomeWwcSpotlight } from "@/components/wwc2027/HomeWwcSpotlight";
 import { useLang } from "@/components/LanguageProvider";
+import { useEdition } from "@/components/EditionProvider";
 import type { DisplayMatchday } from "@/lib/matches";
 import type { TournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import type { ResolvedParticipantLookup } from "@/lib/participant-resolution";
@@ -39,6 +41,7 @@ export function Hero({
   tournamentPhase,
   countdownTarget,
   archiveState,
+  vaultExtra,
 }: {
   initialMatchday: DisplayMatchday;
   snapshot: TournamentLiveSnapshot;
@@ -46,8 +49,10 @@ export function Hero({
   tournamentPhase: TournamentPhase;
   countdownTarget: string | null;
   archiveState: ArchiveState;
+  vaultExtra?: ReactNode;
 }) {
   const { lang, country } = useLang();
+  const { edition } = useEdition();
   const vault = getVaultHomeCopy(lang);
   const isComplete = archiveState.isComplete;
 
@@ -62,22 +67,37 @@ export function Hero({
       : country(toCountryKey(archiveState.runnerUp))
     : "";
 
-  return (
-    <section className="border-b border-line bg-canvas">
-      <div className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-6">
-        <div className={isComplete ? "grid gap-6 lg:grid-cols-12 lg:items-start" : ""}>
-          {/* Active-first December 2026 priority: 2027 Brazil Lead Desk renders first on mobile & leads left 5 cols on desktop */}
-          {isComplete ? (
-            <aside
-              aria-label="2027 FIFA Women's World Cup Brazil"
-              className="min-w-0 lg:col-span-5"
-            >
-              <HomeWwcSpotlight />
-            </aside>
-          ) : null}
+  const show2027 = isComplete && edition === "2027";
+  const show2026 = !isComplete || edition === "2026";
 
-          <div className={isComplete ? "min-w-0 lg:col-span-7" : ""}>
-            <header className="mb-4 border-b border-line pb-4">
+  return (
+    <>
+      {/* 2027 FIFA Women's World Cup Brazil — Active Front Page (100% isolated from 2026 Men's) */}
+      {isComplete ? (
+        <div
+          id="edition-panel-2027"
+          role="tabpanel"
+          aria-label="2027 FIFA Women's World Cup Brazil"
+          hidden={!show2027}
+        >
+          <section className="border-b border-line bg-canvas">
+            <div className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-7">
+              <HomeWwcSpotlight />
+            </div>
+          </section>
+        </div>
+      ) : null}
+
+      {/* 2026 FIFA World Cup Vault — Toggleable Background Edition */}
+      <div
+        id="edition-panel-2026"
+        role="tabpanel"
+        aria-label="2026 FIFA World Cup Vault"
+        hidden={!show2026}
+      >
+        <section className="border-b border-line bg-canvas">
+          <div className="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-7">
+            <header className="mb-5 border-b border-line pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-heading text-[11px] font-extrabold uppercase tracking-[0.2em] text-accentText">
                   {isComplete ? vault.eyebrowComplete : vault.eyebrowFinalWeekend}
@@ -92,9 +112,15 @@ export function Hero({
                 ) : null}
               </div>
 
-              <h1 className="mt-1.5 font-heading text-3xl font-black uppercase leading-[0.94] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
-                {isComplete ? vault.h1Complete : vault.h1FinalWeekend}
-              </h1>
+              {isComplete ? (
+                <h2 className="mt-1.5 font-heading text-3xl font-black uppercase leading-[0.94] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
+                  {vault.h1Complete}
+                </h2>
+              ) : (
+                <h1 className="mt-1.5 font-heading text-3xl font-black uppercase leading-[0.94] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
+                  {vault.h1FinalWeekend}
+                </h1>
+              )}
 
               {isComplete ? (
                 archiveState.finalResult ? (
@@ -136,8 +162,10 @@ export function Hero({
               isTournamentComplete={archiveState.isComplete}
             />
           </div>
-        </div>
+        </section>
+
+        {vaultExtra}
       </div>
-    </section>
+    </>
   );
 }

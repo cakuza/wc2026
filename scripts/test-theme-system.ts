@@ -26,11 +26,6 @@ const ALLOWLIST: AllowlistEntry[] = [
     reason: "Mobile navigation drawer backdrop dimming overlay",
   },
   {
-    file: "components/Nav.tsx",
-    pattern: /bg-red-600 text-white/,
-    reason: "Header 2026 tournament badge requires white text on red-600",
-  },
-  {
     file: "components/ScheduledKnockoutPreview.tsx",
     pattern: /text-white/,
     reason: "Win/Loss/Draw status badge indicators (green-600, red-600, gray-500) require white text",

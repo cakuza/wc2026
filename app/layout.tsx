@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { TimezoneProvider } from "@/components/TimezoneProvider";
+import { EditionProvider } from "@/components/EditionProvider";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
@@ -129,9 +130,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ThemeProvider>
           <LanguageProvider>
             <TimezoneProvider>
-              <Nav isTournamentComplete={isTournamentComplete} />
-              <main>{children}</main>
-              <Footer />
+              <EditionProvider>
+                <Nav isTournamentComplete={isTournamentComplete} />
+                <main>{children}</main>
+                <Footer />
+              </EditionProvider>
             </TimezoneProvider>
           </LanguageProvider>
         </ThemeProvider>

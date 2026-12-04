@@ -83,25 +83,36 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
       <Ticker items={tickerMatches} resolvedParticipants={resolvedParticipants} />
       {snapshot.isFallback ? <div className="mx-auto max-w-7xl px-4 pt-6"><LiveDataUnavailableNotice show /></div> : null}
-      <Hero initialMatchday={initialMatchday} snapshot={snapshot} resolvedParticipants={resolvedParticipants} tournamentPhase={tournamentPhase} countdownTarget={countdownTarget} archiveState={archiveState} />
-      {archiveState.isComplete ? (
-        <HomeVaultDirectory
-          championKey={archiveState.champion?.toLowerCase().replace(/\s+/g, "") ?? ""}
-          runnerUpKey={archiveState.runnerUp?.toLowerCase().replace(/\s+/g, "") ?? ""}
-          championFallback={archiveState.champion ?? "Spain"}
-          runnerUpFallback={archiveState.runnerUp ?? "Argentina"}
-          finalScore={
-            archiveState.finalResult
-              ? {
-                  homeScore: archiveState.finalResult.homeScore,
-                  awayScore: archiveState.finalResult.awayScore,
+      <Hero
+        initialMatchday={initialMatchday}
+        snapshot={snapshot}
+        resolvedParticipants={resolvedParticipants}
+        tournamentPhase={tournamentPhase}
+        countdownTarget={countdownTarget}
+        archiveState={archiveState}
+        vaultExtra={
+          <>
+            {archiveState.isComplete ? (
+              <HomeVaultDirectory
+                championKey={archiveState.champion?.toLowerCase().replace(/\s+/g, "") ?? ""}
+                runnerUpKey={archiveState.runnerUp?.toLowerCase().replace(/\s+/g, "") ?? ""}
+                championFallback={archiveState.champion ?? "Spain"}
+                runnerUpFallback={archiveState.runnerUp ?? "Argentina"}
+                finalScore={
+                  archiveState.finalResult
+                    ? {
+                        homeScore: archiveState.finalResult.homeScore,
+                        awayScore: archiveState.finalResult.awayScore,
+                      }
+                    : null
                 }
-              : null
-          }
-        />
-      ) : null}
-      <HomeTrivia />
-      <TeamsByConfederationPreview />
+              />
+            ) : null}
+            <HomeTrivia />
+            <TeamsByConfederationPreview />
+          </>
+        }
+      />
     </>
   );
 }

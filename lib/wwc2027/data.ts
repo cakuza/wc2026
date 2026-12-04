@@ -44,13 +44,19 @@ export interface WwcConfederationAllocation {
 
 export interface WwcUefaPlayoffTie {
   id: string;
+  homeKey: string;
+  awayKey: string;
   homeSecondLeg: string;
   homeCode: string;
   awaySecondLeg: string;
   awayCode: string;
   firstLegResult: string;
+  firstLegHomeGoals: number;
+  firstLegAwayGoals: number;
   secondLegDate: string;
+  secondLegUtcIso?: string;
   secondLegVenue?: string;
+  impactsTopPots?: boolean;
 }
 
 export interface WwcProjectedPotEntry {
@@ -450,78 +456,118 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
 export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
   {
     id: "eng-ukr",
+    homeKey: "england",
+    awayKey: "ukraine",
     homeSecondLeg: "England",
     homeCode: "gb-eng",
     awaySecondLeg: "Ukraine",
     awayCode: "ua",
     firstLegResult: "Ukraine 0–4 England",
+    firstLegHomeGoals: 4,
+    firstLegAwayGoals: 0,
     secondLegDate: "Dec 5 · 4:30 PM GMT",
+    secondLegUtcIso: "2026-12-05T16:30:00Z",
     secondLegVenue: "Wembley Stadium, London",
+    impactsTopPots: true,
   },
   {
     id: "ned-svn",
+    homeKey: "netherlands",
+    awayKey: "slovenia",
     homeSecondLeg: "Netherlands",
     homeCode: "nl",
     awaySecondLeg: "Slovenia",
     awayCode: "si",
     firstLegResult: "Slovenia 1–4 Netherlands",
+    firstLegHomeGoals: 4,
+    firstLegAwayGoals: 1,
     secondLegDate: "Dec 5 · 5:00 PM CET",
+    secondLegUtcIso: "2026-12-05T16:00:00Z",
     secondLegVenue: "Stadion Galgenwaard, Utrecht",
+    impactsTopPots: true,
   },
   {
     id: "swe-sco",
+    homeKey: "sweden",
+    awayKey: "scotland",
     homeSecondLeg: "Sweden",
     homeCode: "se",
     awaySecondLeg: "Scotland",
     awayCode: "gb-sct",
     firstLegResult: "Scotland 0–2 Sweden",
+    firstLegHomeGoals: 2,
+    firstLegAwayGoals: 0,
     secondLegDate: "Dec 5 · 3:00 PM CET",
+    secondLegUtcIso: "2026-12-05T14:00:00Z",
     secondLegVenue: "3Arena, Stockholm",
+    impactsTopPots: true,
   },
   {
     id: "ita-fin",
+    homeKey: "italy",
+    awayKey: "finland",
     homeSecondLeg: "Italy",
     homeCode: "it",
     awaySecondLeg: "Finland",
     awayCode: "fi",
     firstLegResult: "Finland 0–1 Italy",
+    firstLegHomeGoals: 1,
+    firstLegAwayGoals: 0,
     secondLegDate: "Dec 5 · 8:15 PM CET",
+    secondLegUtcIso: "2026-12-05T19:15:00Z",
     secondLegVenue: "Stadio Erasmo Iacovone, Taranto",
+    impactsTopPots: true,
   },
   {
     id: "nor-wal",
+    homeKey: "norway",
+    awayKey: "wales",
     homeSecondLeg: "Norway",
     homeCode: "no",
     awaySecondLeg: "Wales",
     awayCode: "gb-wls",
     firstLegResult: "Wales 1–2 Norway",
+    firstLegHomeGoals: 2,
+    firstLegAwayGoals: 1,
     secondLegDate: "Dec 5, 2026",
   },
   {
     id: "isl-por",
+    homeKey: "iceland",
+    awayKey: "portugal",
     homeSecondLeg: "Iceland",
     homeCode: "is",
     awaySecondLeg: "Portugal",
     awayCode: "pt",
     firstLegResult: "Portugal 1–2 Iceland",
+    firstLegHomeGoals: 2,
+    firstLegAwayGoals: 1,
     secondLegDate: "Dec 5, 2026",
   },
   {
     id: "aut-sui",
+    homeKey: "austria",
+    awayKey: "switzerland",
     homeSecondLeg: "Austria",
     homeCode: "at",
     awaySecondLeg: "Switzerland",
     awayCode: "ch",
     firstLegResult: "Switzerland 0–1 Austria",
+    firstLegHomeGoals: 1,
+    firstLegAwayGoals: 0,
     secondLegDate: "Dec 5, 2026",
   },
   {
     id: "irl-pol",
+    homeKey: "ireland",
+    awayKey: "poland",
     homeSecondLeg: "Republic of Ireland",
     homeCode: "ie",
     awaySecondLeg: "Poland",
     awayCode: "pl",
     firstLegResult: "Poland 0–1 Rep. of Ireland",
+    firstLegHomeGoals: 1,
+    firstLegAwayGoals: 0,
     secondLegDate: "Dec 5, 2026",
   },
 ];
