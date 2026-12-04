@@ -57,11 +57,11 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     followTeamLabel: "Follow a team",
     followHint: "Pin your team to highlight play-offs and draw path",
     filterAll: (n) => `All (${n})`,
-    filterTopPots: (n) => `Seeded impact (${n})`,
-    uefaRuleNote: "8 ties · Top 7 ranked winners qualify directly, 8th enters global play-offs",
+    filterTopPots: (n) => `Top Seeds (${n})`,
+    uefaRuleNote: "8 home-and-away deciders · Top 7 winners (by UEFA qualifying standings) qualify directly; 8th gets a 2nd chance in global play-offs",
     aggPrefix: (t) => `1st leg: ${t}`,
     dateOnlyDec5: "5 Dec · 2nd leg",
-    potCalcLink: "Dec 5 Pot-Shift Calculator →",
+    potCalcLink: "Dec 5 Play-Off Scenario Calculator →",
     drawGuideLink: "Dec 11 Draw Guide →",
     mapTitle: "Brazil 8 Host Cities",
     mapSub: "Tap a city",
@@ -83,8 +83,8 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     followTeamLabel: "Takımını takip et",
     followHint: "Favori takımını sabitle; play-off ve kura yolunu öne çıkar",
     filterAll: (n) => `Tümü (${n})`,
-    filterTopPots: (n) => `Seri başı etkili (${n})`,
-    uefaRuleNote: "8 rövanş · En iyi 7 kazanan doğrudan Brezilya'ya, 8. kazanan kıtalararası play-off'a",
+    filterTopPots: (n) => `Torba 1–2 Etkili (${n})`,
+    uefaRuleNote: "8 rövanş · UEFA sıralamasına göre en iyi 7 kazanan doğrudan Brezilya'ya, 8. kazanan elenmeyip kıtalararası play-off'a",
     aggPrefix: (t) => `İlk maç: ${t}`,
     dateOnlyDec5: "5 Ara · 2. Maç",
     potCalcLink: "5 Aralık Torba Hesaplayıcı →",
@@ -295,14 +295,74 @@ function shortCityLabel(city: string, lang: Lang): string {
 
 const CONFED_SHORT_LABELS: Record<string, Record<Lang, string>> = {
   HOST: {
-    en: "Host",
-    tr: "Ev Sahibi",
-    es: "Anfitrión",
-    fr: "Pays hôte",
-    de: "Gastgeber",
-    pt: "País-sede",
-    ar: "المستضيف",
-    ja: "開催国",
+    en: "Host · Brazil",
+    tr: "Ev Sahibi · Brezilya",
+    es: "Anfitrión · Brasil",
+    fr: "Pays hôte · Brésil",
+    de: "Gastgeber · Brasilien",
+    pt: "País-sede · Brasil",
+    ar: "المستضيف · البرازيل",
+    ja: "開催国 · ブラジル",
+  },
+  UEFA: {
+    en: "UEFA · Europe",
+    tr: "UEFA · Avrupa",
+    es: "UEFA · Europa",
+    fr: "UEFA · Europe",
+    de: "UEFA · Europa",
+    pt: "UEFA · Europa",
+    ar: "UEFA · أوروبا",
+    ja: "UEFA · 欧州",
+  },
+  CONCACAF: {
+    en: "CONCACAF · N. America",
+    tr: "CONCACAF · K. Amerika",
+    es: "CONCACAF · Norteamérica",
+    fr: "CONCACAF · Am. du Nord",
+    de: "CONCACAF · Nordamerika",
+    pt: "CONCACAF · Am. do Norte",
+    ar: "CONCACAF · أمريكا الشمالية",
+    ja: "CONCACAF · 北中米",
+  },
+  AFC: {
+    en: "AFC · Asia",
+    tr: "AFC · Asya",
+    es: "AFC · Asia",
+    fr: "AFC · Asie",
+    de: "AFC · Asien",
+    pt: "AFC · Ásia",
+    ar: "AFC · آسيا",
+    ja: "AFC · アジア",
+  },
+  CAF: {
+    en: "CAF · Africa",
+    tr: "CAF · Afrika",
+    es: "CAF · África",
+    fr: "CAF · Afrique",
+    de: "CAF · Afrika",
+    pt: "CAF · África",
+    ar: "CAF · أفريقيا",
+    ja: "CAF · アフリカ",
+  },
+  CONMEBOL: {
+    en: "CONMEBOL · S. America",
+    tr: "CONMEBOL · G. Amerika",
+    es: "CONMEBOL · Sudamérica",
+    fr: "CONMEBOL · Am. du Sud",
+    de: "CONMEBOL · Südamerika",
+    pt: "CONMEBOL · Am. do Sul",
+    ar: "CONMEBOL · أمريكا الجنوبية",
+    ja: "CONMEBOL · 南米",
+  },
+  OFC: {
+    en: "OFC · Oceania",
+    tr: "OFC · Okyanusya",
+    es: "OFC · Oceanía",
+    fr: "OFC · Océanie",
+    de: "OFC · Ozeanien",
+    pt: "OFC · Oceania",
+    ar: "OFC · أوقيانوسيا",
+    ja: "OFC · オセアニア",
   },
   PLAYOFF: {
     en: "Global Play-Offs",
@@ -983,6 +1043,34 @@ export function HomeWwcSpotlight() {
             </Link>
           ))}
         </div>
+      </section>
+      {/* Row 4 — Compact Visible 2026 Men's World Cup Vault Bridge (Internal Link & Orientation Clarity) */}
+      <section
+        aria-label={wwc.spotVaultDivider}
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surfaceRaised/70 px-4 py-3.5 sm:px-5"
+      >
+        <div className="min-w-0">
+          <p className="font-heading text-[11px] font-extrabold uppercase tracking-[0.16em] text-faint">
+            {wwc.spotVaultDivider}
+          </p>
+        </div>
+        <nav aria-label="2026 World Cup Vault quick links" className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-heading text-xs font-bold uppercase tracking-wider">
+          <Link href="/world-cup-2026" className="text-accentText hover:underline">
+            2026 Vault
+          </Link>
+          <Link href="/bracket" className="text-muted transition hover:text-ink">
+            Bracket
+          </Link>
+          <Link href="/groups" className="text-muted transition hover:text-ink">
+            Groups
+          </Link>
+          <Link href="/stats" className="text-muted transition hover:text-ink">
+            Stats
+          </Link>
+          <Link href="/world-cup-2026-teams-by-confederation" className="text-muted transition hover:text-ink">
+            48 Teams
+          </Link>
+        </nav>
       </section>
     </div>
   );

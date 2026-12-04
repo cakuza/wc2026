@@ -77,6 +77,18 @@ export function WwcUefaPotCalculator() {
     setUpsets((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const activePreset: "chalk" | "sweden" | "chaos" | "custom" = useMemo(() => {
+    const upsetIds = Object.entries(upsets)
+      .filter(([, v]) => Boolean(v))
+      .map(([k]) => k)
+      .sort()
+      .join(",");
+    if (upsetIds === "") return "chalk";
+    if (upsetIds === "swe-sco") return "sweden";
+    if (upsetIds === "eng-ukr,swe-sco") return "chaos";
+    return "custom";
+  }, [upsets]);
+
   const applyPreset = (mode: "chalk" | "sweden" | "chaos") => {
     if (mode === "chalk") setUpsets({});
     else if (mode === "sweden") setUpsets({ "swe-sco": true });
@@ -141,30 +153,31 @@ export function WwcUefaPotCalculator() {
 
         {/* One-click scenario presets */}
         <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
-          <button
-            type="button"
-            data-testid="calc-preset-chalk"
-            onClick={() => applyPreset("chalk")}
-            className="rounded border border-lineStrong bg-surface px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-ink transition hover:border-accent"
-          >
-            {ui.calcPresetChalk}
-          </button>
-          <button
-            type="button"
-            data-testid="calc-preset-sweden"
-            onClick={() => applyPreset("sweden")}
-            className="rounded border border-lineStrong bg-surface px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-accentText transition hover:border-accent"
-          >
-            {ui.calcPresetUpset}
-          </button>
-          <button
-            type="button"
-            data-testid="calc-preset-chaos"
-            onClick={() => applyPreset("chaos")}
-            className="rounded border border-lineStrong bg-surface px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-muted transition hover:border-accent hover:text-ink"
-          >
-            {ui.calcPresetChaos}
-          </button>
+          {(
+            [
+              { mode: "chalk", testId: "calc-preset-chalk", label: ui.calcPresetChalk },
+              { mode: "sweden", testId: "calc-preset-sweden", label: ui.calcPresetUpset },
+              { mode: "chaos", testId: "calc-preset-chaos", label: ui.calcPresetChaos },
+            ] as const
+          ).map((btn) => {
+            const selected = activePreset === btn.mode;
+            return (
+              <button
+                key={btn.mode}
+                type="button"
+                aria-pressed={selected}
+                data-testid={btn.testId}
+                onClick={() => applyPreset(btn.mode)}
+                className={`rounded border px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider transition ${
+                  selected
+                    ? "border-accent bg-accent/15 text-ink"
+                    : "border-line bg-surface text-muted hover:border-lineStrong hover:text-ink"
+                }`}
+              >
+                {btn.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 

@@ -105,46 +105,15 @@ export default async function ThirdPlaceQualificationPage() {
           </Step>
         </div>
 
-        <section className="mt-6">
-          <h2 className="mb-2 font-heading text-xl font-extrabold uppercase tracking-wide text-ink">
-            How many third-place teams qualified?
-          </h2>
-          <p className="text-sm leading-relaxed text-muted">
-            Eight of the twelve third-placed teams qualified for the knockout stage. The other four did not qualify.
-            Where available published criteria are level, this historical table shows a tied position rather than an
-            unsupported internal order.
-          </p>
-        </section>
-
-        <section className="mt-6">
-          <h2 className="mb-2 font-heading text-xl font-extrabold uppercase tracking-wide text-ink">
-            Why third place mattered
-          </h2>
-          <p className="text-sm leading-relaxed text-muted">
-            A team that finished third in its group could still reach the Round of 32 by ranking among the eight best
-            third-placed teams across all 12 groups. Every point and goal from the completed group stage contributed to
-            the historical ranking.
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            The 8 qualifying third-placed teams entered the{" "}
-            <Link href="/world-cup-2026-knockout-bracket-explained" className="text-accentText underline-offset-2 hover:underline">
-              knockout bracket
-            </Link>{" "}
-            for the Round of 32. Their bracket slot depended on which groups they came from, per the pre-set FIFA
-            bracket structure.
-          </p>
-        </section>
-
         <section className="mt-6 rounded-xl border border-line bg-surface p-4">
           <h2 className="mb-2 font-heading text-base font-extrabold uppercase tracking-wide text-ink">
-            What decided the best third-placed teams?
+            How the 8 Best Third-Placed Teams Were Ranked
           </h2>
-          <p className="text-sm leading-relaxed text-muted">
-            Best third-placed teams were ranked by: (1) points, (2) goal difference, and (3) goals scored - all from
-            their three group matches. Further criteria include disciplinary record and FIFA/Coca-Cola Men&apos;s World
-            Ranking. If available evidence does not resolve an internal tie, the ranking above preserves that tied final
-            position rather than implying that a future match will decide it.
-          </p>
+          <ul className="space-y-1.5 text-sm leading-relaxed text-muted">
+            <li><strong className="text-ink">1. Points</strong> across all three group matches.</li>
+            <li><strong className="text-ink">2. Goal difference</strong>, then <strong className="text-ink">3. Goals scored</strong> (no head-to-head, because third-placed teams came from different groups).</li>
+            <li><strong className="text-ink">4. Fair-play (disciplinary) score</strong> and <strong className="text-ink">5. FIFA Men&apos;s World Ranking</strong>. Rows marked <code className="text-ink">3=</code> above finished level on all published match stats; both safely qualified inside the top 8.</li>
+          </ul>
         </section>
 
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
@@ -161,12 +130,15 @@ export default async function ThirdPlaceQualificationPage() {
 
         <section className="mt-10">
           <h2 className="mb-3 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink">FAQ</h2>
-          <div className="space-y-3">
-            {FAQS.map((f) => (
-              <div key={f.q} className="rounded-xl border border-line bg-surface p-4">
-                <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">{f.q}</h3>
+          <div className="divide-y divide-line rounded-xl border border-line bg-surface">
+            {FAQS.map((f, idx) => (
+              <details key={f.q} open={idx === 0} className="group p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                  <span>{f.q}</span>
+                  <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+                </summary>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{f.a}</p>
-              </div>
+              </details>
             ))}
           </div>
         </section>

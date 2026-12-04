@@ -121,8 +121,8 @@ export default function FormatExplainedPage() {
           World Cup 2026 Format Explained
         </h1>
         <p className="mb-8 max-w-2xl text-sm text-muted">
-          The 2026 FIFA World Cup is the largest in history. 48 teams, 12 groups, 104 matches — and a
-          brand-new Round of 32 that is making its World Cup debut. Here is exactly how it works.
+          The 2026 FIFA World Cup was the largest in history: 48 teams, 12 groups, 104 matches — introducing a
+          brand-new Round of 32 for the first time at a World Cup. Here is how the format worked.
         </p>
 
         {/* Quick facts */}
@@ -134,87 +134,39 @@ export default function FormatExplainedPage() {
         </div>
 
         <Section title="The Group Stage">
-          <p>
-            The 48 qualified teams are divided into 12 groups of four teams each, labelled Group A
-            through Group L. Every team plays the other three teams in its group once, giving each
-            nation three group-stage matches.
-          </p>
-          <p>
-            Points are awarded on the standard system: three points for a win, one point for a draw,
-            zero points for a loss. Teams are ranked within their group by points, then by tiebreaker
-            criteria if needed.
-          </p>
-          <p>
-            72 matches make up the group stage — each of the 12 groups producing six matches between
-            its four teams. Groups run from 11 June to 27 June 2026.
-          </p>
+          <ul className="space-y-2">
+            <li><strong className="text-ink">12 groups of 4 (Groups A–L):</strong> Every nation plays the other three teams in its group once (3 group matches each, 72 matches total from 11–27 June 2026).</li>
+            <li><strong className="text-ink">Standard scoring:</strong> 3 points for a win, 1 point for a draw, 0 for a loss. Tied teams are split by head-to-head first.</li>
+          </ul>
         </Section>
 
         <Section title="How Teams Qualify from the Group Stage">
-          <p>
-            The top two teams from each of the 12 groups — a total of 24 teams — advance automatically
-            to the Round of 32 based on their final group standings.
-          </p>
-          <p>
-            Additionally, the eight best third-placed teams from across all 12 groups also advance. This
-            means a team can finish third in its group and still reach the knockout stage if it ranks
-            among the eight best third-placed nations overall. Third-place ranking uses the same criteria
-            as group standings: points, then goal difference, then goals scored.
-          </p>
-          <p>
-            The bottom four third-placed teams and all fourth-placed teams — 16 nations in total — are
-            eliminated at the group stage. Every team is therefore guaranteed at least three matches.
-          </p>
+          <ul className="space-y-2">
+            <li><strong className="text-ink">Top 2 per group (24 teams):</strong> Advance automatically to the Round of 32.</li>
+            <li><strong className="text-ink">8 best third-placed teams:</strong> Ranked across all 12 groups by points, goal difference, then goals scored — bringing the knockout field to 32 teams.</li>
+            <li><strong className="text-ink">Eliminated (16 teams):</strong> The bottom 4 third-placed teams plus all 12 fourth-placed teams exit after three matches.</li>
+          </ul>
         </Section>
 
         <Section title="The Knockout Stage">
-          <p>
-            The knockout stage begins with the Round of 32: 32 teams in 16 single-leg matches. Losers
-            go home; winners advance. Unlike the group stage, no draws are possible — extra time and
-            penalty shootouts are used to decide ties.
-          </p>
-          <p>
-            The bracket then follows a straight-elimination path: Round of 32 (16 matches) → Round of 16
-            (8 matches) → Quarter-finals (4 matches) → Semi-finals (2 matches) → Final (1 match).
-          </p>
-          <p>
-            There is also a Third-Place match between the two losing semi-finalists. The Final takes
-            place on 19 July 2026 at New York New Jersey Stadium (MetLife Stadium) in East Rutherford, New Jersey.
-          </p>
-          <p>
-            The Round of 32 begins on 28 June 2026, once the group stage concludes on 27 June.
-            Bracket matchups are determined by group finishing positions and confirmed once the group
-            stage ends.
-          </p>
+          <ul className="space-y-2">
+            <li><strong className="text-ink">Single-elimination path (32 matches):</strong> Round of 32 (16) → Round of 16 (8) → Quarter-finals (4) → Semi-finals (2) → Third-Place Match + Final (19 July 2026 at New York New Jersey Stadium).</li>
+            <li><strong className="text-ink">No draws:</strong> Tied knockout matches go to 30 minutes of extra time, then a penalty shootout.</li>
+          </ul>
         </Section>
 
-        <Section title="How the 2026 Format Differs from 2022">
-          <p>
-            The 2022 World Cup in Qatar had 32 teams in 8 groups of 4, producing 64 matches. The 2026
-            expansion adds 16 more nations, 4 more groups, 40 more matches, and an entirely new
-            knockout round (the Round of 32, which replaces the old Round of 16 as the first knockout
-            stage).
-          </p>
-          <p>
-            The group-stage structure is the same — four teams per group, top two advance — but the
-            expanded third-place qualification rule (8 best of 12, rather than best 4 of 6 as in earlier
-            24-team tournaments) is a meaningful difference. A third-place finish now carries real value,
-            and a team&apos;s final group-stage match can affect not just whether they advance but how
-            favourably they are seeded in the third-place bracket.
-          </p>
+        <Section title="How 2026 Differs from 2022 &amp; 2027">
+          <ul className="space-y-2">
+            <li><strong className="text-ink">Expanded from 32 to 48 teams:</strong> Adds 4 more groups, 40 more matches (64 → 104), and a brand-new Round of 32.</li>
+            <li><strong className="text-ink">Contrast with 2027 Women&apos;s World Cup:</strong> Brazil 2027 uses the classic 32-team, 64-match format (8 groups of 4, top 2 straight to the Round of 16, no third-place cutoff).</li>
+          </ul>
         </Section>
 
         <Section title="Host Nations and Stadiums">
-          <p>
-            The United States, Canada, and Mexico jointly host the tournament — the first time three
-            nations have shared a World Cup. The US hosts the most matches with 11 of the 16 stadiums,
-            including the Final at New York New Jersey Stadium. Canada hosts BMO Field in Toronto and BC Place in
-            Vancouver. Mexico hosts Estadio Azteca (opening match), Estadio Akron and Estadio BBVA.
-          </p>
-          <p>
-            All three host nations qualified automatically and are seeded into separate groups, ensuring
-            they do not face each other before the knockout stage.
-          </p>
+          <ul className="space-y-2">
+            <li><strong className="text-ink">3 co-hosts, 16 stadiums:</strong> United States (11 stadiums, including the Final), Mexico (3 stadiums, including Estadio Azteca for the opener), and Canada (2 stadiums: Toronto &amp; Vancouver).</li>
+            <li><strong className="text-ink">Automatic qualification:</strong> All three hosts qualified automatically into separate groups.</li>
+          </ul>
         </Section>
 
         {/* Internal links */}
@@ -236,17 +188,18 @@ export default function FormatExplainedPage() {
           ))}
         </div>
 
-        {/* FAQ */}
+        {/* FAQ — Collapsible native accordions */}
         <section className="mt-10">
           <h2 className="mb-3 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink">FAQ</h2>
-          <div className="space-y-3">
-            {FAQS.map((f) => (
-              <div key={f.q} className="rounded-xl border border-line bg-surface p-4">
-                <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
-                  {f.q}
-                </h3>
+          <div className="divide-y divide-line rounded-xl border border-line bg-surface">
+            {FAQS.map((f, idx) => (
+              <details key={f.q} open={idx === 0} className="group p-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                  <span>{f.q}</span>
+                  <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+                </summary>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{f.a}</p>
-              </div>
+              </details>
             ))}
           </div>
         </section>

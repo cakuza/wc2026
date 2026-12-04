@@ -15,8 +15,6 @@ import {
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import type { WwcFaqItem } from "@/components/wwc2027/WwcHubView";
 
-const DRAW_GROUPS = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
-
 const POT1_KEY_MAP: Record<string, string> = {
   Brazil: "brazil",
   Spain: "spain",
@@ -190,50 +188,18 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
         </div>
       </section>
 
-      {/* Groups A–H Draw Board */}
-      <section className="mt-9">
-        <h2 className="font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
-          {wwc.drawBoardHeading}
-        </h2>
-        <p className="mt-1.5 text-sm text-muted">{wwc.drawBoardLead}</p>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {DRAW_GROUPS.map((group) => (
-            <div
-              key={group}
-              className={`overflow-hidden rounded-lg border bg-surface ${
-                group === "A" ? "border-lineStrong border-t-2 border-t-accent" : "border-line"
-              }`}
-            >
-              <div className="p-3.5">
-                <p className="border-b border-line pb-1.5 font-heading text-sm font-extrabold uppercase tracking-wider text-accentText">
-                  {wwc.drawGroupLabel(group)}
-                </p>
-                <ol className="mt-2.5 space-y-2 text-xs">
-                  {[1, 2, 3, 4].map((slot) => {
-                    const isBrazil = group === "A" && slot === 1;
-                    return (
-                      <li key={slot} className="flex items-center gap-2">
-                        <span className="inline-flex h-5 w-6 shrink-0 items-center justify-center rounded bg-surfaceRaised font-heading text-[10px] font-bold text-faint">
-                          {group}
-                          {slot}
-                        </span>
-                        {isBrazil ? (
-                          <span className="inline-flex items-center gap-1.5 font-heading font-extrabold uppercase text-ink">
-                            <Flag code="br" width={18} height={12} />
-                            {wwcCountryName("brazil", lang, "Brazil")}
-                          </span>
-                        ) : (
-                          <span className="text-faint">{wwc.drawSlotPending}</span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Single unified board note (replaces redundant second A–H board) */}
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surfaceRaised/70 px-5 py-3.5">
+        <p className="text-xs leading-relaxed text-muted sm:text-sm">
+          <strong className="text-ink">{wwc.drawBoardHeading}:</strong> {wwc.drawBoardLead}
+        </p>
+        <a
+          href="#draw-simulator"
+          className="shrink-0 font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
+        >
+          ↑ Groups A–H Board
+        </a>
+      </div>
 
       {/* Dec 10 Play-Off Draw */}
       <section className="mt-9 rounded-lg border border-line bg-surface p-5">
@@ -257,19 +223,20 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* FAQ — Collapsible native accordions */}
       <section className="mt-9">
         <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
           {wwc.drawFaqHeading}
         </h2>
         <div className="divide-y divide-line rounded-lg border border-line bg-surface">
-          {faqs.map((f) => (
-            <div key={f.q} className="p-5">
-              <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
-                {f.q}
-              </h3>
-              <p className="mt-1.5 text-sm leading-[1.65] text-muted">{f.a}</p>
-            </div>
+          {faqs.map((f, idx) => (
+            <details key={f.q} open={idx === 0} className="group p-4 sm:p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                <span>{f.q}</span>
+                <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+              </summary>
+              <p className="mt-2 text-sm leading-[1.65] text-muted">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>

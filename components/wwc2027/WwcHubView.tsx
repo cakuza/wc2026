@@ -313,19 +313,20 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* FAQ — Collapsible native accordions */}
       <section className="mb-6">
         <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
           {wwc.hubFaqHeading}
         </h2>
         <div className="divide-y divide-line rounded-lg border border-line bg-surface">
-          {faqs.map((f) => (
-            <div key={f.q} className="p-5">
-              <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
-                {f.q}
-              </h3>
-              <p className="mt-1.5 text-sm leading-[1.65] text-muted">{f.a}</p>
-            </div>
+          {faqs.map((f, idx) => (
+            <details key={f.q} open={idx === 0} className="group p-4 sm:p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                <span>{f.q}</span>
+                <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+              </summary>
+              <p className="mt-2 text-sm leading-[1.65] text-muted">{f.a}</p>
+            </details>
           ))}
         </div>
       </section>
