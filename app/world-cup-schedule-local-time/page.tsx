@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TIMEZONES } from "@/lib/timezones";
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "World Cup 2026 full schedule in your local time zone — all 104 fixtures including group stage and knockout matches from the Round of 32 to the Final on 19 July.",
   alternates: { canonical: `${BASE_URL}/world-cup-schedule-local-time` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Schedule in Your Local Time",
     description:
       "Pick your time zone to see every World Cup 2026 fixture with kickoff times, teams, groups and venues.",

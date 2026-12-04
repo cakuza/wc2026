@@ -7,27 +7,9 @@ import { HomeWwcSpotlight } from "@/components/wwc2027/HomeWwcSpotlight";
 import { useLang } from "@/components/LanguageProvider";
 import { useEdition } from "@/components/EditionProvider";
 import type { DisplayMatchday } from "@/lib/matches";
-import type { TournamentLiveSnapshot } from "@/lib/liveSnapshot";
-import type { ResolvedParticipantLookup } from "@/lib/participant-resolution";
 import type { TournamentPhase } from "@/lib/matchCenterSelection";
 import type { ArchiveState } from "@/lib/archiveLifecycle";
 import { getVaultHomeCopy } from "@/lib/wwc2027/interactiveI18n";
-
-function toMatchCenterLiveSnapshot(snapshot: TournamentLiveSnapshot, resolvedParticipants: ResolvedParticipantLookup): MatchCenterLiveSnapshot {
-  const scorersByMatchId: Record<string, MatchCenterLiveSnapshot["scorersByMatchId"][string]> = {};
-  for (const [id, entry] of Object.entries(snapshot.matches)) {
-    if (entry.scorers.length > 0) scorersByMatchId[id] = entry.scorers;
-  }
-  return {
-    snapshotId: snapshot.snapshotId,
-    generatedAt: snapshot.generatedAt,
-    liveDataByProviderId: snapshot.liveDataByProviderId,
-    scorersByMatchId,
-    resolvedParticipants,
-    primaryProviderFetchedAt: snapshot.primaryProviderFetchedAt,
-    primaryProviderOk: snapshot.primaryProviderOk,
-  };
-}
 
 function toCountryKey(name: string | null | undefined): string {
   if (!name) return "";
@@ -36,16 +18,14 @@ function toCountryKey(name: string | null | undefined): string {
 
 export function Hero({
   initialMatchday: _initialMatchday,
-  snapshot,
-  resolvedParticipants,
+  liveSnapshot,
   tournamentPhase,
   countdownTarget,
   archiveState,
   vaultExtra,
 }: {
   initialMatchday: DisplayMatchday;
-  snapshot: TournamentLiveSnapshot;
-  resolvedParticipants: ResolvedParticipantLookup;
+  liveSnapshot: MatchCenterLiveSnapshot;
   tournamentPhase: TournamentPhase;
   countdownTarget: string | null;
   archiveState: ArchiveState;
@@ -155,7 +135,7 @@ export function Hero({
             </header>
 
             <MatchCenterContent
-              liveSnapshot={toMatchCenterLiveSnapshot(snapshot, resolvedParticipants)}
+              liveSnapshot={liveSnapshot}
               mode="homepage"
               tournamentPhase={tournamentPhase}
               countdownTarget={countdownTarget}

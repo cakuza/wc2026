@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "The final World Cup 2026 third-place ranking, preserved as tournament history, and the teams that qualified for the Round of 32.",
   alternates: { canonical: `${BASE_URL}/world-cup-third-place-qualification` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Final Third-Place Ranking & Qualification History",
     description:
       "The final World Cup 2026 third-place ranking, preserved as tournament history, and the teams that qualified for the Round of 32.",

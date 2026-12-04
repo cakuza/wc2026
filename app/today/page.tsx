@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
@@ -30,7 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${BASE_URL}/today` },
-    openGraph: { title, description, url: `${BASE_URL}/today`, type: "website" },
+    openGraph: {
+    images: [DEFAULT_OG_IMAGE], title, description, url: `${BASE_URL}/today`, type: "website" },
   };
 }
 

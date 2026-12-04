@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "World Cup 2026 prize money: USD 655 million shared among 48 teams, USD 50 million for the champions, plus the payout by finishing position and guaranteed minimums.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-prize-money` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Prize Money Breakdown",
     description:
       "How the 2026 World Cup prize money is shared: champions, runners-up and payouts by finishing position.",

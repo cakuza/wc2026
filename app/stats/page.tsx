@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { LiveDataAutoRefresh } from "@/components/LiveDataAutoRefresh";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
@@ -39,7 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${BASE}/stats` },
-    openGraph: { title, description, url: `${BASE}/stats`, type: "website" },
+    openGraph: {
+    images: [DEFAULT_OG_IMAGE], title, description, url: `${BASE}/stats`, type: "website" },
   };
 }
 

@@ -1,3 +1,4 @@
+import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcDrawView } from "@/components/wwc2027/WwcDrawView";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: URL },
   openGraph: {
+    images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Draw — Dec 11 Time, How to Watch & Pots",
     description:
       "Friday, December 11, 2026 at MAM Rio. Local start times (ET, CT, PT, GMT, CET, BRT), FIFA+ stream, seeding pots (Dec 7 FIFA Ranking), and confederation rules.",
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
     title: "2027 Women's World Cup Draw: Dec 11 & Pots",
     description:

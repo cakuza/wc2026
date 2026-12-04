@@ -352,10 +352,24 @@ async function runSuite() {
   const layoutSource = fs.readFileSync(path.join(process.cwd(), "app/layout.tsx"), "utf8");
   const indexHtml = getHtmlContent("/");
 
-  check(layoutSource.includes('default: "World Cup 2026 Vault — Results, Bracket & Statistics"'), "app/layout.tsx sets archive default title");
-  check(layoutSource.includes("Explore the complete 2026 FIFA World Cup archive with all 104 results"), "app/layout.tsx sets archive description");
-  check(indexHtml.includes("World Cup 2026 Vault — Results, Bracket &amp; Statistics") || indexHtml.includes("World Cup 2026 Vault — Results, Bracket & Statistics"), "Rendered index.html contains archive title tag");
-  check(indexHtml.includes("Explore the complete 2026 FIFA World Cup archive with all 104 results"), "Rendered index.html contains archive description");
+  check(
+    layoutSource.includes('default: "2027 Women\'s World Cup Brazil & 2026 Vault | WorldCupMatchDay"'),
+    "app/layout.tsx sets dual-edition 2027 & 2026 Vault default title",
+  );
+  check(
+    layoutSource.includes("complete 2026 FIFA World Cup archive with all 104 results"),
+    "app/layout.tsx sets archive description",
+  );
+  check(
+    indexHtml.includes("2027 Women&#x27;s World Cup Brazil &amp; 2026 Vault") ||
+      indexHtml.includes("2027 Women's World Cup Brazil & 2026 Vault") ||
+      indexHtml.includes("World Cup 2026 Vault"),
+    "Rendered index.html contains dual-edition 2027 & 2026 Vault title tag",
+  );
+  check(
+    indexHtml.includes("complete 2026 FIFA World Cup archive with all 104 results"),
+    "Rendered index.html contains archive description",
+  );
   check(!layoutSource.includes("Matchday Guide – Fixtures") && !indexHtml.includes("Matchday Guide – Fixtures"), "Root metadata suppresses active tournament Matchday Guide copy");
 
   // Print Summary

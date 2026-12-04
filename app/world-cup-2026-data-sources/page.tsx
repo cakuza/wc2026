@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "How WorldCupMatchDay sources and displays World Cup 2026 data: where match results come from, how refresh windows work, how corrections are handled, and our editorial independence policy.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-data-sources` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "WorldCupMatchDay - Data Sources, Methodology and Corrections",
     description: "Where WorldCupMatchDay gets its data, how match-window refreshes work, and how to report a correction.",
     url: `${BASE_URL}/world-cup-2026-data-sources`,

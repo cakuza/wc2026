@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { LiveDataAutoRefresh } from "@/components/LiveDataAutoRefresh";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     "Browse all 104 completed 2026 World Cup matches with final scores, venues, goal scorers and kickoff times in your selected timezone.",
   alternates: { canonical: `${BASE_URL}/schedule` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Results Archive — Scores & Local Kickoff Times",
     description:
       "Browse all 104 completed 2026 World Cup matches with final scores, venues, goal scorers and kickoff times in your selected timezone.",

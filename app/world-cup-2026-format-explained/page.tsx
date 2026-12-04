@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "The complete guide to the 2026 FIFA World Cup format: 48 teams, 12 groups, how third-place qualification works, the knockout bracket, and how the expanded format differs from previous tournaments.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-format-explained` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Format Explained — 48 Teams, Groups, Knockout Stage",
     description:
       "48 teams. 12 groups. 104 matches. Here is how the 2026 FIFA World Cup format works from group stage to final.",

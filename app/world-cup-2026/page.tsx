@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flag } from "@/components/Flag";
@@ -37,7 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${BASE}/world-cup-2026` },
-    openGraph: { title, description, url: `${BASE}/world-cup-2026`, type: "website" },
+    openGraph: {
+    images: [DEFAULT_OG_IMAGE], title, description, url: `${BASE}/world-cup-2026`, type: "website" },
   };
 }
 

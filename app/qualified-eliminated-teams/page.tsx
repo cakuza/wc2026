@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flag } from "@/components/Flag";
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
     "Complete 2026 FIFA World Cup group-stage outcomes: all 32 teams that qualified for the Round of 32 (24 top-two plus 8 best third-placed teams) and the 16 eliminated teams.",
   alternates: { canonical: `${BASE}/qualified-eliminated-teams` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Qualified & Eliminated Teams — Final Group Outcomes",
     description:
       "All 32 qualified teams and 16 eliminated teams from the 2026 FIFA World Cup group stage.",

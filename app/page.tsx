@@ -4,10 +4,12 @@ import { Hero } from "@/components/Hero";
 import { HomeVaultDirectory } from "@/components/HomeVaultDirectory";
 import { HomeTrivia } from "@/components/HomeTrivia";
 import { TeamsByConfederationPreview } from "@/components/TeamsByConfederation";
-import { ARCHIVE_DEFAULT_DATE, matchUtcDate, MATCHES } from "@/lib/matches";
+import { ARCHIVE_DEFAULT_DATE, matchSlug, matchUtcDate, MATCHES } from "@/lib/matches";
 import { getDisplayMatchdayForTimeZone } from "@/lib/todaySelection";
 import { DEFAULT_TIMEZONE } from "@/lib/timezone";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
+import type { MatchCenterLiveSnapshot } from "@/components/MatchCenterContent";
+import type { LiveMatchData } from "@/lib/liveMatchData";
 import { selectHomepageTickerMatches, getHomepageMatchCenterSnapshot, getTournamentPhase } from "@/lib/matchCenterSelection";
 import { LiveDataUnavailableNotice } from "@/components/LiveDataUnavailableNotice";
 import { buildKnockoutResolution } from "@/lib/knockoutResolution";
@@ -34,19 +36,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const isThirdPlaceFinished = snapshot.matches["match-103"]?.status === "FINISHED";
 
   const title = archive.isComplete
-    ? { absolute: "World Cup 2026 Vault — Results, Bracket & Statistics" }
+    ? { absolute: "2027 Women's World Cup Brazil & 2026 Vault | WorldCupMatchDay" }
     : isThirdPlaceFinished
       ? `2026 World Cup Final: ${finalTeams} (England Clinch Third)`
       : `2026 World Cup Final: ${finalTeams} & ${thirdTeams}`;
 
   const ogTitle = archive.isComplete
-    ? "World Cup 2026 Vault — Results, Bracket & Statistics"
+    ? "2027 Women's World Cup Brazil & 2026 Vault | WorldCupMatchDay"
     : typeof title === "string"
       ? title
       : title.absolute;
 
   const description = archive.isComplete
-    ? `Explore the complete 2026 FIFA World Cup archive with all 104 results, plus 2027 Women's World Cup Brazil draw, qualified teams & stadiums.`
+    ? `Track the 2027 FIFA Women's World Cup Brazil (Dec 11 Draw, 22/32 teams, 8 stadiums) and explore the complete 2026 FIFA World Cup archive with all 104 results.`
     : isThirdPlaceFinished
       ? `${finalTeams} in the 2026 World Cup Final. England secured third place with a 6–4 victory over France. See kickoff times, venues, Final preview and the full bracket.`
       : `${finalTeams} in the 2026 World Cup Final, with ${thirdHome && thirdAway ? `${countryName(thirdHome, "en")} vs ${countryName(thirdAway, "en")}` : "the Third-place playoff"}. See kickoff times, venues, semifinal results and the full bracket.`;
@@ -78,6 +80,54 @@ export default async function HomePage() {
   const nextCountdownMatch = homepageMatches.nextDestinationMatch ?? homepageMatches.upcomingCurrentRound[0];
   const countdownTarget = nextCountdownMatch ? matchUtcDate(nextCountdownMatch).toISOString() : null;
 
+  // Build slim server-side MatchCenterLiveSnapshot so Next.js does not serialize
+  // 666 KB of unused raw provider arrays (bookings, substitutions, standings) into / HTML.
+  // All 104 match scores/statuses are preserved intact in liveDataByProviderId.
+  const slimLiveDataByProviderId: Record<string, LiveMatchData> = {};
+  for (const [pid, d] of Object.entries(snapshot.liveDataByProviderId)) {
+    slimLiveDataByProviderId[pid] = {
+      provider: d.provider,
+      providerMatchId: d.providerMatchId,
+      status: d.status,
+      homeScore: d.homeScore,
+      awayScore: d.awayScore,
+      winner: d.winner,
+      stage: d.stage,
+      scoreDuration: d.scoreDuration,
+      regularTimeScore: d.regularTimeScore,
+      extraTimeScore: d.extraTimeScore,
+      penaltyShootoutScore: d.penaltyShootoutScore,
+      utcDate: d.utcDate,
+      lastSyncedAt: d.lastSyncedAt,
+      eventDataAvailable: d.eventDataAvailable,
+      goalEventCompleteness: d.goalEventCompleteness,
+    };
+  }
+  const homepageScorerMatchIds = new Set<string>([
+    ...(homepageMatches.destinations ?? []).map(matchSlug),
+    ...homepageMatches.completedCurrentRound.map(matchSlug),
+    ...homepageMatches.upcomingCurrentRound.map(matchSlug),
+    ...homepageMatches.completedPreviousRound.map(matchSlug),
+    "match-103",
+    "match-104",
+  ]);
+  const scorersByMatchId: MatchCenterLiveSnapshot["scorersByMatchId"] = {};
+  for (const id of homepageScorerMatchIds) {
+    const entry = snapshot.matches[id];
+    if (entry && entry.scorers.length > 0) {
+      scorersByMatchId[id] = entry.scorers;
+    }
+  }
+  const homepageLiveSnapshot: MatchCenterLiveSnapshot = {
+    snapshotId: snapshot.snapshotId,
+    generatedAt: snapshot.generatedAt,
+    liveDataByProviderId: slimLiveDataByProviderId,
+    scorersByMatchId,
+    resolvedParticipants,
+    primaryProviderFetchedAt: snapshot.primaryProviderFetchedAt,
+    primaryProviderOk: snapshot.primaryProviderOk,
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
@@ -85,8 +135,7 @@ export default async function HomePage() {
       {snapshot.isFallback ? <div className="mx-auto max-w-7xl px-4 pt-6"><LiveDataUnavailableNotice show /></div> : null}
       <Hero
         initialMatchday={initialMatchday}
-        snapshot={snapshot}
-        resolvedParticipants={resolvedParticipants}
+        liveSnapshot={homepageLiveSnapshot}
         tournamentPhase={tournamentPhase}
         countdownTarget={countdownTarget}
         archiveState={archiveState}

@@ -1,3 +1,4 @@
+import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcStadiumsView } from "@/components/wwc2027/WwcStadiumsView";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: URL },
   openGraph: {
+    images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Stadiums — All 8 Brazil Host Cities & Venues",
     description:
       "All 8 official Brazil host cities, stadium capacities, and key matches for the 2027 FIFA Women's World Cup.",
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
     title: "2027 Women's World Cup: 8 Brazil Stadiums",
     description:
