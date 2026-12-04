@@ -17,15 +17,15 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Knockout Bracket Explained — Rounds, Dates, Format",
+  title: "World Cup 2026 Knockout Bracket Explained",
   description:
-    "How the World Cup 2026 knockout bracket works: the Round of 32, Round of 16, quarter-finals, semi-finals and final. When fixtures are confirmed, extra time rules, and key dates.",
+    "How the 2026 World Cup knockout bracket worked: Round of 32, Round of 16, quarter-finals, semi-finals, extra time, penalties, and key tournament dates.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-knockout-bracket-explained` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Knockout Bracket Explained — Rounds, Dates, Format",
+    title: "World Cup 2026 Knockout Bracket Explained",
     description:
-      "A full guide to the 2026 World Cup knockout stage: how the Round of 32 works, when fixtures are confirmed, extra time rules, and key dates to the final.",
+      "Simple guide to the 2026 World Cup knockout stage: Round of 32 through the Final, extra time, and penalty shootout rules.",
     url: `${BASE_URL}/world-cup-2026-knockout-bracket-explained`,
     type: "website",
   },

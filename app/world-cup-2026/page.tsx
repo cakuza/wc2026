@@ -28,10 +28,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const archive = getArchiveState({ matches: MATCHES, liveData: snapshot.liveDataByProviderId, resolvedParticipants, now });
 
   const title = archive.isComplete
-    ? "World Cup 2026 Vault — Winner, Results & Tournament Record"
-    : "2026 World Cup Vault: Final Weekend, Results & Stats";
+    ? "World Cup 2026 Vault: Winner & 104 Results"
+    : "2026 World Cup Vault: Final Weekend & Stats";
   const description = archive.isComplete
-    ? `${archive.champion} won the 2026 FIFA World Cup, beating ${archive.runnerUp} ${archive.finalResult?.homeScore}-${archive.finalResult?.awayScore} in the Final. ${archive.thirdPlace} finished third and ${archive.fourthPlace} finished fourth. Explore the complete 2026 FIFA World Cup Vault and results archive.`
+    ? `${archive.champion} beat ${archive.runnerUp} ${archive.finalResult?.homeScore}–${archive.finalResult?.awayScore} to win the 2026 World Cup. Full archive: all 104 results, bracket, standings & stats.`
     : "The 2026 FIFA World Cup Vault: full results, bracket, statistics, teams and groups as the tournament reaches its final weekend.";
 
   return {

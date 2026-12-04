@@ -17,15 +17,15 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Format Explained — 48 Teams, Groups, Knockout Stage",
+  title: "World Cup 2026 Format: 48 Teams & 12 Groups",
   description:
-    "The complete guide to the 2026 FIFA World Cup format: 48 teams, 12 groups, how third-place qualification works, the knockout bracket, and how the expanded format differs from previous tournaments.",
+    "How the 2026 World Cup format worked: 48 teams, 12 groups of 4, 8 best third-placed qualifiers, and the 32-team knockout bracket across 104 matches.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-format-explained` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Format Explained — 48 Teams, Groups, Knockout Stage",
+    title: "World Cup 2026 Format: 48 Teams & 12 Groups",
     description:
-      "48 teams. 12 groups. 104 matches. Here is how the 2026 FIFA World Cup format works from group stage to final.",
+      "48 teams, 12 groups, and 104 matches — a simple guide to how the 2026 World Cup format worked from group stage to final.",
     url: `${BASE_URL}/world-cup-2026-format-explained`,
     type: "website",
   },

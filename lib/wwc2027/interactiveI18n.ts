@@ -514,7 +514,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simEyebrow: "Interactive Draw Simulator · Official FIFA Rules & Ranking Odds",
     simHeading: "Simulate the December 11 Final Draw",
     simLead:
-      "Click 'Simulate Full Draw' to see a realistic Dec 11 draw under official FIFA rules (Brazil locked in Group A, max 1 team per continent except max 2 from Europe). Uses all 22 confirmed teams, 7 projected Dec 5 European winners (*), and 3 global play-off slots.",
+      "Click 'Simulate Full Draw' to preview the Dec 11 draw under FIFA rules: Brazil start in Group A, and no group can have 2 teams from the same continent (Europe max 2). Includes 22 confirmed teams, 7 projected Dec 5 European winners (*), and 3 global play-off spots.",
     simBtnFull: "Simulate Full Draw",
     simBtnRedraw: "Redraw All 8 Groups",
     simBtnStep: "Step by Pot (1–4)",
@@ -533,7 +533,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pot ${p}`,
     simAdvOddsLabel: "Adv%",
     simFootnote:
-      "* Projected Dec 5 European play-off winners. Each team's percentage shows its estimated chance to finish Top 2 and reach the Round of 16 based on late-2026 FIFA Women's World Rankings (because 2 of 4 teams advance from every group, the 4 percentages add up to 200%). Official seeding pots lock Dec 7.",
+      "* Projected Dec 5 European winners. Each % is a team's chance to finish in the top 2 of its group and reach the Round of 16 (since 2 teams advance per group, the 4 numbers add up to 200%). Official pots are set Dec 7.",
     simPlayoffWinnerPrefix: "Play-Off Winner",
 
     koBtnRun: "Simulate Knockout Bracket →",
@@ -559,9 +559,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     mapElevationLabel: "Elevation",
     mapPhotoCredit: "Photo:",
     mapAllCitiesLabel: "All 8 Host Cities",
-    climateHeading: "Brazil 4-Region Travel & June–July Climate Stress Matrix",
+    climateHeading: "Brazil Travel Distance & June–July Weather Guide",
     climateSub:
-      "How to use: Pick any two Brazilian host cities below to compare direct flight time and June–July weather swings. Traveling from cool winter Porto Alegre (14°C) to tropical Fortaleza (29°C) means a 15°C jump across 3,200+ km.",
+      "Pick any two host cities below to compare direct flight time and June–July temperatures. Flying from cool Porto Alegre (14°C) to warm Fortaleza (29°C) is a 15°C jump over 3,200+ km.",
     climateFrom: "Origin City",
     climateTo: "Destination City",
     climateDistance: "Flight Distance",
@@ -576,27 +576,27 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Details ▾",
     uefaClose: "Close ▴",
-    uefaEqLabel: "Second-leg equation:",
+    uefaEqLabel: "Match 2 situation:",
     uefaEqSentence: (h, a, m, fl) =>
-      `${h} take a ${m}-goal aggregate lead into the home second leg (${fl}). ${a} must win by ${m} to force extra time or by ${m + 1}+ to advance outright.`,
+      `${h} won Match 1 by ${m} goal${m === 1 ? "" : "s"} (${fl}). ${a} must win Match 2 by ${m} goal${m === 1 ? "" : "s"} to force extra time, or by ${m + 1}+ to win the tie.`,
     uefaRuleNote:
-      "Europe gets 7 direct tickets from 8 play-off winners (decided by UEFA European Qualifiers overall ranking); the 8th winner is not eliminated and enters the Feb–Mar 2027 global play-offs.",
+      "7 of the 8 play-off winners go straight to Brazil (ranked by UEFA qualifying points). The 8th winner is not out — they get a second chance in the Feb–Mar 2027 global play-offs.",
     uefaTestSimCta: "Test in Dec 11 Draw Simulator →",
     calcEyebrow: "Optional Interactive Tool · Dec 5 Scenarios",
-    calcTitle: "UEFA Play-Off & Pot 1 Scenario Calculator",
+    calcTitle: "UEFA Play-Off & Pot 1 Simulator",
     calcSub:
-      "How to use: Click any underdog below to simulate an upset on Dec 5. Watch which 7 European winners qualify directly, which 8th winner moves to the global play-offs, and who moves up into Pot 1 (top 8 draw seeds) before Dec 7.",
-    calcPresetChalk: "Favorites Hold (1st-Leg Leaders)",
-    calcPresetUpset: "Sweden Upset (Canada → Pot 1)",
-    calcPresetChaos: "Double Upset (England & Sweden Out)",
+      "How to use: Tap any lower-ranked team below to test a surprise win on Dec 5. See which 7 winners qualify straight for Brazil, which 1 goes to the global play-offs, and who moves into Pot 1 (top 8 teams).",
+    calcPresetChalk: "1st-Match Leaders Win",
+    calcPresetUpset: "Scotland Beats Sweden (Canada → Pot 1)",
+    calcPresetChaos: "England & Sweden Both Lose",
     calcDirect7Label: "7 Direct UEFA Qualifiers",
     calcGlobal8thLabel: "8th Winner → Global Play-Offs",
-    calcPot1Heading: "Projected Pot 1 Under Your Scenario",
-    calcPromotedBadge: "↑ Promoted to Pot 1",
-    calcUpsetBadge: "Upset",
-    calcFavoriteBadge: "1st-leg leader",
+    calcPot1Heading: "Projected Pot 1 Under Your Picks",
+    calcPromotedBadge: "↑ Moves to Pot 1",
+    calcUpsetBadge: "Surprise win",
+    calcFavoriteBadge: "Leading",
     calcLaunchSimCta: "Run Draw Simulator →",
-    calcUefaRankFootnote: "How ranking works: Officially, UEFA ranks the 8 play-off winners using their overall European Qualifiers league-phase standings to decide the 7 direct spots vs the 8th global play-off spot. Because those exact final standings depend on Dec 5 match points, this simulator uses late-2026 FIFA World Rankings as a close preview.",
+    calcUefaRankFootnote: "How ranking works: UEFA ranks the 8 winners by their full qualifying table to pick the top 7 direct spots. Until Dec 5 matches finish, this tool uses FIFA World Rankings as a close guide.",
   },
   tr: {
     simDrawCta: "11 Aralık Kura Simülatörü →",
@@ -672,7 +672,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaClose: "Kapat ▴",
     uefaEqLabel: "Rövanş durumu:",
     uefaEqSentence: (h, a, m, fl) =>
-      `${h}, 1 Aralık'taki ilk maçtan ${m} gollük avantajla evinde rövanşa çıkıyor (${fl}). ${a}'nin turu uzatmaya taşımak için ${m} farkla, doğrudan geçmek için en az ${m + 1} farkla kazanması gerekiyor.`,
+      `${h}, ilk maçı ${m} farkla kazandı (${fl}). ${a} uzatma için ${m} farkla, doğrudan tur için en az ${m + 1} farkla kazanmalı.`,
     uefaRuleNote:
       "UEFA sıralamasında en yüksek 7 eşleşme galibi doğrudan Brezilya'ya gider; 8. galip Şubat–Mart 2027 kıtalararası play-off'a kalır.",
     uefaTestSimCta: "11 Aralık Kura Simülatöründe Test Et →",
