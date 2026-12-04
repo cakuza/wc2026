@@ -343,7 +343,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "in_progress",
     decisionDateLabel: "Dec 5, 2026",
     details:
-      "Spain, Germany, France, and Denmark qualified directly as League A group winners. Eight two-legged Round 2 play-off ties finish December 5, 2026: the 7 highest-ranked winners go straight to Brazil, while the 8th winner enters the global play-offs.",
+      "Spain, Germany, France, and Denmark qualified directly as League A group winners. Eight 2-match play-offs finish Dec 5, 2026: the top 7 winners go straight to Brazil, and the 8th winner enters the global play-offs.",
     activeContenders: [
       "England",
       "Ukraine",
@@ -373,7 +373,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "All 4 direct spots were clinched via the 2026 CONCACAF W Championship quarter-finals in Texas by Canada, Jamaica, Mexico, and the United States. Canada play Jamaica in the Dec 5 Final (after Jamaica's historic 1–0 semi-final upset of the USA), while El Salvador and Haiti won the Dec 2 play-ins to reach the global play-offs.",
+      "Canada, Jamaica, Mexico, and the United States won the 4 direct spots at the 2026 CONCACAF W Championship in Texas. Canada face Jamaica in the Dec 5 Final (after Jamaica beat the USA 1–0), while El Salvador and Haiti won extra play-off matches to reach the global play-offs.",
   },
   {
     id: "AFC",
@@ -433,7 +433,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "scheduled",
     decisionDateLabel: "Feb 23 – Mar 6, 2027",
     details:
-      "Last-chance pathway for the final 3 tickets to Brazil. Six nations (Chinese Taipei, Ecuador, Ghana, Papua New Guinea, South Africa, Uzbekistan) play a preliminary mini-tournament in Rabat through Dec 5 for 2 places in the final play-off phase alongside El Salvador, Haiti, Venezuela, and the 8th UEFA Round 2 winner.",
+      "Second chance for the final 3 World Cup spots. Six teams (Chinese Taipei, Ecuador, Ghana, Papua New Guinea, South Africa, Uzbekistan) play in Rabat until Dec 5; the top 2 join El Salvador, Haiti, Venezuela, and the 8th European play-off winner in the Feb–Mar 2027 finals.",
     activeContenders: [
       "El Salvador (final phase)",
       "Haiti (final phase)",
@@ -583,8 +583,8 @@ export const WWC2027_PROJECTED_POT1: WwcProjectedPotEntry[] = [
   { team: "Germany", code: "de", status: "Qualified", note: "2× champions · UEFA League A winner" },
   { team: "Japan", code: "jp", status: "Qualified", note: "2011 champions · Top-ranked Asian side" },
   { team: "France", code: "fr", status: "Qualified", note: "UEFA League A winner" },
-  { team: "England", code: "gb-eng", status: "UEFA Dec 5 Play-Off", note: "Lead Ukraine 4–0 entering Wembley 2nd leg" },
-  { team: "Sweden", code: "se", status: "UEFA Dec 5 Play-Off", note: "Lead Scotland 2–0 (Canada next in line if upset)" },
+  { team: "England", code: "gb-eng", status: "UEFA Dec 5 Play-Off", note: "Lead Ukraine 4–0 before Match 2 at Wembley" },
+  { team: "Sweden", code: "se", status: "UEFA Dec 5 Play-Off", note: "Lead Scotland 2–0 (Canada move up if Sweden lose)" },
 ];
 
 export const WWC2027_STADIUMS: WwcStadium[] = [
@@ -737,7 +737,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     streetAddress: "Av. Padre Cacique, 891 — Praia de Belas",
     postalCode: "90810-240",
     description:
-      "Set beside Lake Guaíba in Porto Alegre, Beira-Rio is the coolest venue on the map, with southern-hemisphere winter temperatures often in the low teens Celsius.",
+      "Set beside Lake Guaíba in Porto Alegre, Beira-Rio is the coolest stadium of the eight, with June–July winter temperatures around 10–19°C.",
     womensFootballNote:
       "Home stadium of Internacional Feminino and a regular host for women's domestic knockout matches in Rio Grande do Sul.",
     image: "/images/wwc2027/stadiums/beira-rio-porto-alegre.jpg",
@@ -811,20 +811,20 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     id: "uefa-rabat-finish",
     dateIso: "2026-12-05",
     displayDate: "December 5, 2026",
-    title: "UEFA Play-Offs & Rabat Preliminary Conclude (29 of 32 Teams)",
+    title: "UEFA Play-Offs & Rabat Round End (29 of 32 Teams)",
     location: "Europe, Houston & Rabat",
     summary:
-      "Seven more direct European spots are decided across eight UEFA Round 2 second legs (including England at Wembley, Netherlands, Sweden & Italy), while Rabat's preliminary round picks two global play-off finalists and Canada face Jamaica in the CONCACAF W Championship Final.",
+      "Dec 5 decides 7 direct European spots across 8 play-offs (including England, Netherlands, Sweden & Italy). On the same day, Rabat picks 2 global play-off finalists and Canada meet Jamaica in the CONCACAF Final.",
     status: "active",
   },
   {
     id: "fifa-ranking-pots",
     dateIso: "2026-12-07",
     displayDate: "December 7, 2026",
-    title: "FIFA Women's World Ranking Published (Draw Pots Lock)",
+    title: "FIFA Women's World Ranking Published (Draw Pots Set)",
     location: "FIFA",
     summary:
-      "The December 7 FIFA/Coca-Cola Women's World Ranking locks Pots 1–4 for the Final Draw, with host Brazil automatically seeded in Pot 1, Group A (Position A1).",
+      "The December 7 FIFA Ranking sets Pots 1–4 for the Final Draw. Host Brazil are placed in Pot 1, Group A (spot A1).",
     status: "upcoming",
   },
   {
@@ -835,7 +835,7 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "Global Play-Off Tournament Draw",
     location: "Rio de Janeiro, Brazil",
     summary:
-      "Sets the bracket paths for the February–March 2027 Inter-Confederation Play-Off Tournament deciding the final 3 global qualifiers.",
+      "Sets the match bracket for the Feb–Mar 2027 global play-offs, which decide the final 3 World Cup teams.",
     status: "upcoming",
   },
   {
@@ -846,17 +846,17 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "2027 Women's World Cup Final Group Stage Draw",
     location: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
     summary:
-      "Draws all 32 teams (29 confirmed + 3 global play-off placeholders in Pot 4) into Groups A–H live on FIFA+. FIFA publishes the full 64-match schedule and local kickoff times right after the ceremony.",
+      "Places all 32 teams (29 confirmed + 3 global play-off spots in Pot 4) into Groups A–H live on FIFA+. FIFA publishes the full 64-match schedule right after.",
     status: "upcoming",
   },
   {
     id: "playoff-tournament",
     dateIso: "2027-02-23",
     displayDate: "February 23 – March 6, 2027",
-    title: "Global Play-Off Final Phase (Final 3 Spots)",
+    title: "Global Play-Off Finals (Final 3 Spots)",
     location: "Host venues announced by FIFA",
     summary:
-      "The final 3 tournament places are decided across two-legged and knockout play-off fixtures, completing the 32-nation field.",
+      "Knockout play-off matches decide the final 3 spots, completing the 32-team field for Brazil.",
     status: "upcoming",
   },
   {

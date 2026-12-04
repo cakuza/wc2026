@@ -17,15 +17,15 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Group Stage Tiebreakers Explained",
+  title: "World Cup 2026 Group Tiebreakers Explained",
   description:
-    "How World Cup 2026 group stage tiebreakers work: the full FIFA criteria order for separating teams level on points, including head-to-head, goal difference, fair play record, and FIFA/Coca-Cola World Ranking.",
+    "How World Cup 2026 group tiebreakers work: FIFA's exact rule order for tied teams — head-to-head results, goal difference, goals scored, card points & ranking.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-group-tiebreakers` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Group Stage Tiebreakers Explained",
+    title: "World Cup 2026 Group Tiebreakers Explained",
     description:
-      "The full FIFA criteria used to separate teams tied on points at the 2026 World Cup group stage — from head-to-head results to FIFA/Coca-Cola World Ranking.",
+      "FIFA's exact rule order for teams tied on points at the 2026 World Cup — head-to-head results, goal difference, goals scored, card points & ranking.",
     url: `${BASE_URL}/world-cup-2026-group-tiebreakers`,
     type: "website",
   },
@@ -105,8 +105,8 @@ const CRITERIA = [
   },
   {
     step: "6",
-    title: "Disciplinary record (fair-play card points)",
-    body: "Each card carries negative points across all group matches: Yellow card = −1, Indirect red (second yellow) = −3, Direct red = −4, Yellow + direct red = −5. The team with the higher (closer to zero) total advances.",
+    title: "Fair-play score (yellow & red cards)",
+    body: "Each card adds minus points across all group games: Yellow card = −1, Second yellow = −3, Direct red = −4, Yellow + direct red = −5. The team with fewer minus points (fewer cards) wins.",
   },
   {
     step: "7",
@@ -171,14 +171,17 @@ export default function GroupTiebreakersPage() {
         {/* Three-way ties */}
         <section className="mt-8">
           <h2 className="mb-3 font-heading text-xl font-extrabold uppercase tracking-wide text-ink">
-            Three-Way Ties
+            Three-Way Ties (Simple Example)
           </h2>
           <ul className="space-y-2 text-sm leading-relaxed text-muted">
             <li>
-              <strong className="text-ink">Mini-table among tied teams only:</strong> FIFA ignores results against the fourth team and compares only the matches played between the three tied nations.
+              <strong className="text-ink">Step 1 — Count only games between the 3 tied teams:</strong> Ignore results against the 4th team in the group.
             </li>
             <li>
-              <strong className="text-ink">Worked example:</strong> Suppose Teams A, B, and C each beat Team D and finish on 6 points, while among themselves A beat B (2–1), B beat C (1–0), and C beat A (2–1). In the 3-team mini-table, all three have 3 points and 0 goal difference, so goals scored puts A 1st (3 goals). Teams B and C stay tied (2 goals each), so the tiebreaker restarts between B and C alone — and B takes 2nd because B beat C 1–0.
+              <strong className="text-ink">Step 2 — Example (all finish on 6 points):</strong> Suppose A, B, and C each beat D, while A beat B (2–1), B beat C (1–0), and C beat A (2–1). Between them, all three have 3 points and 0 goal difference — so A finishes 1st with 3 goals scored.
+            </li>
+            <li>
+              <strong className="text-ink">Step 3 — Break the remaining 2-team tie:</strong> B and C still have 2 goals each, so check their direct match — B takes 2nd because B beat C 1–0.
             </li>
           </ul>
         </section>

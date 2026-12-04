@@ -17,15 +17,15 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Final Third-Place Ranking & Qualification History",
+  title: "World Cup 2026 Third-Place Ranking & Rules",
   description:
-    "The final World Cup 2026 third-place ranking, preserved as tournament history, and the teams that qualified for the Round of 32.",
+    "Final 2026 World Cup third-place ranking table: see which 8 of 12 third-placed teams reached the Round of 32 and how FIFA ranked tied teams.",
   alternates: { canonical: `${BASE_URL}/world-cup-third-place-qualification` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Final Third-Place Ranking & Qualification History",
+    title: "World Cup 2026 Third-Place Ranking & Rules",
     description:
-      "The final World Cup 2026 third-place ranking, preserved as tournament history, and the teams that qualified for the Round of 32.",
+      "Final 2026 World Cup third-place ranking table: which 8 of 12 third-placed teams reached the Round of 32 and how ties were ranked.",
     url: `${BASE_URL}/world-cup-third-place-qualification`,
     type: "website",
   },
@@ -83,8 +83,8 @@ export default async function ThirdPlaceQualificationPage() {
             Final third-place ranking
           </h2>
           <p className="mb-3 max-w-2xl text-sm text-muted">
-            The eight highest-ranked third-placed teams qualified for the Round of 32. Where the available
-            published criteria cannot separate teams, the table preserves a tied final position.
+            The top 8 of 12 third-placed teams qualified for the Round of 32. Teams with identical points,
+            goal difference, and goals scored share a tied rank (such as 3=).
           </p>
           <ThirdPlaceTable rows={thirdPlaceRanking} />
         </section>
@@ -112,7 +112,7 @@ export default async function ThirdPlaceQualificationPage() {
           <ul className="space-y-1.5 text-sm leading-relaxed text-muted">
             <li><strong className="text-ink">1. Points</strong> across all three group matches.</li>
             <li><strong className="text-ink">2. Goal difference</strong>, then <strong className="text-ink">3. Goals scored</strong> (no head-to-head, because third-placed teams came from different groups).</li>
-            <li><strong className="text-ink">4. Fair-play (disciplinary) score</strong> and <strong className="text-ink">5. FIFA Men&apos;s World Ranking</strong>. Rows marked <code className="text-ink">3=</code> above finished level on all published match stats; both safely qualified inside the top 8.</li>
+            <li><strong className="text-ink">4. Fair-play (card points)</strong> and <strong className="text-ink">5. FIFA World Ranking</strong>. Rows marked <code className="text-ink">3=</code> above finished with the exact same points, goal difference, and goals scored — both safely qualified inside the top 8.</li>
           </ul>
         </section>
 
