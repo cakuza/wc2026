@@ -2,17 +2,81 @@
 
 import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
-import { useTimezone } from "@/components/TimezoneProvider";
+import type { Lang } from "@/lib/i18n";
 import { TIMEZONES } from "@/lib/timezones";
-import { getTodayHref } from "@/lib/todaySelection";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
+
+type FooterCopy = {
+  vault26: string;
+  wwc27: string;
+  disclaimer: string;
+  editorial: string;
+  corrections: string;
+};
+
+const FOOTER_COPY: Record<Lang, FooterCopy> = {
+  en: {
+    vault26: "2026 Men's Vault",
+    wwc27: "2027 Women's WC Brazil",
+    disclaimer: "© 2026 WorldCupMatchDay · Fan-made · Not affiliated with FIFA",
+    editorial: "Editorial Policy",
+    corrections: "Corrections Policy",
+  },
+  tr: {
+    vault26: "2026 Erkekler Arşivi",
+    wwc27: "2027 Kadınlar Dünya Kupası Brezilya",
+    disclaimer: "© 2026 WorldCupMatchDay · Bağımsız futbol rehberi · FIFA ile bağlantılı değildir",
+    editorial: "Yayın Politikası",
+    corrections: "Düzeltme Politikası",
+  },
+  es: {
+    vault26: "Archivo Masculino 2026",
+    wwc27: "Mundial Femenino 2027 Brasil",
+    disclaimer: "© 2026 WorldCupMatchDay · Guía independiente · No afiliado a la FIFA",
+    editorial: "Política Editorial",
+    corrections: "Política de Correcciones",
+  },
+  fr: {
+    vault26: "Archives Hommes 2026",
+    wwc27: "Coupe du Monde Féminine 2027 Brésil",
+    disclaimer: "© 2026 WorldCupMatchDay · Guide indépendant · Non affilié à la FIFA",
+    editorial: "Politique Éditoriale",
+    corrections: "Politique de Corrections",
+  },
+  de: {
+    vault26: "WM-Archiv Männer 2026",
+    wwc27: "Frauen-WM 2027 Brasilien",
+    disclaimer: "© 2026 WorldCupMatchDay · Unabhängiger Guide · Nicht mit der FIFA verbunden",
+    editorial: "Redaktionsrichtlinien",
+    corrections: "Korrekturrichtlinie",
+  },
+  pt: {
+    vault26: "Arquivo Masculino 2026",
+    wwc27: "Copa Feminina 2027 Brasil",
+    disclaimer: "© 2026 WorldCupMatchDay · Guia independente · Não afiliado à FIFA",
+    editorial: "Política Editorial",
+    corrections: "Política de Correções",
+  },
+  ar: {
+    vault26: "أرشيف مونديال الرجال 2026",
+    wwc27: "كأس العالم للسيدات 2027 البرازيل",
+    disclaimer: "© 2026 WorldCupMatchDay · دليل مستقل · غير تابع للفيفا",
+    editorial: "السياسة التحريرية",
+    corrections: "سياسة التصحيحات",
+  },
+  ja: {
+    vault26: "2026 男子W杯アーカイブ",
+    wwc27: "2027 女子W杯ブラジル",
+    disclaimer: "© 2026 WorldCupMatchDay · 独立系ファンサイト · FIFA非公式",
+    editorial: "編集方針",
+    corrections: "訂正ポリシー",
+  },
+};
 
 export function Footer() {
   const { lang, t } = useLang();
   const wwc = getWwcCopy(lang);
-  const { timeZone } = useTimezone();
-  const tz = timeZone || "UTC";
-  const todayHref = getTodayHref(tz);
+  const fc = FOOTER_COPY[lang] ?? FOOTER_COPY.en;
 
   const GUIDE_LINKS = [
     { href: "/matchday-hub", label: t("nav_matchdayHub") },
@@ -42,7 +106,7 @@ export function Footer() {
               <span className="rounded bg-accent px-1.5 py-0.5 font-heading text-xs font-extrabold leading-none text-onAccent">2026 · 2027</span>
             </Link>
             <p className="font-heading text-sm font-extrabold uppercase tracking-wide text-muted">
-              2026 Men&apos;s Vault &amp; <span className="text-accentText">2027 Women&apos;s WC Brazil</span>
+              {fc.vault26} &amp; <span className="text-accentText">{fc.wwc27}</span>
             </p>
           </div>
 
@@ -80,14 +144,14 @@ export function Footer() {
 
         <div className="mt-6 border-t border-line pt-5 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
           <p className="font-heading text-[11px] font-bold uppercase tracking-widest text-faint">
-            © 2026 WorldCupMatchDay · Fan-made · Not affiliated with FIFA
+            {fc.disclaimer}
           </p>
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             {[
               { href: "/about",   label: t("footer_about")   },
               { href: "/contact", label: t("footer_contact") },
-              { href: "/editorial-policy", label: "Editorial Policy" },
-              { href: "/corrections-policy", label: "Corrections Policy" },
+              { href: "/editorial-policy", label: fc.editorial },
+              { href: "/corrections-policy", label: fc.corrections },
               { href: "/privacy", label: t("footer_privacy") },
               { href: "/terms",   label: t("footer_terms")   },
             ].map((l) => (
