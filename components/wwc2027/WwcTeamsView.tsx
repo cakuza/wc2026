@@ -2,9 +2,11 @@
 
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
+import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import { WwcTeamQuickFilter } from "@/components/wwc2027/WwcTeamQuickFilter";
 import { WwcUefaPotCalculator } from "@/components/wwc2027/WwcUefaPotCalculator";
@@ -16,6 +18,7 @@ import {
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 
 const UEFA_KEY_MAP: Record<string, string> = {
   England: "england",
@@ -38,6 +41,9 @@ const UEFA_KEY_MAP: Record<string, string> = {
 
 export function WwcTeamsView() {
   const { lang } = useLang();
+  const pathname = usePathname();
+  const routeLang = extractLangFromPathname(pathname);
+  const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
   const [expandedTieId, setExpandedTieId] = useState<string | null>("eng-ukr");
@@ -52,7 +58,7 @@ export function WwcTeamsView() {
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
-    { label: wwc.crumbHub, href: "/womens-world-cup-2027" },
+    { label: wwc.crumbHub, href: wwcHref("/womens-world-cup-2027") },
     { label: wwc.crumbTeams },
   ];
 
@@ -64,7 +70,7 @@ export function WwcTeamsView() {
   } as CSSProperties;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+    <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
       <WwcSubnav />
 
@@ -77,7 +83,7 @@ export function WwcTeamsView() {
         </h1>
         <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.65] text-muted sm:text-base">
           {wwc.teamsLeadBeforeLink(confirmed, remaining)}
-          <Link href="/womens-world-cup-2027/draw" className="font-semibold text-accentText underline underline-offset-2">
+          <Link href={wwcHref("/womens-world-cup-2027/draw")} className="font-semibold text-accentText underline underline-offset-2">
             {wwc.teamsLeadLink}
           </Link>
           {wwc.teamsLeadAfterLink}
@@ -262,7 +268,7 @@ export function WwcTeamsView() {
                     </p>
                     <p className="mt-1.5 text-[11px] text-faint">{ui.uefaRuleNote}</p>
                     <Link
-                      href="/womens-world-cup-2027/draw#draw-simulator"
+                      href={`${wwcHref("/womens-world-cup-2027/draw")}#draw-simulator`}
                       className="mt-2 inline-block font-heading text-[11px] font-extrabold uppercase tracking-wider text-accentText hover:underline"
                     >
                       {ui.uefaTestSimCta}
@@ -277,6 +283,8 @@ export function WwcTeamsView() {
 
       {/* Interactive Dec 5 UEFA Play-Off Pot-Shift Scenario Calculator — placed after teams & ties */}
       <WwcUefaPotCalculator />
+
+      <WwcLanguageBar basePath="/womens-world-cup-2027/teams" />
     </div>
   );
 }

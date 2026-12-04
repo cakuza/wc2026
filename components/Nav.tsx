@@ -11,6 +11,7 @@ import { useEdition, type TournamentEdition } from "@/components/EditionProvider
 import { getDesktopLinks, getPrimaryLinks, getSecondaryLinks, isActive } from "@/lib/navLinks";
 import { WWC2027_META, WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
+import { extractLangFromPathname, localizedWwcHref, stripLangPrefix } from "@/lib/wwc2027/multilingualSeo";
 
 function PrimaryIcon({ href }: { href: string }) {
   const common = {
@@ -380,14 +381,20 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
   const label2027 = navText({ key: "nav_wwc2027", label: "2027 Brazil" });
   const label2026 = navText({ key: "nav_archive", label: "2026 Vault" });
+  const routeLang = extractLangFromPathname(pathname);
+  const strippedPathname = stripLangPrefix(pathname);
 
-  // Pure 2027 edition links — zero 2026 Men's links mixed in.
+  // Pure 2027 edition links — preserve localized prefix when browsing /[lang]/womens-world-cup-2027*.
   const wwcDesktopLinks = [
-    { href: "/womens-world-cup-2027", label: wwc.subOverview },
-    { href: "/womens-world-cup-2027/draw", label: wwc.subDraw },
-    { href: "/womens-world-cup-2027/teams", label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
-    { href: "/womens-world-cup-2027/stadiums", label: wwc.subStadiums },
-  ];
+    { basePath: "/womens-world-cup-2027" as const, label: wwc.subOverview },
+    { basePath: "/womens-world-cup-2027/draw" as const, label: wwc.subDraw },
+    { basePath: "/womens-world-cup-2027/teams" as const, label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
+    { basePath: "/womens-world-cup-2027/stadiums" as const, label: wwc.subStadiums },
+  ].map((item) => ({
+    href: routeLang ? localizedWwcHref(item.basePath, routeLang) : item.basePath,
+    basePath: item.basePath,
+    label: item.label,
+  }));
 
   // Pure 2026 edition links — excludes 2027 link because the Edition Toggle already switches editions cleanly.
   const vaultDesktopLinks = getDesktopLinks(isTournamentComplete).filter(
@@ -395,12 +402,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   );
 
   // Mobile 4-slot primary bar — strictly scoped to the active edition.
-  const mobilePrimary2027 = [
-    { href: "/womens-world-cup-2027", label: wwc.subOverview },
-    { href: "/womens-world-cup-2027/draw", label: wwc.subDraw },
-    { href: "/womens-world-cup-2027/teams", label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
-    { href: "/womens-world-cup-2027/stadiums", label: wwc.subStadiums },
-  ];
+  const mobilePrimary2027 = wwcDesktopLinks;
 
   const mobilePrimary2026 = getPrimaryLinks(isTournamentComplete).map((l) =>
     l.href === "/womens-world-cup-2027"
@@ -456,8 +458,8 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
             {edition === "2027"
               ? wwcDesktopLinks.map((l) => {
                   const active =
-                    pathname === l.href ||
-                    (pathname === "/" && l.href === "/womens-world-cup-2027");
+                    strippedPathname === l.basePath ||
+                    (pathname === "/" && l.basePath === "/womens-world-cup-2027");
                   return (
                     <Link
                       key={l.href}
@@ -521,9 +523,10 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
       <nav aria-label="Primary" className="border-t border-line bg-header lg:hidden">
         <div className="mx-auto grid max-w-7xl grid-cols-4">
           {(edition === "2027" ? mobilePrimary2027 : mobilePrimary2026).map((l) => {
+            const baseHref = stripLangPrefix(l.href);
             const active =
               edition === "2027"
-                ? pathname === l.href || (pathname === "/" && l.href === "/womens-world-cup-2027")
+                ? strippedPathname === baseHref || (pathname === "/" && baseHref === "/womens-world-cup-2027")
                 : isActive(pathname, l.href) || (pathname === "/" && l.href === "/world-cup-2026");
             return (
               <Link
@@ -534,7 +537,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                   active ? "text-ink" : "text-muted hover:text-ink"
                 }`}
               >
-                <PrimaryIcon href={l.href} />
+                <PrimaryIcon href={baseHref} />
                 <span className="w-full truncate text-center">{l.label}</span>
                 <span
                   aria-hidden

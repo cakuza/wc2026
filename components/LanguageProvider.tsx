@@ -1,7 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { COUNTRIES, RTL_LANGS, T, formatMatchDate, type Lang, LANGUAGES } from "@/lib/i18n";
+import { extractLangFromPathname } from "@/lib/wwc2027/multilingualSeo";
 
 // localStorage keys
 const LANG_KEY = "wc2026-lang";
@@ -40,15 +42,19 @@ function persistLang(newLang: Lang) {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en");
+  const pathname = usePathname();
+  const routeLang = extractLangFromPathname(pathname);
+  const [storedLang, setStoredLang] = useState<Lang>("en");
 
-  // Restore preference ONLY if the user explicitly chose one (LANG_SET_KEY flag present).
-  // Auto-saved values from previous code versions are ignored, ensuring new/cleared-storage
-  // visitors always land on English.
+  // Restore preference ONLY if the user explicitly chose one (LANG_SET_KEY flag present)
+  // and is NOT on an explicitly language-prefixed SEO route (/pt/..., /tr/..., etc.).
   useEffect(() => {
+    if (routeLang) return;
     const saved = getStoredExplicitLang();
-    if (saved) setLang(saved);
-  }, []);
+    setStoredLang(saved ?? "en");
+  }, [routeLang]);
+
+  const lang: Lang = routeLang ?? storedLang;
 
   // Drive document lang/dir for RTL support — no localStorage write here.
   useEffect(() => {
@@ -60,7 +66,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // Persist only when user explicitly picks a language via the switcher.
   const setLangAndPersist = useCallback((newLang: Lang) => {
     persistLang(newLang);
-    setLang(newLang);
+    setStoredLang(newLang);
   }, []);
 
   const value = useMemo<LangContextValue>(() => {

@@ -2,9 +2,11 @@
 
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcBrazilMap } from "@/components/wwc2027/WwcBrazilMap";
+import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import { WWC2027_META, WWC2027_QUALIFIED_TEAMS, WWC2027_STADIUMS } from "@/lib/wwc2027/data";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
@@ -13,6 +15,7 @@ import {
   getLocalizedStadiumCopy,
   getWwcInteractiveCopy,
 } from "@/lib/wwc2027/interactiveI18n";
+import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
@@ -35,6 +38,9 @@ function formatFlightTime(km: number): string {
 
 export function WwcStadiumsView() {
   const { lang, locale } = useLang();
+  const pathname = usePathname();
+  const routeLang = extractLangFromPathname(pathname);
+  const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
   const totalCapacity = WWC2027_STADIUMS.reduce((sum, s) => sum + s.capacity, 0);
@@ -53,7 +59,7 @@ export function WwcStadiumsView() {
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
-    { label: wwc.crumbHub, href: "/womens-world-cup-2027" },
+    { label: wwc.crumbHub, href: wwcHref("/womens-world-cup-2027") },
     { label: wwc.crumbStadiums },
   ];
 
@@ -71,7 +77,7 @@ export function WwcStadiumsView() {
   } as CSSProperties;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+    <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
       <WwcSubnav />
 
@@ -367,18 +373,20 @@ export function WwcStadiumsView() {
 
       <div className="mt-8 flex flex-wrap gap-2.5">
         <Link
-          href="/womens-world-cup-2027/draw"
+          href={wwcHref("/womens-world-cup-2027/draw")}
           className="rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
         >
           {wwc.stadiumsCtaDraw}
         </Link>
         <Link
-          href="/womens-world-cup-2027/teams"
+          href={wwcHref("/womens-world-cup-2027/teams")}
           className="rounded-md border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
         >
           {wwc.stadiumsCtaTeams(confirmedCount, WWC2027_META.totalTeams)}
         </Link>
       </div>
+
+      <WwcLanguageBar basePath="/womens-world-cup-2027/stadiums" />
     </div>
   );
 }
