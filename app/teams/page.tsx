@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TeamsDirectory } from "@/components/TeamsDirectory";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "See all 48 World Cup 2026 teams grouped by confederation, with links to team fixtures, groups and match pages.",
   alternates: { canonical: `${BASE_URL}/teams` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "All World Cup 2026 Teams by Confederation",
     description:
       "All 48 World Cup 2026 teams grouped by confederation, with links to each team's fixtures and group.",

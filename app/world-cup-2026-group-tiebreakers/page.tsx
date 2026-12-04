@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "How World Cup 2026 group stage tiebreakers work: the full FIFA criteria order for separating teams level on points, including head-to-head, goal difference, fair play record, and FIFA/Coca-Cola World Ranking.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-group-tiebreakers` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Group Stage Tiebreakers Explained",
     description:
       "The full FIFA criteria used to separate teams tied on points at the 2026 World Cup group stage — from head-to-head results to FIFA/Coca-Cola World Ranking.",

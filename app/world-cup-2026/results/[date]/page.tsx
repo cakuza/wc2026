@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
     title,
     description,
     alternates: { canonical: `${BASE}/world-cup-2026/results/${date}` },
-    openGraph: { title, description, url: `${BASE}/world-cup-2026/results/${date}`, type: "website" },
+    openGraph: {
+    images: [DEFAULT_OG_IMAGE], title, description, url: `${BASE}/world-cup-2026/results/${date}`, type: "website" },
   };
 }
 

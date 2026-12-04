@@ -210,8 +210,16 @@ function runParityTests() {
       }
 
       if (route === "/") {
-        testAssert(html.includes("World Cup 2026 Vault — Results, Bracket &amp; Statistics") || html.includes("World Cup 2026 Vault — Results, Bracket & Statistics") || html.includes("World Cup 2026 Archive"), "Root page has Vault archive title");
-        testAssert(html.includes("complete 2026 FIFA World Cup archive") || html.includes("2026 FIFA World Cup Vault"), "Root page has Vault archive description");
+        testAssert(
+          html.includes("2027 Women&#x27;s World Cup Brazil &amp; 2026 Vault") ||
+            html.includes("2027 Women's World Cup Brazil & 2026 Vault") ||
+            html.includes("World Cup 2026 Vault"),
+          "Root page has dual-edition 2027 & 2026 Vault title",
+        );
+        testAssert(
+          html.includes("complete 2026 FIFA World Cup archive") || html.includes("2026 FIFA World Cup Vault"),
+          "Root page has Vault archive description",
+        );
       }
 
       if (route.startsWith("/schedule")) {

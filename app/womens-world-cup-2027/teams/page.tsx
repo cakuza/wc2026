@@ -1,3 +1,4 @@
+import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcTeamsView } from "@/components/wwc2027/WwcTeamsView";
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: URL },
   openGraph: {
+    images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Qualified Teams (22/32 Confirmed)",
     description:
       "22 of 32 teams confirmed for Brazil 2027 (USA, Canada, Spain, Germany, France, Japan & host Brazil) plus all 8 Dec 5 UEFA Round 2 play-off ties.",
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
     title: "2027 Women's World Cup Teams (22/32)",
     description:

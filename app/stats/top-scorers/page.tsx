@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LiveDataAutoRefresh } from "@/components/LiveDataAutoRefresh";
@@ -19,12 +20,14 @@ export const metadata: Metadata = {
   description: "Kylian Mbappé won the 2026 FIFA World Cup Golden Boot with 10 goals. See the complete final top scorers table, goals, assists and team totals across all 104 matches.",
   alternates: { canonical: `${BASE}/stats/top-scorers` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Top Scorers — Golden Boot Standings",
     description: "Kylian Mbappé won the 2026 FIFA World Cup Golden Boot with 10 goals. See the complete final top scorers table, goals, assists and team totals across all 104 matches.",
     url: `${BASE}/stats/top-scorers`,
     type: "website",
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "World Cup 2026 Top Scorers — Golden Boot Standings",
     description: "Kylian Mbappé won the 2026 FIFA World Cup Golden Boot with 10 goals. See the complete final top scorers table, goals, assists and team totals across all 104 matches.",

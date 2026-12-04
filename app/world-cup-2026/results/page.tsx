@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -30,7 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `${BASE}/world-cup-2026/results` },
-    openGraph: { title, description, url: `${BASE}/world-cup-2026/results`, type: "website" },
+    openGraph: {
+    images: [DEFAULT_OG_IMAGE], title, description, url: `${BASE}/world-cup-2026/results`, type: "website" },
   };
 }
 

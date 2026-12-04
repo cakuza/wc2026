@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
@@ -92,6 +93,7 @@ export const metadata: Metadata = {
     "Frequently asked questions about the FIFA World Cup 2026: start date, host nations, the 48-team format, groups, stadiums, the final, and the favorites.",
   alternates: { canonical: `${BASE_URL}/faq` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "FAQ — FIFA World Cup 2026",
     description:
       "Answers to common questions about the 2026 World Cup: dates, hosts, format, groups, stadiums and more.",

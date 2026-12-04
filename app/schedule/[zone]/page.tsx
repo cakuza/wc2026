@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -30,6 +31,7 @@ export async function generateMetadata({
     description: z.description,
     alternates: { canonical: `${BASE_URL}/schedule/${z.slug}` },
     openGraph: {
+    images: [DEFAULT_OG_IMAGE],
       title: z.title,
       description: z.description,
       url: `${BASE_URL}/schedule/${z.slug}`,

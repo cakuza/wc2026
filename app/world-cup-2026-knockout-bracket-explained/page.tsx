@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
     "How the World Cup 2026 knockout bracket works: the Round of 32, Round of 16, quarter-finals, semi-finals and final. When fixtures are confirmed, extra time rules, and key dates.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-knockout-bracket-explained` },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "World Cup 2026 Knockout Bracket Explained — Rounds, Dates, Format",
     description:
       "A full guide to the 2026 World Cup knockout stage: how the Round of 32 works, when fixtures are confirmed, extra time rules, and key dates to the final.",

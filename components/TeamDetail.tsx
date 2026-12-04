@@ -653,6 +653,27 @@ export function TeamDetail({
           </div>
         </section>
       )}
+      {/* Contextual archive link for teams with dedicated qualification breakdown pages */}
+      {(team.key === "england" || team.key === "turkey") && (
+        <section className="mt-8 rounded-xl border border-line bg-surface p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
+                World Cup 2026 Qualification Archive
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                Review {teamDisplayName}&apos;s full Group {team.group} qualification path, tiebreakers, and final group outcome.
+              </p>
+            </div>
+            <Link
+              href={`/teams/${slugFor(team.key)}/qualification`}
+              className="rounded-md border border-lineStrong bg-surfaceRaised px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-ink transition hover:border-accent"
+            >
+              Qualification Path →
+            </Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

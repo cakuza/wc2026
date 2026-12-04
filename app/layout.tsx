@@ -42,15 +42,15 @@ const BUILD_COMMIT =
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "World Cup 2026 Vault — Results, Bracket & Statistics",
+    default: "2027 Women's World Cup Brazil & 2026 Vault | WorldCupMatchDay",
     template: "%s | WorldCupMatchDay"
   },
   description:
-    "Explore the complete 2026 FIFA World Cup archive with all 104 results, Spain’s title run, final standings, the full bracket, statistics and match reports.",
+    "2027 FIFA Women's World Cup Brazil draw, teams & stadiums, plus the complete 2026 FIFA World Cup archive with all 104 results, bracket & statistics.",
   keywords: [
+    "2027 FIFA Women's World Cup", "Women's World Cup 2027 Brazil", "WWC 2027 draw",
     "FIFA World Cup 2026", "World Cup 2026", "WC2026", "football", "soccer",
-    "World Cup fixtures", "World Cup schedule", "World Cup squads", "World Cup groups",
-    "World Cup standings", "USA 2026", "Canada 2026", "Mexico 2026"
+    "World Cup fixtures", "World Cup schedule", "World Cup groups", "World Cup standings"
   ],
   authors: [{ name: "WorldCupMatchDay" }],
   creator: "WorldCupMatchDay",
@@ -58,24 +58,15 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "WorldCupMatchDay",
     url: BASE_URL,
-    title: "World Cup 2026 Vault — Results, Bracket & Statistics",
+    title: "2027 Women's World Cup Brazil & 2026 Vault | WorldCupMatchDay",
     description:
-      "Explore the complete 2026 FIFA World Cup archive with all 104 results, Spain’s title run, final standings, the full bracket, statistics and match reports.",
-    images: [
-      {
-        url: `${BASE_URL}/og-default.png`,
-        width: 1200,
-        height: 630,
-        alt: "WorldCupMatchDay - 2026 World Cup Vault"
-      }
-    ]
+      "2027 FIFA Women's World Cup Brazil draw, teams & stadiums, plus the complete 2026 FIFA World Cup archive with all 104 results, bracket & statistics.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "World Cup 2026 Vault — Results, Bracket & Statistics",
+    title: "2027 Women's World Cup Brazil & 2026 Vault | WorldCupMatchDay",
     description:
-      "Explore the complete 2026 FIFA World Cup archive with all 104 results, Spain’s title run, final standings, the full bracket, statistics and match reports.",
-    images: [`${BASE_URL}/og-default.png`]
+      "2027 FIFA Women's World Cup Brazil draw, teams & stadiums, plus the complete 2026 FIFA World Cup archive with all 104 results, bracket & statistics.",
   },
   alternates: {
     canonical: BASE_URL
@@ -83,7 +74,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true }
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    }
   },
   verification: {
     google: "DiUHX4qER4zUxVlNgWhE1SpIHMvlhbu7qvgqfQDNElI",
