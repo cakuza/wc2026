@@ -21,13 +21,13 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Results Archive — Scores & Local Kickoff Times",
+  title: "World Cup 2026 Results Archive & Kickoff Times",
   description:
     "Browse all 104 completed 2026 World Cup matches with final scores, venues, goal scorers and kickoff times in your selected timezone.",
   alternates: { canonical: `${BASE_URL}/schedule` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Results Archive — Scores & Local Kickoff Times",
+    title: "World Cup 2026 Results Archive & Kickoff Times",
     description:
       "Browse all 104 completed 2026 World Cup matches with final scores, venues, goal scorers and kickoff times in your selected timezone.",
     url: `${BASE_URL}/schedule`,

@@ -91,11 +91,30 @@ export async function generateMetadata({
   const isEliminatedGroupStage = tournamentStatus.classification === "ELIMINATED_GROUP_STAGE";
   const groupRankLabel = groupRank ? `${groupRank}${groupRank === 1 ? "st" : groupRank === 2 ? "nd" : groupRank === 3 ? "rd" : "th"}` : null;
 
-  const title = tournamentStatus.hasKnockoutJourney && tournamentStatus.currentStageLabel
-    ? `${name} · ${tournamentStatus.currentStageLabel} | World Cup 2026 Tournament Run`
-    : isEliminatedGroupStage
-      ? `${name} Eliminated: World Cup 2026 Group ${team.group}${groupRankLabel ? ` — Finished ${groupRankLabel}` : " Standings"}`
-      : `${name} World Cup 2026 — Schedule, Squad & Group ${team.group}`;
+  let title: string;
+  if (tournamentStatus.hasKnockoutJourney && tournamentStatus.currentStageLabel) {
+    const withStage = `${name} (${tournamentStatus.currentStageLabel}) — World Cup 2026`;
+    const withStageShort = `${name} (${tournamentStatus.currentStageLabel}) — WC 2026`;
+    const fallbackRun = `${name} — World Cup 2026 Results & Squad`;
+    const fallbackShort = `${name} — WC 2026 Results & Squad`;
+    title =
+      withStage.length <= 51
+        ? withStage
+        : withStageShort.length <= 51
+          ? withStageShort
+          : fallbackRun.length <= 51
+            ? fallbackRun
+            : fallbackShort;
+  } else if (isEliminatedGroupStage) {
+    const rankPart = groupRankLabel ? ` (${groupRankLabel})` : "";
+    const fullElim = `${name} Eliminated: World Cup 2026 Group ${team.group}${rankPart}`;
+    const shortElim = `${name} Eliminated: WC 2026 Group ${team.group}${rankPart}`;
+    title = fullElim.length <= 51 ? fullElim : shortElim;
+  } else {
+    const fullSched = `${name} World Cup 2026 — Group ${team.group} Squad`;
+    const shortSched = `${name} WC 2026 — Group ${team.group} Squad`;
+    title = fullSched.length <= 51 ? fullSched : shortSched;
+  }
   const description = tournamentStatus.hasKnockoutJourney && tournamentStatus.currentStageLabel
     ? `${name} are ${tournamentStatus.currentStageLabel} at the 2026 World Cup.${nextFixture ? ` Next: ${nextFixture}.` : ""} Group ${team.group} results and squad remain available as tournament history.`
     : isEliminatedGroupStage

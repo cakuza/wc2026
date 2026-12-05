@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "World Cup 2026 Team Compare - Head to Head Stats",
-  description: "Compare team statistics head-to-head for the 2026 World Cup.",
+  description: "Compare 2026 FIFA World Cup team statistics head-to-head: goals scored, shots, possession, clean sheets, saves and more.",
   alternates: { canonical: "https://www.worldcupmatchday.com/stats/compare" },
 };
 

@@ -241,7 +241,7 @@ async function runTests() {
   console.log("Checking /schedule/eastern-time config...");
   const etZone = timezoneBySlug("eastern-time");
   assert(Boolean(etZone), "eastern-time zone config missing");
-  assert(Boolean(etZone && etZone.title === "World Cup 2026 Results in Eastern Time — Complete ET Schedule"), `ET title unexpected: "${etZone?.title}"`);
+  assert(Boolean(etZone && etZone.title === "World Cup 2026 Results in Eastern Time (ET)"), `ET title unexpected: "${etZone?.title}"`);
   assert(Boolean(etZone && etZone.description.includes("104 completed 2026 World Cup matches")), `ET description unexpected: "${etZone?.description}"`);
   console.log("✔ Eastern Time schedule metadata verified.");
 

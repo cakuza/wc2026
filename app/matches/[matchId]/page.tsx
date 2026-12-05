@@ -181,9 +181,25 @@ export async function generateMetadata({
           ? " on penalties"
           : "";
     const stageSuffix = roundLabel ? ` ${roundLabel}` : "";
-    titleSeg = `${homeName} ${scoreStr} ${awayName}${durSuffix} — 2026 World Cup${stageSuffix} Result`;
-    ogTitle  = `${homeName} ${scoreStr} ${awayName}${durSuffix} — FIFA World Cup 2026${stageSuffix}`;
-    desc     = `Final score: ${homeName} ${scoreStr} ${awayName}${durProse} in the 2026 FIFA World Cup${stageSuffix} on ${longDate(match.date)}${venueStr ? ` at ${venueStr}` : ""}. View goalscorers, match report and stats.`;
+    const baseScore = `${homeName} ${scoreStr} ${awayName}${durSuffix}`;
+    const fullStageTitle = `${baseScore} — 2026 World Cup${stageSuffix}`;
+    const compactStageTitle = `${baseScore} — WC 2026${stageSuffix}`;
+    const compactTitle = `${baseScore} — WC 2026`;
+    if (fullStageTitle.length <= 51) {
+      titleSeg = fullStageTitle;
+    } else if (compactStageTitle.length <= 51) {
+      titleSeg = compactStageTitle;
+    } else if (compactTitle.length <= 51) {
+      titleSeg = compactTitle;
+    } else {
+      titleSeg = baseScore;
+    }
+    ogTitle  = `${baseScore} — FIFA World Cup 2026${stageSuffix}`;
+    const fullDesc = `Final score: ${homeName} ${scoreStr} ${awayName}${durProse} in the 2026 FIFA World Cup${stageSuffix} on ${longDate(match.date)}${venueStr ? ` at ${venueStr}` : ""}. Goalscorers, report & stats.`;
+    desc =
+      fullDesc.length <= 160
+        ? fullDesc
+        : `Final score: ${homeName} ${scoreStr} ${awayName}${durProse} in the 2026 World Cup${stageSuffix} (${longDate(match.date)}). Goalscorers, report & stats.`;
     ogDesc   = desc;
   }
 

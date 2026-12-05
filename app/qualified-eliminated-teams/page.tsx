@@ -23,13 +23,13 @@ const BASE = "https://www.worldcupmatchday.com";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Qualified & Eliminated Teams — Final Group Outcomes",
+  title: "World Cup 2026 Qualified & Eliminated Teams",
   description:
-    "Complete 2026 FIFA World Cup group-stage outcomes: all 32 teams that qualified for the Round of 32 (24 top-two plus 8 best third-placed teams) and the 16 eliminated teams.",
+    "2026 FIFA World Cup group outcomes: all 32 teams that reached the Round of 32 (24 top-two + 8 best third-placed) and all 16 eliminated teams.",
   alternates: { canonical: `${BASE}/qualified-eliminated-teams` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Qualified & Eliminated Teams — Final Group Outcomes",
+    title: "World Cup 2026 Qualified & Eliminated Teams",
     description:
       "All 32 qualified teams and 16 eliminated teams from the 2026 FIFA World Cup group stage.",
     url: `${BASE}/qualified-eliminated-teams`,

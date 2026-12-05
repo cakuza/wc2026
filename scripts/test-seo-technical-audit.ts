@@ -56,8 +56,19 @@ function getCanonicalTags(html: string): string[] {
   return [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
 }
 
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&amp;/g, "&")
+    .replace(/&#x27;/g, "'")
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
 function getTitle(html: string): string | null {
-  return html.match(/<title>([^<]+)<\/title>/)?.[1] ?? null;
+  const raw = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? null;
+  return raw ? decodeHtmlEntities(raw) : null;
 }
 
 function getH1Count(html: string): number {
@@ -135,6 +146,7 @@ function main(): void {
   const titlesSeen = new Map<string, string>(); // title -> first url that used it
   let missingFiles = 0;
   let missingOrDuplicateCanonicalTag = 0;
+  let overLongTitles = 0;
   let missingOrDuplicateH1 = 0;
   let noindexInSitemap = 0;
   let invalidJsonLd = 0;
@@ -177,6 +189,10 @@ function main(): void {
 
     const title = getTitle(html);
     if (title) {
+      if (title.length > 70) {
+        overLongTitles++;
+        console.error(`FAIL title exceeds 70 chars (${title.length}): ${url} -> "${title}"`);
+      }
       const priorUrl = titlesSeen.get(title);
       if (priorUrl && priorUrl !== url) {
         console.error(`FAIL duplicate title "${title}" used by both ${priorUrl} and ${url}`);
@@ -239,6 +255,7 @@ function main(): void {
 
   check(missingFiles === 0, `all ${urls.length} sitemap URLs resolve to an existing static file (${missingFiles} missing)`);
   check(missingOrDuplicateCanonicalTag === 0, `every sitemap URL has exactly one canonical tag (${missingOrDuplicateCanonicalTag} violations)`);
+  check(overLongTitles === 0, `every sitemap URL has <title> <= 70 chars (${overLongTitles} violations)`);
   check(missingOrDuplicateH1 === 0, `all sitemap URLs have exactly one H1 (${missingOrDuplicateH1} violations)`);
   check(noindexInSitemap === 0, `no noindex URL appears in the sitemap (${noindexInSitemap} found)`);
   check(invalidJsonLd === 0, `all structured-data JSON parses (${invalidJsonLd} invalid blocks)`);
