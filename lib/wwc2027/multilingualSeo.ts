@@ -261,7 +261,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "2027女子W杯 出場決定国一覧（22/32確定）",
       description:
-        "なでしこジャパン、ブラジル、スペイン、アメリカなど22カ国が出場確定。12月5日UEFAプレーオフ全8カードと大陸別出場枠32の最新状況。",
+        "なでしこジャパン、ブラジル、スペイン、アメリカなど22カ国が出場確定。12月5日UEFAプレーオフ全8カードと大陸別出場枠32の最新状況を地域別に掲載。",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "2027女子W杯 ブラジル公式8スタジアム",

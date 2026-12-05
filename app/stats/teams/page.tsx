@@ -9,7 +9,7 @@ import { TeamsClient } from "./TeamsClient";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Team Stats - Attack, Control, Defense",
+  title: "World Cup 2026 Team Stats: Attack & Defense",
   description: "Comprehensive team statistics for the 2026 World Cup including most goals, possession, clean sheets, and more.",
   alternates: { canonical: "https://www.worldcupmatchday.com/stats/teams" },
 };

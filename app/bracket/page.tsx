@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const archive = getArchiveState({ matches: MATCHES, liveData: snapshot.liveDataByProviderId, resolvedParticipants, now: new Date(ARCHIVE_DEFAULT_DATE) });
 
   const title = archive.isComplete
-    ? `2026 World Cup Bracket: Complete Knockout Results — ${archive.champion} Champions`
+    ? `2026 World Cup Bracket: ${archive.champion} Champions`
     : "World Cup 2026 Bracket — Knockout Stage";
   const description = archive.isComplete
     ? `The complete 2026 FIFA World Cup knockout bracket: every Round of 32 through Final result. ${archive.champion} won the Final ${archive.finalResult?.homeScore}-${archive.finalResult?.awayScore}; ${archive.thirdPlace} finished third.`

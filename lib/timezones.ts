@@ -42,7 +42,7 @@ export const TIMEZONES: TimezoneConfig[] = [
     iana: "America/New_York",
     zoneNote: "Eastern Time (EDT, UTC−4) · America/New_York",
     context: "ET is shown for fans following the tournament from the US East Coast and other Eastern Time locations.",
-    title: "World Cup 2026 Results in Eastern Time — Complete ET Schedule",
+    title: "World Cup 2026 Results in Eastern Time (ET)",
     description:
       "View all 104 completed 2026 World Cup matches in Eastern Time, with final scores and kickoff times converted to ET.",
   },

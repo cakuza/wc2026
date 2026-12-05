@@ -43,7 +43,7 @@ export async function generateMetadata({
 
   const name = countryName(team.key, "en");
   const url = `${BASE}/teams/${slug}/qualification`;
-  const title = `${name} World Cup 2026 Group ${team.group} Qualification Outcome`;
+  const title = `${name} World Cup 2026 Group ${team.group} Qualification`;
   const description = `Final World Cup 2026 Group ${team.group} standings, match results and qualification outcome for ${name}.`;
 
   return {

@@ -16,13 +16,13 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "WorldCupMatchDay - Data Sources, Methodology and Corrections",
+  title: "World Cup 2026 Data Sources & Methodology",
   description:
-    "How WorldCupMatchDay sources and displays World Cup 2026 data: where match results come from, how refresh windows work, how corrections are handled, and our editorial independence policy.",
+    "How WorldCupMatchDay sources and verifies World Cup 2026 match results, refresh windows, correction policies and editorial independence.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-data-sources` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "WorldCupMatchDay - Data Sources, Methodology and Corrections",
+    title: "World Cup 2026 Data Sources & Methodology",
     description: "Where WorldCupMatchDay gets its data, how match-window refreshes work, and how to report a correction.",
     url: `${BASE_URL}/world-cup-2026-data-sources`,
     type: "website",

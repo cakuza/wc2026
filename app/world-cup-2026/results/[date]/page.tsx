@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   const snapshot = await getTournamentLiveSnapshot();
   const stats = getStatsAsOfDate({ liveData: snapshot.liveDataByProviderId, cutoffDateStr: date });
   const long = formatDateLong(date);
-  const title = `2026 World Cup Results: ${long} — Total Goals & Scores`;
+  const title = `2026 World Cup Results: ${long}`;
   const description = `2026 FIFA World Cup results and cumulative totals as of ${long}: ${stats.matchesPlayed} matches played, ${stats.totalGoals} total goals scored.`;
 
   return {

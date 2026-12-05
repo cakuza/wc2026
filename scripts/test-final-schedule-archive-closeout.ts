@@ -158,7 +158,7 @@ async function runSuite() {
   check(mainUpIdx === -1, "Main schedule suppresses Upcoming section completely in completed archive mode");
   check(!mainHtml.includes("Awaiting update") && !mainHtml.includes("state_syncing"), "Main schedule displays no syncing state");
 
-  check(mainHtml.includes("World Cup 2026 Results Archive — Scores &amp; Local Kickoff Times") || mainHtml.includes("World Cup 2026 Results Archive — Scores & Local Kickoff Times"), "Schedule page has archive title");
+  check(mainHtml.includes("World Cup 2026 Results Archive &amp; Kickoff Times") || mainHtml.includes("World Cup 2026 Results Archive & Kickoff Times"), "Schedule page has archive title");
   check(mainHtml.includes("Browse all 104 completed 2026 World Cup matches with final scores"), "Schedule page has archive description");
   check(mainHtml.includes("Completed Results") && mainHtml.includes("Browse all 104 completed matches with kickoff times converted"), "Schedule page displays Completed Results notice header");
 

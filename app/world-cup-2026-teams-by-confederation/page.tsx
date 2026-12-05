@@ -15,13 +15,13 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Teams by Confederation — UEFA, AFC, CAF, CONMEBOL & More",
+  title: "World Cup 2026 Teams by Confederation (48)",
   description:
     "See all World Cup 2026 teams grouped by confederation, including UEFA, AFC, CAF, CONMEBOL, CONCACAF and OFC qualifiers.",
   alternates: { canonical: `${BASE_URL}/world-cup-2026-teams-by-confederation` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "World Cup 2026 Teams by Confederation — UEFA, AFC, CAF, CONMEBOL & More",
+    title: "World Cup 2026 Teams by Confederation (48)",
     description:
       "See all World Cup 2026 teams grouped by confederation, including UEFA, AFC, CAF, CONMEBOL, CONCACAF and OFC qualifiers.",
     url: `${BASE_URL}/world-cup-2026-teams-by-confederation`,

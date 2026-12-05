@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const snapshot = await getTournamentLiveSnapshot();
   const stats = snapshot.tournamentStats;
 
-  const title = "World Cup 2026 Statistics — Goals, Records & Leaders";
+  const title = "World Cup 2026 Stats: Goals, Records & Leaders";
   const description = `Complete 2026 FIFA World Cup statistics archive — all ${stats.totalGoals} goals across ${stats.matchesPlayed} matches, top scorers, clean sheet leaders and team metrics.`;
 
   return {

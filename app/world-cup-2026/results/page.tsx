@@ -21,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const archive = getArchiveState({ matches: MATCHES, liveData: snapshot.liveDataByProviderId, resolvedParticipants, now });
 
   const title = archive.isComplete
-    ? "2026 World Cup Results: Every Score, Match and Knockout Result"
-    : "2026 World Cup Results: All Completed Matches So Far";
+    ? "2026 World Cup Results: All 104 Match Scores"
+    : "2026 World Cup Results: Completed Matches";
   const description = archive.isComplete
     ? `Every result from the 2026 FIFA World Cup: all ${MATCHES.length} matches from the group stage through ${archive.champion}'s Final win, with scores, stages, venues and dates.`
     : "Every completed 2026 FIFA World Cup result so far, from the group stage through the knockout rounds, with scores, stages, venues and dates.";
