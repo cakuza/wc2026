@@ -106,6 +106,15 @@ export function buildMatchSportsEventSchema(args: {
     : "";
 
   const description = buildFactualMatchDescription(args);
+  const startDateObj = matchUtcDate(args.match);
+  const durationMinutes =
+    args.scoreDuration === "EXTRA_TIME" ||
+    args.scoreDuration === "AET" ||
+    args.scoreDuration === "PENALTY_SHOOTOUT" ||
+    args.scoreDuration === "PEN"
+      ? 165
+      : 120;
+  const endDateObj = new Date(startDateObj.getTime() + durationMinutes * 60 * 1000);
 
   return {
     "@context": "https://schema.org",
@@ -114,7 +123,8 @@ export function buildMatchSportsEventSchema(args: {
     name: `${eventName} — 2026 FIFA World Cup${groupOrStage ? ` ${groupOrStage}` : ""}`,
     description,
     url: `${BASE_URL}/matches/${args.matchId}`,
-    startDate: matchUtcDate(args.match).toISOString(),
+    startDate: startDateObj.toISOString(),
+    endDate: endDateObj.toISOString(),
     eventStatus: isCompleted ? "https://schema.org/EventCompleted" : "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     sport: "Soccer",

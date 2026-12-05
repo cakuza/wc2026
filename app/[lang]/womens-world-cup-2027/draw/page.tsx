@@ -76,15 +76,28 @@ export default async function LocalizedWwc2027DrawPage({
     { label: wwc.crumbDraw },
   ];
 
+  const drawEndDate = new Date(
+    new Date(WWC2027_META.drawUtcIso).getTime() + 120 * 60 * 1000,
+  )
+    .toISOString()
+    .replace(".000Z", "Z");
+
   const drawEventLd = {
     "@context": "https://schema.org",
     "@type": "Event",
     name: seo.title,
+    description: seo.description,
     startDate: WWC2027_META.drawUtcIso,
+    endDate: drawEndDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url,
     inLanguage: lang,
+    image: [WWC2027_OG_IMAGE.url],
+    performer: {
+      "@type": "PerformingGroup",
+      name: "FIFA",
+    },
     location: {
       "@type": "Place",
       name: "Museum of Modern Art (MAM Rio)",
