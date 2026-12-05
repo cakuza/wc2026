@@ -17,6 +17,12 @@ import {
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getLocalizedStadiumCopy } from "@/lib/wwc2027/interactiveI18n";
+import {
+  getLocalizedConfederation,
+  getLocalizedMilestone,
+  getLocalizedRegionLabel,
+  getLocalizedUiMisc,
+} from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 
 export interface WwcFaqItem {
@@ -30,6 +36,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
   const routeLang = extractLangFromPathname(pathname);
   const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
+  const misc = getLocalizedUiMisc(lang);
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
   const pct = Math.round((confirmedCount / WWC2027_META.totalTeams) * 100);
 
@@ -101,7 +108,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
           timeLocal={WWC2027_META.drawTimeBrt}
           eventTimeZone={WWC2027_META.hostTimeZone}
           utcIso={WWC2027_META.drawUtcIso}
-          fallbackDateLabel="Dec 11, 2026 · 1:30 PM BRT"
+          fallbackDateLabel={misc.cdDrawFallback}
           label={wwc.hubCdDrawLabel}
           expiredLabel={wwc.hubCdDrawExpired}
         />
@@ -110,7 +117,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
           timeLocal={WWC2027_META.openerTimeBrt}
           eventTimeZone={WWC2027_META.hostTimeZone}
           utcIso={WWC2027_META.openerUtcIso}
-          fallbackDateLabel="June 24, 2027 · Maracanã"
+          fallbackDateLabel={misc.cdOpenerFallback}
           label={wwc.hubCdOpenerLabel}
           expiredLabel={wwc.hubCdOpenerExpired}
         />
@@ -166,7 +173,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
                       ? wwc.tagTwoTime
                       : team.key === "japan"
                         ? wwc.tag2011Winners
-                        : `${team.regionLabel} (${team.confederation})`;
+                        : `${getLocalizedRegionLabel(team.regionLabel, lang)} (${team.confederation})`;
             const highlight = team.isHost || team.isDefendingChampion || team.isDebut;
 
             return (
@@ -203,30 +210,33 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
           {wwc.hubMilestonesHeading}
         </h2>
         <ol className="divide-y divide-line rounded-lg border border-line bg-surface">
-          {WWC2027_MILESTONES.map((ms, idx) => (
-            <li
-              key={ms.id}
-              className="p-4 sm:flex sm:items-baseline sm:gap-6 sm:px-5 sm:py-4"
-            >
-              <div className="flex items-baseline gap-3 sm:w-64 sm:shrink-0">
-                <span className="font-heading text-xs font-extrabold text-faint tabular-nums">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
-                    {ms.displayDate}
-                  </p>
-                  <p className="mt-0.5 text-xs text-faint">{ms.location}</p>
+          {WWC2027_MILESTONES.map((rawMs, idx) => {
+            const ms = getLocalizedMilestone(rawMs, lang);
+            return (
+              <li
+                key={ms.id}
+                className="p-4 sm:flex sm:items-baseline sm:gap-6 sm:px-5 sm:py-4"
+              >
+                <div className="flex items-baseline gap-3 sm:w-64 sm:shrink-0">
+                  <span className="font-heading text-xs font-extrabold text-faint tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
+                      {ms.displayDate}
+                    </p>
+                    <p className="mt-0.5 text-xs text-faint">{ms.location}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-2 sm:mt-0 sm:flex-1">
-                <h3 className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
-                  {ms.title}
-                </h3>
-                <p className="mt-1 text-sm leading-[1.6] text-muted">{ms.summary}</p>
-              </div>
-            </li>
-          ))}
+                <div className="mt-2 sm:mt-0 sm:flex-1">
+                  <h3 className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
+                    {ms.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-[1.6] text-muted">{ms.summary}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -305,17 +315,20 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
           </Link>
         </div>
         <div className="grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {WWC2027_CONFEDERATIONS.filter((c) => c.pendingCount > 0).map((c) => (
-            <div key={c.id} className="p-5">
-              <p className="font-heading text-xs font-bold uppercase tracking-widest text-accentText">
-                {c.label} · {c.decisionDateLabel}
-              </p>
-              <p className="mt-1 font-heading text-2xl font-black text-ink">
-                {wwc.hubSpotsRemaining(c.pendingCount)}
-              </p>
-              <p className="mt-1.5 text-xs leading-[1.6] text-muted">{c.details}</p>
-            </div>
-          ))}
+          {WWC2027_CONFEDERATIONS.filter((c) => c.pendingCount > 0).map((rawC) => {
+            const c = getLocalizedConfederation(rawC, lang);
+            return (
+              <div key={c.id} className="p-5">
+                <p className="font-heading text-xs font-bold uppercase tracking-widest text-accentText">
+                  {c.label} · {c.decisionDateLabel}
+                </p>
+                <p className="mt-1 font-heading text-2xl font-black text-ink">
+                  {wwc.hubSpotsRemaining(c.pendingCount)}
+                </p>
+                <p className="mt-1.5 text-xs leading-[1.6] text-muted">{c.details}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 

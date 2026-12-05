@@ -127,7 +127,8 @@ export default async function WorldCup2026Page() {
           {archive.thirdPlaceResult && (
             <p className="mt-3 text-sm text-muted">
               Third place: <span className="font-bold text-ink">{archive.thirdPlace}</span> beat {archive.fourthPlace}{" "}
-              {archive.thirdPlaceResult.homeScore}–{archive.thirdPlaceResult.awayScore} in the{" "}
+              {Math.max(archive.thirdPlaceResult.homeScore, archive.thirdPlaceResult.awayScore)}–
+              {Math.min(archive.thirdPlaceResult.homeScore, archive.thirdPlaceResult.awayScore)} in the{" "}
               <Link href={`/matches/${matchSlug(archive.thirdPlaceResult.match)}`} className="underline decoration-lineStrong underline-offset-2 hover:text-ink">
                 Third-place playoff
               </Link>.

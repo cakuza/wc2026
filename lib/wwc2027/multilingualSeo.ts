@@ -279,7 +279,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "11 Aralık 2026 Final Kurası saat kaçta ve nasıl izlenir?",
-      a: "11 Aralık 2026 Cuma günü Rio saatine göre 13:30 BRT (Türkiye saati 19:30 TRT / Londra 16:30 GMT / New York 11:30 ET) başlayacak ve FIFA+ üzerinden dünya çapında ücretsiz canlı yayınlanacak.",
+      a: "11 Aralık 2026 Cuma günü Rio saatine göre 13:30 BRT (Türkiye saati 19:30 TSİ / Londra 16:30 GMT / New York 11:30 ET) başlayacak ve FIFA+ üzerinden dünya çapında ücretsiz canlı yayınlanacak.",
     },
     {
       q: "2027 formatı 2026 Erkekler Dünya Kupası'ndan nasıl ayrılıyor?",
@@ -376,7 +376,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
   tr: [
     {
       q: "2027 Kadınlar Dünya Kupası Kurası saat kaçta başlıyor?",
-      a: "11 Aralık 2026 Cuma günü 13:30 BRT (19:30 TRT / 16:30 GMT / 11:30 ET) saatinde MAM Rio'da başlıyor ve FIFA+'ta ücretsiz yayınlanıyor.",
+      a: "11 Aralık 2026 Cuma günü 13:30 BRT (19:30 TSİ / 16:30 GMT / 11:30 ET) saatinde MAM Rio'da başlıyor ve FIFA+'ta ücretsiz yayınlanıyor.",
     },
     {
       q: "Aynı konfederasyondan iki takım aynı gruba düşebilir mi?",

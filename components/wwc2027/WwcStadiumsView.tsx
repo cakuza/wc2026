@@ -15,6 +15,7 @@ import {
   getLocalizedStadiumCopy,
   getWwcInteractiveCopy,
 } from "@/lib/wwc2027/interactiveI18n";
+import { getLocalizedUiMisc } from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -28,12 +29,12 @@ function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): nu
   return Math.round(2 * R * Math.asin(Math.sqrt(a)));
 }
 
-function formatFlightTime(km: number): string {
-  if (km === 0) return "0h 00m";
+function formatFlightTime(km: number, formatDuration: (h: number, m: number) => string): string {
+  if (km === 0) return formatDuration(0, 0);
   const totalMinutes = Math.round((km / 780) * 60 + 35);
   const hours = Math.floor(totalMinutes / 60);
   const mins = totalMinutes % 60;
-  return `${hours}h ${String(mins).padStart(2, "0")}m`;
+  return formatDuration(hours, mins);
 }
 
 export function WwcStadiumsView() {
@@ -43,6 +44,7 @@ export function WwcStadiumsView() {
   const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
+  const misc = getLocalizedUiMisc(lang);
   const totalCapacity = WWC2027_STADIUMS.reduce((sum, s) => sum + s.capacity, 0);
   const maxCapacity = Math.max(...WWC2027_STADIUMS.map((s) => s.capacity));
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
@@ -170,7 +172,7 @@ export function WwcStadiumsView() {
                 {ui.climateFlightEst}
               </dt>
               <dd className="mt-1 font-heading text-xl font-black text-ink tabular-nums">
-                {formatFlightTime(distKm)}
+                {formatFlightTime(distKm, misc.flightDuration)}
               </dd>
             </div>
             <div className="rounded-md border border-line bg-surfaceRaised px-3.5 py-2.5">
