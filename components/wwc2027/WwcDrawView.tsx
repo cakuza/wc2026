@@ -15,6 +15,11 @@ import {
   WWC2027_QUALIFIED_TEAMS,
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+import {
+  getLocalizedDrawTimeZones,
+  getLocalizedPot1Note,
+  getLocalizedUiMisc,
+} from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 import type { WwcFaqItem } from "@/components/wwc2027/WwcHubView";
 
@@ -35,6 +40,8 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
   const routeLang = extractLangFromPathname(pathname);
   const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
+  const misc = getLocalizedUiMisc(lang);
+  const drawTimeZones = getLocalizedDrawTimeZones(lang);
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
@@ -70,7 +77,7 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
             timeLocal={WWC2027_META.drawTimeBrt}
             eventTimeZone={WWC2027_META.hostTimeZone}
             utcIso={WWC2027_META.drawUtcIso}
-            fallbackDateLabel="Dec 11, 2026 · 1:30 PM BRT"
+            fallbackDateLabel={misc.cdDrawFallback}
             label={wwc.drawCdLabel}
             expiredLabel={wwc.drawCdExpired}
           />
@@ -88,17 +95,7 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
           </p>
           <p className="mt-1 text-xs text-faint">{wwc.drawTimesNote}</p>
           <dl className="mt-4 space-y-2.5 text-sm">
-            {[
-              { zone: "Rio de Janeiro (BRT)", time: "1:30 PM" },
-              { zone: "New York / Toronto (ET)", time: "11:30 AM" },
-              { zone: "Chicago / Dallas (CT)", time: "10:30 AM" },
-              { zone: "Los Angeles (PT)", time: "8:30 AM" },
-              { zone: "London (GMT)", time: "4:30 PM" },
-              { zone: "Central Europe (CET)", time: "5:30 PM" },
-              { zone: "Istanbul (TRT)", time: "7:30 PM" },
-              { zone: "Tokyo (JST)", time: "1:30 AM (+1)" },
-              { zone: "Sydney (AEDT)", time: "3:30 AM (+1)" },
-            ].map((row) => (
+            {drawTimeZones.map((row) => (
               <div
                 key={row.zone}
                 className="flex items-center justify-between border-b border-line/60 pb-2 last:border-0 last:pb-0"
@@ -178,7 +175,9 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
                     <p className="truncate font-heading text-sm font-extrabold uppercase text-ink">
                       {localizedName}
                     </p>
-                    <p className="truncate text-xs text-muted">{entry.note}</p>
+                    <p className="truncate text-xs text-muted">
+                      {getLocalizedPot1Note(entry.team, lang, entry.note)}
+                    </p>
                   </div>
                 </div>
                 <span
@@ -203,7 +202,7 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
           href="#draw-simulator"
           className="shrink-0 font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
         >
-          ↑ Groups A–H Board
+          {misc.groupsBoardJump}
         </a>
       </div>
 

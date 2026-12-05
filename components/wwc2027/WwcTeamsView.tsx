@@ -18,6 +18,13 @@ import {
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import {
+  getLocalizedConfederation,
+  getLocalizedTeamNote,
+  localizePlayoffContender,
+  localizeUefaSecondLegDate,
+  localizeUefaVenue,
+} from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 
 const UEFA_KEY_MAP: Record<string, string> = {
@@ -121,21 +128,24 @@ export function WwcTeamsView() {
               </tr>
             </thead>
             <tbody>
-              {WWC2027_CONFEDERATIONS.map((c) => (
-                <tr key={c.id} className="border-b border-line/60 last:border-0">
-                  <th scope="row" className="px-4 py-3 text-start font-heading font-extrabold uppercase text-ink">
-                    {c.label}
-                  </th>
-                  <td className="px-4 py-3 text-muted">{c.region}</td>
-                  <td className="px-4 py-3 font-heading font-bold text-ink tabular-nums">{c.totalSlots}</td>
-                  <td className="px-4 py-3 font-heading font-bold tabular-nums">
-                    <span className={c.pendingCount === 0 ? "wwc-status-ok" : "text-accentText"}>
-                      {c.confirmedCount} / {c.totalSlots}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-xs font-semibold text-muted">{c.decisionDateLabel}</td>
-                </tr>
-              ))}
+              {WWC2027_CONFEDERATIONS.map((rawC) => {
+                const c = getLocalizedConfederation(rawC, lang);
+                return (
+                  <tr key={c.id} className="border-b border-line/60 last:border-0">
+                    <th scope="row" className="px-4 py-3 text-start font-heading font-extrabold uppercase text-ink">
+                      {c.label}
+                    </th>
+                    <td className="px-4 py-3 text-muted">{c.region}</td>
+                    <td className="px-4 py-3 font-heading font-bold text-ink tabular-nums">{c.totalSlots}</td>
+                    <td className="px-4 py-3 font-heading font-bold tabular-nums">
+                      <span className={c.pendingCount === 0 ? "wwc-status-ok" : "text-accentText"}>
+                        {c.confirmedCount} / {c.totalSlots}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-xs font-semibold text-muted">{c.decisionDateLabel}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -147,7 +157,8 @@ export function WwcTeamsView() {
           {wwc.confirmedByRegionHeading}
         </h2>
         <div className="mt-4 space-y-4">
-          {WWC2027_CONFEDERATIONS.map((conf) => {
+          {WWC2027_CONFEDERATIONS.map((rawConf) => {
+            const conf = getLocalizedConfederation(rawConf, lang);
             const confTeams = WWC2027_QUALIFIED_TEAMS.filter((t) => t.confederation === conf.id);
             return (
               <div key={conf.id} className="rounded-lg border border-line bg-surface p-5">
@@ -167,31 +178,34 @@ export function WwcTeamsView() {
 
                 {confTeams.length > 0 ? (
                   <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
-                    {confTeams.map((team) => (
-                      <div
-                        key={team.key}
-                        className="flex items-center gap-3 rounded-md border border-line bg-surfaceRaised px-3 py-2.5"
-                      >
-                        <Flag code={team.code} width={28} height={20} />
-                        <div className="min-w-0">
-                          <p className="truncate font-heading text-sm font-extrabold uppercase text-ink">
-                            {wwcCountryName(team.key, lang, team.name)}
-                          </p>
-                          {team.note ? (
-                            <p className="truncate text-[11px] text-accentText">{team.note}</p>
-                          ) : (
-                            <p className="text-[11px] text-faint">{wwc.tagQualified}</p>
-                          )}
+                    {confTeams.map((team) => {
+                      const localizedNote = getLocalizedTeamNote(team.note, lang);
+                      return (
+                        <div
+                          key={team.key}
+                          className="flex items-center gap-3 rounded-md border border-line bg-surfaceRaised px-3 py-2.5"
+                        >
+                          <Flag code={team.code} width={28} height={20} />
+                          <div className="min-w-0">
+                            <p className="truncate font-heading text-sm font-extrabold uppercase text-ink">
+                              {wwcCountryName(team.key, lang, team.name)}
+                            </p>
+                            {localizedNote ? (
+                              <p className="truncate text-[11px] text-accentText">{localizedNote}</p>
+                            ) : (
+                              <p className="text-[11px] text-faint">{wwc.tagQualified}</p>
+                            )}
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 ) : null}
 
                 {conf.id === "PLAYOFF" && conf.activeContenders && conf.activeContenders.length > 0 ? (
                   <p className="mt-3.5 text-xs leading-relaxed text-faint">
                     <strong className="text-muted">{wwc.playoffPathwayLabel}</strong>{" "}
-                    {conf.activeContenders.join(" · ")}
+                    {conf.activeContenders.map((entry) => localizePlayoffContender(entry, lang)).join(" · ")}
                   </p>
                 ) : null}
               </div>
@@ -221,6 +235,11 @@ export function WwcTeamsView() {
           {WWC2027_UEFA_PLAYOFF_TIES.map((tie) => {
             const homeName = wwcCountryName(UEFA_KEY_MAP[tie.homeSecondLeg] ?? tie.homeSecondLeg, lang, tie.homeSecondLeg);
             const awayName = wwcCountryName(UEFA_KEY_MAP[tie.awaySecondLeg] ?? tie.awaySecondLeg, lang, tie.awaySecondLeg);
+            const localizedFirstLeg =
+              lang === "en"
+                ? tie.firstLegResult
+                : `${awayName} ${tie.firstLegAwayGoals}–${tie.firstLegHomeGoals} ${homeName}`;
+            const localizedSecondLegDate = localizeUefaSecondLegDate(tie.secondLegDate, lang);
             const isOpen = expandedTieId === tie.id;
             const margin = parseLeadMargin(tie.firstLegResult);
 
@@ -249,11 +268,11 @@ export function WwcTeamsView() {
                     </span>
                   </div>
                   <p className="mt-2 text-xs font-bold text-accentText tabular-nums">
-                    {wwc.uefaFirstLeg} {tie.firstLegResult}
+                    {wwc.uefaFirstLeg} {localizedFirstLeg}
                   </p>
                   <p className="mt-1 text-xs text-faint">
-                    {wwc.uefaSecondLeg} {tie.secondLegDate}
-                    {tie.secondLegVenue ? ` · ${tie.secondLegVenue}` : ""}
+                    {wwc.uefaSecondLeg} {localizedSecondLegDate}
+                    {tie.secondLegVenue ? ` · ${localizeUefaVenue(tie.secondLegVenue, lang)}` : ""}
                   </p>
                 </button>
 
@@ -264,7 +283,7 @@ export function WwcTeamsView() {
                   >
                     <p>
                       <strong className="text-ink">{ui.uefaEqLabel}</strong>{" "}
-                      {ui.uefaEqSentence(homeName, awayName, margin, tie.firstLegResult)}
+                      {ui.uefaEqSentence(homeName, awayName, margin, localizedFirstLeg)}
                     </p>
                     <p className="mt-1.5 text-[11px] text-faint">{ui.uefaRuleNote}</p>
                     <Link

@@ -202,6 +202,14 @@ for (const baseRoute of wwcRoutes) {
     check(locHtml.includes("og:image"), `${locRoute} emits og:image`);
     check(locBody.includes(NATIVE_SSR_MARKERS[langCode]), `${locRoute} renders native ${langCode} SSR HTML`);
     check(!locHtml.includes("USA 2026") && !locHtml.includes("Mexico 2026"), `${locRoute} has zero 2026 keyword bleed`);
+    check(
+      !locBody.includes(">Languages:<") &&
+        !locBody.includes("Groups A–H Board") &&
+        !locBody.includes("Automatic Pot 1 top seed") &&
+        !locBody.includes("Brazil qualify automatically as tournament hosts") &&
+        !locBody.includes("Dec 5 decides 7 direct European spots"),
+      `${locRoute} has zero untranslated English data/UI leaks`,
+    );
     if (langCode === "ar") {
       check(locBody.includes('dir="rtl"'), `${locRoute} sets dir="rtl" in static SSR HTML`);
     }

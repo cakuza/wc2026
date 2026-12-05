@@ -2,10 +2,12 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import { extractLangFromPathname, localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
 
 interface CalcTie {
   id: string;
@@ -67,6 +69,9 @@ const DEFAULT_POT1_KEYS = new Set([
 
 export function WwcUefaPotCalculator() {
   const { lang } = useLang();
+  const pathname = usePathname();
+  const routeLang = extractLangFromPathname(pathname);
+  const drawSimHref = `${routeLang ? localizedWwcHref("/womens-world-cup-2027/draw", routeLang) : "/womens-world-cup-2027/draw"}#draw-simulator`;
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
   const firstLegShort = wwc.uefaFirstLeg.replace(/\s*\([^)]*\)/g, "").replace(/:$/, "");
@@ -144,7 +149,7 @@ export function WwcUefaPotCalculator() {
             </p>
           </div>
           <Link
-            href="/womens-world-cup-2027/draw#draw-simulator"
+            href={drawSimHref}
             className="shrink-0 rounded-md bg-accent px-3.5 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
           >
             {ui.calcLaunchSimCta}

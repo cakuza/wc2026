@@ -578,7 +578,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaClose: "Close ▴",
     uefaEqLabel: "Match 2 situation:",
     uefaEqSentence: (h, a, m, fl) =>
-      `${h} won Match 1 by ${m} goal${m === 1 ? "" : "s"} (${fl}). ${a} must win Match 2 by ${m} goal${m === 1 ? "" : "s"} to force extra time, or by ${m + 1}+ to win the tie.`,
+      `${h} won Match 1 by ${m} goal${m === 1 ? "" : "s"} (${fl}). ${a} must win Match 2 by ${m} goal${m === 1 ? "" : "s"} to force extra time, or by ${m + 1}+ to go through.`,
     uefaRuleNote:
       "7 of the 8 play-off winners go straight to Brazil (ranked by UEFA qualifying points). The 8th winner is not out — they get a second chance in the Feb–Mar 2027 global play-offs.",
     uefaTestSimCta: "Test in Dec 11 Draw Simulator →",
@@ -1003,7 +1003,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pote ${p}`,
     simAdvOddsLabel: "Class%",
     simFootnote:
-      "* Líderes projetados da ida UEFA de 5 dez. As chances de classificação usam força Elo do ranking FIFA feminino fim de 2026 (top 2 somam 200%). Potes oficiais fecham em 7 dez.",
+      "* Líderes projetadas da ida UEFA de 5 dez. As chances de avançar às oitavas usam o ranking feminino da FIFA do fim de 2026 (como 2 de 4 seleções avançam, a soma dá 200%). Potes oficiais fecham em 7 dez.",
     simPlayoffWinnerPrefix: "Vencedora Repescagem",
 
     koBtnRun: "Simular Mata-Mata deste Sorteio →",
@@ -1048,7 +1048,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaClose: "Fechar ▴",
     uefaEqLabel: "Cenário da volta:",
     uefaEqSentence: (h, a, m, fl) =>
-      `${h} joga a volta em casa com vantagem de ${m} gol(s) da ida (${fl}). ${a} precisa vencer por ${m} gol(s) para levar à prorrogação ou por ${m + 1}+ para avançar direto.`,
+      `${h} joga a volta em casa com vantagem de ${m} ${m === 1 ? "gol" : "gols"} da ida (${fl}). ${a} precisa vencer por ${m} ${m === 1 ? "gol" : "gols"} para levar à prorrogação ou por ${m + 1}+ para avançar direto.`,
     uefaRuleNote:
       "As 7 vencedoras mais bem ranqueadas vão direto ao Brasil 2027; a 8ª entra na repescagem mundial de fev–mar 2027.",
     uefaTestSimCta: "Testar no Simulador de 11 Dez →",
