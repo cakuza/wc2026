@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcHubView } from "@/components/wwc2027/WwcHubView";
-import { WWC2027_META } from "@/lib/wwc2027/data";
+import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
+import { WWC2027_META, WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import { buildWwcAlternates } from "@/lib/wwc2027/multilingualSeo";
 
 const BASE = "https://www.worldcupmatchday.com";
@@ -74,12 +75,19 @@ export default function WomensWorldCup2027HubPage() {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: "2027 FIFA Women's World Cup",
+    description:
+      "The 10th FIFA Women's World Cup featuring 32 national teams across 8 host stadiums in Brazil, opening and concluding at Estádio do Maracanã in Rio de Janeiro.",
     startDate: WWC2027_META.startDateIso,
     endDate: WWC2027_META.endDateIso,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     sport: "Soccer",
     url: URL,
+    image: [WWC2027_OG_IMAGE.url],
+    performer: WWC2027_QUALIFIED_TEAMS.map((team) => ({
+      "@type": "SportsTeam",
+      name: team.name,
+    })),
     location: {
       "@type": "Place",
       name: "Estádio do Maracanã & 7 Host Stadiums across Brazil",

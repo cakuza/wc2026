@@ -216,5 +216,63 @@ for (const baseRoute of wwcRoutes) {
   }
 }
 
+// 8. Event & SportsEvent JSON-LD completeness across all 16 WWC 2027 Hub & Draw pages (EN + 7 languages)
+function extractJsonLdNodes(html: string): Record<string, unknown>[] {
+  const nodes: Record<string, unknown>[] = [];
+  const matches = html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi);
+  for (const m of matches) {
+    try {
+      const parsed = JSON.parse(m[1]);
+      if (parsed && typeof parsed === "object") nodes.push(parsed as Record<string, unknown>);
+    } catch {
+      // ignore malformed scripts (test below will fail if expected Event node missing)
+    }
+  }
+  return nodes;
+}
+
+const eventRoutes = [
+  "/womens-world-cup-2027",
+  "/womens-world-cup-2027/draw",
+  ...LOCALIZED_LANGS.flatMap((langCode) => [
+    `/${langCode}/womens-world-cup-2027`,
+    `/${langCode}/womens-world-cup-2027/draw`,
+  ]),
+];
+
+for (const route of eventRoutes) {
+  const html = readRoute(route);
+  const nodes = extractJsonLdNodes(html);
+  const isDraw = route.endsWith("/draw");
+  const expectedType = isDraw ? "Event" : "SportsEvent";
+  const ev = nodes.find((n) => n["@type"] === expectedType);
+  check(Boolean(ev), `${route} emits ${expectedType} JSON-LD`);
+  if (!ev) continue;
+  const desc = typeof ev.description === "string" ? ev.description : "";
+  const startDate = typeof ev.startDate === "string" ? ev.startDate : "";
+  const endDate = typeof ev.endDate === "string" ? ev.endDate : "";
+  const images = Array.isArray(ev.image) ? ev.image : [];
+  check(desc.length >= 25, `${route} ${expectedType} includes factual description (${desc.length} chars)`);
+  check(Boolean(startDate) && Boolean(endDate) && Date.parse(endDate) > Date.parse(startDate), `${route} ${expectedType} has valid startDate & endDate`);
+  check(
+    images[0] === `${BASE}/womens-world-cup-2027/opengraph-image`,
+    `${route} ${expectedType} includes crawlable 1200x630 PNG image`,
+  );
+  if (isDraw) {
+    const perf = ev.performer as Record<string, unknown> | undefined;
+    check(
+      Boolean(perf && perf["@type"] === "PerformingGroup" && perf.name === "FIFA"),
+      `${route} Event includes valid PerformingGroup performer`,
+    );
+  } else {
+    const perf = ev.performer;
+    check(
+      Array.isArray(perf) && perf.length === WWC2027_QUALIFIED_TEAMS.length,
+      `${route} SportsEvent includes ${WWC2027_QUALIFIED_TEAMS.length} SportsTeam performers`,
+    );
+  }
+  check(ev.offers === undefined, `${route} ${expectedType} omits fabricated offers`);
+}
+
 console.log(`\nWWC 2027 Phase 1 Summary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

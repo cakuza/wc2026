@@ -63,14 +63,28 @@ const DRAW_FAQS = [
 ];
 
 export default function Wwc2027DrawPage() {
+  const drawEndDate = new Date(
+    new Date(WWC2027_META.drawUtcIso).getTime() + 120 * 60 * 1000,
+  )
+    .toISOString()
+    .replace(".000Z", "Z");
+
   const drawEventLd = {
     "@context": "https://schema.org",
     "@type": "Event",
     name: "2027 FIFA Women's World Cup Final Draw",
+    description:
+      "Official Final Draw ceremony assigning the 32 nations (including host Brazil in Group A, Position A1) into eight four-team groups for the 2027 FIFA Women's World Cup.",
     startDate: WWC2027_META.drawUtcIso,
+    endDate: drawEndDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url: URL,
+    image: [WWC2027_OG_IMAGE.url],
+    performer: {
+      "@type": "PerformingGroup",
+      name: "FIFA",
+    },
     location: {
       "@type": "Place",
       name: "Museum of Modern Art (MAM Rio)",

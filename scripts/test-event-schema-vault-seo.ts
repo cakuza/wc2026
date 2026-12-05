@@ -101,6 +101,12 @@ async function runTests() {
     assert(typeof schema.description === "string" && schema.description.length > 25, `${matchId}: Short or missing description`);
     assert(schema.url === `https://www.worldcupmatchday.com/matches/${matchId}`, `${matchId}: Invalid URL`);
     assert(Boolean(schema.startDate), `${matchId}: Missing startDate`);
+    assert(Boolean(schema.endDate), `${matchId}: Missing endDate`);
+    assert(
+      Date.parse(schema.endDate) - Date.parse(schema.startDate) === 120 * 60 * 1000,
+      `${matchId}: Regular match endDate must be +120m after startDate`,
+    );
+    assert(schema.offers === undefined, `${matchId}: Must not fabricate offers for non-ticketing archive page`);
     assert(schema.eventStatus === "https://schema.org/EventCompleted", `${matchId}: Invalid eventStatus`);
     assert(schema.eventAttendanceMode === "https://schema.org/OfflineEventAttendanceMode", `${matchId}: Invalid eventAttendanceMode`);
     assert(schema.sport === "Soccer", `${matchId}: Invalid sport`);
@@ -155,6 +161,10 @@ async function runTests() {
   assert(schema104.name === "Spain 1–0 Argentina — 2026 FIFA World Cup Final", `Match 104 name mismatch: ${schema104.name}`);
   assert(schema104.description === "Spain defeated Argentina 1–0 after extra time in the 2026 FIFA World Cup Final at New York New Jersey Stadium (MetLife Stadium).", `Match 104 description mismatch: ${schema104.description}`);
   assert(schema104.location.name === "New York New Jersey Stadium (MetLife Stadium)", "Match 104 venue name mismatch");
+  assert(
+    Date.parse(schema104.endDate) - Date.parse(schema104.startDate) === 165 * 60 * 1000,
+    `Match 104 (AET) endDate must be +165m after startDate`,
+  );
 
   // Match 103 (Third-place Match: France 4–6 England FT)
   const m103 = MATCHES.find((m) => isKnockoutMatch(m) && m.matchNumber === 103)!;
@@ -196,6 +206,10 @@ async function runTests() {
   }) as any;
 
   assert(schema74.description.includes("after a penalty shootout"), `Penalty shootout match description missing shootout detail: ${schema74.description}`);
+  assert(
+    Date.parse(schema74.endDate) - Date.parse(schema74.startDate) === 165 * 60 * 1000,
+    `Match 74 (PEN) endDate must be +165m after startDate`,
+  );
 
   // Group Match (Match 1: Mexico 2–0 South Africa)
   const m1 = MATCHES[0];

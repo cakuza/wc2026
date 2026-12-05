@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcHubView } from "@/components/wwc2027/WwcHubView";
 import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
-import { WWC2027_META } from "@/lib/wwc2027/data";
-import { getWwcCopy } from "@/lib/wwc2027/i18n";
+import { WWC2027_META, WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
+import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import {
   buildWwcAlternates,
   isLocalizedLang,
@@ -88,6 +88,7 @@ export default async function LocalizedWwc2027HubPage({
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: "2027 FIFA Women's World Cup",
+    description: seo.description,
     startDate: WWC2027_META.startDateIso,
     endDate: WWC2027_META.endDateIso,
     eventStatus: "https://schema.org/EventScheduled",
@@ -95,6 +96,11 @@ export default async function LocalizedWwc2027HubPage({
     sport: "Soccer",
     url,
     inLanguage: lang,
+    image: [WWC2027_OG_IMAGE.url],
+    performer: WWC2027_QUALIFIED_TEAMS.map((team) => ({
+      "@type": "SportsTeam",
+      name: wwcCountryName(team.key, lang, team.name),
+    })),
     location: {
       "@type": "Place",
       name: "Estádio do Maracanã & 7 Host Stadiums across Brazil",
