@@ -17,6 +17,7 @@ import { countryName } from "@/lib/i18n";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { getLiveRefreshPolicy } from "@/lib/liveRefreshPolicy";
 import { letterToGroupSlug } from "@/lib/groupSlug";
+import { computeThirdPlaceRanking } from "@/lib/thirdPlaceRanking";
 
 const BASE = "https://www.worldcupmatchday.com";
 
@@ -97,6 +98,10 @@ export default async function TeamQualificationPage({
   });
 
   // Derive qualification state — only assert mathematically proven facts
+  const allGroupMatchesFinished = groupMatches.length === 6 && groupMatches.every((m) => snapshot.matches[matchSlug(m)]?.status === "FINISHED");
+  const thirdPlaceRows = computeThirdPlaceRanking(snapshot.standingsByGroup);
+  const allGroupsComplete = thirdPlaceRows.length === 12 && thirdPlaceRows.every((r) => r.played === 3);
+
   type QualState = "qualified" | "eliminated" | "alive_auto" | "alive_third" | "unknown";
   let qualState: QualState = "unknown";
   let qualText = "";
@@ -110,9 +115,20 @@ export default async function TeamQualificationPage({
         qualState = "eliminated";
         qualText = `${name} were eliminated in the group stage after finishing 4th in Group ${group} with ${teamPoints} points.`;
       } else {
-        // 3rd — need full third-place ranking
-        qualState = "alive_third";
-        qualText = `${name} finished 3rd in Group ${group} with ${teamPoints} points. See the final third-place table for Round of 32 qualification status.`;
+        // 3rd — resolve against completed 12-group third-place ranking when available
+        const thirdEntry = thirdPlaceRows.find((r) => r.teamKey === team.key);
+        if (allGroupsComplete && thirdEntry) {
+          if (thirdEntry.rank <= 8 && thirdEntry.status !== "outside") {
+            qualState = "qualified";
+            qualText = `${name} finished 3rd in Group ${group} with ${teamPoints} points and advanced to the Round of 32 as one of the 8 best third-placed teams (ranked #${thirdEntry.rank} of 12).`;
+          } else {
+            qualState = "eliminated";
+            qualText = `${name} finished 3rd in Group ${group} with ${teamPoints} points (ranked #${thirdEntry.rank} of 12 third-placed teams) and were eliminated in the group stage, missing the top-8 cut.`;
+          }
+        } else {
+          qualState = "alive_third";
+          qualText = `${name} finished 3rd in Group ${group} with ${teamPoints} points. See the final third-place table for Round of 32 qualification status.`;
+        }
       }
     } else if (teamMatchesPlayed > 0) {
       if (maxAchievable < secondPlacePoints) {
@@ -190,7 +206,7 @@ export default async function TeamQualificationPage({
           </h2>
           {standingsRows.length > 0 ? (
             <>
-              <StandingsTable teams={groupTeams} rows={standingsRows} currentTeamKey={team.key} showQualInfo />
+              <StandingsTable teams={groupTeams} rows={standingsRows} currentTeamKey={team.key} showQualInfo={!allGroupMatchesFinished} />
               <LastUpdated isoTimestamp={snapshot.updatedAt} label="Standings last synced" />
             </>
           ) : (
@@ -321,9 +337,8 @@ export default async function TeamQualificationPage({
 
         <SourcesAndMethodology>
           <p>
-            Qualification status is only stated when mathematically certain from available
-            standings data. Third-place qualification status is not asserted until the full
-            third-place ranking is resolved.
+            Final 2026 group standings and third-place qualification outcomes are computed from all
+            72 completed group-stage matches in our verified tournament archive.
           </p>
           <p>WorldCupMatchDay is not affiliated with FIFA.</p>
         </SourcesAndMethodology>

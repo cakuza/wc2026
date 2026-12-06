@@ -23,7 +23,7 @@ export default function CorrectionsPolicyPage() {
             Our Commitment to Accuracy
           </h2>
           <p>
-            At WorldCupMatchDay, we strive for zero errors in our real-time scores, schedules, and statistics. However, due to the fast-paced nature of live sports and potential provider latency, errors may occasionally occur. We are committed to correcting any inaccuracies promptly and transparently.
+            At WorldCupMatchDay, we strive for zero errors in our published scores, qualification registries, schedules, and statistics across both the 2026 World Cup archive and our 2027 Women&apos;s World Cup Brazil coverage. When upstream provider latency or official adjustments create discrepancies, we are committed to correcting any inaccuracies promptly and transparently.
           </p>
         </section>
 
@@ -50,7 +50,7 @@ export default function CorrectionsPolicyPage() {
         </section>
 
         <p className="text-xs text-faint">
-          Last updated: 19 July 2026.
+          Last updated: 6 December 2026.
         </p>
       </div>
     </div>

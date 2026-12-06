@@ -96,6 +96,6 @@ export function getSecondaryLinks(isTournamentComplete: boolean): NavLink[] {
  * `/teams-by-confederation`, but IS active on `/teams/usa`.
  */
 export function isActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
+  if (href === "/" || href === "/world-cup-2026") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }

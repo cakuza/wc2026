@@ -42,7 +42,7 @@ const TR: QuizQuestion[] = [
   },
   {
     id: "q6",
-    question: "2026 Dünya Kupası'nda kaç takım oynuyor?",
+    question: "2026 Dünya Kupası'nda kaç takım yarıştı?",
     options: ["48", "32", "40", "64"],
     correct: "48",
   },
@@ -60,7 +60,7 @@ const TR: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "2026 Dünya Kupası finali nerede oynanacak?",
+    question: "2026 Dünya Kupası finali nerede oynandı?",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },
@@ -99,13 +99,13 @@ const ES: QuizQuestion[] = [
   },
   {
     id: "q5",
-    question: "¿Qué tres países organizan el Mundial 2026?",
+    question: "¿Qué tres países organizaron el Mundial 2026?",
     options: ["EE.UU., Canadá & México", "EE.UU. & México", "Canadá & EE.UU.", "Solo EE.UU."],
     correct: "EE.UU., Canadá & México",
   },
   {
     id: "q6",
-    question: "¿Cuántos equipos juegan en el Mundial 2026?",
+    question: "¿Cuántos equipos jugaron en el Mundial 2026?",
     options: ["48", "32", "40", "64"],
     correct: "48",
   },
@@ -123,7 +123,7 @@ const ES: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "¿Dónde se jugará la final de la Copa del Mundo 2026?",
+    question: "¿Dónde se jugó la final de la Copa del Mundo 2026?",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },
@@ -168,7 +168,7 @@ const FR: QuizQuestion[] = [
   },
   {
     id: "q6",
-    question: "Combien d'équipes participent à la Coupe du Monde 2026?",
+    question: "Combien d'équipes ont participé à la Coupe du Monde 2026?",
     options: ["48", "32", "40", "64"],
     correct: "48",
   },
@@ -186,7 +186,7 @@ const FR: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "Où se jouera la finale de la Coupe du Monde 2026?",
+    question: "Où s'est jouée la finale de la Coupe du Monde 2026?",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },
@@ -225,13 +225,13 @@ const DE: QuizQuestion[] = [
   },
   {
     id: "q5",
-    question: "Welche drei Länder richten die WM 2026 aus?",
+    question: "Welche drei Länder richteten die WM 2026 aus?",
     options: ["USA, Kanada & Mexiko", "USA & Mexiko", "Kanada & USA", "Nur USA"],
     correct: "USA, Kanada & Mexiko",
   },
   {
     id: "q6",
-    question: "Wie viele Teams spielen bei der WM 2026?",
+    question: "Wie viele Teams spielten bei der WM 2026?",
     options: ["48", "32", "40", "64"],
     correct: "48",
   },
@@ -249,7 +249,7 @@ const DE: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "Wo findet das Finale der WM 2026 statt?",
+    question: "Wo fand das Finale der WM 2026 statt?",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },
@@ -288,13 +288,13 @@ const PT: QuizQuestion[] = [
   },
   {
     id: "q5",
-    question: "Quais os três países que sediam a Copa do Mundo 2026?",
+    question: "Quais os três países que sediaram a Copa do Mundo 2026?",
     options: ["EUA, Canadá & México", "EUA & México", "Canadá & EUA", "Somente EUA"],
     correct: "EUA, Canadá & México",
   },
   {
     id: "q6",
-    question: "Quantas seleções disputam a Copa do Mundo 2026?",
+    question: "Quantas seleções disputaram a Copa do Mundo 2026?",
     options: ["48", "32", "40", "64"],
     correct: "48",
   },
@@ -312,7 +312,7 @@ const PT: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "Onde será disputada a final da Copa do Mundo 2026?",
+    question: "Onde foi disputada a final da Copa do Mundo 2026?",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },
@@ -357,7 +357,7 @@ const AR: QuizQuestion[] = [
   },
   {
     id: "q6",
-    question: "كم فريقاً يشارك في كأس العالم 2026؟",
+    question: "كم منتخباً شارك في كأس العالم 2026؟",
     options: ["48", "32", "40", "64"],
     correct: "48",
   },
@@ -375,7 +375,7 @@ const AR: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "أين تُقام نهائي كأس العالم 2026؟",
+    question: "أين أُقيم نهائي كأس العالم 2026؟",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },
@@ -438,7 +438,7 @@ const JA: QuizQuestion[] = [
   },
   {
     id: "q9",
-    question: "2026年ワールドカップの決勝はどこで行われる？",
+    question: "2026年ワールドカップの決勝はどこで行われた？",
     options: ["MetLife Stadium, New Jersey", "Estadio Azteca, Mexico City", "SoFi Stadium, Los Angeles", "Rose Bowl, Pasadena"],
     correct: "MetLife Stadium, New Jersey",
   },

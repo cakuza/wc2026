@@ -21,6 +21,7 @@ import { getMatchPresentation, getMatchStatusLabel } from "@/lib/matchPresentati
 import { getTeamTournamentStatus } from "@/lib/teamTournamentStatus";
 import { letterToGroupSlug } from "@/lib/groupSlug";
 import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
+import { localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
 
 function formatSquadValue(millions: number): string {
   return millions >= 1000 ? `€${(millions / 1000).toFixed(2)}B` : `€${millions}M`;
@@ -55,7 +56,7 @@ export function TeamDetail({
   resolvedParticipants?: ResolvedParticipantLookup;
   isTournamentComplete?: boolean;
 }) {
-  const { t, country, formatDate } = useLang();
+  const { lang, t, country, formatDate } = useLang();
   const squad = squadByPosition(team.key);
   const pathSlots = pathSlotsForGroup(team.group);
 
@@ -229,7 +230,7 @@ export function TeamDetail({
 
       {/* ── 3 MATCHDAY CARDS ────────────────────────────────────────────── */}
        {hasKnockoutJourney ? <section className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label={`${teamDisplayName} tournament summary`}>
-         <div className="rounded-xl border border-accent/30 bg-accent/10 p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Current status</p><p className="mt-1 font-heading text-lg font-extrabold text-ink">{tournamentStatus.currentStageLabel}</p></div>
+         <div className="rounded-xl border border-accent/30 bg-accent/10 p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">{isTournamentComplete ? "Final finish" : "Current status"}</p><p className="mt-1 font-heading text-lg font-extrabold text-ink">{tournamentStatus.currentStageLabel}</p></div>
          <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Latest result</p>{latestCompletedMatch ? (() => {
            const m = latestCompletedMatch;
            const homeKey = getResolvedHomeTeam(m, resolvedParticipants) ?? m.homeKey;
@@ -420,8 +421,8 @@ export function TeamDetail({
             );
           })()}
 
-          {/* Qualification remains relevant only before a team reaches the knockouts. */}
-          {!hasKnockoutJourney && (() => {
+          {/* Qualification remains relevant only before a team reaches the knockouts and while tournament is active. */}
+          {!hasKnockoutJourney && !isTournamentComplete && (() => {
             const teamName = country(team.key);
             return (
               <div className="rounded-lg border border-line bg-surface/60 px-4 py-3">
@@ -525,7 +526,7 @@ export function TeamDetail({
       </section>
 
       {/* ── PATH TO KNOCKOUT ────────────────────────────────────────────── */}
-      {!hasKnockoutJourney && <section className="mt-8">
+      {!hasKnockoutJourney && !isTournamentComplete && <section className="mt-8">
         <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink">
           {t("path_section")}
         </h2>
@@ -686,18 +687,21 @@ export function TeamDetail({
             </p>
             {(() => {
               const wwc27 = WWC2027_QUALIFIED_TEAMS.find((w) => w.code === team.code);
+              const wwcHubHref = localizedWwcHref("/womens-world-cup-2027", lang);
+              const wwcDrawHref = localizedWwcHref("/womens-world-cup-2027/draw", lang);
+              const wwcTeamsHref = localizedWwcHref("/womens-world-cup-2027/teams", lang);
               return wwc27 ? (
                 <p className="mt-1 text-sm text-muted">
                   Also confirmed for the{" "}
-                  <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                  <Link href={wwcHubHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
                     2027 FIFA Women&apos;s World Cup in Brazil
-                  </Link>{" "}
-                  ({wwc27.note}) — follow the{" "}
-                  <Link href="/womens-world-cup-2027/draw" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                  </Link>
+                  {wwc27.note ? ` (${wwc27.note})` : ""} — follow the{" "}
+                  <Link href={wwcDrawHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
                     December 11 Final Draw
                   </Link>{" "}
                   and{" "}
-                  <Link href="/womens-world-cup-2027/teams" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                  <Link href={wwcTeamsHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
                     qualified teams list
                   </Link>
                   .
@@ -705,7 +709,7 @@ export function TeamDetail({
               ) : (
                 <p className="mt-1 text-sm text-muted">
                   Compare {teamDisplayName}&apos;s group finish in Group {team.group} or follow the upcoming{" "}
-                  <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                  <Link href={wwcHubHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
                     2027 FIFA Women&apos;s World Cup in Brazil
                   </Link>
                   .

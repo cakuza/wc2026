@@ -107,13 +107,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#0a1628" />
+        {/* Preconnect to flag CDN so flag images resolve faster (low-risk LCP aid) */}
+        <link rel="preconnect" href="https://flagcdn.com" />
         <script
           key="theme-init"
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
       </head>
-      {/* Preconnect to flag CDN so flag images resolve faster (low-risk LCP aid) */}
-      <link rel="preconnect" href="https://flagcdn.com" />
       {ADSENSE_CLIENT_ID ? (
         <Script
           id="google-adsense"
