@@ -424,7 +424,7 @@ const TR: WwcCopy = {
   hubFormatBody:
     "Brezilya 2027, 8 grupta 4'er takımlı klasik 32 takım ve 64 maç formatını koruyor. Her gruptan ilk iki takım doğrudan Son 16'ya yükselir; Son 32 turu veya en iyi üçüncüler hesaplaması yok.",
   hubConfirmedHeading: (c, t) => `Kesinleşen Takımlar (${c} / ${t})`,
-  hubConfirmedSub: "6 Aralık 2026 güncel. 5 Aralık UEFA play-off'ları tamamlandı; yalnızca 3 kıtalararası play-off bileti kaldı.",
+  hubConfirmedSub: "6 Aralık 2026 itibarıyla: 5 Aralık UEFA play-off'ları tamamlandı; yalnızca 3 kıtalararası play-off bileti kaldı.",
   hubConfirmedLink: "29 Takımı & 5 Aralık Sonuçlarını Gör →",
   hubMilestonesHeading: "Brezilya 2027: Kritik Tarihler",
   hubStadiumsHeading: "8 Resmi Ev Sahibi Şehir ve Stadyum",
@@ -468,7 +468,7 @@ const TR: WwcCopy = {
   drawPots: [
     { pot: "1. Torba (8 Takım)", rule: "Ev sahibi Brezilya (A1 sabit) ve 7 Aralık FIFA sıralamasındaki en yüksek 7 takım." },
     { pot: "2. Torba (8 Takım)", rule: "7 Aralık sıralamasında takip eden sonraki 8 takım." },
-    { pot: "3. Torba (8 Takım)", rule: "Ev sahibi hariç 16–23. sıralardaki 8 takım." },
+    { pot: "3. Torba (8 Takım)", rule: "7 Aralık sıralamasında 2. Torba'nın altında kalan sonraki 8 kesinleşen takım." },
     { pot: "4. Torba (8 Takım)", rule: "En düşük sıralamalı 5 kesinleşen takım + 23 Şubat – 6 Mart 2027 kıtalararası play-off'larının 3 kazanan kontenjanı." },
   ],
   drawProjectedHeading: "Muhtemel 1. Torba",
@@ -488,9 +488,9 @@ const TR: WwcCopy = {
   teamsEyebrow: "2027 FIFA Kadınlar Dünya Kupası · Brezilya",
   teamsH1: (c, t) => `Katılan Takımlar (${c} / ${t} Kesinleşti)`,
   teamsLeadBeforeLink: (c, r) =>
-    `6 Aralık 2026 güncel: Ev sahibi Brezilya, son şampiyon İspanya ve 5 Aralık play-off'larını kazanan 7 Avrupa takımı (İngiltere, Hollanda, İsveç, İtalya, Norveç, ilk kez katılan İzlanda ve İrlanda) dahil ${c} ülke kesinleşti. `,
+    `6 Aralık 2026 itibarıyla ev sahibi Brezilya, son şampiyon İspanya ve 5 Aralık play-off'larını kazanan 7 Avrupa takımı (İngiltere, Hollanda, İsveç, İtalya, Norveç, ilk kez katılan İzlanda ve İrlanda) dahil ${c} ülke kesinleşti. `,
   teamsLeadLink: "11 Aralık Final Kurası",
-  teamsLeadAfterLink: ` öncesinde kalan son ${3} bilet Şubat–Mart 2027 kıtalararası play-off'larında (Avusturya, El Salvador, Gana, Haiti, Güney Afrika, Venezuela) sahibini bulacak.`,
+  teamsLeadAfterLink: "'na 4. Torba'dan yer tutucu olarak girecek son 3 bilet ise 23 Şubat – 6 Mart 2027 kıtalararası play-off'larında (Avusturya, El Salvador, Gana, Haiti, Güney Afrika, Venezuela) sahibini bulacak.",
   filterHeading: "Ülke Durumunu Kontrol Et",
   filterSub: "Kesinleşen 29 ülkeyi veya 6 kıtalararası play-off finalistini arayın.",
   filterPlaceholder: "örn. İngiltere, ABD, İsveç, İspanya...",
@@ -625,7 +625,7 @@ const PT: WwcCopy = {
   drawPots: [
     { pot: "Pote 1 (8 Seleções)", rule: "Brasil (anfitrião, fixo em A1) mais as 7 seleções classificadas mais bem colocadas no ranking FIFA de 7 de dezembro." },
     { pot: "Pote 2 (8 Seleções)", rule: "As 8 seleções classificadas seguintes no ranking de 7 de dezembro." },
-    { pot: "Pote 3 (8 Seleções)", rule: "As posições 16 a 23 entre as classificadas no ranking de 7 de dezembro." },
+    { pot: "Pote 3 (8 Seleções)", rule: "As 8 seleções classificadas seguintes abaixo do Pote 2 no ranking FIFA de 7 de dezembro." },
     { pot: "Pote 4 (8 Seleções)", rule: "As 5 classificadas de ranking mais baixo mais 3 vagas da repescagem mundial (23 fev – 6 mar 2027)." },
   ],
   drawProjectedHeading: "Projeção do Pote 1",
@@ -777,7 +777,7 @@ const ES: WwcCopy = {
   drawPots: [
     { pot: "Bombo 1 (8 Equipos)", rule: "Brasil (anfitriona en A1) más las 7 selecciones clasificadas mejor ubicadas en el ranking FIFA del 7 de diciembre." },
     { pot: "Bombo 2 (8 Equipos)", rule: "Las siguientes 8 selecciones clasificadas en el ranking del 7 de diciembre." },
-    { pot: "Bombo 3 (8 Equipos)", rule: "Puestos 16 al 23 entre las clasificadas en el ranking del 7 de diciembre." },
+    { pot: "Bombo 3 (8 Equipos)", rule: "Las siguientes 8 selecciones clasificadas por debajo del Bombo 2 en el ranking FIFA del 7 de diciembre." },
     { pot: "Bombo 4 (8 Equipos)", rule: "Las 5 clasificadas de menor ranking más 3 plazas para las ganadoras del repechaje mundial (23 feb – 6 mar 2027)." },
   ],
   drawProjectedHeading: "Proyección del Bombo 1",
@@ -857,7 +857,7 @@ const FR: WwcCopy = {
   spotMeta: "Brésil · 24 juin – 25 juillet 2027",
   spotTitle: "Coupe du Monde Féminine de la FIFA 2027 Brésil",
   spotDesc: (c, t) =>
-    `Le tirage au sort final a lieu vendredi 11 décembre 2026 au MAM Rio (en direct sur FIFA+). ${c} équipes sur ${t} sont désormais qualifiées — dont le Brésil, l'Espagne, les États-Unis, l'Angleterre, la Suède, les Pays-Bas, l'Allemagne, la France et le Japon — il ne reste que 3 places via les barrages mondiaux.`,
+    `Le tirage au sort final a lieu vendredi 11 décembre 2026 au MAM Rio (en direct sur FIFA+). ${c} équipes sur ${t} sont désormais qualifiées — dont le Brésil, l'Espagne, les États-Unis, l'Angleterre, la Suède, les Pays-Bas, l'Allemagne, la France et le Japon — il ne reste que 3 places via les barrages mondiaux. Le calendrier des 64 matchs est publié juste après le tirage.`,
   spotProgressLabel: "Équipes Qualifiées",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Équipes (${pct}%)`,
   spotCtaHub: "Guide Brésil 2027",
@@ -927,7 +927,7 @@ const FR: WwcCopy = {
   drawPots: [
     { pot: "Chapeau 1 (8 Équipes)", rule: "Le Brésil (hôte, A1) plus les 7 meilleures équipes qualifiées au classement FIFA du 7 décembre." },
     { pot: "Chapeau 2 (8 Équipes)", rule: "Les 8 équipes qualifiées suivantes au classement du 7 décembre." },
-    { pot: "Chapeau 3 (8 Équipes)", rule: "Les rangs 16 à 23 parmi les qualifiées au classement du 7 décembre." },
+    { pot: "Chapeau 3 (8 Équipes)", rule: "Les 8 équipes qualifiées suivantes sous le Chapeau 2 au classement FIFA du 7 décembre." },
     { pot: "Chapeau 4 (8 Équipes)", rule: "Les 5 qualifiées les moins bien classées plus les 3 vainqueurs des barrages mondiaux (23 fév – 6 mars 2027)." },
   ],
   drawProjectedHeading: "Projection du Chapeau 1",
@@ -1008,7 +1008,7 @@ const DE: WwcCopy = {
   spotMeta: "Brasilien · 24. Juni – 25. Juli 2027",
   spotTitle: "FIFA Frauen-Weltmeisterschaft 2027 Brasilien",
   spotDesc: (c, t) =>
-    `Die Gruppenauslosung findet am Freitag, 11. Dezember 2026 im MAM Rio statt (live auf FIFA+). ${c} von ${t} Teams stehen nun fest — darunter Brasilien, Spanien, USA, England, Schweden, Niederlande, Deutschland, Frankreich und Japan — nur noch 3 Plätze fallen in den globalen Playoffs.`,
+    `Die Gruppenauslosung findet am Freitag, 11. Dezember 2026 im MAM Rio statt (live auf FIFA+). ${c} von ${t} Teams stehen nun fest — darunter Brasilien, Spanien, USA, England, Schweden, Niederlande, Deutschland, Frankreich und Japan — nur noch 3 Plätze fallen in den globalen Playoffs. Der komplette 64-Spiele-Plan erscheint direkt nach der Auslosung.`,
   spotProgressLabel: "Qualifiziertes Teilnehmerfeld",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Teams (${pct}%)`,
   spotCtaHub: "Brasilien 2027 Hub",
@@ -1078,7 +1078,7 @@ const DE: WwcCopy = {
   drawPots: [
     { pot: "Topf 1 (8 Teams)", rule: "Gastgeber Brasilien (A1) plus die 7 bestplatzierten qualifizierten Teams der FIFA-Rangliste vom 7. Dezember." },
     { pot: "Topf 2 (8 Teams)", rule: "Die nächsten 8 bestplatzierten qualifizierten Teams." },
-    { pot: "Topf 3 (8 Teams)", rule: "Plätze 16 bis 23 unter den qualifizierten Teams." },
+    { pot: "Topf 3 (8 Teams)", rule: "Die nächsten 8 qualifizierten Teams unterhalb von Topf 2 in der FIFA-Rangliste vom 7. Dezember." },
     { pot: "Topf 4 (8 Teams)", rule: "Die 5 am niedrigsten platzierten Teams plus 3 Platzhalter für die Gewinner der globalen Playoffs (23. Feb – 6. März 2027)." },
   ],
   drawProjectedHeading: "Projizierter Topf 1",
@@ -1159,7 +1159,7 @@ const AR: WwcCopy = {
   spotMeta: "البرازيل · 24 يونيو – 25 يوليو 2027",
   spotTitle: "كأس العالم للسيدات 2027 في البرازيل",
   spotDesc: (c, t) =>
-    `تُقام القرعة النهائية يوم الجمعة 11 ديسمبر 2026 في ريو دي جانيرو (مباشر على \u2066FIFA+\u2069). تأهل ${c} من أصل ${t} منتخباً رسمياً — بينها البرازيل وإسبانيا وأمريكا وإنجلترا والسويد وهولندا وألمانيا وفرنسا واليابان — ولم يتبقَّ سوى 3 مقاعد عبر الملحق العالمي.`,
+    `تُقام القرعة النهائية يوم الجمعة 11 ديسمبر 2026 في ريو دي جانيرو (مباشر على \u2066FIFA+\u2069). تأهل ${c} من أصل ${t} منتخباً رسمياً — بينها البرازيل وإسبانيا وأمريكا وإنجلترا والسويد وهولندا وألمانيا وفرنسا واليابان — ولم يتبقَّ سوى 3 مقاعد عبر الملحق العالمي، ويُنشر جدول الـ64 مباراة فور انتهاء القرعة.`,
   spotProgressLabel: "المنتخبات المتأهلة",
   spotProgressCount: (c, t, pct) => `${c} / ${t} منتخباً (${pct}%)`,
   spotCtaHub: "دليل البرازيل 2027",
@@ -1230,7 +1230,7 @@ const AR: WwcCopy = {
   drawPots: [
     { pot: "الوعاء 1 (8 منتخبات)", rule: "البرازيل المستضيفة (A1) وأفضل 7 منتخبات متأهلة في تصنيف الفيفا الصادر في 7 ديسمبر." },
     { pot: "الوعاء 2 (8 منتخبات)", rule: "المنتخبات الثمانية التالية في تصنيف 7 ديسمبر." },
-    { pot: "الوعاء 3 (8 منتخبات)", rule: "المراكز من 16 إلى 23 بين المتأهلين في تصنيف 7 ديسمبر." },
+    { pot: "الوعاء 3 (8 منتخبات)", rule: "المنتخبات الثمانية المتأهلة التالية بعد الوعاء الثاني في تصنيف الفيفا الصادر في 7 ديسمبر." },
     { pot: "الوعاء 4 (8 منتخبات)", rule: "أقل 5 منتخبات متأهلة تصنيفاً بالإضافة إلى 3 مقاعد للفائزين في الملحق العالمي (23 فبراير – 6 مارس 2027)." },
   ],
   drawProjectedHeading: "الوعاء الأول المتوقع",
@@ -1241,7 +1241,7 @@ const AR: WwcCopy = {
   drawGroupLabel: (g) => `المجموعة ${g}`,
   drawSlotPending: "قرعة 11 ديسمبر",
   drawPlayoffHeading: "قبلها بيوم: قرعة الملحق العالمي (10 ديسمبر)",
-  drawPlayoffBody: "يوم الخميس 10 ديسمبر 2026 الساعة 11:00 صباحاً بتوقيت برازيليا، تُجري الفيفا قرعة المرحلة النهائية للملحق العالمي لحسم آخر 3 بطاقات.",
+  drawPlayoffBody: "يوم الخميس 10 ديسمبر 2026 الساعة 11:00 صباحاً بتوقيت برازيليا (17:00 مكة)، تُجري الفيفا قرعة المرحلة النهائية للملحق العالمي (23 فبراير – 6 مارس 2027) لحسم آخر 3 بطاقات للوعاء الرابع.",
   drawCtaTeams: (c) => `عرض المنتخبات الـ ${c} المتأهلة`,
   drawCtaStadiums: "استكشف الملاعب الثمانية",
   drawFaqHeading: "أسئلة حول القرعة",
@@ -1311,7 +1311,7 @@ const JA: WwcCopy = {
   spotMeta: "ブラジル · 2027年6月24日 – 7月25日",
   spotTitle: "2027 FIFA 女子ワールドカップ ブラジル",
   spotDesc: (c, t) =>
-    `組み合わせ抽選会は2026年12月11日(金)にリオのMAM Rioで開催（FIFA+ライブ配信）。ブラジル、日本、スペイン、アメリカ、イングランド、スウェーデン、オランダ、ドイツ、フランスなど${t}枠中${c}カ国が決定済み。残り3枠は大陸間POで決まります。`,
+    `組み合わせ抽選会は2026年12月11日(金)にリオのMAM Rioで開催（FIFA+ライブ配信）。ブラジル、日本、スペイン、アメリカ、イングランド、スウェーデン、オランダ、ドイツ、フランスなど${t}枠中${c}カ国が決定済み。残り3枠は大陸間POで決まり、全64試合の日程は抽選直後に公開されます。`,
   spotProgressLabel: "出場決定状況",
   spotProgressCount: (c, t, pct) => `${c} / ${t} チーム (${pct}%)`,
   spotCtaHub: "2027 ブラジル特集",
@@ -1381,7 +1381,7 @@ const JA: WwcCopy = {
   drawPots: [
     { pot: "ポット1（8チーム）", rule: "開催国ブラジル（A1固定）＋12月7日時点のFIFAランキング上位7カ国。" },
     { pot: "ポット2（8チーム）", rule: "12月7日ランキング上位の続く8カ国。" },
-    { pot: "ポット3（8チーム）", rule: "開催国を除く16〜23位の8カ国。" },
+    { pot: "ポット3（8チーム）", rule: "12月7日時点のFIFAランキングでポット2に続く出場確定8カ国。" },
     { pot: "ポット4（8チーム）", rule: "ランキング下位5カ国＋大陸間プレーオフ勝者3枠（2027年2月23日〜3月6日）。" },
   ],
   drawProjectedHeading: "予想ポット1シード国",
@@ -1392,7 +1392,7 @@ const JA: WwcCopy = {
   drawGroupLabel: (g) => `グループ ${g}`,
   drawSlotPending: "12月11日抽選",
   drawPlayoffHeading: "前日開催：大陸間プレーオフ抽選会（12月10日）",
-  drawPlayoffBody: "2026年12月10日(木) 11:00 BRTに、最後の3枠を懸けた大陸間プレーオフ決勝ラウンドの組み合わせ抽選が行われます。",
+  drawPlayoffBody: "2026年12月10日(木) 11:00 BRT（日本時間 23:00 JST）に、最後の3枠を懸けた大陸間プレーオフ決勝ラウンド（2027年2月23日〜3月6日）の組み合わせ抽選が行われます。",
   drawCtaTeams: (c) => `決定済み${c}カ国を見る`,
   drawCtaStadiums: "8スタジアムを見る",
   drawFaqHeading: "抽選会に関するFAQ",

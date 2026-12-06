@@ -6,6 +6,10 @@ import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
 import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import {
+  getLocalizedRegionLabel,
+  getLocalizedTeamNote,
+} from "@/lib/wwc2027/localizedData";
+import {
   buildWwcAlternates,
   isLocalizedLang,
   LOCALIZED_LANGS,
@@ -81,12 +85,16 @@ export default async function LocalizedWwc2027TeamsPage({
     url,
     inLanguage: lang,
     numberOfItems: WWC2027_QUALIFIED_TEAMS.length,
-    itemListElement: WWC2027_QUALIFIED_TEAMS.map((t, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      name: wwcCountryName(t.key, lang, t.name),
-      description: t.note ? `${t.regionLabel} — ${t.note}` : `${t.regionLabel} (${t.confederation})`,
-    })),
+    itemListElement: WWC2027_QUALIFIED_TEAMS.map((t, idx) => {
+      const localRegion = getLocalizedRegionLabel(t.regionLabel, lang);
+      const localNote = getLocalizedTeamNote(t.note, lang);
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        name: wwcCountryName(t.key, lang, t.name),
+        description: localNote ? `${localRegion} — ${localNote}` : `${localRegion} (${t.confederation})`,
+      };
+    }),
   };
 
   return (

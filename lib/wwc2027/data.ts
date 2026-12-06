@@ -69,7 +69,7 @@ export interface WwcUefaPlayoffTie {
 export interface WwcProjectedPotEntry {
   team: string;
   code: string;
-  status: "Host · Locked A1" | "Qualified" | "UEFA Dec 5 Play-Off";
+  status: "Host · Locked A1" | "Qualified";
   note: string;
 }
 
@@ -431,7 +431,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "All 6 direct Asian places are confirmed. Uzbekistan and Chinese Taipei moved on to the Rabat preliminary round of the inter-confederation play-offs.",
+      "All 6 direct Asian places are confirmed. Uzbekistan and Chinese Taipei competed in the Rabat preliminary play-off round (eliminated Dec 5).",
   },
   {
     id: "CAF",
@@ -455,7 +455,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "Argentina and Colombia secured South America's two direct spots alongside host nation Brazil. Ecuador and Venezuela reached the global play-off pathway.",
+      "Argentina and Colombia secured South America's two direct spots alongside host nation Brazil. Venezuela advanced to the Feb–Mar 2027 global play-off finals (Ecuador were eliminated in Rabat).",
   },
   {
     id: "OFC",
@@ -467,7 +467,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "New Zealand claimed Oceania's direct spot; Papua New Guinea moved into the global play-off preliminary round in Rabat.",
+      "New Zealand claimed Oceania's direct spot; Papua New Guinea were eliminated in the Rabat preliminary play-off round on Dec 5.",
   },
   {
     id: "PLAYOFF",
@@ -697,7 +697,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -22.9122,
     lon: -43.2302,
     capacity: 78838,
-    keyMatches: "Opening Match (Jun 24), Semi-final & Final (Jul 25)",
+    keyMatches: "Opening Match (Jun 24), Quarter-final, Semi-final & Final (Jul 25)",
     streetAddress: "Av. Pres. Castelo Branco, Portão 3 — Maracanã",
     postalCode: "20271-130",
     description:
@@ -724,7 +724,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -23.5453,
     lon: -46.4743,
     capacity: 49205,
-    keyMatches: "Group stage, Semi-final & Third-place Match",
+    keyMatches: "Group stage, Quarter-final, Semi-final & Third-place Match",
     streetAddress: "Av. Miguel Ignácio Curi, 111 — Artur Alvim",
     postalCode: "08295-005",
     description:
@@ -751,7 +751,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -15.7835,
     lon: -47.8992,
     capacity: 72788,
-    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
+    keyMatches: "Group stage & Round of 16",
     streetAddress: "SRPN — Asa Norte",
     postalCode: "70070-701",
     description:
@@ -778,7 +778,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -19.8659,
     lon: -43.9711,
     capacity: 61927,
-    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
+    keyMatches: "Group stage, Round of 16 & Quarter-final (Jul 16)",
     streetAddress: "Av. Antônio Abrahão Caram, 1001 — São José",
     postalCode: "31275-000",
     description:
@@ -805,7 +805,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -3.8072,
     lon: -38.5224,
     capacity: 63903,
-    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
+    keyMatches: "Group stage, Round of 16 & Quarter-final (Jul 17)",
     streetAddress: "Av. Alberto Craveiro, 2901 — Castelão",
     postalCode: "60861-211",
     description:
@@ -832,7 +832,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -30.0655,
     lon: -51.2361,
     capacity: 50842,
-    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
+    keyMatches: "Group stage & Round of 16",
     streetAddress: "Av. Padre Cacique, 891 — Praia de Belas",
     postalCode: "90810-240",
     description:
@@ -859,7 +859,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -8.0406,
     lon: -35.0082,
     capacity: 44300,
-    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
+    keyMatches: "Group stage & Round of 16",
     streetAddress: "Av. Deus é Fiel, 1 — Penedo, São Lourenço da Mata",
     postalCode: "54710-010",
     description:
@@ -886,7 +886,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -12.9788,
     lon: -38.5044,
     capacity: 47915,
-    keyMatches: "Group & knockout fixtures (assigned Dec 11)",
+    keyMatches: "Group stage & Round of 16",
     streetAddress: "Ladeira da Fonte das Pedras — Nazaré",
     postalCode: "40050-565",
     description:

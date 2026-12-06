@@ -7,7 +7,6 @@ import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcBrazilMap } from "@/components/wwc2027/WwcBrazilMap";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
-import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import { WWC2027_META, WWC2027_QUALIFIED_TEAMS, WWC2027_STADIUMS } from "@/lib/wwc2027/data";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
 import {
@@ -81,7 +80,6 @@ export function WwcStadiumsView() {
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
-      <WwcSubnav />
 
       <header>
         <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.22em]">
@@ -180,7 +178,9 @@ export function WwcStadiumsView() {
                 {ui.climateTempSwing}
               </dt>
               <dd className="mt-1 font-heading text-xl font-black text-accentText tabular-nums">
-                {tempSwing > 0 ? `+${tempSwing}°C` : `${tempSwing}°C`}
+                <span dir="ltr" className="inline-block">
+                  {tempSwing > 0 ? `+${tempSwing}°C` : `${tempSwing}°C`}
+                </span>
               </dd>
             </div>
             <div className="rounded-md border border-line bg-surfaceRaised px-3.5 py-2.5">
@@ -188,7 +188,9 @@ export function WwcStadiumsView() {
                 {ui.climateElevDelta}
               </dt>
               <dd className="mt-1 font-heading text-xl font-black text-ink tabular-nums">
-                {elevDelta > 0 ? `+${elevDelta.toLocaleString(locale)} m` : `${elevDelta.toLocaleString(locale)} m`}
+                <span dir="ltr" className="inline-block">
+                  {elevDelta > 0 ? `+${elevDelta.toLocaleString(locale)} m` : `${elevDelta.toLocaleString(locale)} m`}
+                </span>
               </dd>
             </div>
           </dl>
@@ -229,7 +231,9 @@ export function WwcStadiumsView() {
                       {getBrazilRegionLabel(st.regionId, lang)}
                     </td>
                     <td className="px-3.5 py-2.5 font-heading font-bold text-ink tabular-nums">
-                      {st.avgTempC}°C ({st.avgLowC}–{st.avgHighC}°)
+                      <span dir="ltr" className="inline-block">
+                        {st.avgTempC}°C ({st.avgLowC}–{st.avgHighC}°)
+                      </span>
                     </td>
                     <td className="px-3.5 py-2.5 text-muted tabular-nums">{st.humidityPct}%</td>
                     <td className="px-3.5 py-2.5 text-muted tabular-nums">
@@ -312,7 +316,8 @@ export function WwcStadiumsView() {
           return (
             <article
               key={st.slug}
-              className={`overflow-hidden rounded-lg border bg-surface transition hover:border-lineStrong ${
+              id={st.slug}
+              className={`scroll-mt-24 overflow-hidden rounded-lg border bg-surface transition hover:border-lineStrong ${
                 isFinalVenue ? "border-lineStrong border-t-2 border-t-accent" : "border-line"
               }`}
             >
