@@ -158,7 +158,17 @@ export default function FormatExplainedPage() {
         <Section title="How 2026 Differs from 2022 &amp; 2027">
           <ul className="space-y-2">
             <li><strong className="text-ink">Expanded from 32 to 48 teams:</strong> Adds 4 more groups, 40 more matches (64 → 104), and a brand-new Round of 32.</li>
-            <li><strong className="text-ink">Contrast with 2027 Women&apos;s World Cup:</strong> Brazil 2027 uses the classic 32-team, 64-match format (8 groups of 4, top 2 straight to the Round of 16, no third-place cutoff).</li>
+            <li>
+              <strong className="text-ink">Contrast with 2027 Women&apos;s World Cup:</strong>{" "}
+              <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                Brazil 2027
+              </Link>{" "}
+              uses the classic 32-team, 64-match format (8 groups of 4, top 2 straight to the Round of 16, no third-place cutoff) — follow the{" "}
+              <Link href="/womens-world-cup-2027/draw" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                December 11 Final Draw
+              </Link>
+              .
+            </li>
           </ul>
         </Section>
 
@@ -177,6 +187,8 @@ export default function FormatExplainedPage() {
             { href: "/world-cup-third-place-qualification", label: "Third-Place Table" },
             { href: "/groups", label: "Groups" },
             { href: "/bracket", label: "Bracket" },
+            { href: "/womens-world-cup-2027", label: "2027 Women's World Cup" },
+            { href: "/womens-world-cup-2027/draw", label: "2027 Dec 11 Draw" },
           ].map((l) => (
             <Link
               key={l.href}

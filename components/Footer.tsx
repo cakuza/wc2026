@@ -5,6 +5,7 @@ import { useLang } from "@/components/LanguageProvider";
 import type { Lang } from "@/lib/i18n";
 import { TIMEZONES } from "@/lib/timezones";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
+import { localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
 
 type FooterCopy = {
   vault26: string;
@@ -12,6 +13,7 @@ type FooterCopy = {
   disclaimer: string;
   editorial: string;
   corrections: string;
+  dataSources: string;
 };
 
 const FOOTER_COPY: Record<Lang, FooterCopy> = {
@@ -21,6 +23,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · Fan-made · Not affiliated with FIFA",
     editorial: "Editorial Policy",
     corrections: "Corrections Policy",
+    dataSources: "Data Sources",
   },
   tr: {
     vault26: "2026 Erkekler Arşivi",
@@ -28,6 +31,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · Bağımsız futbol rehberi · FIFA ile bağlantılı değildir",
     editorial: "Yayın Politikası",
     corrections: "Düzeltme Politikası",
+    dataSources: "Veri Kaynakları",
   },
   es: {
     vault26: "Archivo Masculino 2026",
@@ -35,6 +39,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · Guía independiente · No afiliado a la FIFA",
     editorial: "Política Editorial",
     corrections: "Política de Correcciones",
+    dataSources: "Fuentes",
   },
   fr: {
     vault26: "Archives Hommes 2026",
@@ -42,6 +47,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · Guide indépendant · Non affilié à la FIFA",
     editorial: "Politique Éditoriale",
     corrections: "Politique de Corrections",
+    dataSources: "Sources",
   },
   de: {
     vault26: "WM-Archiv Männer 2026",
@@ -49,6 +55,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · Unabhängiger Guide · Nicht mit der FIFA verbunden",
     editorial: "Redaktionsrichtlinien",
     corrections: "Korrekturrichtlinie",
+    dataSources: "Quellen",
   },
   pt: {
     vault26: "Arquivo Masculino 2026",
@@ -56,6 +63,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · Guia independente · Não afiliado à FIFA",
     editorial: "Política Editorial",
     corrections: "Política de Correções",
+    dataSources: "Fontes",
   },
   ar: {
     vault26: "أرشيف مونديال الرجال 2026",
@@ -63,6 +71,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · دليل مستقل · غير تابع للفيفا",
     editorial: "السياسة التحريرية",
     corrections: "سياسة التصحيحات",
+    dataSources: "المصادر",
   },
   ja: {
     vault26: "2026 男子W杯アーカイブ",
@@ -70,6 +79,7 @@ const FOOTER_COPY: Record<Lang, FooterCopy> = {
     disclaimer: "© 2026 WorldCupMatchDay · 独立系ファンサイト · FIFA非公式",
     editorial: "編集方針",
     corrections: "訂正ポリシー",
+    dataSources: "データ出典",
   },
 };
 
@@ -85,10 +95,10 @@ export function Footer() {
   ];
 
   const WWC_2027_LINKS = [
-    { href: "/womens-world-cup-2027", label: wwc.crumbHub },
-    { href: "/womens-world-cup-2027/draw", label: wwc.subDraw },
-    { href: "/womens-world-cup-2027/teams", label: wwc.subTeams(22, 32) },
-    { href: "/womens-world-cup-2027/stadiums", label: wwc.subStadiums },
+    { href: localizedWwcHref("/womens-world-cup-2027", lang), label: wwc.crumbHub },
+    { href: localizedWwcHref("/womens-world-cup-2027/draw", lang), label: wwc.subDraw },
+    { href: localizedWwcHref("/womens-world-cup-2027/teams", lang), label: wwc.subTeams(22, 32) },
+    { href: localizedWwcHref("/womens-world-cup-2027/stadiums", lang), label: wwc.subStadiums },
   ];
 
   const VAULT_2026_LINKS = [
@@ -175,6 +185,8 @@ export function Footer() {
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             {[
               { href: "/about",   label: t("footer_about")   },
+              { href: "/faq",     label: "FAQ"               },
+              { href: "/world-cup-2026-data-sources", label: fc.dataSources },
               { href: "/contact", label: t("footer_contact") },
               { href: "/editorial-policy", label: fc.editorial },
               { href: "/corrections-policy", label: fc.corrections },

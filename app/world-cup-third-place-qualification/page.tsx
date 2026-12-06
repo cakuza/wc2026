@@ -114,6 +114,17 @@ export default async function ThirdPlaceQualificationPage() {
             <li><strong className="text-ink">2. Goal difference</strong>, then <strong className="text-ink">3. Goals scored</strong> (no head-to-head, because third-placed teams came from different groups).</li>
             <li><strong className="text-ink">4. Fair-play (card points)</strong> and <strong className="text-ink">5. FIFA World Ranking</strong>. Rows marked <code className="text-ink">3=</code> above finished with the exact same points, goal difference, and goals scored — both safely qualified inside the top 8.</li>
           </ul>
+          <p className="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
+            <strong className="text-ink">What about 2027?</strong> The{" "}
+            <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+              2027 FIFA Women&apos;s World Cup in Brazil
+            </Link>{" "}
+            uses the classic 32-team format (8 groups of 4, top two advance straight to the Round of 16) with no third-place ranking table — see the{" "}
+            <Link href="/womens-world-cup-2027/draw" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+              December 11 Final Draw guide
+            </Link>
+            .
+          </p>
         </section>
 
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
@@ -121,6 +132,8 @@ export default async function ThirdPlaceQualificationPage() {
             { href: "/groups", label: "Groups" },
             { href: "/bracket", label: "Bracket" },
             { href: "/stats", label: "Stats" },
+            { href: "/womens-world-cup-2027", label: "2027 Women's World Cup" },
+            { href: "/womens-world-cup-2027/draw", label: "2027 Dec 11 Draw" },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="rounded-lg border border-line bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:border-lineStrong hover:text-ink">
               {l.label}
