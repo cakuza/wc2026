@@ -15,6 +15,7 @@ import {
 } from "@/lib/wwc2027/drawSimulator";
 import { wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import { localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
 
 const SPOTLIGHT_KEYS = [
   { key: "brazil", fallback: "Brazil" },
@@ -86,15 +87,17 @@ export function WwcDrawSimulator() {
     return wwcCountryName(team.key, lang, team.name);
   };
 
+  const drawPath = localizedWwcHref("/womens-world-cup-2027/draw", lang);
+
   const handleCopyText = async () => {
     if (!simResult || revealedPots < 4) return;
     const lines = simResult.groups.map(
       (g) =>
         `${ui.simGroupLabel(g.group)}: ${g.teams
-          .map((t) => `${formatTeamName(t)}${t.projected ? "*" : ""} (#${t.rank})`)
+          .map((t) => `${formatTeamName(t)} (#${t.rank})`)
           .join(", ")}`,
     );
-    const shareUrl = `https://www.worldcupmatchday.com/womens-world-cup-2027/draw?seed=${simResult.seed}`;
+    const shareUrl = `https://www.worldcupmatchday.com${drawPath}?seed=${simResult.seed}`;
     try {
       await navigator.clipboard.writeText(
         `2027 FIFA Women's World Cup Brazil Draw (Seed ${simResult.seed})\n${lines.join("\n")}\n${shareUrl}`,
@@ -108,7 +111,7 @@ export function WwcDrawSimulator() {
 
   const handleCopyLink = async () => {
     if (!simResult || revealedPots < 4) return;
-    const shareUrl = `https://www.worldcupmatchday.com/womens-world-cup-2027/draw?seed=${simResult.seed}`;
+    const shareUrl = `https://www.worldcupmatchday.com${drawPath}?seed=${simResult.seed}`;
     syncSeedUrl(simResult.seed);
     try {
       await navigator.clipboard.writeText(shareUrl);
@@ -197,9 +200,9 @@ export function WwcDrawSimulator() {
           ctx.fillText(`P${team.pot}`, x + 14, ty);
 
           ctx.fillStyle = "#f1f5f9";
-          ctx.font = "700 16px system-ui, -apple-system, sans-serif";
-          const label = `${formatTeamName(team)}${team.projected ? "*" : ""}`;
-          ctx.fillText(label.slice(0, 17), x + 40, ty);
+          ctx.font = "700 15px system-ui, -apple-system, sans-serif";
+          const label = formatTeamName(team);
+          ctx.fillText(label.slice(0, 21), x + 40, ty);
 
           ctx.fillStyle = "#34d399";
           ctx.font = "700 13px system-ui, -apple-system, sans-serif";
@@ -215,7 +218,7 @@ export function WwcDrawSimulator() {
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 14px system-ui, -apple-system, sans-serif";
       ctx.fillText(
-        `worldcupmatchday.com/womens-world-cup-2027/draw?seed=${simResult.seed}`,
+        `worldcupmatchday.com${drawPath}?seed=${simResult.seed}`,
         40,
         646,
       );
@@ -454,7 +457,7 @@ export function WwcDrawSimulator() {
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-3 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SIM_GROUP_LETTERS.map((letter, gIdx) => {
             const simGroup = simResult?.groups[gIdx];
             const visibleTeams = simGroup ? simGroup.teams.slice(0, revealedPots) : [];
@@ -504,7 +507,6 @@ export function WwcDrawSimulator() {
                             <span className="truncate">{wwcCountryName("brazil", lang, "Brazil")}</span>
                           </span>
                           <span
-                            title="FIFA Women's World Ranking #7"
                             className="ms-auto shrink-0 font-heading text-[10px] font-bold text-faint tabular-nums"
                           >
                             FIFA #7
@@ -547,7 +549,6 @@ export function WwcDrawSimulator() {
                               }`}
                             >
                               {formatTeamName(team)}
-                              {team.projected ? "*" : ""}
                             </span>
                           </div>
 

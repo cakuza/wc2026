@@ -9,10 +9,21 @@ import {
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import {
+  getLocalizedConfederation,
   getLocalizedRegionLabel,
   getLocalizedTeamNote,
   localizePlayoffContender,
 } from "@/lib/wwc2027/localizedData";
+
+function normalizeSearch(value: string): string {
+  return value
+    .replace(/İ/g, "i")
+    .replace(/I/g, "i")
+    .replace(/ı/g, "i")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
 
 const QUICK_KEYS = [
   { key: "united-states", fallback: "USA" },
@@ -25,13 +36,13 @@ const QUICK_KEYS = [
   { key: "japan", fallback: "Japan" },
 ];
 
-const GLOBAL_PO_CODES: Record<string, string> = {
-  Austria: "at",
-  "El Salvador": "sv",
-  Ghana: "gh",
-  Haiti: "ht",
-  "South Africa": "za",
-  Venezuela: "ve",
+const GLOBAL_PO_META: Record<string, { code: string; confed: string }> = {
+  Austria: { code: "at", confed: "UEFA" },
+  "El Salvador": { code: "sv", confed: "CONCACAF" },
+  Ghana: { code: "gh", confed: "CAF" },
+  Haiti: { code: "ht", confed: "CONCACAF" },
+  "South Africa": { code: "za", confed: "CAF" },
+  Venezuela: { code: "ve", confed: "CONMEBOL" },
 };
 
 export function WwcTeamQuickFilter() {
@@ -51,28 +62,33 @@ export function WwcTeamQuickFilter() {
         status: "qualified" as const,
         statusLabel: wwc.statusQualified,
         detail: localNote ? `${localRegion} · ${localNote}` : `${localRegion} (${t.confederation})`,
-        searchText: `${t.name} ${localName} ${t.key} ${t.confederation} ${t.regionLabel} ${t.note ?? ""}`.toLowerCase(),
+        searchText: normalizeSearch(`${t.name} ${localName} ${t.key} ${t.confederation} ${t.regionLabel} ${localRegion} ${t.note ?? ""}`),
       };
     });
 
-    const globalPo = (WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF")?.activeContenders ?? [])
+    const rawPlayoffConf = WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF");
+    const localizedPlayoffConf = rawPlayoffConf ? getLocalizedConfederation(rawPlayoffConf, lang) : null;
+    const playoffDateLabel = localizedPlayoffConf?.decisionDateLabel ?? "Feb 23 – Mar 6, 2027";
+
+    const globalPo = (rawPlayoffConf?.activeContenders ?? [])
       .map((name) => {
         const localized = localizePlayoffContender(name, lang);
+        const meta = GLOBAL_PO_META[name];
         return {
           id: `gp-${name}`,
           name: localized,
-          code: GLOBAL_PO_CODES[name],
+          code: meta?.code,
           status: "global_playoff" as const,
           statusLabel: wwc.statusGlobalPlayoff,
-          detail: wwc.drawPlayoffHeading,
-          searchText: `${name} ${localized} playoff global inter-confederation`.toLowerCase(),
+          detail: meta ? `${meta.confed} · ${playoffDateLabel}` : playoffDateLabel,
+          searchText: normalizeSearch(`${name} ${localized} ${meta?.confed ?? ""} playoff global inter-confederation`),
         };
       });
 
     return [...qualified, ...globalPo];
   }, [lang, wwc]);
 
-  const trimmed = query.trim().toLowerCase();
+  const trimmed = normalizeSearch(query.trim());
   const matches = useMemo(() => {
     if (!trimmed) return [];
     const alias =

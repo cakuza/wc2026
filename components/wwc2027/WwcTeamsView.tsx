@@ -7,7 +7,6 @@ import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
-import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import { WwcTeamQuickFilter } from "@/components/wwc2027/WwcTeamQuickFilter";
 import {
   WWC2027_CONFEDERATIONS,
@@ -72,7 +71,6 @@ export function WwcTeamsView() {
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
-      <WwcSubnav />
 
       <header>
         <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.22em]">
@@ -250,7 +248,7 @@ export function WwcTeamsView() {
                     <div className="flex min-w-0 flex-wrap items-center gap-2 font-heading text-sm font-extrabold uppercase text-ink">
                       <Flag code={tie.homeCode} width={22} height={15} />
                       <span>{homeName}</span>
-                      <span className="rounded bg-surfaceRaised px-1.5 py-0.5 text-xs font-black text-ink tabular-nums">
+                      <span dir="ltr" className="rounded bg-surfaceRaised px-1.5 py-0.5 text-xs font-black text-ink tabular-nums">
                         {tie.secondLegHomeGoals}–{tie.secondLegAwayGoals}
                       </span>
                       <Flag code={tie.awayCode} width={22} height={15} />
@@ -271,12 +269,15 @@ export function WwcTeamsView() {
                     >
                       {isDirect ? wwc.statusQualified : wwc.statusGlobalPlayoff}
                     </span>
-                    <span className="font-bold text-ink">
+                    <span dir="ltr" className="font-bold text-ink">
                       {tie.aggregateResult}
                     </span>
                     <span className="text-lineStrong" aria-hidden="true">·</span>
                     <span className="text-muted">
-                      {wwc.uefaFirstLeg} {localizedFirstLeg}
+                      {wwc.uefaFirstLeg}{" "}
+                      <span dir="ltr" className="inline-block">
+                        {localizedFirstLeg}
+                      </span>
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-faint">

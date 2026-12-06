@@ -8,7 +8,6 @@ import { useLang } from "@/components/LanguageProvider";
 import { WwcCountdown } from "@/components/wwc2027/WwcCountdown";
 import { WwcDrawSimulator } from "@/components/wwc2027/WwcDrawSimulator";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
-import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import {
   WWC2027_META,
   WWC2027_PROJECTED_POT1,
@@ -52,7 +51,6 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
-      <WwcSubnav />
 
       <header>
         <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.22em]">
@@ -161,9 +159,7 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
             const localizedStatus =
               entry.status === "Host · Locked A1"
                 ? wwc.tagHostGroupA
-                : entry.status === "UEFA Dec 5 Play-Off"
-                  ? wwc.statusUefaPlayoff
-                  : wwc.statusQualified;
+                : wwc.statusQualified;
             return (
               <div
                 key={entry.team}
@@ -180,11 +176,7 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
                     </p>
                   </div>
                 </div>
-                <span
-                  className={`shrink-0 font-heading text-[11px] font-extrabold uppercase tracking-wider ${
-                    entry.status === "UEFA Dec 5 Play-Off" ? "text-accentText" : "wwc-status-ok"
-                  }`}
-                >
+                <span className="wwc-status-ok shrink-0 font-heading text-[11px] font-extrabold uppercase tracking-wider">
                   {localizedStatus}
                 </span>
               </div>

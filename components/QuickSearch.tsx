@@ -7,11 +7,22 @@ import { useLang } from "@/components/LanguageProvider";
 import { countryName, type Lang } from "@/lib/i18n";
 import { TEAMS, slugFor } from "@/lib/teams";
 import {
+  WWC2027_CONFEDERATIONS,
   WWC2027_QUALIFIED_TEAMS,
   WWC2027_STADIUMS,
-  WWC2027_UEFA_PLAYOFF_TIES,
 } from "@/lib/wwc2027/data";
-import { wwcCountryName } from "@/lib/wwc2027/i18n";
+import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+import { localizePlayoffContender } from "@/lib/wwc2027/localizedData";
+import { localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
+
+const GLOBAL_PO_CODES: Record<string, string> = {
+  Austria: "at",
+  "El Salvador": "sv",
+  Ghana: "gh",
+  Haiti: "ht",
+  "South Africa": "za",
+  Venezuela: "ve",
+};
 
 type SearchCopy = {
   button: string;
@@ -320,13 +331,17 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
   }, [open]);
 
   const items = useMemo<SearchItem[]>(() => {
+    const wwc = getWwcCopy(lang);
+    const drawHref = localizedWwcHref("/womens-world-cup-2027/draw", lang);
+    const teamsHref = localizedWwcHref("/womens-world-cup-2027/teams", lang);
+    const stadiumsHref = localizedWwcHref("/womens-world-cup-2027/stadiums", lang);
     const list: SearchItem[] = [
       // Core interactive tools & landmark pages
       {
         id: "tool-draw-sim",
         label: copy.drawSim,
         sub: copy.subDrawSim,
-        href: "/womens-world-cup-2027/draw#draw-simulator",
+        href: `${drawHref}#draw-simulator`,
         edition: "2027",
         category: copy.catTool,
         flagCode: "br",
@@ -336,10 +351,10 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
         id: "tool-pot-calc",
         label: copy.potCalc,
         sub: copy.subPotCalc,
-        href: "/womens-world-cup-2027/teams#uefa-playoffs",
+        href: `${teamsHref}#uefa-playoffs`,
         edition: "2027",
         category: copy.catTool,
-        keywords: "uefa playoff pot shift torba hesaplayici england sweden netherlands",
+        keywords: "uefa playoff results 29 england sweden netherlands iceland ireland austria",
       },
       {
         id: "match-104",
@@ -396,7 +411,7 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
         id: `st27-${st.slug}`,
         label: `${st.name} (${st.city})`,
         sub: `${st.capacity.toLocaleString(locale)} · ${st.avgTempC}°C`,
-        href: `/womens-world-cup-2027/stadiums#${st.slug}`,
+        href: `${stadiumsHref}#${st.slug}`,
         edition: "2027",
         category: copy.catStadium27,
         flagCode: "br",
@@ -405,15 +420,13 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
     }
 
     // 2027 qualified teams (all 29 confirmed)
-    const qualifiedKeys = new Set<string>();
     for (const t of WWC2027_QUALIFIED_TEAMS) {
-      qualifiedKeys.add(t.key);
       const loc = wwcCountryName(t.key, lang, t.name);
       list.push({
         id: `t27-${t.key}`,
         label: loc,
         sub: `2027 · ${t.confederation}`,
-        href: "/womens-world-cup-2027/teams",
+        href: teamsHref,
         edition: "2027",
         category: copy.catTeam27,
         flagCode: t.code,
@@ -421,25 +434,20 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
       });
     }
 
-    // 2027 UEFA Play-Off participants not already listed in qualified teams (Austria + eliminated sides)
-    for (const tie of WWC2027_UEFA_PLAYOFF_TIES) {
-      for (const side of [
-        { key: tie.homeKey, name: tie.homeSecondLeg, code: tie.homeCode },
-        { key: tie.awayKey, name: tie.awaySecondLeg, code: tie.awayCode },
-      ]) {
-        if (qualifiedKeys.has(side.key)) continue;
-        const loc = wwcCountryName(side.key, lang, side.name);
-        list.push({
-          id: `u27-${side.key}`,
-          label: loc,
-          sub: copy.subUefa27,
-          href: "/womens-world-cup-2027/teams#uefa-playoffs",
-          edition: "2027",
-          category: copy.catTeam27,
-          flagCode: side.code,
-          keywords: `${loc} ${side.name} ${side.key} uefa playoff 2027`,
-        });
-      }
+    // 2027 Global Play-Off finalists (all 6 teams competing for the final 3 spots in Feb–Mar 2027)
+    const contenders = WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF")?.activeContenders ?? [];
+    for (const name of contenders) {
+      const loc = localizePlayoffContender(name, lang);
+      list.push({
+        id: `gp27-${name.toLowerCase().replace(/\s+/g, "-")}`,
+        label: loc,
+        sub: `2027 · ${wwc.statusGlobalPlayoff}`,
+        href: teamsHref,
+        edition: "2027",
+        category: copy.catTeam27,
+        flagCode: GLOBAL_PO_CODES[name],
+        keywords: `${loc} ${name} playoff global inter-confederation 2027`,
+      });
     }
 
     // 2026 Vault teams (all 48)

@@ -19,8 +19,9 @@ import {
   BRAZIL_STATE_PATHS,
 } from "@/lib/wwc2027/brazilMapPaths";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
-import { getLocalizedStadiumCopy, getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
-import { localizeUefaVenue } from "@/lib/wwc2027/localizedData";
+import { getLocalizedStadiumCopy, getVaultHomeCopy, getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import { getLocalizedUiMisc, localizeUefaVenue } from "@/lib/wwc2027/localizedData";
+import { localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
 
 type DeskCopy = {
   drawClockLabel: string;
@@ -417,7 +418,11 @@ export function HomeWwcSpotlight() {
   const { timeZone } = useTimezone();
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
+  const vault = getVaultHomeCopy(lang);
+  const misc = getLocalizedUiMisc(lang);
   const desk = DESK_COPY[lang] ?? DESK_COPY.en;
+  const wwcHref = (path: "/womens-world-cup-2027" | "/womens-world-cup-2027/draw" | "/womens-world-cup-2027/teams" | "/womens-world-cup-2027/stadiums") =>
+    localizedWwcHref(path, lang);
 
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
   const pct = Math.round((confirmedCount / WWC2027_META.totalTeams) * 100);
@@ -461,7 +466,7 @@ export function HomeWwcSpotlight() {
   const rioDrawTime = formatDrawClock(WWC2027_META.drawUtcIso, WWC2027_META.hostTimeZone, locale);
   const countdownText = nowMs
     ? formatCompactRemaining(WWC2027_META.drawUtcIso, nowMs, wwc, lang)
-    : "Dec 11, 2026 · 1:30 PM BRT";
+    : misc.cdDrawFallback;
 
   const topPotTiesCount = WWC2027_UEFA_PLAYOFF_TIES.filter((t) => t.impactsTopPots).length;
   const visibleTies =
@@ -485,7 +490,7 @@ export function HomeWwcSpotlight() {
     (t) => t.homeKey === favOption.key || t.awayKey === favOption.key,
   );
   let favStatus = desk.favStatusQualified;
-  const favHref = "/womens-world-cup-2027/draw#draw-simulator";
+  const favHref = `${wwcHref("/womens-world-cup-2027/draw")}#draw-simulator`;
   const favAction = desk.favActionSim;
   if (favOption.key === "brazil") {
     favStatus = desk.favStatusHost;
@@ -569,13 +574,13 @@ export function HomeWwcSpotlight() {
 
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
               <Link
-                href="/womens-world-cup-2027/draw#draw-simulator"
+                href={`${wwcHref("/womens-world-cup-2027/draw")}#draw-simulator`}
                 className="flex items-center justify-center rounded-md bg-accent px-4 py-2.5 text-center font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
               >
                 {ui.simDrawCta}
               </Link>
               <Link
-                href="/womens-world-cup-2027"
+                href={wwcHref("/womens-world-cup-2027")}
                 className="flex items-center justify-center rounded-md border border-lineStrong bg-surfaceRaised px-4 py-2 text-center font-heading text-xs font-extrabold uppercase tracking-wider text-ink transition hover:border-accent"
               >
                 {wwc.spotCtaHub} {lang === "ar" ? "←" : "→"}
@@ -681,7 +686,7 @@ export function HomeWwcSpotlight() {
               return (
                 <Link
                   key={tie.id}
-                  href="/womens-world-cup-2027/teams#uefa-playoffs"
+                  href={`${wwcHref("/womens-world-cup-2027/teams")}#uefa-playoffs`}
                   className={`group flex items-center justify-between gap-3 px-4 py-3 transition hover:bg-hover sm:px-5 ${
                     isPinned ? "border-s-2 border-s-accent bg-accent/5" : ""
                   }`}
@@ -692,7 +697,7 @@ export function HomeWwcSpotlight() {
                         <Flag code={tie.homeCode} width={20} height={14} />
                         <span>{hName}</span>
                       </span>
-                      <span className="rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-xs font-black text-ink tabular-nums">
+                      <span dir="ltr" className="rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-xs font-black text-ink tabular-nums">
                         {tie.secondLegHomeGoals}–{tie.secondLegAwayGoals}
                       </span>
                       <span className="inline-flex items-center gap-1.5 font-heading font-bold uppercase tracking-tight text-muted">
@@ -739,13 +744,13 @@ export function HomeWwcSpotlight() {
           {/* Honest utility links bar beneath fixtures */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surfaceRaised/70 px-4 py-2.5 sm:px-5">
             <Link
-              href="/womens-world-cup-2027/teams"
+              href={wwcHref("/womens-world-cup-2027/teams")}
               className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
             >
               {desk.potCalcLink}
             </Link>
             <Link
-              href="/womens-world-cup-2027/draw"
+              href={wwcHref("/womens-world-cup-2027/draw")}
               className="font-heading text-xs font-bold uppercase tracking-wider text-muted hover:text-ink"
             >
               {desk.drawGuideLink}
@@ -898,7 +903,7 @@ export function HomeWwcSpotlight() {
                 </p>
               </div>
               <Link
-                href={`/womens-world-cup-2027/stadiums#${activeStadium.slug}`}
+                href={`${wwcHref("/womens-world-cup-2027/stadiums")}#${activeStadium.slug}`}
                 className="shrink-0 rounded-md border border-lineStrong bg-surfaceRaised px-2.5 py-1.5 font-heading text-[11px] font-extrabold uppercase tracking-wider text-ink transition hover:border-accent"
               >
                 {desk.venueGuideCta}
@@ -916,7 +921,7 @@ export function HomeWwcSpotlight() {
                 {desk.confedTitle}
               </h2>
               <Link
-                href="/womens-world-cup-2027/teams"
+                href={wwcHref("/womens-world-cup-2027/teams")}
                 className="font-heading text-[11px] font-bold uppercase tracking-wider text-accentText hover:underline"
               >
                 {desk.confedAllLink}
@@ -928,7 +933,7 @@ export function HomeWwcSpotlight() {
                 return (
                   <Link
                     key={c.id}
-                    href="/womens-world-cup-2027/teams"
+                    href={wwcHref("/womens-world-cup-2027/teams")}
                     className="flex items-center justify-between px-3.5 py-2.5 transition hover:bg-hover"
                   >
                     <span className="truncate font-heading font-bold uppercase tracking-wide text-muted">
@@ -959,7 +964,7 @@ export function HomeWwcSpotlight() {
             {wwc.subStadiums}
           </h2>
           <Link
-            href="/womens-world-cup-2027/stadiums"
+            href={wwcHref("/womens-world-cup-2027/stadiums")}
             className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
           >
             {wwc.spotCtaStadiums}
@@ -969,7 +974,7 @@ export function HomeWwcSpotlight() {
           {featuredStadiums.map((stadium) => (
             <Link
               key={stadium.slug}
-              href={`/womens-world-cup-2027/stadiums#${stadium.slug}`}
+              href={`${wwcHref("/womens-world-cup-2027/stadiums")}#${stadium.slug}`}
               className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition hover:border-lineStrong"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-surfaceRaised">
@@ -1014,21 +1019,21 @@ export function HomeWwcSpotlight() {
             {wwc.spotVaultDivider}
           </p>
         </div>
-        <nav aria-label="2026 World Cup Vault quick links" className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-heading text-xs font-bold uppercase tracking-wider">
+        <nav aria-label={wwc.spotVaultDivider} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-heading text-xs font-bold uppercase tracking-wider">
           <Link href="/world-cup-2026" className="text-accentText hover:underline">
-            2026 Vault
+            {vault.dirHub}
           </Link>
           <Link href="/bracket" className="text-muted transition hover:text-ink">
-            Bracket
+            {vault.dirBracket}
           </Link>
           <Link href="/groups" className="text-muted transition hover:text-ink">
-            Groups
+            {vault.dirGroups}
           </Link>
           <Link href="/stats" className="text-muted transition hover:text-ink">
-            Stats
+            {vault.dirStats}
           </Link>
           <Link href="/world-cup-2026-teams-by-confederation" className="text-muted transition hover:text-ink">
-            48 Teams
+            {vault.link48Teams}
           </Link>
         </nav>
       </section>

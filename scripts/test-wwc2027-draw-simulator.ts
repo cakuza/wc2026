@@ -30,18 +30,18 @@ function main() {
   for (const confirmed of WWC2027_QUALIFIED_TEAMS) {
     const found = WWC2027_SIM_TEAMS.find((t) => t.key === confirmed.key);
     assert(found, `Confirmed team '${confirmed.key}' exists in draw simulator`);
-    assert(!found.projected, `Confirmed team '${confirmed.key}' is not marked projected`);
+    assert(!found.isPlaceholder, `Confirmed team '${confirmed.key}' is not marked as a placeholder`);
   }
 
   // 2. Toughest Group math regression guard (fixes Pot 4 Malawi tail skew!)
   const byKey = (k: string) => WWC2027_SIM_TEAMS.find((t) => t.key === k)!;
-  const brutalTop3WithMalawi = [byKey("england"), byKey("canada"), byKey("austria"), byKey("malawi")];
+  const brutalTop3WithMalawi = [byKey("england"), byKey("canada"), byKey("ireland"), byKey("malawi")];
   const softGroupWithJamaica = [byKey("france"), byKey("australia"), byKey("new-zealand"), byKey("jamaica")];
   const pBrutal = computeGroupPower(brutalTop3WithMalawi);
   const pSoft = computeGroupPower(softGroupWithJamaica);
   assert(
     pBrutal > pSoft,
-    `Top-3 weighted Elo must rank England+Canada+Austria+Malawi (${pBrutal}) tougher than France+Australia+NZ+Jamaica (${pSoft})`,
+    `Top-3 weighted Elo must rank England+Canada+Ireland+Malawi (${pBrutal}) tougher than France+Australia+NZ+Jamaica (${pSoft})`,
   );
 
   // 3. Deterministic reproducibility (including seed preservation)
@@ -100,7 +100,7 @@ function main() {
     }
   }
 
-  console.log(`  PASS  Toughest Group Elo guard verified (England+Canada+Austria+Malawi ${pBrutal} > France+Australia+NZ+Jamaica ${pSoft}).`);
+  console.log(`  PASS  Toughest Group Elo guard verified (England+Canada+Ireland+Malawi ${pBrutal} > France+Australia+NZ+Jamaica ${pSoft}).`);
   console.log("  PASS  All 32 teams, 4 pots, 200/200 FIFA-rule draws, 1,600/1,600 odds sums (200%), and 50/50 Knockout simulations verified.\n");
 }
 

@@ -139,6 +139,7 @@ check(teamsHtml.includes('role="region"') && teamsHtml.includes('tabindex="0"'),
 const stadiumsHtml = readRoute("/womens-world-cup-2027/stadiums");
 for (const st of WWC2027_STADIUMS) {
   check(stadiumsHtml.includes(st.city), `/womens-world-cup-2027/stadiums includes host city ${st.city}`);
+  check(stadiumsHtml.includes(`id="${st.slug}"`), `/womens-world-cup-2027/stadiums exposes anchor id="${st.slug}"`);
 }
 const stadiumsBodyNoScript = stadiumsHtml.replace(/<script[\s\S]*?<\/script>/gi, "");
 check(!stadiumsBodyNoScript.includes("20271-130"), "/womens-world-cup-2027/stadiums keeps postal zip codes out of visible cards (JSON-LD only)");
@@ -180,6 +181,10 @@ check(!trCopy.drawRules[1].body.includes("boşaltır"), "TR drawRules uses natur
 check(!trCopy.hubFormatHeading.includes("Sade 32"), "TR hubFormatHeading uses 'Klasik 32 Takımlı Format'");
 check(!trCopy.drawBoardLead.includes("slot"), "TR drawBoardLead avoids anglicism 'slot'");
 check(!trCopy.stadiumsH1.includes("8 Resmi Brezilya Ev Sahibi Stadyumu"), "TR stadiumsH1 uses natural Turkish noun order");
+check(
+  !trCopy.teamsLeadAfterLink.includes("öncesinde kalan son"),
+  "TR teamsLeadAfterLink does not claim Feb–Mar 2027 play-offs happen before Dec 11 Draw",
+);
 
 // 7. Multilingual localized WWC 2027 SSR routes & bidirectional hreflang (28 localized + 4 EN = 32)
 const LOCALIZED_LANGS = ["tr", "es", "fr", "de", "pt", "ar", "ja"] as const;
@@ -224,6 +229,15 @@ for (const baseRoute of wwcRoutes) {
     );
     if (langCode === "ar") {
       check(locBody.includes('dir="rtl"'), `${locRoute} sets dir="rtl" in static SSR HTML`);
+    }
+    if (langCode === "tr" && baseRoute === "/womens-world-cup-2027/teams") {
+      check(
+        !locHtml.includes('"North America') && !locHtml.includes("World Cup debut"),
+        "/tr/womens-world-cup-2027/teams ItemList JSON-LD has zero English region/note leaks",
+      );
+    }
+    if (langCode === "tr" && baseRoute === "/womens-world-cup-2027/stadiums") {
+      check(!locBody.includes("12–16°C"), "/tr/womens-world-cup-2027/stadiums has zero contradictory 12–16°C Porto Alegre copy");
     }
     const footerMatch = locHtml.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i);
     const footerHtml = footerMatch ? footerMatch[1] : "";

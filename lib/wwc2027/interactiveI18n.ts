@@ -480,27 +480,13 @@ export interface WwcInteractiveCopy {
   climateColHumidity: string;
   climateColElev: string;
 
-  // UEFA Playoff Drawers + Pot-Shift Calculator
+  // UEFA Playoff Drawers
   uefaOpen: string;
   uefaClose: string;
   uefaEqLabel: string;
   uefaEqSentence: (winner: string, runnerUp: string, agg: string, secondLeg: string, isDirect: boolean) => string;
   uefaRuleNote: string;
   uefaTestSimCta: string;
-  calcEyebrow: string;
-  calcTitle: string;
-  calcSub: string;
-  calcPresetChalk: string;
-  calcPresetUpset: string;
-  calcPresetChaos: string;
-  calcDirect7Label: string;
-  calcGlobal8thLabel: string;
-  calcPot1Heading: string;
-  calcPromotedBadge: string;
-  calcUpsetBadge: string;
-  calcFavoriteBadge: string;
-  calcLaunchSimCta: string;
-  calcUefaRankFootnote: string;
 }
 
 const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
@@ -584,21 +570,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Top 7 UEFA play-off winners qualified directly for Brazil 2027; 8th-ranked winner Austria advanced to the Feb–Mar 2027 global play-offs.",
     uefaTestSimCta: "Test in Dec 11 Draw Simulator →",
-    calcEyebrow: "Optional Interactive Tool · Dec 5 Scenarios",
-    calcTitle: "UEFA Play-Off & Pot 1 Simulator",
-    calcSub:
-      "How to use: Tap any lower-ranked team below to test a surprise win on Dec 5. See which 7 winners qualify straight for Brazil, which 1 goes to the global play-offs, and who moves into Pot 1 (top 8 teams).",
-    calcPresetChalk: "1st-Match Leaders Win",
-    calcPresetUpset: "Scotland Beats Sweden (Canada → Pot 1)",
-    calcPresetChaos: "England & Sweden Both Lose",
-    calcDirect7Label: "7 Direct UEFA Qualifiers",
-    calcGlobal8thLabel: "8th Winner → Global Play-Offs",
-    calcPot1Heading: "Projected Pot 1 Under Your Picks",
-    calcPromotedBadge: "↑ Moves to Pot 1",
-    calcUpsetBadge: "Surprise win",
-    calcFavoriteBadge: "Leading",
-    calcLaunchSimCta: "Run Draw Simulator →",
-    calcUefaRankFootnote: "How ranking works: UEFA ranks the 8 winners by their full qualifying table to pick the top 7 direct spots. Until Dec 5 matches finish, this tool uses FIFA World Rankings as a close guide.",
   },
   tr: {
     simDrawCta: "11 Aralık Kura Simülatörü →",
@@ -680,21 +651,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "En yüksek sıradaki 7 UEFA galibi doğrudan Brezilya 2027'ye gitti; 8. sıradaki Avusturya Şubat–Mart 2027 kıtalararası play-off'a kaldı.",
     uefaTestSimCta: "11 Aralık Kura Simülatöründe Test Et →",
-    calcEyebrow: "Etkileşimli 5 Aralık Senaryo Laboratuvarı",
-    calcTitle: "UEFA Play-Off Torba Kayması Hesaplayıcısı",
-    calcSub:
-      "Cumartesi günkü 8 UEFA rövanşından dilediğinizi değiştirerek hangi 7 ülkenin doğrudan gideceğini, kimin kıtalararası play-off'a düşeceğini ve sürprizlerin 1. Torbayı nasıl değiştireceğini anında görün.",
-    calcPresetChalk: "Favoriler Geçerse (İlk Maç Liderleri)",
-    calcPresetUpset: "İsveç Sürprizi (Kanada → 1. Torba)",
-    calcPresetChaos: "Çifte Sürpriz (İngiltere ve İsveç Elenirse)",
-    calcDirect7Label: "Doğrudan Giden 7 UEFA Takımı",
-    calcGlobal8thLabel: "8. Galip → Kıtalararası Play-Off",
-    calcPot1Heading: "Senaryonuza Göre 1. Torba",
-    calcPromotedBadge: "↑ 1. Torbaya Yükseldi",
-    calcUpsetBadge: "Sürpriz",
-    calcFavoriteBadge: "İlk maç lideri",
-    calcLaunchSimCta: "Kura Simülatörünü Aç →",
-    calcUefaRankFootnote: "Not: UEFA, doğrudan giden 7 ve play-off'a kalan 8. galibi genel Avrupa Elemeleri sıralamasına göre belirler (burada FIFA sıralaması ile modellenmiştir).",
   },
   es: {
     simDrawCta: "Simular Sorteo 11 Dic →",
@@ -776,21 +732,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Las 7 ganadoras mejor ubicadas clasificaron directo a Brasil 2027; Austria (8ª) avanzó al repechaje intercontinental de feb–mar 2027.",
     uefaTestSimCta: "Probar en el Simulador del 11 Dic →",
-    calcEyebrow: "Laboratorio Interactivo 5 Dic",
-    calcTitle: "Calculadora de Cambios de Bombos UEFA",
-    calcSub:
-      "Cambia el resultado de cualquiera de los 8 partidos UEFA del sábado para ver qué 7 selecciones van directo, cuál cae al repechaje global y cómo cambian los cabezas de serie del Bombo 1.",
-    calcPresetChalk: "Ganan Favoritas (Líderes de Ida)",
-    calcPresetUpset: "Sorpresa Suecia (Canadá → Bombo 1)",
-    calcPresetChaos: "Doble Sorpresa (Inglaterra y Suecia Fuera)",
-    calcDirect7Label: "7 Clasificadas Directas UEFA",
-    calcGlobal8thLabel: "8ª Ganadora → Repechaje Global",
-    calcPot1Heading: "Bombo 1 Proyectado en tu Escenario",
-    calcPromotedBadge: "↑ Sube al Bombo 1",
-    calcUpsetBadge: "Sorpresa",
-    calcFavoriteBadge: "Líder de ida",
-    calcLaunchSimCta: "Abrir Simulador de Sorteo →",
-    calcUefaRankFootnote: "Nota: La UEFA define los 7 cupos directos y el 8º según la clasificación general europea (aproximada aquí por el ranking FIFA).",
   },
   fr: {
     simDrawCta: "Simuler le Tirage 11 Déc →",
@@ -872,21 +813,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Les 7 vainqueurs les mieux classés sont qualifiés directement pour Brésil 2027 ; l'Autriche (8e) rejoint les barrages intercontinentaux.",
     uefaTestSimCta: "Tester dans le Simulateur du 11 Déc →",
-    calcEyebrow: "Simulateur de Scénarios 5 Déc",
-    calcTitle: "Calculateur d'Impact sur les Chapeaux UEFA",
-    calcSub:
-      "Inversez n'importe lequel des 8 barrages retour de samedi pour voir quelles 7 équipes passent directement, qui tombe en barrages mondiaux et l'effet sur le Chapeau 1.",
-    calcPresetChalk: "Logique Respectée (Leaders Aller)",
-    calcPresetUpset: "Surprise Suède (Canada → Chapeau 1)",
-    calcPresetChaos: "Double Surprise (Angleterre & Suède Dehors)",
-    calcDirect7Label: "7 Qualifiées Directes UEFA",
-    calcGlobal8thLabel: "8e Vainqueur → Barrages Mondiaux",
-    calcPot1Heading: "Chapeau 1 Projeté Selon Votre Scénario",
-    calcPromotedBadge: "↑ Promue Chapeau 1",
-    calcUpsetBadge: "Surprise",
-    calcFavoriteBadge: "Leader aller",
-    calcLaunchSimCta: "Lancer le Simulateur →",
-    calcUefaRankFootnote: "Note : L'UEFA attribue les 7 billets directs selon le classement général des qualifications européennes (approché ici par le classement FIFA).",
   },
   de: {
     simDrawCta: "Auslosung 11. Dez simulieren →",
@@ -968,21 +894,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Die 7 bestplatzierten UEFA-Sieger qualifizierten sich direkt für Brasilien 2027; Österreich (8.) spielt in den globalen Playoffs.",
     uefaTestSimCta: "Im Auslosungs-Simulator testen →",
-    calcEyebrow: "Interaktives 5.-Dez-Szenariolabor",
-    calcTitle: "UEFA-Playoff Lostopf-Rechner",
-    calcSub:
-      "Klicke beliebige Rückspiele vom Samstag um, um sofort zu sehen, welche 7 Teams direkt fahren, wer in die globalen Playoffs rutscht und wie Überraschungen Topf 1 verschieben.",
-    calcPresetChalk: "Favoriten siegen (Hinspiel-Führende)",
-    calcPresetUpset: "Schweden-Überraschung (Kanada → Topf 1)",
-    calcPresetChaos: "Doppel-Überraschung (England & Schweden raus)",
-    calcDirect7Label: "7 Direkte UEFA-Qualifikanten",
-    calcGlobal8thLabel: "8. Sieger → Globale Playoffs",
-    calcPot1Heading: "Projizierter Topf 1 in deinem Szenario",
-    calcPromotedBadge: "↑ Aufstieg in Topf 1",
-    calcUpsetBadge: "Überraschung",
-    calcFavoriteBadge: "Hinspiel-Führender",
-    calcLaunchSimCta: "Auslosung simulieren →",
-    calcUefaRankFootnote: "Hinweis: Die UEFA ermittelt die 7 direkten Plätze über die Gesamtrangliste der Europa-Qualifikation (hier per FIFA-Rangliste angenähert).",
   },
   pt: {
     simDrawCta: "Simular Sorteio 11 Dez →",
@@ -1064,21 +975,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "As 7 vencedoras mais bem ranqueadas garantiram vaga direta no Brasil 2027; a Áustria (8ª) disputa a repescagem mundial.",
     uefaTestSimCta: "Testar no Simulador de 11 Dez →",
-    calcEyebrow: "Laboratório de Cenários 5 Dez",
-    calcTitle: "Calculadora de Mudança de Potes da UEFA",
-    calcSub:
-      "Altere o vencedor de qualquer um dos 8 jogos de volta da UEFA no sábado para ver quais 7 vão direto, quem cai na repescagem mundial e como zebras mudam o Pote 1.",
-    calcPresetChalk: "Favoritas Confirmam (Líderes da Ida)",
-    calcPresetUpset: "Zebra na Suécia (Canadá → Pote 1)",
-    calcPresetChaos: "Zebra Dupla (Inglaterra e Suécia Fora)",
-    calcDirect7Label: "7 Classificadas Diretas UEFA",
-    calcGlobal8thLabel: "8ª Vencedora → Repescagem Mundial",
-    calcPot1Heading: "Pote 1 Projetado no Seu Cenário",
-    calcPromotedBadge: "↑ Subiu ao Pote 1",
-    calcUpsetBadge: "Zebra",
-    calcFavoriteBadge: "Líder da ida",
-    calcLaunchSimCta: "Abrir Simulador de Sorteio →",
-    calcUefaRankFootnote: "Nota: A UEFA define as 7 vagas diretas pelo ranking geral das Eliminatórias Europeias (aproximado aqui pelo ranking da FIFA).",
   },
   ar: {
     simDrawCta: "محاكاة قرعة 11 ديسمبر ←",
@@ -1160,21 +1056,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "تأهل أفضل 7 فائزين أوروبيين مباشرة إلى البرازيل 2027، بينما انتقلت النمسا (الثامنة) إلى الملحق العالمي.",
     uefaTestSimCta: "جرّب في محاكي قرعة 11 ديسمبر ←",
-    calcEyebrow: "مختبر سيناريوهات 5 ديسمبر",
-    calcTitle: "حاسبة تغيّر الأوعية لملحق أوروبا",
-    calcSub:
-      "بدّل نتيجة أي من مواجهات إياب أوروبا الـ8 لمعرفة المتأهلين الـ7 مباشرة، ومن ينتقل للملحق العالمي، وكيف تغيّر المفاجآت الوعاء الأول.",
-    calcPresetChalk: "فوز المرشحين (متصدرو الذهاب)",
-    calcPresetUpset: "مفاجأة السويد (كندا ← الوعاء 1)",
-    calcPresetChaos: "مفاجأة مزدوجة (خروج إنجلترا والسويد)",
-    calcDirect7Label: "7 متأهلين مباشرة من أوروبا",
-    calcGlobal8thLabel: "الفائز الثامن ← الملحق العالمي",
-    calcPot1Heading: "الوعاء الأول المتوقع وفق سيناريوك",
-    calcPromotedBadge: "↑ صعد للوعاء 1",
-    calcUpsetBadge: "مفاجأة",
-    calcFavoriteBadge: "متصدر الذهاب",
-    calcLaunchSimCta: "افتح محاكي القرعة ←",
-    calcUefaRankFootnote: "ملاحظة: يعتمد الاتحاد الأوروبي الترتيب العام للتصفيات الأوروبية لتحديد المتأهلين الـ7 مباشرة (مُقرّب هنا بتصنيف الفيفا).",
   },
   ja: {
     simDrawCta: "12/11 抽選シミュレーター →",
@@ -1256,21 +1137,6 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "上位7勝者がブラジル2027本大会へ直接出場確定。8番目の勝者オーストリアは2027年2〜3月の大陸間プレーオフへ進みました。",
     uefaTestSimCta: "12/11 抽選シミュレーターで試す →",
-    calcEyebrow: "12/5 シナリオ分析ラボ",
-    calcTitle: "UEFAプレーオフ ポット変動シミュレーター",
-    calcSub:
-      "土曜日のUEFA第2戦8試合の勝敗を切り替えて、直接出場7カ国・大陸間PO行き1カ国・そして番狂わせ時のポット1繰り上がりを即座に確認できます。",
-    calcPresetChalk: "順当決着（第1戦リード国が突破）",
-    calcPresetUpset: "スウェーデン敗退（カナダ→ポット1）",
-    calcPresetChaos: "W波乱（イングランド＆スウェーデン敗退）",
-    calcDirect7Label: "UEFA直接出場7カ国",
-    calcGlobal8thLabel: "8番目の勝者 → 大陸間PO",
-    calcPot1Heading: "このシナリオでの予想ポット1",
-    calcPromotedBadge: "↑ ポット1昇格",
-    calcUpsetBadge: "番狂わせ",
-    calcFavoriteBadge: "第1戦リード",
-    calcLaunchSimCta: "抽選シミュレーターへ →",
-    calcUefaRankFootnote: "※UEFAの直接出場7カ国と8番目のPO枠は欧州予選総合順位で決定（ここではFIFAランキングで近似）。",
   },
 };
 
@@ -1433,43 +1299,43 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
   },
   "mane-garrincha-brasilia": {
     tr: {
-      keyMatches: "Grup ve Eleme Maçları (11 Aralık'ta açıklanacak)",
+      keyMatches: "Grup Maçları ve Son 16 Turu",
       description: "72.788 kapasitesiyle turnuvanın ikinci en büyük stadı; 1.120 metre rakımda kuru Haziran–Temmuz havasında maçlara ev sahipliği yapacak.",
       womensFootballNote: "2016 Olimpiyatları kadın futbol maçları ve Brezilya A Milli Kadın Takımı karşılaşmalarına ev sahipliği yaptı.",
       climateNote: "15–26°C · Kuru, 1.120 m rakım",
     },
     es: {
-      keyMatches: "Fase de grupos y eliminatorias (definidas el 11 dic)",
+      keyMatches: "Fase de grupos y Octavos de final",
       description: "Segundo estadio más grande de 2027, ubicado en Brasilia a 1.120 m de altitud con clima seco en junio y julio.",
       womensFootballNote: "Sede de partidos del torneo olímpico femenino 2016 y amistosos de Brasil.",
       climateNote: "15–26°C · Seco, 1.120 m altitud",
     },
     fr: {
-      keyMatches: "Groupes et élimination directe (fixés le 11 déc)",
-      description: "Deuxième plus grande capacité du tournoi, situé à 1 100 m d'altitude à Brasília dans un climat sec en juin–juillet.",
+      keyMatches: "Phase de groupes et Huitièmes de finale",
+      description: "Deuxième plus grande capacité du tournoi, situé à 1 120 m d'altitude à Brasília dans un climat sec en juin–juillet.",
       womensFootballNote: "A accueilli des matchs du tournoi olympique féminin 2016.",
-      climateNote: "15–26°C · Sec, 1 100 m d'altitude",
+      climateNote: "15–26°C · Sec, 1 120 m d'altitude",
     },
     de: {
-      keyMatches: "Gruppen- & K.-o.-Spiele (ab 11. Dez)",
+      keyMatches: "Gruppenphase & Achtelfinale",
       description: "Zweitgrößtes Stadion des Turniers auf 1.120 m Höhe in Brasília mit trockenem Juni–Juli-Wetter.",
       womensFootballNote: "Spielort des Olympischen Frauen-Turniers 2016.",
       climateNote: "15–26°C · Trocken, 1.120 m Höhe",
     },
     pt: {
-      keyMatches: "Grupos e mata-mata (definidos em 11 dez)",
+      keyMatches: "Fase de grupos e Oitavas de final",
       description: "Segundo maior estádio da Copa de 2027, localizado no centro de Brasília a 1.120 m de altitude e clima seco em junho e julho.",
       womensFootballNote: "Recebeu jogos do torneio olímpico feminino de 2016 e amistosos da Seleção Brasileira.",
       climateNote: "15–26°C · Tempo seco, 1.120 m",
     },
     ar: {
-      keyMatches: "المجموعات والإقصائيات (تُحدد في 11 ديسمبر)",
+      keyMatches: "دور المجموعات ودور الـ16",
       description: "ثاني أكبر ملاعب 2027 على ارتفاع 1,120 متر في برازيليا مع طقس جاف خلال يونيو ويوليو.",
       womensFootballNote: "استضاف مباريات كرة القدم النسائية في أولمبياد 2016.",
-      climateNote: "15–26°م · طقس جاف، ارتفاع 1,120 م",
+      climateNote: "\u206615–26°م\u2069 · طقس جاف، ارتفاع 1,120 م",
     },
     ja: {
-      keyMatches: "グループ＆決勝T（12/11確定）",
+      keyMatches: "グループ戦・ラウンド16",
       description: "大会2番目の収容人数。標高1,120mのブラジリア中心部にあり、6〜7月は乾季で晴天が多い。",
       womensFootballNote: "2016年リオ五輪女子サッカーの試合を開催。",
       climateNote: "15–26°C · 乾燥、標高1,120m",
@@ -1477,43 +1343,43 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
   },
   "mineirao-belo-horizonte": {
     tr: {
-      keyMatches: "Grup ve Eleme Maçları (11 Aralık'ta açıklanacak)",
+      keyMatches: "Grup, Son 16 ve Çeyrek Final (16 Tem)",
       description: "Belo Horizonte'nin Pampulha bölgesindeki iki katlı Mineirão, Haziran ve Temmuz aylarında ılık ve kuru akşam koşulları sunuyor.",
       womensFootballNote: "2016 Olimpiyatları'nda Brezilya–Avustralya penaltılı çeyrek finali ve bir yarı finale ev sahipliği yaptı.",
       climateNote: "15–25°C · Kuru, 850 m rakım",
     },
     es: {
-      keyMatches: "Fase de grupos y eliminatorias (11 dic)",
+      keyMatches: "Grupos, Octavos y Cuartos de final (16 jul)",
       description: "Ubicado en Pampulha, Belo Horizonte, ofrece tardes suaves y secas en junio y julio.",
       womensFootballNote: "Albergó el Brasil–Australia de cuartos en los JJ. OO. 2016 y una semifinal.",
       climateNote: "15–25°C · Seco, 850 m altitud",
     },
     fr: {
-      keyMatches: "Groupes et élimination directe (11 déc)",
+      keyMatches: "Groupes, Huitièmes et Quart de finale (16 juil)",
       description: "Situé à Pampulha (Belo Horizonte), le Mineirão bénéficie de soirées douces et sèches en juin–juillet.",
       womensFootballNote: "Théâtre du quart de finale Brésil–Australie aux JO 2016.",
       climateNote: "15–25°C · Sec, 850 m",
     },
     de: {
-      keyMatches: "Gruppen- & K.-o.-Spiele (ab 11. Dez)",
+      keyMatches: "Gruppenphase, Achtelfinale & Viertelfinale (16. Jul)",
       description: "Im Stadtteil Pampulha gelegen, bietet das Mineirão im Juni und Juli milde, trockene Abendbedingungen.",
       womensFootballNote: "Schauplatz des Olympia-Viertelfinals Brasilien–Australien 2016.",
       climateNote: "15–25°C · Trocken, 850 m",
     },
     pt: {
-      keyMatches: "Grupos e mata-mata (definidos em 11 dez)",
+      keyMatches: "Grupos, Oitavas e Quartas de final (16 jul)",
       description: "Localizado na Pampulha, em Belo Horizonte, costuma ter noites secas e agradáveis em junho e julho.",
       womensFootballNote: "Sediou as quartas de final Brasil x Austrália e uma semifinal nos Jogos Olímpicos de 2016.",
       climateNote: "15–25°C · Seco, 850 m",
     },
     ar: {
-      keyMatches: "المجموعات والإقصائيات (11 ديسمبر)",
+      keyMatches: "المجموعات، دور الـ16 وربع النهائي (16 يوليو)",
       description: "يقع في حي بامبوليا ببيلو هوريزونتي ويوفر أجواء مسائية جافة ومعتدلة في يونيو ويوليو.",
       womensFootballNote: "استضاف ربع نهائي البرازيل وأستراليا ونصف نهائي أولمبياد 2016.",
-      climateNote: "15–25°م · جاف، ارتفاع 850 م",
+      climateNote: "\u206615–25°م\u2069 · جاف، ارتفاع 850 م",
     },
     ja: {
-      keyMatches: "グループ＆決勝T（12/11確定）",
+      keyMatches: "グループ戦・ラウンド16・準々決勝 (7/16)",
       description: "ベロオリゾンテのパンプーリャ地区に位置し、6〜7月は乾燥して過ごしやすい夜間気候。",
       womensFootballNote: "2016年五輪のブラジル対オーストラリア準々決勝と準決勝を開催。",
       climateNote: "15–25°C · 乾燥、標高850m",
@@ -1521,43 +1387,43 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
   },
   "arena-castelao-fortaleza": {
     tr: {
-      keyMatches: "Grup ve Eleme Maçları (11 Aralık'ta açıklanacak)",
+      keyMatches: "Grup, Son 16 ve Çeyrek Final (17 Tem)",
       description: "63.903 kapasiteli Castelão, Kuzeydoğu Brezilya'nın en büyük turnuva stadı olup grup maçlarına sıcak ve nemli tropikal iklim getiriyor.",
       womensFootballNote: "Ceará eyaletine ilk kez FIFA Kadınlar Dünya Kupası maçlarını taşıyan üç kuzeydoğu stadından biri.",
       climateNote: "24–31°C · Sıcak tropikal kıyı, rüzgarlı",
     },
     es: {
-      keyMatches: "Fase de grupos y eliminatorias (11 dic)",
+      keyMatches: "Grupos, Octavos y Cuartos de final (17 jul)",
       description: "Con 63.903 asientos, es la sede más grande del noreste brasileño con clima tropical cálido y húmedo.",
       womensFootballNote: "Lleva la Copa Mundial Femenina de la FIFA al estado de Ceará.",
       climateNote: "24–31°C · Tropical cálido costero",
     },
     fr: {
-      keyMatches: "Groupes et élimination directe (11 déc)",
+      keyMatches: "Groupes, Huitièmes et Quart de finale (17 juil)",
       description: "Plus grand stade du Nord-Est (63 903 places), avec un climat tropical chaud et humide.",
       womensFootballNote: "Accueille la Coupe du Monde Féminine dans l'État du Ceará.",
       climateNote: "24–31°C · Tropical chaud et humide",
     },
     de: {
-      keyMatches: "Gruppen- & K.-o.-Spiele (ab 11. Dez)",
+      keyMatches: "Gruppenphase, Achtelfinale & Viertelfinale (17. Jul)",
       description: "Größte Arena im Nordosten Brasiliens (63.903 Plätze) mit warm-feuchtem tropischem Küstenklima.",
       womensFootballNote: "Bringt die FIFA Frauen-WM erstmals in den Bundesstaat Ceará.",
       climateNote: "24–31°C · Warm-tropische Küste",
     },
     pt: {
-      keyMatches: "Grupos e mata-mata (definidos em 11 dez)",
+      keyMatches: "Grupos, Oitavas e Quartas de final (17 jul)",
       description: "Maior arena do Nordeste na Copa 2027 (63.903 lugares), trazendo clima tropical quente e ventilado para a fase de grupos.",
       womensFootballNote: "Uma das três sedes nordestinas levando a Copa do Mundo Feminina ao Ceará.",
       climateNote: "24–31°C · Tropical litorâneo quente",
     },
     ar: {
-      keyMatches: "المجموعات والإقصائيات (11 ديسمبر)",
+      keyMatches: "المجموعات، دور الـ16 وربع النهائي (17 يوليو)",
       description: "أكبر ملاعب الشمال الشرقي بسعة 63,903 مقعداً مع طقس ساحلي استوائي دافئ ورطب.",
       womensFootballNote: "أحد الملاعب الثلاثة التي تنقل كأس العالم للسيدات إلى شمال شرق البرازيل.",
-      climateNote: "24–31°م · استوائي ساحلي دافئ",
+      climateNote: "\u206624–31°م\u2069 · استوائي ساحلي دافئ",
     },
     ja: {
-      keyMatches: "グループ＆決勝T（12/11確定）",
+      keyMatches: "グループ戦・ラウンド16・準々決勝 (7/17)",
       description: "北東部最大の63,903人収容。高温多湿な熱帯性海岸気候での厳しいタフな試合が予想されます。",
       womensFootballNote: "セアラー州でFIFA女子ワールドカップを開催する象徴的スタジアム。",
       climateNote: "24–31°C · 蒸し暑い熱帯海岸",
@@ -1565,43 +1431,43 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
   },
   "beira-rio-porto-alegre": {
     tr: {
-      keyMatches: "Grup ve Eleme Maçları (11 Aralık'ta açıklanacak)",
-      description: "Porto Alegre'de Guaíba Gölü kıyısındaki Beira-Rio, Güney Yarımküre kışıyla turnuvanın en serin stadyumu olacak (12–16°C).",
+      keyMatches: "Grup Maçları ve Son 16 Turu",
+      description: "Porto Alegre'de Guaíba Gölü kıyısındaki Beira-Rio, Güney Yarımküre kışıyla turnuvanın en serin stadyumu olacak (10–19°C).",
       womensFootballNote: "Internacional Feminino'nun iç sahası; Rio Grande do Sul'da kadın futbolu finallerinin ana adresi.",
       climateNote: "10–19°C · Turnuvanın en serin şehri (kış)",
     },
     es: {
-      keyMatches: "Fase de grupos y eliminatorias (11 dic)",
+      keyMatches: "Fase de grupos y Octavos de final",
       description: "Junto al lago Guaíba en Porto Alegre, Beira-Rio es la sede más fría del torneo en pleno invierno austral.",
       womensFootballNote: "Estadio del Internacional Feminino, referente del fútbol femenino del sur.",
       climateNote: "10–19°C · Sede más fría (invierno austral)",
     },
     fr: {
-      keyMatches: "Groupes et élimination directe (11 déc)",
+      keyMatches: "Phase de groupes et Huitièmes de finale",
       description: "Au bord du lac Guaíba à Porto Alegre, Beira-Rio est le stade le plus frais du tournoi en plein hiver austral.",
       womensFootballNote: "Stade de l'Internacional Feminino dans le Rio Grande do Sul.",
       climateNote: "10–19°C · Ville la plus fraîche (hiver)",
     },
     de: {
-      keyMatches: "Gruppen- & K.-o.-Spiele (ab 11. Dez)",
+      keyMatches: "Gruppenphase & Achtelfinale",
       description: "Am Guaíba-See in Porto Alegre gelegen, ist das Beira-Rio der kühlste Spielort im Südhalbkugel-Winter.",
       womensFootballNote: "Heimat von Internacional Feminino in Rio Grande do Sul.",
       climateNote: "10–19°C · Kühlster Spielort (Winter)",
     },
     pt: {
-      keyMatches: "Grupos e mata-mata (definidos em 11 dez)",
+      keyMatches: "Fase de grupos e Oitavas de final",
       description: "Às margens do Guaíba em Porto Alegre, o Beira-Rio é a sede mais fria do mapa, com inverno gaúcho na casa dos 10–19°C.",
       womensFootballNote: "Casa do Internacional Feminino e palco frequente de decisões no Rio Grande do Sul.",
       climateNote: "10–19°C · Sede mais fria (inverno)",
     },
     ar: {
-      keyMatches: "المجموعات والإقصائيات (11 ديسمبر)",
+      keyMatches: "دور المجموعات ودور الـ16",
       description: "يقع على ضفاف بحيرة غوايبا في بورتو أليغري وهو الأبرد في البطولة خلال شتاء نصف الكرة الجنوبي.",
       womensFootballNote: "ملعب فريق إنترناسيونال للسيدات في جنوب البرازيل.",
-      climateNote: "10–19°م · أبرد مدن البطولة (شتاء)",
+      climateNote: "\u206610–19°م\u2069 · أبرد مدن البطولة (شتاء)",
     },
     ja: {
-      keyMatches: "グループ＆決勝T（12/11確定）",
+      keyMatches: "グループ戦・ラウンド16",
       description: "ポルトアレグレのグアイバ湖畔に立ち、南半球の冬にあたるため8都市中で最も涼しい会場です。",
       womensFootballNote: "インテルナシオナル女子の本拠地。",
       climateNote: "10–19°C · 最も涼しい冬の会場",
@@ -1609,43 +1475,43 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
   },
   "arena-de-pernambuco-recife": {
     tr: {
-      keyMatches: "Grup ve Eleme Maçları (11 Aralık'ta açıklanacak)",
+      keyMatches: "Grup Maçları ve Son 16 Turu",
       description: "Recife dışındaki São Lourenço da Mata'da 2014 Dünya Kupası için inşa edilen 44.300 koltuklu stat, 8 stadyumun en kompaktı.",
       womensFootballNote: "Brezilya Kadın Milli Takımı'nın Pernambuco'daki uluslararası maçlarına ev sahipliği yaptı.",
       climateNote: "22–29°C · Tropikal nemli, mevsimsel sağanak",
     },
     es: {
-      keyMatches: "Fase de grupos y eliminatorias (11 dic)",
+      keyMatches: "Fase de grupos y Octavos de final",
       description: "Construido para el Mundial 2014 a las afueras de Recife, es el estadio más compacto de los ocho con 44.300 plazas.",
       womensFootballNote: "Ya recibió partidos internacionales de la selección femenina de Brasil.",
       climateNote: "22–29°C · Tropical húmedo con lluvias",
     },
     fr: {
-      keyMatches: "Groupes et élimination directe (11 déc)",
+      keyMatches: "Phase de groupes et Huitièmes de finale",
       description: "Construit pour 2014 près de Recife, ce stade de 44 300 places est le plus compact des huit.",
       womensFootballNote: "A déjà accueilli des matchs internationaux de la Seleção féminine.",
       climateNote: "22–29°C · Tropical humide",
     },
     de: {
-      keyMatches: "Gruppen- & K.-o.-Spiele (ab 11. Dez)",
+      keyMatches: "Gruppenphase & Achtelfinale",
       description: "Für die WM 2014 nahe Recife erbaut, ist die Arena mit 44.300 Plätzen das kompakteste der acht Stadien.",
       womensFootballNote: "Früherer Spielort von Länderspielen der brasilianischen Frauen-Nationalelf.",
       climateNote: "22–29°C · Tropisch feucht",
     },
     pt: {
-      keyMatches: "Grupos e mata-mata (definidos em 11 dez)",
+      keyMatches: "Fase de grupos e Oitavas de final",
       description: "Construída para 2014 em São Lourenço da Mata (Grande Recife), é a arena mais compacta entre as oito (44.300 lugares).",
       womensFootballNote: "Já recebeu jogos oficiais da Seleção Brasileira Feminina em Pernambuco.",
       climateNote: "22–29°C · Tropical úmido com chuvas",
     },
     ar: {
-      keyMatches: "المجموعات والإقصائيات (11 ديسمبر)",
+      keyMatches: "دور المجموعات ودور الـ16",
       description: "شُيّد لمونديال 2014 قرب ريسيفي بسعة 44,300 مقعد وهو الأكثر إحكاماً بين الملاعب الثمانية.",
       womensFootballNote: "استضاف سابقاً مباريات دولية لمنتخب البرازيل للسيدات.",
-      climateNote: "22–29°م · استوائي رطب",
+      climateNote: "\u206622–29°م\u2069 · استوائي رطب",
     },
     ja: {
-      keyMatches: "グループ＆決勝T（12/11確定）",
+      keyMatches: "グループ戦・ラウンド16",
       description: "2014年W杯向けにレシフェ郊外に建設された44,300人収容の最もコンパクトな会場。",
       womensFootballNote: "ブラジル女子代表の国際親善試合を開催した実績があります。",
       climateNote: "22–29°C · 高温多湿・雨季",
@@ -1653,43 +1519,43 @@ const STADIUM_LOCALIZED: Record<string, Partial<Record<Lang, LocalizedStadiumCop
   },
   "arena-fonte-nova-salvador": {
     tr: {
-      keyMatches: "Grup ve Eleme Maçları (11 Aralık'ta açıklanacak)",
+      keyMatches: "Grup Maçları ve Son 16 Turu",
       description: "Salvador merkezindeki Dique do Tororó gölü kıyısında bulunan Fonte Nova, göle bakan açık at nalı mimarisiyle dikkat çekiyor.",
       womensFootballNote: "7 kez Dünya Kupası'nda oynayan efsane Formiga'nın memleketi Bahia'da 2016 Olimpiyat maçlarını ağırladı.",
       climateNote: "22–28°C · Ilık kıyı rüzgarı, nemli",
     },
     es: {
-      keyMatches: "Fase de grupos y eliminatorias (11 dic)",
+      keyMatches: "Fase de grupos y Octavos de final",
       description: "Junto a la laguna Dique do Tororó en el centro de Salvador, destaca por su diseño abierto en herradura.",
       womensFootballNote: "Sede olímpica femenina en 2016, tierra natal de la legendaria Formiga.",
       climateNote: "22–28°C · Brisa costera cálida",
     },
     fr: {
-      keyMatches: "Groupes et élimination directe (11 déc)",
+      keyMatches: "Phase de groupes et Huitièmes de finale",
       description: "Au bord du Dique do Tororó au cœur de Salvador, Fonte Nova possède une architecture ouverte en fer à cheval.",
       womensFootballNote: "A accueilli le tournoi olympique 2016 dans l'État natal de Formiga.",
       climateNote: "22–28°C · Brise côtière douce",
     },
     de: {
-      keyMatches: "Gruppen- & K.-o.-Spiele (ab 11. Dez)",
+      keyMatches: "Gruppenphase & Achtelfinale",
       description: "Direkt an der Lagune Dique do Tororó in Salvador gelegen, mit offener Hufeisen-Architektur.",
       womensFootballNote: "Olympia-Spielort 2016 in Bahia, Heimat der siebenfachen WM-Teilnehmerin Formiga.",
       climateNote: "22–28°C · Warme Küstenbrise",
     },
     pt: {
-      keyMatches: "Grupos e mata-mata (definidos em 11 dez)",
+      keyMatches: "Fase de grupos e Oitavas de final",
       description: "Ao lado do Dique do Tororó, no centro de Salvador, a Fonte Nova tem desenho aberto em ferradura voltado para a lagoa.",
       womensFootballNote: "Recebeu jogos olímpicos femininos em 2016 na terra da lendária Formiga (7 Copas).",
       climateNote: "22–28°C · Brisa litorânea quente",
     },
     ar: {
-      keyMatches: "المجموعات والإقصائيات (11 ديسمبر)",
+      keyMatches: "دور المجموعات ودور الـ16",
       description: "يقع بجوار بحيرة ديكي دو تورورو وسط سلفادور بتصميم مفتوح على شكل حدوة حصان.",
       womensFootballNote: "استضاف مباريات أولمبياد 2016 في ولاية أسطورة البرازيل فورميغا.",
-      climateNote: "22–28°م · نسيم ساحلي دافئ",
+      climateNote: "\u206622–28°م\u2069 · نسيم ساحلي دافئ",
     },
     ja: {
-      keyMatches: "グループ＆決勝T（12/11確定）",
+      keyMatches: "グループ戦・ラウンド16",
       description: "サルヴァドール中心部の湖畔に建ち、湖に開いた馬蹄形のデザインが特徴。",
       womensFootballNote: "W杯7回出場のレジェンド・フォルミガの故郷で、2016年五輪の試合を開催。",
       climateNote: "22–28°C · 暖かい海風・多湿",

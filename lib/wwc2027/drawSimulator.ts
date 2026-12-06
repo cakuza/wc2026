@@ -30,9 +30,8 @@ export interface SimTeam {
   code: string | null;
   confed: SimConfederation;
   pot: 1 | 2 | 3 | 4;
-  rank: number; // Late-2026 FIFA Women's World Ranking (projected midpoint for placeholders)
+  rank: number; // October 2026 FIFA Women's World Ranking (projected midpoint for placeholders)
   isHost?: boolean;
-  projected?: boolean; // Dec 5 UEFA 1st-leg leader (not yet officially qualified)
   isPlaceholder?: boolean;
 }
 
@@ -85,21 +84,21 @@ export interface KnockoutSimulationResult {
  * 32-team draw field (29 confirmed teams as of Dec 6, 2026 + 3 Global Play-Off slots in Pot 4).
  */
 export const WWC2027_SIM_TEAMS: SimTeam[] = [
-  // Pot 1 (8)
+  // Pot 1 (8 — official October 2026 FIFA Women's World Ranking order ahead of Dec 7 update)
   { key: "brazil", name: "Brazil", code: "br", confed: "CONMEBOL", pot: 1, rank: 7, isHost: true },
   { key: "spain", name: "Spain", code: "es", confed: "UEFA", pot: 1, rank: 1 },
   { key: "united-states", name: "United States", code: "us", confed: "CONCACAF", pot: 1, rank: 2 },
   { key: "germany", name: "Germany", code: "de", confed: "UEFA", pot: 1, rank: 3 },
   { key: "england", name: "England", code: "gb-eng", confed: "UEFA", pot: 1, rank: 4 },
-  { key: "sweden", name: "Sweden", code: "se", confed: "UEFA", pot: 1, rank: 5 },
-  { key: "japan", name: "Japan", code: "jp", confed: "AFC", pot: 1, rank: 6 },
-  { key: "france", name: "France", code: "fr", confed: "UEFA", pot: 1, rank: 8 },
+  { key: "japan", name: "Japan", code: "jp", confed: "AFC", pot: 1, rank: 5 },
+  { key: "france", name: "France", code: "fr", confed: "UEFA", pot: 1, rank: 6 },
+  { key: "sweden", name: "Sweden", code: "se", confed: "UEFA", pot: 1, rank: 8 },
 
   // Pot 2 (8)
   { key: "canada", name: "Canada", code: "ca", confed: "CONCACAF", pot: 2, rank: 9 },
-  { key: "north-korea", name: "North Korea", code: "kp", confed: "AFC", pot: 2, rank: 10 },
-  { key: "netherlands", name: "Netherlands", code: "nl", confed: "UEFA", pot: 2, rank: 11 },
-  { key: "denmark", name: "Denmark", code: "dk", confed: "UEFA", pot: 2, rank: 12 },
+  { key: "denmark", name: "Denmark", code: "dk", confed: "UEFA", pot: 2, rank: 10 },
+  { key: "north-korea", name: "North Korea", code: "kp", confed: "AFC", pot: 2, rank: 11 },
+  { key: "netherlands", name: "Netherlands", code: "nl", confed: "UEFA", pot: 2, rank: 12 },
   { key: "italy", name: "Italy", code: "it", confed: "UEFA", pot: 2, rank: 13 },
   { key: "australia", name: "Australia", code: "au", confed: "AFC", pot: 2, rank: 14 },
   { key: "norway", name: "Norway", code: "no", confed: "UEFA", pot: 2, rank: 15 },

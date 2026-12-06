@@ -85,7 +85,7 @@ function computeRemaining(
 
 function formatEventInZone(utcIso: string, tz: string, locale: string): string {
   try {
-    return new Intl.DateTimeFormat(locale, {
+    const raw = new Intl.DateTimeFormat(locale, {
       timeZone: tz,
       weekday: "short",
       month: "short",
@@ -95,6 +95,9 @@ function formatEventInZone(utcIso: string, tz: string, locale: string): string {
       minute: "2-digit",
       timeZoneName: "short",
     }).format(new Date(utcIso));
+    return locale.startsWith("ar")
+      ? raw.replace(/(?:GMT|UTC)[+-]\d+(?::\d+)?/g, (m) => `\u2066${m}\u2069`)
+      : raw;
   } catch {
     return utcIso;
   }

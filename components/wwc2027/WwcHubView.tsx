@@ -7,7 +7,6 @@ import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcCountdown } from "@/components/wwc2027/WwcCountdown";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
-import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import {
   WWC2027_CONFEDERATIONS,
   WWC2027_META,
@@ -48,7 +47,6 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
       <BreadcrumbNav items={breadcrumbs} />
-      <WwcSubnav />
 
       {/* Editorial Hero with integrated almanac stats strip */}
       <header className="mb-7 overflow-hidden rounded-lg border border-lineStrong bg-surface">
@@ -218,11 +216,23 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
                 className="p-4 sm:flex sm:items-baseline sm:gap-6 sm:px-5 sm:py-4"
               >
                 <div className="flex items-baseline gap-3 sm:w-64 sm:shrink-0">
-                  <span className="font-heading text-xs font-extrabold text-faint tabular-nums">
-                    {String(idx + 1).padStart(2, "0")}
+                  <span
+                    className={`font-heading text-xs font-extrabold tabular-nums ${
+                      rawMs.status === "completed"
+                        ? "wwc-status-ok"
+                        : rawMs.status === "active"
+                          ? "text-accentText"
+                          : "text-faint"
+                    }`}
+                  >
+                    {rawMs.status === "completed" ? "✓" : String(idx + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
+                    <p
+                      className={`font-heading text-xs font-extrabold uppercase tracking-wider ${
+                        rawMs.status === "completed" ? "wwc-status-ok" : "text-accentText"
+                      }`}
+                    >
                       {ms.displayDate}
                     </p>
                     <p className="mt-0.5 text-xs text-faint">{ms.location}</p>
@@ -314,22 +324,33 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             {wwc.hubRemainingLink}
           </Link>
         </div>
-        <div className="grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {WWC2027_CONFEDERATIONS.filter((c) => c.pendingCount > 0).map((rawC) => {
-            const c = getLocalizedConfederation(rawC, lang);
-            return (
-              <div key={c.id} className="p-5">
-                <p className="font-heading text-xs font-bold uppercase tracking-widest text-accentText">
-                  {c.label} · {c.decisionDateLabel}
-                </p>
-                <p className="mt-1 font-heading text-2xl font-black text-ink">
-                  {wwc.hubSpotsRemaining(c.pendingCount)}
-                </p>
-                <p className="mt-1.5 text-xs leading-[1.6] text-muted">{c.details}</p>
-              </div>
-            );
-          })}
-        </div>
+        {(() => {
+          const pendingConfeds = WWC2027_CONFEDERATIONS.filter((c) => c.pendingCount > 0);
+          return (
+            <div
+              className={
+                pendingConfeds.length > 1
+                  ? "grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+                  : "grid grid-cols-1"
+              }
+            >
+              {pendingConfeds.map((rawC) => {
+                const c = getLocalizedConfederation(rawC, lang);
+                return (
+                  <div key={c.id} className="p-5">
+                    <p className="font-heading text-xs font-bold uppercase tracking-widest text-accentText">
+                      {c.label} · {c.decisionDateLabel}
+                    </p>
+                    <p className="mt-1 font-heading text-2xl font-black text-ink">
+                      {wwc.hubSpotsRemaining(c.pendingCount)}
+                    </p>
+                    <p className="mt-1.5 max-w-[74ch] text-xs leading-[1.6] text-muted">{c.details}</p>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })()}
       </section>
 
       {/* FAQ — Collapsible native accordions */}
