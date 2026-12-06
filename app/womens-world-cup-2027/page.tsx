@@ -11,7 +11,7 @@ const URL = `${BASE}/womens-world-cup-2027`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Brazil — Draw & Teams",
   description:
-    "2027 FIFA Women's World Cup in Brazil (Jun 24–Jul 25, 2027): Dec 11 Rio Draw, 22 of 32 teams qualified (USA, Spain, Brazil), 8 stadiums & 32-team format.",
+    "2027 FIFA Women's World Cup in Brazil (Jun 24–Jul 25, 2027): Dec 11 Rio Draw, 29 of 32 teams qualified (USA, Spain, England, Brazil), 8 stadiums & format.",
   keywords: [
     "2027 FIFA Women's World Cup",
     "Women's World Cup 2027 Brazil",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2027 Women's World Cup Brazil — Draw, Teams & Stadiums",
     description:
-      "Track Brazil 2027: December 11 Final Draw in Rio (1:30 PM BRT / 11:30 AM ET / 4:30 PM GMT), 22 of 32 confirmed teams, 8 host stadiums, and key dates.",
+      "Track Brazil 2027: December 11 Final Draw in Rio (1:30 PM BRT / 11:30 AM ET / 4:30 PM GMT), 29 of 32 confirmed teams, 8 host stadiums, and key dates.",
     url: URL,
     type: "website",
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2027 Women's World Cup Brazil — Draw & Teams",
     description:
-      "June 24 – July 25, 2027 across 8 Brazil host cities. Follow the Dec 11 Final Draw, 22 confirmed teams, and stadiums.",
+      "June 24 – July 25, 2027 across 8 Brazil host cities. Follow the Dec 11 Final Draw, 29 confirmed teams, and stadiums.",
   },
 };
 
@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "How many teams have qualified for Brazil 2027 so far?",
-    a: "22 of 32 teams are confirmed as of December 3, 2026: host Brazil, 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), 1 from Oceania (OFC), and 4 European League A winners (Spain, Germany, France, Denmark). Seven more European spots finish December 5, 2026, and the final 3 spots are decided in the global play-offs (February 23 – March 6, 2027).",
+    a: "29 of 32 teams are confirmed as of December 6, 2026: host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).",
   },
 ];
 

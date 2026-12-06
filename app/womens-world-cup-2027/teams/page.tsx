@@ -9,31 +9,31 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/teams`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Teams (22/32)",
+  title: "2027 Women's World Cup Teams (29/32)",
   description:
-    "22 of 32 teams confirmed for Brazil 2027 — Brazil, Spain, USA, Canada, Germany, France & Japan — plus Dec 5 UEFA play-offs (England, Sweden, Netherlands).",
+    "29 of 32 teams confirmed for Brazil 2027 — Brazil, Spain, USA, England, Sweden, Netherlands, Germany, France, Iceland & Japan — plus Dec 5 play-off results.",
   keywords: [
     "2027 Women's World Cup qualified teams",
     "WWC 2027 qualification",
-    "UEFA Women's World Cup play-offs December 5",
+    "UEFA Women's World Cup play-offs results",
     "USWNT 2027 Women's World Cup",
-    "England Lionesses 2027 qualification",
+    "England Lionesses 2027 World Cup",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/teams", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
-    title: "2027 Women's World Cup Qualified Teams (22/32 Confirmed)",
+    title: "2027 Women's World Cup Qualified Teams (29/32 Confirmed)",
     description:
-      "22 of 32 teams confirmed for Brazil 2027 (USA, Canada, Spain, Germany, France, Japan & host Brazil) plus all 8 Dec 5 UEFA Round 2 play-off ties.",
+      "29 of 32 teams confirmed for Brazil 2027 (USA, Brazil, Spain, England, Sweden, Netherlands, Germany, France, Japan & debutants Iceland) plus global play-offs.",
     url: URL,
     type: "website",
   },
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "2027 Women's World Cup Teams (22/32)",
+    title: "2027 Women's World Cup Teams (29/32)",
     description:
-      "Check which countries qualified for Brazil 2027, plus all 8 Dec 5 UEFA play-off deciders and global play-off paths.",
+      "All 29 countries qualified for Brazil 2027, completed Dec 5 UEFA play-off scores, and the 6 global play-off finalists.",
   },
 };
 

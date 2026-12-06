@@ -91,7 +91,7 @@ export default function Image() {
               lineHeight: 1.4,
             }}
           >
-            22/32 Teams Confirmed · Dec 5 UEFA Play-Offs · Interactive Draw Simulator · 8 Host Cities
+            29/32 Teams Confirmed · Dec 11 Rio Final Draw · Interactive Draw Simulator · 8 Host Cities
           </span>
         </div>
 
@@ -105,7 +105,7 @@ export default function Image() {
           }}
         >
           {[
-            { k: "QUALIFIED", v: "22 / 32 TEAMS" },
+            { k: "QUALIFIED", v: "29 / 32 TEAMS" },
             { k: "FORMAT", v: "8 GROUPS × 4 · 64 MATCHES" },
             { k: "OPENER & FINAL", v: "MARACANÃ, RIO" },
           ].map((item) => (

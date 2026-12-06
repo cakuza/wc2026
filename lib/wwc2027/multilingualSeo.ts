@@ -119,7 +119,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "2027 Kadınlar Dünya Kupası Brezilya",
       description:
-        "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık Rio Kurası, kesinleşen 22/32 takım, 8 ev sahibi stadyum ve 32 takımlı format rehberi.",
+        "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık Rio Kurası, kesinleşen 29/32 takım, 8 ev sahibi stadyum ve 32 takımlı format rehberi.",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027 Kadınlar Dünya Kupası Kurası: 11 Ara",
@@ -127,9 +127,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2027 Kadınlar Dünya Kupası Final Kurası 11 Aralık 2026'da TSİ 19:30'da Rio'da (FIFA+ canlı). Kura simülatörü, 1–4. Torbalar ve konfederasyon kuralları.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "2027 Kadınlar Dünya Kupası Takımları (22/32)",
+      title: "2027 Kadınlar Dünya Kupası Takımları (29/32)",
       description:
-        "Brezilya 2027'ye katılan 22/32 takım (Brezilya, İspanya, ABD, Almanya, Fransa, Japonya), 5 Aralık UEFA play-off rövanşları ve kıta kontenjan tablosu.",
+        "Brezilya 2027'ye katılan 29/32 takım (Brezilya, İspanya, ABD, İngiltere, İsveç, Hollanda, İzlanda), 5 Aralık UEFA play-off sonuçları ve kıta kotaları.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "2027 Kadınlar Dünya Kupası: 8 Stadyum",
@@ -141,7 +141,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Copa do Mundo Feminina 2027 Brasil",
       description:
-        "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): Sorteio em 11 dez no MAM Rio, 22/32 seleções classificadas, 8 estádios e formato.",
+        "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): Sorteio em 11 dez no MAM Rio, 29/32 seleções classificadas, 8 estádios e formato.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteio Copa Feminina 2027: 11 Dez & Potes",
@@ -149,9 +149,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Sorteio Final da Copa Feminina 2027 em 11 de dezembro de 2026 às 13h30 BRT no Rio (ao vivo na FIFA+). Simulador oficial, Potes 1–4 e regras de grupos.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Seleções Copa Feminina 2027 (22/32)",
+      title: "Seleções Copa Feminina 2027 (29/32)",
       description:
-        "22 de 32 seleções confirmadas para o Brasil 2027 — Brasil, Espanha, EUA, Alemanha, França e Japão — mais playoffs da UEFA em 5 dez e vagas por continente.",
+        "29 de 32 seleções confirmadas para o Brasil 2027 — Brasil, Espanha, EUA, Inglaterra, Suécia, Holanda e Islândia — mais resultados dos playoffs e repescagem.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Estádios da Copa Feminina 2027 Brasil",
@@ -163,7 +163,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Mundial Femenino 2027 Brasil: Guía y Sedes",
       description:
-        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): Sorteo Final el 11 dic en Río, 22/32 selecciones clasificadas y los 8 estadios sede.",
+        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): Sorteo Final el 11 dic en Río, 29/32 selecciones clasificadas y los 8 estadios sede.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteo Mundial Femenino 2027: 11 Dic",
@@ -171,9 +171,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Sorteo Final de Brasil 2027 el viernes 11 de diciembre de 2026 a las 13:30 BRT en Río (en vivo por FIFA+). Simulador interactivo, Bombos 1–4 y reglas.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Selecciones Mundial Femenino 2027 (22/32)",
+      title: "Selecciones Mundial Femenino 2027 (29/32)",
       description:
-        "22 de 32 selecciones confirmadas para Brasil 2027 — España, Brasil, EE. UU., Alemania, Francia y Japón — más playoffs UEFA del 5 dic y tabla de cupos.",
+        "29 de 32 selecciones confirmadas para Brasil 2027 — España, Brasil, EE. UU., Inglaterra, Suecia, Países Bajos e Islandia — más resultados UEFA y repechaje.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Estadios del Mundial Femenino 2027",
@@ -185,7 +185,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Coupe du Monde Féminine 2027 Brésil",
       description:
-        "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : tirage au sort le 11 déc. à Rio, 22/32 équipes qualifiées et les 8 stades officiels.",
+        "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : tirage au sort le 11 déc. à Rio, 29/32 équipes qualifiées et les 8 stades officiels.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Tirage Mondial Féminin 2027 : 11 Déc.",
@@ -193,9 +193,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Tirage au sort final le 11 décembre 2026 à 17h30 CET à Rio (en direct sur FIFA+). Simulateur interactif, Chapeaux 1–4 et règles de séparation par continent.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Équipes Mondial Féminin 2027 (22/32)",
+      title: "Équipes Mondial Féminin 2027 (29/32)",
       description:
-        "22 nations sur 32 qualifiées pour Brésil 2027 — France, Espagne, Brésil, États-Unis, Allemagne, Japon — plus les barrages UEFA du 5 décembre et quotas.",
+        "29 nations sur 32 qualifiées pour Brésil 2027 — France, Espagne, Brésil, États-Unis, Angleterre, Suède, Pays-Bas — résultats des barrages UEFA et quotas.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Stades du Mondial Féminin 2027 Brésil",
@@ -207,7 +207,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Frauen-WM 2027 Brasilien: Auslosung & Teams",
       description:
-        "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): Auslosung am 11. Dez. in Rio, 22/32 qualifizierte Teams und alle 8 WM-Stadien.",
+        "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): Auslosung am 11. Dez. in Rio, 29/32 qualifizierte Teams und alle 8 WM-Stadien.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Frauen-WM 2027 Auslosung: 11. Dez. & Töpfe",
@@ -215,9 +215,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Gruppenauslosung am 11. Dezember 2026 um 17:30 MEZ in Rio (live auf FIFA+). Interaktiver Simulator, Lostöpfe 1–4, Uhrzeiten und Kontinentalregeln.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Teams der Frauen-WM 2027 (22/32 Fix)",
+      title: "Teams der Frauen-WM 2027 (29/32 Fix)",
       description:
-        "22 von 32 Teams für Brasilien 2027 fix — Deutschland, Spanien, Brasilien, USA, Frankreich & Japan — plus alle 8 UEFA-Playoff-Rückspiele am 5. Dezember.",
+        "29 von 32 Teams für Brasilien 2027 fix — Deutschland, Spanien, Brasilien, USA, England, Schweden & Island — plus UEFA-Playoff-Ergebnisse und globales Playoff.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Stadien der Frauen-WM 2027 Brasilien",
@@ -229,7 +229,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "كأس العالم للسيدات 2027 البرازيل",
       description:
-        "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): قرعة ريو في 11 ديسمبر، 22 من 32 منتخباً متأهلاً، والملاعب الثمانية الرسمية.",
+        "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): قرعة ريو في 11 ديسمبر، 29 من 32 منتخباً متأهلاً، والملاعب الثمانية الرسمية.",
     },
     "/womens-world-cup-2027/draw": {
       title: "قرعة كأس العالم للسيدات 2027: 11 ديسمبر",
@@ -237,9 +237,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "قرعة دور المجموعات في 11 ديسمبر 2026 بمتحف الفن الحديث في ريو (مباشر على FIFA+). محاكي القرعة، الأوعية 1–4، المواعيد العالمية وقواعد الفصل القاري.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "منتخبات كأس العالم للسيدات 2027 (22/32)",
+      title: "منتخبات كأس العالم للسيدات 2027 (29/32)",
       description:
-        "تأهل 22 من أصل 32 منتخباً إلى البرازيل 2027 — منها البرازيل والمغرب وإسبانيا وأمريكا واليابان — مع مواجهات ملحق أوروبا في 5 ديسمبر وتوزيع المقاعد.",
+        "تأهل 29 من أصل 32 منتخباً إلى البرازيل 2027 — منها البرازيل والمغرب وإسبانيا وإنجلترا والسويد وأيسلندا — مع نتائج ملحق أوروبا والملحق العالمي.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "ملاعب كأس العالم للسيدات 2027 (8 ملاعب)",
@@ -251,7 +251,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "2027女子ワールドカップ ブラジル大会ガイド",
       description:
-        "2027年FIFA女子ワールドカップ ブラジル大会（2027年6月24日〜7月25日）：12月11日リオ組み合わせ抽選会、確定22/32カ国、公式8スタジアム完全ガイド。",
+        "2027年FIFA女子ワールドカップ ブラジル大会（2027年6月24日〜7月25日）：12月11日リオ組み合わせ抽選会、確定29/32カ国、公式8スタジアム完全ガイド。",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027女子W杯 抽選会：12月11日・ポット予想",
@@ -259,9 +259,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2026年12月11日リオ開催の本大会抽選会（日本時間翌1:30・FIFA+無料配信）。抽選シミュレーター、ポット1〜4予想、大陸別制約ルールを解説。",
     },
     "/womens-world-cup-2027/teams": {
-      title: "2027女子W杯 出場決定国一覧（22/32確定）",
+      title: "2027女子W杯 出場決定国一覧（29/32確定）",
       description:
-        "なでしこジャパン、ブラジル、スペイン、アメリカなど22カ国が出場確定。12月5日UEFAプレーオフ全8カードと大陸別出場枠32の最新状況を地域別に掲載。",
+        "なでしこジャパン、ブラジル、スペイン、イングランド、スウェーデン、アイスランドなど29カ国が出場確定。12月5日欧州PO結果と残り3枠の大陸間POを掲載。",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "2027女子W杯 ブラジル公式8スタジアム",

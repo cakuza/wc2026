@@ -220,7 +220,7 @@ export function WwcDrawSimulator() {
         646,
       );
       ctx.fillStyle = "#64748b";
-      ctx.fillText("FIFA Confederation Rules Verified · *Projected Dec 5 UEFA Leaders", 740, 646);
+      ctx.fillText("FIFA Confederation Rules Verified · 29 Confirmed Teams + 3 Play-Off Spots", 710, 646);
 
       const link = document.createElement("a");
       link.download = `wwc2027-draw-seed-${simResult.seed}.png`;

@@ -9,7 +9,6 @@ import { useLang } from "@/components/LanguageProvider";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WwcSubnav } from "@/components/wwc2027/WwcSubnav";
 import { WwcTeamQuickFilter } from "@/components/wwc2027/WwcTeamQuickFilter";
-import { WwcUefaPotCalculator } from "@/components/wwc2027/WwcUefaPotCalculator";
 import {
   WWC2027_CONFEDERATIONS,
   WWC2027_META,
@@ -56,12 +55,6 @@ export function WwcTeamsView() {
   const [expandedTieId, setExpandedTieId] = useState<string | null>("eng-ukr");
   const confirmed = WWC2027_QUALIFIED_TEAMS.length;
   const remaining = WWC2027_META.totalTeams - confirmed;
-
-  function parseLeadMargin(firstLegResult: string): number {
-    const match = firstLegResult.match(/(\d+)\s*[–-]\s*(\d+)/);
-    if (!match) return 0;
-    return Math.abs(Number(match[1]) - Number(match[2]));
-  }
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
@@ -239,9 +232,10 @@ export function WwcTeamsView() {
               lang === "en"
                 ? tie.firstLegResult
                 : `${awayName} ${tie.firstLegAwayGoals}–${tie.firstLegHomeGoals} ${homeName}`;
+            const localizedSecondLeg = `${homeName} ${tie.secondLegHomeGoals}–${tie.secondLegAwayGoals} ${awayName}`;
             const localizedSecondLegDate = localizeUefaSecondLegDate(tie.secondLegDate, lang);
             const isOpen = expandedTieId === tie.id;
-            const margin = parseLeadMargin(tie.firstLegResult);
+            const isDirect = tie.outcome === "qualified_direct";
 
             return (
               <div key={tie.id} className="bg-surface">
@@ -256,7 +250,9 @@ export function WwcTeamsView() {
                     <div className="flex min-w-0 flex-wrap items-center gap-2 font-heading text-sm font-extrabold uppercase text-ink">
                       <Flag code={tie.homeCode} width={22} height={15} />
                       <span>{homeName}</span>
-                      <span className="text-xs font-normal text-faint">vs</span>
+                      <span className="rounded bg-surfaceRaised px-1.5 py-0.5 text-xs font-black text-ink tabular-nums">
+                        {tie.secondLegHomeGoals}–{tie.secondLegAwayGoals}
+                      </span>
                       <Flag code={tie.awayCode} width={22} height={15} />
                       <span>{awayName}</span>
                     </div>
@@ -267,9 +263,22 @@ export function WwcTeamsView() {
                       {isOpen ? ui.uefaClose : ui.uefaOpen}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs font-bold text-accentText tabular-nums">
-                    {wwc.uefaFirstLeg} {localizedFirstLeg}
-                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs tabular-nums">
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase tracking-wider ${
+                        isDirect ? "bg-surfaceRaised wwc-status-ok" : "bg-accent/15 text-accentText"
+                      }`}
+                    >
+                      {isDirect ? wwc.statusQualified : wwc.statusGlobalPlayoff}
+                    </span>
+                    <span className="font-bold text-ink">
+                      {tie.aggregateResult}
+                    </span>
+                    <span className="text-lineStrong" aria-hidden="true">·</span>
+                    <span className="text-muted">
+                      {wwc.uefaFirstLeg} {localizedFirstLeg}
+                    </span>
+                  </div>
                   <p className="mt-1 text-xs text-faint">
                     {wwc.uefaSecondLeg} {localizedSecondLegDate}
                     {tie.secondLegVenue ? ` · ${localizeUefaVenue(tie.secondLegVenue, lang)}` : ""}
@@ -283,7 +292,7 @@ export function WwcTeamsView() {
                   >
                     <p>
                       <strong className="text-ink">{ui.uefaEqLabel}</strong>{" "}
-                      {ui.uefaEqSentence(homeName, awayName, margin, localizedFirstLeg)}
+                      {ui.uefaEqSentence(homeName, awayName, tie.aggregateResult, localizedSecondLeg, isDirect)}
                     </p>
                     <p className="mt-1.5 text-[11px] text-faint">{ui.uefaRuleNote}</p>
                     <Link
@@ -299,9 +308,6 @@ export function WwcTeamsView() {
           })}
         </div>
       </section>
-
-      {/* Interactive Dec 5 UEFA Play-Off Pot-Shift Scenario Calculator — placed after teams & ties */}
-      <WwcUefaPotCalculator />
 
       <WwcLanguageBar basePath="/womens-world-cup-2027/teams" />
     </div>

@@ -1,10 +1,10 @@
 /**
  * Verified official facts for the 2027 FIFA Women's World Cup (Brazil),
- * accurate as of December 3, 2026.
+ * accurate as of December 6, 2026 (29 of 32 teams confirmed after Dec 5 play-offs).
  *
  * Data integrity rule: never invent unplayed group assignments, kickoff times,
  * or pending qualifiers. Pending slots explicitly carry their official
- * confirmation dates (Dec 5, 2026 / Dec 11, 2026 / Feb–Mar 2027).
+ * confirmation dates (Dec 7 pots / Dec 10 PO draw / Dec 11 Final Draw / Feb–Mar 2027).
  */
 
 export type WwcConfederation =
@@ -57,6 +57,13 @@ export interface WwcUefaPlayoffTie {
   secondLegUtcIso?: string;
   secondLegVenue?: string;
   impactsTopPots?: boolean;
+  secondLegResult: string;
+  secondLegHomeGoals: number;
+  secondLegAwayGoals: number;
+  aggregateResult: string;
+  aggregateHomeGoals: number;
+  aggregateAwayGoals: number;
+  outcome: "qualified_direct" | "global_playoff";
 }
 
 export interface WwcProjectedPotEntry {
@@ -102,7 +109,7 @@ export interface WwcMilestone {
   title: string;
   location: string;
   summary: string;
-  status: "upcoming" | "active";
+  status: "completed" | "upcoming" | "active";
 }
 
 export const WWC2027_META = {
@@ -125,13 +132,13 @@ export const WWC2027_META = {
   openerTimeBrt: "17:00:00",
   openerUtcIso: "2027-06-24T20:00:00Z",
   drawVenue: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
-  registryUpdatedDate: "2026-12-03",
-  registryUpdatedDisplay: "December 3, 2026",
+  registryUpdatedDate: "2026-12-06",
+  registryUpdatedDisplay: "December 6, 2026",
 } as const;
 
 /**
- * 22 teams officially confirmed as of December 3, 2026 (10 slots remaining:
- * 7 UEFA direct spots on Dec 5 + 3 Inter-Confederation Play-Off spots in Feb–Mar 2027).
+ * 29 teams officially confirmed as of December 6, 2026 (only 3 slots remaining:
+ * Inter-Confederation Play-Off Tournament in Feb–Mar 2027).
  */
 export const WWC2027_QUALIFIED_TEAMS: WwcQualifiedTeam[] = [
   // Host (1)
@@ -179,7 +186,7 @@ export const WWC2027_QUALIFIED_TEAMS: WwcQualifiedTeam[] = [
     note: "CONCACAF W Championship semi-finalist",
   },
 
-  // UEFA — Europe (4/11 direct confirmed; 7 decided Dec 5, 2026)
+  // UEFA — Europe (11/11 direct spots completed after Dec 5, 2026 play-offs)
   {
     key: "spain",
     name: "Spain",
@@ -212,6 +219,63 @@ export const WWC2027_QUALIFIED_TEAMS: WwcQualifiedTeam[] = [
     confederation: "UEFA",
     regionLabel: "Europe",
     note: "UEFA League A group winner",
+  },
+  {
+    key: "england",
+    name: "England",
+    code: "gb-eng",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    note: "UEFA Play-Off winner (7–0 agg)",
+  },
+  {
+    key: "netherlands",
+    name: "Netherlands",
+    code: "nl",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    note: "UEFA Play-Off winner (7–1 agg)",
+  },
+  {
+    key: "sweden",
+    name: "Sweden",
+    code: "se",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    note: "UEFA Play-Off winner (2–1 agg)",
+  },
+  {
+    key: "italy",
+    name: "Italy",
+    code: "it",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    note: "UEFA Play-Off winner (3–0 agg)",
+  },
+  {
+    key: "norway",
+    name: "Norway",
+    code: "no",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    note: "UEFA Play-Off winner (9–1 agg)",
+  },
+  {
+    key: "iceland",
+    name: "Iceland",
+    code: "is",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    isDebut: true,
+    note: "World Cup debut",
+  },
+  {
+    key: "ireland",
+    name: "Republic of Ireland",
+    code: "ie",
+    confederation: "UEFA",
+    regionLabel: "Europe",
+    note: "UEFA Play-Off winner (3–0 agg)",
   },
 
   // AFC — Asia (6/6 completed)
@@ -338,30 +402,12 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     label: "UEFA",
     region: "Europe",
     totalSlots: 11,
-    confirmedCount: 4,
-    pendingCount: 7,
-    status: "in_progress",
-    decisionDateLabel: "Dec 5, 2026",
+    confirmedCount: 11,
+    pendingCount: 0,
+    status: "completed",
+    decisionDateLabel: "Completed",
     details:
-      "Spain, Germany, France, and Denmark qualified directly as League A group winners. Eight 2-match play-offs finish Dec 5, 2026: the top 7 winners go straight to Brazil, and the 8th winner enters the global play-offs.",
-    activeContenders: [
-      "England",
-      "Ukraine",
-      "Netherlands",
-      "Slovenia",
-      "Sweden",
-      "Scotland",
-      "Italy",
-      "Finland",
-      "Norway",
-      "Wales",
-      "Iceland",
-      "Portugal",
-      "Austria",
-      "Switzerland",
-      "Republic of Ireland",
-      "Poland",
-    ],
+      "All 11 direct European spots are confirmed: Spain, Germany, France, and Denmark won League A groups, while England, Netherlands, Sweden, Italy, Norway, Iceland (debut), and Republic of Ireland won the Dec 5 play-offs. Austria (8th-ranked winner) enter the global play-offs.",
   },
   {
     id: "CONCACAF",
@@ -373,7 +419,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "Canada, Jamaica, Mexico, and the United States won the 4 direct spots at the 2026 CONCACAF W Championship in Texas. Canada face Jamaica in the Dec 5 Final (after Jamaica beat the USA 1–0), while El Salvador and Haiti won extra play-off matches to reach the global play-offs.",
+      "Canada, Jamaica, Mexico, and the United States won the 4 direct spots at the 2026 CONCACAF W Championship in Texas. Canada beat Jamaica 3–1 in the Dec 5 Final, while El Salvador and Haiti advanced to the global play-offs.",
   },
   {
     id: "AFC",
@@ -433,25 +479,21 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "scheduled",
     decisionDateLabel: "Feb 23 – Mar 6, 2027",
     details:
-      "Second chance for the final 3 World Cup spots. Six teams (Chinese Taipei, Ecuador, Ghana, Papua New Guinea, South Africa, Uzbekistan) play in Rabat until Dec 5; the top 2 join El Salvador, Haiti, Venezuela, and the 8th European play-off winner in the Feb–Mar 2027 finals.",
+      "Final 3 World Cup spots decided in Feb–Mar 2027 (Dec 10 draw). Six finalists remain: Austria (UEFA), El Salvador & Haiti (CONCACAF), Ghana & South Africa (Rabat preliminary winners), and Venezuela (CONMEBOL).",
     activeContenders: [
-      "El Salvador (final phase)",
-      "Haiti (final phase)",
-      "Venezuela (final phase)",
-      "South Africa",
+      "Austria",
+      "El Salvador",
       "Ghana",
-      "Chinese Taipei",
-      "Ecuador",
-      "Uzbekistan",
-      "Papua New Guinea",
-      "8th UEFA Play-Off winner",
+      "Haiti",
+      "South Africa",
+      "Venezuela",
     ],
   },
 ];
 
 /**
- * Verified UEFA Play-Offs Round 2 two-legged ties (1st legs Dec 1, 2026; 2nd legs Dec 5, 2026).
- * Top 7 ranked aggregate winners qualify directly; 8th winner enters the global play-offs.
+ * Completed UEFA Play-Offs Round 2 two-legged ties (1st legs Dec 1, 2026; 2nd legs Dec 5, 2026).
+ * Top 7 ranked aggregate winners qualified directly; 8th winner (Austria) entered the global play-offs.
  */
 export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
   {
@@ -465,10 +507,17 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Ukraine 0–4 England",
     firstLegHomeGoals: 4,
     firstLegAwayGoals: 0,
-    secondLegDate: "Dec 5 · 4:30 PM GMT",
+    secondLegDate: "Dec 5 · Final",
     secondLegUtcIso: "2026-12-05T16:30:00Z",
     secondLegVenue: "Wembley Stadium, London",
     impactsTopPots: true,
+    secondLegResult: "England 3–0 Ukraine",
+    secondLegHomeGoals: 3,
+    secondLegAwayGoals: 0,
+    aggregateResult: "7–0",
+    aggregateHomeGoals: 7,
+    aggregateAwayGoals: 0,
+    outcome: "qualified_direct",
   },
   {
     id: "ned-svn",
@@ -481,10 +530,17 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Slovenia 1–4 Netherlands",
     firstLegHomeGoals: 4,
     firstLegAwayGoals: 1,
-    secondLegDate: "Dec 5 · 5:00 PM CET",
+    secondLegDate: "Dec 5 · Final",
     secondLegUtcIso: "2026-12-05T16:00:00Z",
     secondLegVenue: "Stadion Galgenwaard, Utrecht",
     impactsTopPots: true,
+    secondLegResult: "Netherlands 3–0 Slovenia",
+    secondLegHomeGoals: 3,
+    secondLegAwayGoals: 0,
+    aggregateResult: "7–1",
+    aggregateHomeGoals: 7,
+    aggregateAwayGoals: 1,
+    outcome: "qualified_direct",
   },
   {
     id: "swe-sco",
@@ -497,10 +553,17 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Scotland 0–2 Sweden",
     firstLegHomeGoals: 2,
     firstLegAwayGoals: 0,
-    secondLegDate: "Dec 5 · 3:00 PM CET",
+    secondLegDate: "Dec 5 · Final",
     secondLegUtcIso: "2026-12-05T14:00:00Z",
     secondLegVenue: "3Arena, Stockholm",
     impactsTopPots: true,
+    secondLegResult: "Sweden 0–1 Scotland",
+    secondLegHomeGoals: 0,
+    secondLegAwayGoals: 1,
+    aggregateResult: "2–1",
+    aggregateHomeGoals: 2,
+    aggregateAwayGoals: 1,
+    outcome: "qualified_direct",
   },
   {
     id: "ita-fin",
@@ -513,10 +576,17 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Finland 0–1 Italy",
     firstLegHomeGoals: 1,
     firstLegAwayGoals: 0,
-    secondLegDate: "Dec 5 · 8:15 PM CET",
+    secondLegDate: "Dec 5 · Final",
     secondLegUtcIso: "2026-12-05T19:15:00Z",
     secondLegVenue: "Stadio Erasmo Iacovone, Taranto",
     impactsTopPots: true,
+    secondLegResult: "Italy 2–0 Finland",
+    secondLegHomeGoals: 2,
+    secondLegAwayGoals: 0,
+    aggregateResult: "3–0",
+    aggregateHomeGoals: 3,
+    aggregateAwayGoals: 0,
+    outcome: "qualified_direct",
   },
   {
     id: "nor-wal",
@@ -529,7 +599,14 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Wales 1–2 Norway",
     firstLegHomeGoals: 2,
     firstLegAwayGoals: 1,
-    secondLegDate: "Dec 5, 2026",
+    secondLegDate: "Dec 5 · Final",
+    secondLegResult: "Norway 7–0 Wales",
+    secondLegHomeGoals: 7,
+    secondLegAwayGoals: 0,
+    aggregateResult: "9–1",
+    aggregateHomeGoals: 9,
+    aggregateAwayGoals: 1,
+    outcome: "qualified_direct",
   },
   {
     id: "isl-por",
@@ -542,20 +619,14 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Portugal 1–2 Iceland",
     firstLegHomeGoals: 2,
     firstLegAwayGoals: 1,
-    secondLegDate: "Dec 5, 2026",
-  },
-  {
-    id: "aut-sui",
-    homeKey: "austria",
-    awayKey: "switzerland",
-    homeSecondLeg: "Austria",
-    homeCode: "at",
-    awaySecondLeg: "Switzerland",
-    awayCode: "ch",
-    firstLegResult: "Switzerland 0–1 Austria",
-    firstLegHomeGoals: 1,
-    firstLegAwayGoals: 0,
-    secondLegDate: "Dec 5, 2026",
+    secondLegDate: "Dec 5 · Final",
+    secondLegResult: "Iceland 3–1 Portugal",
+    secondLegHomeGoals: 3,
+    secondLegAwayGoals: 1,
+    aggregateResult: "5–2",
+    aggregateHomeGoals: 5,
+    aggregateAwayGoals: 2,
+    outcome: "qualified_direct",
   },
   {
     id: "irl-pol",
@@ -568,13 +639,41 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
     firstLegResult: "Poland 0–1 Rep. of Ireland",
     firstLegHomeGoals: 1,
     firstLegAwayGoals: 0,
-    secondLegDate: "Dec 5, 2026",
+    secondLegDate: "Dec 5 · Final",
+    secondLegVenue: "Aviva Stadium, Dublin",
+    secondLegResult: "Rep. of Ireland 2–0 Poland",
+    secondLegHomeGoals: 2,
+    secondLegAwayGoals: 0,
+    aggregateResult: "3–0",
+    aggregateHomeGoals: 3,
+    aggregateAwayGoals: 0,
+    outcome: "qualified_direct",
+  },
+  {
+    id: "aut-sui",
+    homeKey: "austria",
+    awayKey: "switzerland",
+    homeSecondLeg: "Austria",
+    homeCode: "at",
+    awaySecondLeg: "Switzerland",
+    awayCode: "ch",
+    firstLegResult: "Switzerland 0–1 Austria",
+    firstLegHomeGoals: 1,
+    firstLegAwayGoals: 0,
+    secondLegDate: "Dec 5 · Final",
+    secondLegResult: "Austria 1–1 Switzerland",
+    secondLegHomeGoals: 1,
+    secondLegAwayGoals: 1,
+    aggregateResult: "2–1",
+    aggregateHomeGoals: 2,
+    aggregateAwayGoals: 1,
+    outcome: "global_playoff",
   },
 ];
 
 /**
  * Projected Pot 1 contenders based on late-2026 FIFA Women's World Ranking.
- * Official pots lock ONLY when FIFA publishes the December 7, 2026 ranking.
+ * All 8 contenders are now confirmed qualified; official pots lock Monday, December 7, 2026.
  */
 export const WWC2027_PROJECTED_POT1: WwcProjectedPotEntry[] = [
   { team: "Brazil", code: "br", status: "Host · Locked A1", note: "Automatic Pot 1 top seed in Group A" },
@@ -583,8 +682,8 @@ export const WWC2027_PROJECTED_POT1: WwcProjectedPotEntry[] = [
   { team: "Germany", code: "de", status: "Qualified", note: "2× champions · UEFA League A winner" },
   { team: "Japan", code: "jp", status: "Qualified", note: "2011 champions · Top-ranked Asian side" },
   { team: "France", code: "fr", status: "Qualified", note: "UEFA League A winner" },
-  { team: "England", code: "gb-eng", status: "UEFA Dec 5 Play-Off", note: "Lead Ukraine 4–0 before Match 2 at Wembley" },
-  { team: "Sweden", code: "se", status: "UEFA Dec 5 Play-Off", note: "Lead Scotland 2–0 (Canada move up if Sweden lose)" },
+  { team: "England", code: "gb-eng", status: "Qualified", note: "Qualified Dec 5 · Beat Ukraine 7–0 agg" },
+  { team: "Sweden", code: "se", status: "Qualified", note: "Qualified Dec 5 · Beat Scotland 2–1 agg" },
 ];
 
 export const WWC2027_STADIUMS: WwcStadium[] = [
@@ -810,12 +909,12 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
   {
     id: "uefa-rabat-finish",
     dateIso: "2026-12-05",
-    displayDate: "December 5, 2026",
-    title: "UEFA Play-Offs & Rabat Round End (29 of 32 Teams)",
+    displayDate: "December 5, 2026 · Completed",
+    title: "UEFA Play-Offs & Rabat Round Completed (29 of 32 Teams)",
     location: "Europe, Houston & Rabat",
     summary:
-      "Dec 5 decides 7 direct European spots across 8 play-offs (including England, Netherlands, Sweden & Italy). On the same day, Rabat picks 2 global play-off finalists and Canada meet Jamaica in the CONCACAF Final.",
-    status: "active",
+      "England, Netherlands, Sweden, Italy, Norway, Iceland (debut), and Republic of Ireland claimed Europe's final 7 direct spots. Ghana, South Africa, and Austria completed the 6-team global play-offs, while Canada beat Jamaica 3–1 in the CONCACAF Final.",
+    status: "completed",
   },
   {
     id: "fifa-ranking-pots",
@@ -825,7 +924,7 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     location: "FIFA",
     summary:
       "The December 7 FIFA Ranking sets Pots 1–4 for the Final Draw. Host Brazil are placed in Pot 1, Group A (spot A1).",
-    status: "upcoming",
+    status: "active",
   },
   {
     id: "playoff-draw",
