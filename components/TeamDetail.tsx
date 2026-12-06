@@ -19,6 +19,8 @@ import { normalizeTeamName } from "@/lib/scoreReconciliation";
 import { getResolvedAwayTeam, getResolvedHomeTeam, knockoutSlotLabel, type ResolvedParticipantLookup } from "@/lib/participant-resolution";
 import { getMatchPresentation, getMatchStatusLabel } from "@/lib/matchPresentation";
 import { getTeamTournamentStatus } from "@/lib/teamTournamentStatus";
+import { letterToGroupSlug } from "@/lib/groupSlug";
+import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 
 function formatSquadValue(millions: number): string {
   return millions >= 1000 ? `€${(millions / 1000).toFixed(2)}B` : `€${millions}M`;
@@ -674,6 +676,51 @@ export function TeamDetail({
           </div>
         </section>
       )}
+
+      {/* Contextual group & 2027 Women's World Cup cross-links */}
+      <section className="mt-8 rounded-xl border border-line bg-surface p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-muted">
+              Group {team.group} &amp; Tournament Context
+            </p>
+            {(() => {
+              const wwc27 = WWC2027_QUALIFIED_TEAMS.find((w) => w.code === team.code);
+              return wwc27 ? (
+                <p className="mt-1 text-sm text-muted">
+                  Also confirmed for the{" "}
+                  <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                    2027 FIFA Women&apos;s World Cup in Brazil
+                  </Link>{" "}
+                  ({wwc27.note}) — follow the{" "}
+                  <Link href="/womens-world-cup-2027/draw" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                    December 11 Final Draw
+                  </Link>{" "}
+                  and{" "}
+                  <Link href="/womens-world-cup-2027/teams" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                    qualified teams list
+                  </Link>
+                  .
+                </p>
+              ) : (
+                <p className="mt-1 text-sm text-muted">
+                  Compare {teamDisplayName}&apos;s group finish in Group {team.group} or follow the upcoming{" "}
+                  <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                    2027 FIFA Women&apos;s World Cup in Brazil
+                  </Link>
+                  .
+                </p>
+              );
+            })()}
+          </div>
+          <Link
+            href={`/groups/${letterToGroupSlug(team.group)}`}
+            className="rounded-md border border-lineStrong bg-surfaceRaised px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-ink transition hover:border-accent"
+          >
+            Group {team.group} Standings →
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

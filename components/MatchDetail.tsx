@@ -9,6 +9,7 @@ import { FreshnessLabel } from "@/components/FreshnessLabel";
 import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import { MATCHES, matchSlug, matchUtcDate, type Match } from "@/lib/matches";
+import { letterToGroupSlug } from "@/lib/groupSlug";
 import { getTodayHref } from "@/lib/todaySelection";
 import type { MatchEvents } from "@/lib/matchEvents";
 import type { LiveMatchData, LiveMatchEvent } from "@/lib/liveMatchData";
@@ -863,8 +864,8 @@ export function MatchDetail({
 
           <div className="flex flex-wrap gap-3 text-sm">
             {[
-              ...(isGroupStage ? [
-                { href: "/groups", label: `View Group ${match.group} standings` },
+              ...(isGroupStage && match.group ? [
+                { href: `/groups/${letterToGroupSlug(match.group)}`, label: `View Group ${match.group} standings` },
                 { href: "/world-cup-third-place-qualification", label: "See third-place ranking" },
               ] : [
                 { href: "/bracket", label: "View knockout bracket" },

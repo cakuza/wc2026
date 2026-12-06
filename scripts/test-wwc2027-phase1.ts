@@ -213,6 +213,14 @@ for (const baseRoute of wwcRoutes) {
     if (langCode === "ar") {
       check(locBody.includes('dir="rtl"'), `${locRoute} sets dir="rtl" in static SSR HTML`);
     }
+    const footerMatch = locHtml.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i);
+    const footerHtml = footerMatch ? footerMatch[1] : "";
+    check(
+      footerHtml.includes(`href="/${langCode}/womens-world-cup-2027"`) &&
+        footerHtml.includes(`href="/${langCode}/womens-world-cup-2027/draw"`) &&
+        !footerHtml.includes('href="/womens-world-cup-2027"'),
+      `${locRoute} footer keeps WWC 2027 links inside /${langCode}/`,
+    );
   }
 }
 
