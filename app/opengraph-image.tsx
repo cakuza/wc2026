@@ -104,7 +104,7 @@ export default function Image() {
               lineHeight: 1.4,
             }}
           >
-            Dec 11 Rio Final Draw · 22/32 Qualified Teams · 8 Brazil Stadiums · All 104 Results from 2026
+            Dec 11 Rio Final Draw · 29/32 Qualified Teams · 8 Brazil Stadiums · All 104 Results from 2026
           </span>
         </div>
 

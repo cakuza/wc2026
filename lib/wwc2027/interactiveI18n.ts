@@ -484,7 +484,7 @@ export interface WwcInteractiveCopy {
   uefaOpen: string;
   uefaClose: string;
   uefaEqLabel: string;
-  uefaEqSentence: (home: string, away: string, margin: number, firstLeg: string) => string;
+  uefaEqSentence: (winner: string, runnerUp: string, agg: string, secondLeg: string, isDirect: boolean) => string;
   uefaRuleNote: string;
   uefaTestSimCta: string;
   calcEyebrow: string;
@@ -506,15 +506,15 @@ export interface WwcInteractiveCopy {
 const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   en: {
     simDrawCta: "Simulate Dec 11 Draw →",
-    uefaWireTitle: "Dec 5 UEFA Play-Offs",
-    uefaAllTies: "All 8 ties →",
+    uefaWireTitle: "Dec 5 UEFA Play-Off Results",
+    uefaAllTies: "All 8 results →",
     activeLeadTag: "RIO FINAL DRAW · DEC 11",
     activeDeskCaption: "Estádio do Maracanã · Opening Match & Final",
 
     simEyebrow: "Interactive Draw Simulator · Official FIFA Rules & Ranking Odds",
     simHeading: "Simulate the December 11 Final Draw",
     simLead:
-      "Click 'Simulate Full Draw' to preview the Dec 11 draw under FIFA rules: Brazil start in Group A, and no group can have 2 teams from the same continent (Europe max 2). Includes 22 confirmed teams, 7 projected Dec 5 European winners (*), and 3 global play-off spots.",
+      "Click 'Simulate Full Draw' to preview the Dec 11 draw under FIFA rules: Brazil start in Group A, and no group can have 2 teams from the same continent (Europe max 2). Uses all 29 confirmed teams plus the 3 global play-off spots in Pot 4.",
     simBtnFull: "Simulate Full Draw",
     simBtnRedraw: "Redraw All 8 Groups",
     simBtnStep: "Step by Pot (1–4)",
@@ -533,7 +533,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pot ${p}`,
     simAdvOddsLabel: "Adv%",
     simFootnote:
-      "* Projected Dec 5 European winners. Each % is a team's chance to finish in the top 2 of its group and reach the Round of 16 (since 2 teams advance per group, the 4 numbers add up to 200%). Official pots are set Dec 7.",
+      "All 29 confirmed teams are locked after Dec 5; only the 3 Pot 4 play-off spots remain open. Each % is a team's chance to finish in the top 2 of its group (sum = 200%). Official pots lock Dec 7.",
     simPlayoffWinnerPrefix: "Play-Off Winner",
 
     koBtnRun: "Simulate Knockout Bracket →",
@@ -576,11 +576,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Details ▾",
     uefaClose: "Close ▴",
-    uefaEqLabel: "Match 2 situation:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h} won Match 1 by ${m} goal${m === 1 ? "" : "s"} (${fl}). ${a} must win Match 2 by ${m} goal${m === 1 ? "" : "s"} to force extra time, or by ${m + 1}+ to go through.`,
+    uefaEqLabel: "Final outcome:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w} won ${agg} on aggregate (Dec 5 2nd leg: ${sl}) and qualified directly for Brazil 2027.`
+        : `${w} won ${agg} on aggregate (Dec 5 2nd leg: ${sl}) and entered the Feb–Mar 2027 inter-confederation play-offs as UEFA's 8th-ranked winner.`,
     uefaRuleNote:
-      "7 of the 8 play-off winners go straight to Brazil (ranked by UEFA qualifying points). The 8th winner is not out — they get a second chance in the Feb–Mar 2027 global play-offs.",
+      "Top 7 UEFA play-off winners qualified directly for Brazil 2027; 8th-ranked winner Austria advanced to the Feb–Mar 2027 global play-offs.",
     uefaTestSimCta: "Test in Dec 11 Draw Simulator →",
     calcEyebrow: "Optional Interactive Tool · Dec 5 Scenarios",
     calcTitle: "UEFA Play-Off & Pot 1 Simulator",
@@ -600,15 +602,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   tr: {
     simDrawCta: "11 Aralık Kura Simülatörü →",
-    uefaWireTitle: "5 Aralık UEFA Play-Off (Rövanş)",
-    uefaAllTies: "Tüm 8 Maç →",
+    uefaWireTitle: "5 Aralık UEFA Play-Off Sonuçları",
+    uefaAllTies: "Tüm 8 sonuç →",
     activeLeadTag: "RİO FİNAL KURASI · 11 ARALIK",
     activeDeskCaption: "Estádio do Maracanã · Açılış Maçı ve Final",
 
     simEyebrow: "Etkileşimli Kura Motoru · FIFA Kuralları + Elo Olasılıkları",
     simHeading: "11 Aralık Grup Kurasını Simüle Et",
     simLead:
-      "3 Aralık itibarıyla kesinleşen 22 takım, 5 Aralık UEFA ilk maç liderleri (*) ve 3 kıtalararası play-off kontenjanıyla geçerli FIFA kurallarını (Brezilya A1 sabit, aynı kıtadan en fazla 1, UEFA en fazla 2) uygular. FIFA sıralaması bazlı tur olasılıkları, Eleme Ağacı simülasyonu, ?seed= paylaşım linki ve PNG kart indirme içerir.",
+      "5 Aralık play-off'ları sonrası kesinleşen 29 takım ve 4. Torba'daki 3 kıtalararası play-off kontenjanıyla FIFA kurallarını (Brezilya A1 sabit, aynı kıtadan en fazla 1, UEFA en fazla 2) uygular. Tur olasılıkları, Eleme Ağacı, ?seed= linki ve PNG kart içerir.",
     simBtnFull: "Tam Kura Çek",
     simBtnRedraw: "Yeniden Çek",
     simBtnStep: "Torba Torba Çek",
@@ -627,7 +629,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `${p}. Torba`,
     simAdvOddsLabel: "Tur%",
     simFootnote:
-      "* 5 Aralık UEFA 2. Tur ilk maç liderleri (öngörü). Tur % oranı 2026 sonu FIFA sıralaması bazlı Elo gücünden hesaplanır (grupta ilk 2 toplam %200). Resmi torbalar 7 Aralık'ta kesinleşir.",
+      "29 takım kesinleşti; yalnızca 4. Torba'daki 3 play-off kontenjanı kaldı. Tur % oranı 2026 sonu FIFA sıralaması bazlı Elo gücünden hesaplanır (grupta ilk 2 toplam %200). Resmi torbalar 7 Aralık'ta kesinleşir.",
     simPlayoffWinnerPrefix: "Play-Off Galibi",
 
     koBtnRun: "Bu Kuradan Eleme Ağacını Simüle Et →",
@@ -670,11 +672,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Detay ▾",
     uefaClose: "Kapat ▴",
-    uefaEqLabel: "Rövanş durumu:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h}, ilk maçı ${m} farkla kazandı (${fl}). ${a} uzatma için ${m} farkla, doğrudan tur için en az ${m + 1} farkla kazanmalı.`,
+    uefaEqLabel: "Kesin sonuç:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w}, toplamda ${agg} kazanarak (5 Aralık rövanşı: ${sl}) doğrudan Brezilya 2027 biletini aldı.`
+        : `${w}, toplamda ${agg} kazanarak (5 Aralık rövanşı: ${sl}) 8. sıradaki UEFA galibi olarak Şubat–Mart 2027 kıtalararası play-off'a yükseldi.`,
     uefaRuleNote:
-      "UEFA sıralamasında en yüksek 7 eşleşme galibi doğrudan Brezilya'ya gider; 8. galip Şubat–Mart 2027 kıtalararası play-off'a kalır.",
+      "En yüksek sıradaki 7 UEFA galibi doğrudan Brezilya 2027'ye gitti; 8. sıradaki Avusturya Şubat–Mart 2027 kıtalararası play-off'a kaldı.",
     uefaTestSimCta: "11 Aralık Kura Simülatöründe Test Et →",
     calcEyebrow: "Etkileşimli 5 Aralık Senaryo Laboratuvarı",
     calcTitle: "UEFA Play-Off Torba Kayması Hesaplayıcısı",
@@ -694,15 +698,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   es: {
     simDrawCta: "Simular Sorteo 11 Dic →",
-    uefaWireTitle: "Playoffs UEFA 5 Dic (Vuelta)",
-    uefaAllTies: "Los 8 cruces →",
+    uefaWireTitle: "Resultados Playoffs UEFA (5 Dic)",
+    uefaAllTies: "Los 8 resultados →",
     activeLeadTag: "SORTEO FINAL RÍO · 11 DIC",
     activeDeskCaption: "Estádio do Maracanã · Inauguración y Final",
 
     simEyebrow: "Simulador Interactivo · Reglas FIFA + Probabilidades Elo",
     simHeading: "Simula el Sorteo Final del 11 de Diciembre",
     simLead:
-      "Aplica las reglas oficiales de la FIFA (Brasil fijo en A1, máx. 1 por confederación no UEFA, máx. 2 UEFA) con 22 clasificadas, 7 líderes de ida UEFA (*) y 3 plazas de repechaje. Incluye probabilidades de pase, cuadro eliminatorio, enlace ?seed= y tarjeta PNG.",
+      "Aplica las reglas oficiales de la FIFA (Brasil fijo en A1, máx. 1 por confederación no UEFA, máx. 2 UEFA) con las 29 selecciones ya clasificadas y las 3 plazas de repechaje. Incluye probabilidades de pase, cuadro eliminatorio, enlace ?seed= y tarjeta PNG.",
     simBtnFull: "Simular Sorteo Completo",
     simBtnRedraw: "Sortear de Nuevo",
     simBtnStep: "Bombo a Bombo (1–4)",
@@ -721,7 +725,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Bombo ${p}`,
     simAdvOddsLabel: "Pase%",
     simFootnote:
-      "* Líderes proyectados de ida UEFA del 5 dic. El % de clasificación usa fuerza Elo del ranking femenino FIFA de finales de 2026 (top 2 suman 200%). Bombos oficiales el 7 dic.",
+      "Las 29 selecciones ya están confirmadas tras el 5 dic; solo faltan 3 plazas del repechaje en el Bombo 4. El % de clasificación usa fuerza Elo del ranking femenino FIFA (top 2 suman 200%). Bombos oficiales el 7 dic.",
     simPlayoffWinnerPrefix: "Ganadora Repechaje",
 
     koBtnRun: "Simular Cuadro Eliminatorio →",
@@ -764,11 +768,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Detalles ▾",
     uefaClose: "Cerrar ▴",
-    uefaEqLabel: "Ecuación de la vuelta:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h} llega a casa con ventaja de ${m} goles tras la ida (${fl}). ${a} necesita ganar por ${m} para forzar prórroga o por ${m + 1}+ para clasificar directo.`,
+    uefaEqLabel: "Resultado final:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w} ganó ${agg} en el global (vuelta 5 dic: ${sl}) y clasificó directo a Brasil 2027.`
+        : `${w} ganó ${agg} en el global (vuelta 5 dic: ${sl}) y pasa al repechaje intercontinental de feb–mar 2027 como 8ª ganadora UEFA.`,
     uefaRuleNote:
-      "Las 7 ganadoras mejor ubicadas clasifican directo a Brasil 2027; la 8ª pasa al repechaje intercontinental de feb–mar 2027.",
+      "Las 7 ganadoras mejor ubicadas clasificaron directo a Brasil 2027; Austria (8ª) avanzó al repechaje intercontinental de feb–mar 2027.",
     uefaTestSimCta: "Probar en el Simulador del 11 Dic →",
     calcEyebrow: "Laboratorio Interactivo 5 Dic",
     calcTitle: "Calculadora de Cambios de Bombos UEFA",
@@ -788,15 +794,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   fr: {
     simDrawCta: "Simuler le Tirage 11 Déc →",
-    uefaWireTitle: "Barrages UEFA 5 Déc (Retours)",
-    uefaAllTies: "Les 8 affiches →",
+    uefaWireTitle: "Résultats Barrages UEFA (5 Déc)",
+    uefaAllTies: "Les 8 résultats →",
     activeLeadTag: "TIRAGE FINAL RIO · 11 DÉC",
     activeDeskCaption: "Estádio do Maracanã · Ouverture et Finale",
 
     simEyebrow: "Simulateur Interactif · Règles FIFA + Probabilités Elo",
     simHeading: "Simulez le Tirage au Sort du 11 Décembre",
     simLead:
-      "Applique strictement les règles FIFA (Brésil en A1, max 1 par confédération hors UEFA, max 2 UEFA) avec les 22 qualifiées, les 7 leaders UEFA (*) et 3 barrages. Probabilités de qualification, tableau final, lien ?seed= et carte PNG inclus.",
+      "Applique strictement les règles FIFA (Brésil en A1, max 1 par confédération hors UEFA, max 2 UEFA) avec les 29 nations qualifiées et 3 barrages mondiaux. Probabilités de qualification, tableau final, lien ?seed= et carte PNG inclus.",
     simBtnFull: "Simuler le Tirage Complet",
     simBtnRedraw: "Relancer le Tirage",
     simBtnStep: "Chapeau par Chapeau",
@@ -815,7 +821,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Chapeau ${p}`,
     simAdvOddsLabel: "Qualif%",
     simFootnote:
-      "* Leaders projetés des matchs aller UEFA du 5 déc. Les % de qualification dérivent du classement FIFA féminin fin 2026 (somme top 2 = 200%). Chapeaux officiels le 7 déc.",
+      "Les 29 nations qualifiées sont connues après le 5 déc. ; seules 3 places restent en jeu dans le Chapeau 4. Les % dérivent du classement FIFA (somme top 2 = 200%). Chapeaux officiels le 7 déc.",
     simPlayoffWinnerPrefix: "Vainqueur Barrage",
 
     koBtnRun: "Simuler la Phase Finale →",
@@ -858,11 +864,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Détails ▾",
     uefaClose: "Fermer ▴",
-    uefaEqLabel: "Enjeu du match retour :",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h} aborde le retour à domicile avec ${m} but(s) d'avance (${fl}). ${a} doit s'imposer par ${m} but(s) d'écart pour la prolongation ou par ${m + 1}+ pour passer directement.`,
+    uefaEqLabel: "Résultat final :",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w} s'impose ${agg} sur l'ensemble des deux matchs (retour 5 déc. : ${sl}) et se qualifie directement pour Brésil 2027.`
+        : `${w} s'impose ${agg} au cumul (retour 5 déc. : ${sl}) et accède aux barrages intercontinentaux de fév–mars 2027 en tant que 8e vainqueur UEFA.`,
     uefaRuleNote:
-      "Les 7 vainqueurs les mieux classés vont directement au Brésil 2027 ; le 8e dispute les barrages intercontinentaux de fév–mars 2027.",
+      "Les 7 vainqueurs les mieux classés sont qualifiés directement pour Brésil 2027 ; l'Autriche (8e) rejoint les barrages intercontinentaux.",
     uefaTestSimCta: "Tester dans le Simulateur du 11 Déc →",
     calcEyebrow: "Simulateur de Scénarios 5 Déc",
     calcTitle: "Calculateur d'Impact sur les Chapeaux UEFA",
@@ -882,15 +890,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   de: {
     simDrawCta: "Auslosung 11. Dez simulieren →",
-    uefaWireTitle: "5. Dez UEFA-Playoffs (Rückspiele)",
-    uefaAllTies: "Alle 8 Duelle →",
+    uefaWireTitle: "UEFA-Playoff-Ergebnisse (5. Dez)",
+    uefaAllTies: "Alle 8 Ergebnisse →",
     activeLeadTag: "AUSLOSUNG RIO · 11. DEZ",
     activeDeskCaption: "Estádio do Maracanã · Eröffnung & Finale",
 
     simEyebrow: "Interaktiver Auslosungs-Simulator · FIFA-Regeln + Elo-Quoten",
     simHeading: "Auslosung am 11. Dezember simulieren",
     simLead:
-      "Wendet strikt alle FIFA-Regeln an (Brasilien fix A1, max. 1 pro Nicht-UEFA-Verband, max. 2 UEFA) mit 22 qualifizierten Teams, 7 UEFA-Hinspielsiegern (*) und 3 Playoff-Plätzen. Inkl. Weiterkommens-Chancen, K.-o.-Baum, ?seed=-Link & PNG-Karte.",
+      "Wendet strikt alle FIFA-Regeln an (Brasilien fix A1, max. 1 pro Nicht-UEFA-Verband, max. 2 UEFA) mit allen 29 qualifizierten Teams und 3 Playoff-Plätzen in Topf 4. Inkl. Weiterkommens-Chancen, K.-o.-Baum, ?seed=-Link & PNG-Karte.",
     simBtnFull: "Komplette Auslosung",
     simBtnRedraw: "Neu auslosen",
     simBtnStep: "Topf für Topf (1–4)",
@@ -909,7 +917,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Topf ${p}`,
     simAdvOddsLabel: "Weiter%",
     simFootnote:
-      "* Projizierte UEFA-Hinspielführende (5. Dez). Weiterkommens-% basiert auf Elo-Stärke der FIFA-Weltrangliste Ende 2026 (Top 2 ergeben 200%). Offizielle Töpfe am 7. Dez.",
+      "Alle 29 qualifizierten Teams stehen seit 5. Dez. fest; nur 3 Playoff-Plätze in Topf 4 sind offen. Weiterkommens-% basiert auf Elo-Stärke (Top 2 = 200%). Offizielle Töpfe am 7. Dez.",
     simPlayoffWinnerPrefix: "Playoff-Sieger",
 
     koBtnRun: "K.-o.-Runde simulieren →",
@@ -952,11 +960,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Details ▾",
     uefaClose: "Schließen ▴",
-    uefaEqLabel: "Ausgangslage Rückspiel:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h} geht mit ${m} Toren Vorsprung ins Heimrückspiel (${fl}). ${a} braucht einen Sieg mit ${m} Toren Differenz für die Verlängerung oder mit ${m + 1}+ für das direkte Weiterkommen.`,
+    uefaEqLabel: "Endergebnis:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w} gewann insgesamt ${agg} (Rückspiel 5. Dez.: ${sl}) und qualifizierte sich direkt für Brasilien 2027.`
+        : `${w} gewann insgesamt ${agg} (Rückspiel 5. Dez.: ${sl}) und zieht als 8. UEFA-Sieger in die globalen Playoffs (Feb–März 2027) ein.`,
     uefaRuleNote:
-      "Die 7 bestplatzierten Gesamtsieger qualifizieren sich direkt für Brasilien 2027; der 8. Sieger spielt in den globalen Playoffs (Feb–März 2027).",
+      "Die 7 bestplatzierten UEFA-Sieger qualifizierten sich direkt für Brasilien 2027; Österreich (8.) spielt in den globalen Playoffs.",
     uefaTestSimCta: "Im Auslosungs-Simulator testen →",
     calcEyebrow: "Interaktives 5.-Dez-Szenariolabor",
     calcTitle: "UEFA-Playoff Lostopf-Rechner",
@@ -976,15 +986,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   pt: {
     simDrawCta: "Simular Sorteio 11 Dez →",
-    uefaWireTitle: "Playoffs UEFA 5 Dez (Volta)",
-    uefaAllTies: "Todos os 8 jogos →",
+    uefaWireTitle: "Resultados Playoffs UEFA (5 Dez)",
+    uefaAllTies: "Todos os 8 resultados →",
     activeLeadTag: "SORTEIO FINAL RIO · 11 DEZ",
     activeDeskCaption: "Estádio do Maracanã · Abertura e Final",
 
     simEyebrow: "Simulador Interativo · Regras FIFA + Probabilidades Elo",
     simHeading: "Simule o Sorteio Final de 11 de Dezembro",
     simLead:
-      "Aplica rigorosamente as regras da FIFA (Brasil fixo em A1, máx. 1 por confederação fora UEFA, máx. 2 da UEFA) com 22 classificadas, 7 líderes da ida UEFA (*) e 3 vagas da repescagem. Inclui chances de classificação, mata-mata, link ?seed= e cartão PNG.",
+      "Aplica rigorosamente as regras da FIFA (Brasil fixo em A1, máx. 1 por confederação fora UEFA, máx. 2 da UEFA) com as 29 seleções já classificadas e 3 vagas da repescagem no Pote 4. Inclui chances de classificação, mata-mata, link ?seed= e cartão PNG.",
     simBtnFull: "Simular Sorteio Completo",
     simBtnRedraw: "Sortear Novamente",
     simBtnStep: "Pote a Pote (1–4)",
@@ -1003,7 +1013,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pote ${p}`,
     simAdvOddsLabel: "Class%",
     simFootnote:
-      "* Líderes projetadas da ida UEFA de 5 dez. As chances de avançar às oitavas usam o ranking feminino da FIFA do fim de 2026 (como 2 de 4 seleções avançam, a soma dá 200%). Potes oficiais fecham em 7 dez.",
+      "As 29 seleções já estão confirmadas após 5 dez; restam apenas 3 vagas da repescagem no Pote 4. As chances de avançar às oitavas usam o ranking FIFA (soma = 200%). Potes oficiais fecham em 7 dez.",
     simPlayoffWinnerPrefix: "Vencedora Repescagem",
 
     koBtnRun: "Simular Mata-Mata deste Sorteio →",
@@ -1046,11 +1056,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "Detalhes ▾",
     uefaClose: "Fechar ▴",
-    uefaEqLabel: "Cenário da volta:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h} joga a volta em casa com vantagem de ${m} ${m === 1 ? "gol" : "gols"} da ida (${fl}). ${a} precisa vencer por ${m} ${m === 1 ? "gol" : "gols"} para levar à prorrogação ou por ${m + 1}+ para avançar direto.`,
+    uefaEqLabel: "Resultado final:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w} venceu por ${agg} no agregado (volta 5 dez: ${sl}) e garantiu vaga direta no Brasil 2027.`
+        : `${w} venceu por ${agg} no agregado (volta 5 dez: ${sl}) e avançou à repescagem mundial (fev–mar 2027) como 8ª vencedora UEFA.`,
     uefaRuleNote:
-      "As 7 vencedoras mais bem ranqueadas vão direto ao Brasil 2027; a 8ª entra na repescagem mundial de fev–mar 2027.",
+      "As 7 vencedoras mais bem ranqueadas garantiram vaga direta no Brasil 2027; a Áustria (8ª) disputa a repescagem mundial.",
     uefaTestSimCta: "Testar no Simulador de 11 Dez →",
     calcEyebrow: "Laboratório de Cenários 5 Dez",
     calcTitle: "Calculadora de Mudança de Potes da UEFA",
@@ -1070,15 +1082,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   ar: {
     simDrawCta: "محاكاة قرعة 11 ديسمبر ←",
-    uefaWireTitle: "ملحق أوروبا 5 ديسمبر (الإياب)",
-    uefaAllTies: "جميع المواجهات الـ8 ←",
+    uefaWireTitle: "نتائج ملحق أوروبا (5 ديسمبر)",
+    uefaAllTies: "جميع النتائج الـ8 ←",
     activeLeadTag: "قرعة ريو النهائية · 11 ديسمبر",
     activeDeskCaption: "ملعب ماراكانا · مباراة الافتتاح والنهائي",
 
     simEyebrow: "محاكي القرعة التفاعلي · قواعد الفيفا + احتمالات Elo",
     simHeading: "محاكاة قرعة دور المجموعات 11 ديسمبر",
     simLead:
-      "يطبق قواعد الفيفا الرسمية بدقة (تثبيت البرازيل A1، منتخب واحد لكل قارة، وحد أقصى 2 لأوروبا) بمشاركة 22 منتخباً مؤكداً و7 متصدرين لذهاب أوروبا (*) و3 مقاعد للملحق. يشمل نسب التأهل ومحاكاة الإقصائيات ورابط المشاركة ?seed= وبطاقة PNG.",
+      "يطبق قواعد الفيفا الرسمية بدقة (تثبيت البرازيل A1، منتخب واحد لكل قارة، وحد أقصى 2 لأوروبا) بجميع المنتخبات الـ29 المتأهلة و3 مقاعد للملحق العالمي في الوعاء الرابع. يشمل نسب التأهل ومحاكاة الإقصائيات ورابط ?seed= وبطاقة PNG.",
     simBtnFull: "محاكاة القرعة الكاملة",
     simBtnRedraw: "إعادة السحب",
     simBtnStep: "وعاء تلو وعاء (1–4)",
@@ -1097,7 +1109,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `الوعاء ${p}`,
     simAdvOddsLabel: "تأهل%",
     simFootnote:
-      "* متصدرو ذهاب ملحق أوروبا 5 ديسمبر (تقديري). نسب التأهل مشتقة من تصنيف الفيفا للسيدات أواخر 2026 (مجموع أول منتخبين 200%). تُعتمد الأوعية رسمياً في 7 ديسمبر.",
+      "تم تأكيد 29 منتخباً بعد 5 ديسمبر، وتبقت 3 مقاعد فقط للملحق في الوعاء الرابع. نسب التأهل مشتقة من تصنيف الفيفا (مجموع أول منتخبين 200%). تُعتمد الأوعية رسمياً في 7 ديسمبر.",
     simPlayoffWinnerPrefix: "الفائز من الملحق",
 
     koBtnRun: "محاكاة الأدوار الإقصائية ←",
@@ -1140,11 +1152,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "التفاصيل ▾",
     uefaClose: "إغلاق ▴",
-    uefaEqLabel: "حسابات الإياب:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `يدخل منتخب ${h} لقاء الإياب على أرضه بأفضلية ${m} هدف من الذهاب (${fl}). يحتاج منتخب ${a} للفوز بفارق ${m} لفرض الأشواط الإضافية أو بفارق ${m + 1}+ للتأهل مباشرة.`,
+    uefaEqLabel: "النتيجة النهائية:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `تأهل منتخب ${w} مباشرة إلى البرازيل 2027 بعد الفوز بمجموع ${agg} (إياب 5 ديسمبر: ${sl}).`
+        : `تأهل منتخب ${w} بمجموع ${agg} (إياب 5 ديسمبر: ${sl}) ليخوض الملحق العالمي في فبراير–مارس 2027 بصفته ثامن الفائزين أوروبياً.`,
     uefaRuleNote:
-      "يتأهل أفضل 7 فائزين في التصنيف مباشرة إلى البرازيل 2027؛ بينما يخوض الفائز الثامن الملحق العالمي في فبراير–مارس 2027.",
+      "تأهل أفضل 7 فائزين أوروبيين مباشرة إلى البرازيل 2027، بينما انتقلت النمسا (الثامنة) إلى الملحق العالمي.",
     uefaTestSimCta: "جرّب في محاكي قرعة 11 ديسمبر ←",
     calcEyebrow: "مختبر سيناريوهات 5 ديسمبر",
     calcTitle: "حاسبة تغيّر الأوعية لملحق أوروبا",
@@ -1164,15 +1178,15 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
   },
   ja: {
     simDrawCta: "12/11 抽選シミュレーター →",
-    uefaWireTitle: "12/5 UEFAプレーオフ（第2戦）",
-    uefaAllTies: "全8カード →",
+    uefaWireTitle: "12/5 UEFAプレーオフ結果",
+    uefaAllTies: "全8試合の結果 →",
     activeLeadTag: "リオ組み合わせ抽選会 · 12月11日",
     activeDeskCaption: "マラカナン · 開幕戦＆決勝会場",
 
     simEyebrow: "インタラクティブ抽選エンジン · FIFA規則＋Elo突破確率",
     simHeading: "12月11日 組み合わせ抽選会をシミュレート",
     simLead:
-      "FIFAの公式規約（開催国ブラジルA1固定、UEFA以外は同大陸1カ国まで、UEFA最大2カ国）を厳密に適用。確定22カ国＋12/5 UEFA第1戦優勢7カ国(*)＋大陸間PO3枠で抽選し、突破確率・決勝トーナメント・?seed=共有URL・PNG画像出力に対応。",
+      "FIFAの公式規約（開催国ブラジルA1固定、UEFA以外は同大陸1カ国まで、UEFA最大2カ国）を厳密に適用。確定29カ国＋ポット4の大陸間PO3枠で抽選し、突破確率・決勝トーナメント・?seed=共有URL・PNG画像出力に対応。",
     simBtnFull: "全8組を一括抽選",
     simBtnRedraw: "もう一度抽選する",
     simBtnStep: "ポット順に引く (1–4)",
@@ -1191,7 +1205,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `ポット ${p}`,
     simAdvOddsLabel: "突破%",
     simFootnote:
-      "* 12/5 UEFA第1戦リード国（予想）。突破%は2026年末FIFA女子ランキング準拠のElo強度から算出（各組上位2カ国合計200%）。公式ポットは12月7日確定。",
+      "12月5日終了時点で29カ国が確定済み、残りはポット4の大陸間PO3枠のみ。突破%はFIFAランキング準拠のElo強度から算出（各組上位2カ国合計200%）。公式ポットは12月7日確定。",
     simPlayoffWinnerPrefix: "大陸間PO勝者",
 
     koBtnRun: "この抽選から決勝Tをシミュレート →",
@@ -1234,11 +1248,13 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
 
     uefaOpen: "詳細 ▾",
     uefaClose: "閉じる ▴",
-    uefaEqLabel: "第2戦の突破条件:",
-    uefaEqSentence: (h, a, m, fl) =>
-      `${h}は第1戦から${m}点リードでホーム第2戦へ（${fl}）。${a}は延長へ持ち込むには${m}点差、90分で逆転するには${m + 1}点差以上の勝利が必要。`,
+    uefaEqLabel: "最終結果:",
+    uefaEqSentence: (w, _l, agg, sl, direct) =>
+      direct
+        ? `${w}が2戦合計${agg}で勝利（12/5第2戦：${sl}）し、ブラジル2027本大会への直接出場を確定。`
+        : `${w}が2戦合計${agg}で勝利（12/5第2戦：${sl}）し、UEFA8番目の勝者として2027年2〜3月の大陸間プレーオフへ進出。`,
     uefaRuleNote:
-      "勝者8チームのうちランキング上位7カ国が本大会へ直接出場、8番目は2027年2〜3月の大陸間プレーオフへ進みます。",
+      "上位7勝者がブラジル2027本大会へ直接出場確定。8番目の勝者オーストリアは2027年2〜3月の大陸間プレーオフへ進みました。",
     uefaTestSimCta: "12/11 抽選シミュレーターで試す →",
     calcEyebrow: "12/5 シナリオ分析ラボ",
     calcTitle: "UEFAプレーオフ ポット変動シミュレーター",

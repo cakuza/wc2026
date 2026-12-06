@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
       : title.absolute;
 
   const description = archive.isComplete
-    ? `Track the 2027 FIFA Women's World Cup Brazil (Dec 11 Draw, 22/32 teams, 8 stadiums) and explore the complete 2026 FIFA World Cup archive with all 104 results.`
+    ? `Track the 2027 FIFA Women's World Cup Brazil (Dec 11 Draw, 29/32 teams, 8 stadiums) and explore the complete 2026 FIFA World Cup archive with all 104 results.`
     : isThirdPlaceFinished
       ? `${finalTeams} in the 2026 World Cup Final. England secured third place with a 6–4 victory over France. See kickoff times, venues, Final preview and the full bracket.`
       : `${finalTeams} in the 2026 World Cup Final, with ${thirdHome && thirdAway ? `${countryName(thirdHome, "en")} vs ${countryName(thirdAway, "en")}` : "the Third-place playoff"}. See kickoff times, venues, semifinal results and the full bracket.`;

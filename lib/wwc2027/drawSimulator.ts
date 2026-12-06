@@ -3,9 +3,9 @@
  * for the 2027 FIFA Women's World Cup (Brazil).
  *
  * Truthfulness contract:
- * - Clearly labeled as a projected pre-draw simulation based on the 22 teams confirmed
- *   as of December 3, 2026, the 7 highest-ranked UEFA Round 2 first-leg leaders (marked
- *   `projected: true`), and 3 Inter-Confederation Play-Off placeholders in Pot 4.
+ * - Based on the 29 teams officially confirmed as of December 6, 2026 (including all 11
+ *   direct European qualifiers after the Dec 5 play-offs) plus 3 Inter-Confederation
+ *   Play-Off placeholders in Pot 4.
  * - Official pots are finalized by FIFA on December 7, 2026; the official Final Draw
  *   takes place on December 11, 2026 at MAM Rio.
  * - Enforces FIFA rules strictly:
@@ -82,7 +82,7 @@ export interface KnockoutSimulationResult {
 }
 
 /**
- * 32-team projected draw field (22 confirmed + 7 projected UEFA Dec 5 leaders + 3 PO slots).
+ * 32-team draw field (29 confirmed teams as of Dec 6, 2026 + 3 Global Play-Off slots in Pot 4).
  */
 export const WWC2027_SIM_TEAMS: SimTeam[] = [
   // Pot 1 (8)
@@ -90,26 +90,26 @@ export const WWC2027_SIM_TEAMS: SimTeam[] = [
   { key: "spain", name: "Spain", code: "es", confed: "UEFA", pot: 1, rank: 1 },
   { key: "united-states", name: "United States", code: "us", confed: "CONCACAF", pot: 1, rank: 2 },
   { key: "germany", name: "Germany", code: "de", confed: "UEFA", pot: 1, rank: 3 },
-  { key: "england", name: "England", code: "gb-eng", confed: "UEFA", pot: 1, rank: 4, projected: true },
-  { key: "sweden", name: "Sweden", code: "se", confed: "UEFA", pot: 1, rank: 5, projected: true },
+  { key: "england", name: "England", code: "gb-eng", confed: "UEFA", pot: 1, rank: 4 },
+  { key: "sweden", name: "Sweden", code: "se", confed: "UEFA", pot: 1, rank: 5 },
   { key: "japan", name: "Japan", code: "jp", confed: "AFC", pot: 1, rank: 6 },
   { key: "france", name: "France", code: "fr", confed: "UEFA", pot: 1, rank: 8 },
 
   // Pot 2 (8)
   { key: "canada", name: "Canada", code: "ca", confed: "CONCACAF", pot: 2, rank: 9 },
   { key: "north-korea", name: "North Korea", code: "kp", confed: "AFC", pot: 2, rank: 10 },
-  { key: "netherlands", name: "Netherlands", code: "nl", confed: "UEFA", pot: 2, rank: 11, projected: true },
+  { key: "netherlands", name: "Netherlands", code: "nl", confed: "UEFA", pot: 2, rank: 11 },
   { key: "denmark", name: "Denmark", code: "dk", confed: "UEFA", pot: 2, rank: 12 },
-  { key: "italy", name: "Italy", code: "it", confed: "UEFA", pot: 2, rank: 13, projected: true },
+  { key: "italy", name: "Italy", code: "it", confed: "UEFA", pot: 2, rank: 13 },
   { key: "australia", name: "Australia", code: "au", confed: "AFC", pot: 2, rank: 14 },
-  { key: "norway", name: "Norway", code: "no", confed: "UEFA", pot: 2, rank: 15, projected: true },
-  { key: "iceland", name: "Iceland", code: "is", confed: "UEFA", pot: 2, rank: 16, projected: true },
+  { key: "norway", name: "Norway", code: "no", confed: "UEFA", pot: 2, rank: 15 },
+  { key: "iceland", name: "Iceland", code: "is", confed: "UEFA", pot: 2, rank: 16 },
 
   // Pot 3 (8)
   { key: "china", name: "China PR", code: "cn", confed: "AFC", pot: 3, rank: 17 },
-  { key: "austria", name: "Austria", code: "at", confed: "UEFA", pot: 3, rank: 18, projected: true },
   { key: "south-korea", name: "South Korea", code: "kr", confed: "AFC", pot: 3, rank: 19 },
   { key: "colombia", name: "Colombia", code: "co", confed: "CONMEBOL", pot: 3, rank: 21 },
+  { key: "ireland", name: "Republic of Ireland", code: "ie", confed: "UEFA", pot: 3, rank: 25 },
   { key: "mexico", name: "Mexico", code: "mx", confed: "CONCACAF", pot: 3, rank: 27 },
   { key: "new-zealand", name: "New Zealand", code: "nz", confed: "OFC", pot: 3, rank: 31 },
   { key: "argentina", name: "Argentina", code: "ar", confed: "CONMEBOL", pot: 3, rank: 33 },

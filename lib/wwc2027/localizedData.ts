@@ -380,9 +380,23 @@ const TEAM_NOTES: Record<LocalizedLang, Record<string, string>> = {
   },
 };
 
+const UEFA_PLAYOFF_NOTE_FMT: Record<LocalizedLang, (score: string) => string> = {
+  tr: (s) => `UEFA Play-Off galibi (top. ${s})`,
+  pt: (s) => `Vencedora Playoffs UEFA (agr. ${s})`,
+  es: (s) => `Ganadora Play-Off UEFA (glob. ${s})`,
+  fr: (s) => `Vainqueur barrages UEFA (cum. ${s})`,
+  de: (s) => `UEFA-Playoff-Sieger (ges. ${s})`,
+  ar: (s) => `فائزة ملحق أوروبا (مجموع ${s})`,
+  ja: (s) => `UEFAプレーオフ勝者（合計 ${s}）`,
+};
+
 export function getLocalizedTeamNote(note: string | undefined, lang: Lang): string | undefined {
   if (!note || lang === "en") return note;
-  return TEAM_NOTES[lang]?.[note] ?? note;
+  const exact = TEAM_NOTES[lang]?.[note];
+  if (exact) return exact;
+  const m = note.match(/^UEFA Play-Off winner \(([^)]+) agg\)$/);
+  if (m) return UEFA_PLAYOFF_NOTE_FMT[lang](m[1]);
+  return note;
 }
 
 const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
@@ -393,8 +407,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "2× şampiyon · UEFA A Ligi lideri",
     Japan: "2011 şampiyonu · Asya'nın en üst sıradaki takımı",
     France: "UEFA A Ligi grup lideri",
-    England: "Wembley rövanşı öncesi Ukrayna'ya karşı 4–0 önde",
-    Sweden: "İskoçya'ya karşı 2–0 önde (elenirse Kanada yükselir)",
+    England: "5 Aralık'ta garantiledi · Ukrayna'yı toplamda 7–0 yendi",
+    Sweden: "5 Aralık'ta garantiledi · İskoçya'yı toplamda 2–1 yendi",
   },
   pt: {
     Brazil: "País-sede · Cabeça de chave fixo no Grupo A (A1)",
@@ -403,8 +417,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "2× campeã · Líder de grupo da Liga A UEFA",
     Japan: "Campeã em 2011 · Melhor seleção asiática no ranking",
     France: "Líder de grupo da Liga A UEFA",
-    England: "Venceu a Ucrânia por 4–0 na ida antes da volta em Wembley",
-    Sweden: "Venceu a Escócia por 2–0 na ida (Canadá sobe se a Suécia cair)",
+    England: "Classificada em 5 dez · Venceu a Ucrânia por 7–0 no agregado",
+    Sweden: "Classificada em 5 dez · Venceu a Escócia por 2–1 no agregado",
   },
   es: {
     Brazil: "Anfitriona · Cabeza de serie fija en el Grupo A (A1)",
@@ -413,8 +427,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "2× campeona · Líder de grupo de Liga A UEFA",
     Japan: "Campeona 2011 · Mejor selección asiática",
     France: "Líder de grupo de Liga A UEFA",
-    England: "Lidera 4–0 ante Ucrania antes de la vuelta en Wembley",
-    Sweden: "Lidera 2–0 ante Escocia (Canadá sube si cae Suecia)",
+    England: "Clasificada el 5 dic · Superó a Ucrania 7–0 global",
+    Sweden: "Clasificada el 5 dic · Superó a Escocia 2–1 global",
   },
   fr: {
     Brazil: "Pays hôte · Tête de série fixe en Groupe A (A1)",
@@ -423,8 +437,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "2× championne · Vainqueur de groupe Ligue A UEFA",
     Japan: "Championne 2011 · N°1 asiatique",
     France: "Vainqueur de groupe Ligue A UEFA",
-    England: "Mène 4–0 contre l'Ukraine avant le retour à Wembley",
-    Sweden: "Mène 2–0 contre l'Écosse (le Canada monte si elle perd)",
+    England: "Qualifiée le 5 déc. · Bat l'Ukraine 7–0 au cumul",
+    Sweden: "Qualifiée le 5 déc. · Bat l'Écosse 2–1 au cumul",
   },
   de: {
     Brazil: "Gastgeber · Automatisch Gruppenkopf A1",
@@ -433,8 +447,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "2× Weltmeister · UEFA Liga-A-Sieger",
     Japan: "Weltmeister 2011 · Bestes asiatisches Team",
     France: "UEFA Liga-A-Gruppensieger",
-    England: "Führt 4:0 gegen Ukraine vor dem Rückspiel in Wembley",
-    Sweden: "Führt 2:0 gegen Schottland (Kanada rückt bei Aus nach)",
+    England: "Am 5. Dez. qualifiziert · 7:0 gesamt gegen die Ukraine",
+    Sweden: "Am 5. Dez. qualifiziert · 2:1 gesamt gegen Schottland",
   },
   ar: {
     Brazil: "المستضيف · مصنفة تلقائياً على رأس المجموعة A (A1)",
@@ -443,8 +457,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "بطلة العالم مرتين · متصدرة دوري أوروبا A",
     Japan: "بطلة 2011 · الأعلى تصنيفاً في آسيا",
     France: "متصدرة مجموعة دوري أوروبا A",
-    England: "تتقدم 4–0 على أوكرانيا قبل إياب ويمبلي",
-    Sweden: "تتقدم 2–0 على اسكتلندا (تصعد كندا إن خسرت السويد)",
+    England: "تأهلت في 5 ديسمبر · فازت على أوكرانيا 7–0 بمجموع المباراتين",
+    Sweden: "تأهلت في 5 ديسمبر · فازت على اسكتلندا 2–1 بمجموع المباراتين",
   },
   ja: {
     Brazil: "開催国・グループA (A1) 固定シード",
@@ -453,8 +467,8 @@ const POT1_NOTES: Record<LocalizedLang, Record<string, string>> = {
     Germany: "2回優勝・UEFAリーグA首位",
     Japan: "2011年王者・アジア最上位",
     France: "UEFAリーグA首位通過",
-    England: "ウェンブリー第2戦を前にウクライナに4–0リード",
-    Sweden: "スコットランドに2–0リード（敗退ならカナダが繰り上げ）",
+    England: "12月5日出場確定・ウクライナに合計7–0で勝利",
+    Sweden: "12月5日出場確定・スコットランドに合計2–1で勝利",
   },
 };
 
@@ -473,10 +487,10 @@ interface LocalizedMilestoneCopy {
 const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCopy>> = {
   tr: {
     "uefa-rabat-finish": {
-      displayDate: "5 Aralık 2026",
+      displayDate: "5 Aralık 2026 · Tamamlandı",
       location: "Avrupa, Houston ve Rabat",
-      title: "UEFA Play-Off ve Rabat Ön Eleme Sonu (29/32 Takım)",
-      summary: "8 UEFA rövanşında 7 doğrudan Avrupa bileti kesinleşir (İngiltere, Hollanda, İsveç, İtalya dahil). Aynı gün Rabat'tan 2 play-off finalisti çıkar ve Kanada–Jamaika CONCACAF finalini oynar.",
+      title: "UEFA Play-Off ve Rabat Ön Elemesi Tamamlandı (29/32 Takım)",
+      summary: "İngiltere, Hollanda, İsveç, İtalya, Norveç, İzlanda (ilk katılım) ve İrlanda Avrupa'nın son 7 biletini aldı. Gana, Güney Afrika ve Avusturya 6 takımlı kıtalararası play-off'a kaldı; Kanada CONCACAF finalinde Jamaika'yı 3–1 yendi.",
     },
     "fifa-ranking-pots": {
       displayDate: "7 Aralık 2026",
@@ -517,10 +531,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
   },
   pt: {
     "uefa-rabat-finish": {
-      displayDate: "5 de dezembro de 2026",
+      displayDate: "5 de dezembro de 2026 · Concluído",
       location: "Europa, Houston e Rabat",
-      title: "Fim dos Playoffs da UEFA e Preliminar em Rabat (29/32 Seleções)",
-      summary: "Oito jogos de volta da UEFA definem 7 vagas diretas europeias (incluindo Inglaterra, Países Baixos, Suécia e Itália). No mesmo dia, Rabat define 2 finalistas da repescagem e Canadá e Jamaica jogam a final da CONCACAF.",
+      title: "Playoffs da UEFA e Preliminar em Rabat Concluídos (29/32)",
+      summary: "Inglaterra, Países Baixos, Suécia, Itália, Noruega, Islândia (estreia) e Irlanda ficaram com as 7 vagas diretas europeias. Gana, África do Sul e Áustria avançaram à repescagem mundial; o Canadá venceu a Jamaica por 3–1 na final da CONCACAF.",
     },
     "fifa-ranking-pots": {
       displayDate: "7 de dezembro de 2026",
@@ -561,10 +575,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
   },
   es: {
     "uefa-rabat-finish": {
-      displayDate: "5 de diciembre de 2026",
+      displayDate: "5 de diciembre de 2026 · Completado",
       location: "Europa, Houston y Rabat",
-      title: "Fin de Playoffs UEFA y Ronda de Rabat (29/32 Selecciones)",
-      summary: "Ocho partidos de vuelta definen 7 plazas directas de Europa (Inglaterra, Países Bajos, Suecia e Italia). Ese mismo día Rabat decide 2 finalistas del repechaje y Canadá juega ante Jamaica la final de CONCACAF.",
+      title: "Playoffs UEFA y Ronda de Rabat Completados (29/32)",
+      summary: "Inglaterra, Países Bajos, Suecia, Italia, Noruega, Islandia (debut) e Irlanda lograron los 7 boletos directos de Europa. Ghana, Sudáfrica y Austria avanzaron al repechaje mundial; Canadá venció 3–1 a Jamaica en la final de CONCACAF.",
     },
     "fifa-ranking-pots": {
       displayDate: "7 de diciembre de 2026",
@@ -605,10 +619,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
   },
   fr: {
     "uefa-rabat-finish": {
-      displayDate: "5 décembre 2026",
+      displayDate: "5 décembre 2026 · Terminé",
       location: "Europe, Houston et Rabat",
-      title: "Fin des barrages UEFA et tour de Rabat (29/32 Équipes)",
-      summary: "Huit matchs retour attribuent 7 billets directs européens (Angleterre, Pays-Bas, Suède, Italie). Le même jour, Rabat qualifie 2 barragistes et le Canada affronte la Jamaïque en finale CONCACAF.",
+      title: "Barrages UEFA et tour de Rabat terminés (29/32 Équipes)",
+      summary: "Angleterre, Pays-Bas, Suède, Italie, Norvège, Islande (première) et Irlande décrochent les 7 billets directs. Ghana, Afrique du Sud et Autriche accèdent aux barrages mondiaux ; le Canada bat la Jamaïque 3–1 en finale CONCACAF.",
     },
     "fifa-ranking-pots": {
       displayDate: "7 décembre 2026",
@@ -649,10 +663,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
   },
   de: {
     "uefa-rabat-finish": {
-      displayDate: "5. Dezember 2026",
+      displayDate: "5. Dezember 2026 · Abgeschlossen",
       location: "Europa, Houston & Rabat",
-      title: "Ende der UEFA-Playoffs & Rabat-Vorrunde (29/32 Teams)",
-      summary: "Acht Rückspiele vergeben 7 direkte Europa-Tickets (u. a. England, Niederlande, Schweden, Italien). Zugleich bringt Rabat 2 Playoff-Finalisten hervor und Kanada trifft im CONCACAF-Finale auf Jamaika.",
+      title: "UEFA-Playoffs & Rabat-Vorrunde beendet (29/32 Teams)",
+      summary: "England, Niederlande, Schweden, Italien, Norwegen, Island (Debüt) und Irland holten die letzten 7 direkten Europa-Tickets. Ghana, Südafrika und Österreich stehen in den globalen Playoffs; Kanada gewann das CONCACAF-Finale 3:1 gegen Jamaika.",
     },
     "fifa-ranking-pots": {
       displayDate: "7. Dezember 2026",
@@ -693,10 +707,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
   },
   ar: {
     "uefa-rabat-finish": {
-      displayDate: "5 ديسمبر 2026",
+      displayDate: "5 ديسمبر 2026 · مكتمل",
       location: "أوروبا وهيوستن والرباط",
-      title: "ختام ملحق أوروبا ودور الرباط (29 من 32 منتخباً)",
-      summary: "تُحسم 7 مقاعد أوروبية مباشرة في 8 مباريات إياب (بما فيها إنجلترا وهولندا والسويد وإيطاليا)، فيما يحدد دور الرباط متأهلين للملحق النهائي وتواجه كندا جامايكا في نهائي الكونكاكاف.",
+      title: "اكتمال ملحق أوروبا ودور الرباط (29 من 32 منتخباً)",
+      summary: "تأهلت إنجلترا وهولندا والسويد وإيطاليا والنرويج وأيسلندا (لأول مرة) وأيرلندا مباشرة. وتأهلت غانا وجنوب أفريقيا والنمسا للملحق العالمي، فيما فازت كندا على جامايكا 3–1 في نهائي الكونكاكاف.",
     },
     "fifa-ranking-pots": {
       displayDate: "7 ديسمبر 2026",
@@ -737,10 +751,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
   },
   ja: {
     "uefa-rabat-finish": {
-      displayDate: "2026年12月5日",
+      displayDate: "2026年12月5日 · 完了",
       location: "欧州・ヒューストン・ラバト",
-      title: "UEFAプレーオフ＆ラバト予選終了（29/32カ国確定）",
-      summary: "欧州プレーオフ第2戦8試合で直接出場7カ国が決定。同日ラバト予選から2カ国が大陸間PO最終へ進み、カナダ対ジャマイカのCONCACAF決勝も行われます。",
+      title: "UEFAプレーオフ＆ラバト予選完了（29/32カ国確定）",
+      summary: "イングランド、オランダ、スウェーデン、イタリア、ノルウェー、アイスランド（初出場）、アイルランドが直接出場7枠を獲得。ガーナ、南アフリカ、オーストリアが大陸間POへ進み、カナダはCONCACAF決勝でジャマイカに3–1で勝利しました。",
     },
     "fifa-ranking-pots": {
       displayDate: "2026年12月7日",
@@ -805,14 +819,14 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "Avrupa",
-      decisionDateLabel: "5 Aralık 2026",
-      details: "İspanya, Almanya, Fransa ve Danimarka A Ligi grup lideri olarak doğrudan katılıyor. 5 Aralık'taki 8 play-off eşleşmesinde en yüksek sıradaki 7 galip doğrudan Brezilya'ya gider; 8. galip kıtalararası play-off'a kalır.",
+      decisionDateLabel: "Tamamlandı",
+      details: "Avrupa'nın 11 doğrudan bileti kesinleşti: A Ligi liderleri İspanya, Almanya, Fransa ve Danimarka'nın ardından 5 Aralık play-off'larında İngiltere, Hollanda, İsveç, İtalya, Norveç, İzlanda (ilk kez) ve İrlanda kazandı. Avusturya kıtalararası play-off'a kaldı.",
     },
     CONCACAF: {
       label: "CONCACAF",
       region: "Kuzey, Orta Amerika ve Karayipler",
       decisionDateLabel: "Tamamlandı",
-      details: "Kanada, Jamaika, Meksika ve ABD Teksas'taki 2026 CONCACAF W Şampiyonası ile 4 doğrudan bileti aldı. El Salvador ve Haiti kıtalararası play-off'a kaldı.",
+      details: "Kanada, Jamaika, Meksika ve ABD 4 doğrudan bileti aldı (Kanada 5 Aralık finalinde Jamaika'yı 3–1 yendi). El Salvador ve Haiti kıtalararası play-off'a kaldı.",
     },
     AFC: {
       label: "AFC",
@@ -842,7 +856,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Kıtalararası Play-Off",
       region: "Kıtalararası Turnuva",
       decisionDateLabel: "23 Şub – 6 Mar 2027",
-      details: "Son 3 Dünya Kupası bileti için ikinci şans. 6 takım 5 Aralık'a kadar Rabat'ta oynar; ilk 2 takım Şubat–Mart 2027 final turunda El Salvador, Haiti, Venezuela ve 8. UEFA galibine katılır.",
+      details: "Son 3 Dünya Kupası bileti Şubat–Mart 2027'de (kura 10 Aralık) belli olacak. 6 finalist kesinleşti: Avusturya (UEFA), El Salvador ve Haiti (CONCACAF), Gana ve Güney Afrika (Rabat galipleri) ve Venezuela (CONMEBOL).",
     },
   },
   pt: {
@@ -855,8 +869,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "Europa",
-      decisionDateLabel: "5 dez 2026",
-      details: "Espanha, Alemanha, França e Dinamarca avançaram como líderes da Liga A. Oito confrontos de playoffs terminam em 5 dez: as 7 vencedoras mais bem ranqueadas vão direto ao Brasil e a 8ª vai à repescagem mundial.",
+      decisionDateLabel: "Concluído",
+      details: "As 11 vagas diretas da Europa estão fechadas: Espanha, Alemanha, França e Dinamarca venceram a Liga A; Inglaterra, Países Baixos, Suécia, Itália, Noruega, Islândia (estreia) e Irlanda venceram os playoffs de 5 dez. A Áustria vai à repescagem mundial.",
     },
     CONCACAF: {
       label: "CONCACAF",
@@ -892,7 +906,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Repescagem Mundial",
       region: "Torneio Intercontinental",
       decisionDateLabel: "23 fev – 6 mar 2027",
-      details: "Segunda chance pelas últimas 3 vagas. Seis seleções disputam a preliminar em Rabat até 5 dez; as 2 melhores se juntam a El Salvador, Haiti, Venezuela e à 8ª vencedora da UEFA em fev–mar 2027.",
+      details: "Últimas 3 vagas decididas em fev–mar 2027 (sorteio em 10 dez). Seis finalistas seguem vivas: Áustria (UEFA), El Salvador e Haiti (CONCACAF), Gana e África do Sul (vencedoras de Rabat) e Venezuela (CONMEBOL).",
     },
   },
   es: {
@@ -905,8 +919,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "Europa",
-      decisionDateLabel: "5 dic 2026",
-      details: "España, Alemania, Francia y Dinamarca clasificaron como líderes de la Liga A. Ocho eliminatorias terminan el 5 dic: las 7 ganadoras mejor ubicadas van directo a Brasil y la 8.ª va al repechaje mundial.",
+      decisionDateLabel: "Completado",
+      details: "Los 11 cupos directos de Europa están cerrados: España, Alemania, Francia y Dinamarca ganaron la Liga A; Inglaterra, Países Bajos, Suecia, Italia, Noruega, Islandia (debut) e Irlanda ganaron los playoffs del 5 dic. Austria va al repechaje mundial.",
     },
     CONCACAF: {
       label: "CONCACAF",
@@ -942,7 +956,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Repechaje Mundial",
       region: "Torneo Intercontinental",
       decisionDateLabel: "23 feb – 6 mar 2027",
-      details: "Última oportunidad por 3 boletos. Seis selecciones juegan en Rabat hasta el 5 dic; las 2 mejores se suman a El Salvador, Haití, Venezuela y la 8.ª ganadora UEFA en feb–mar 2027.",
+      details: "Últimos 3 boletos decididos en feb–mar 2027 (sorteo el 10 dic). Seis selecciones finalistas: Austria (UEFA), El Salvador y Haití (CONCACAF), Ghana y Sudáfrica (ganadoras en Rabat) y Venezuela (CONMEBOL).",
     },
   },
   fr: {
@@ -955,8 +969,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "Europe",
-      decisionDateLabel: "5 déc. 2026",
-      details: "L'Espagne, l'Allemagne, la France et le Danemark sont qualifiées en tant que vainqueurs de groupe Ligue A. Le 5 déc., les 7 meilleures gagnantes des 8 barrages vont directement au Brésil ; la 8e dispute les barrages mondiaux.",
+      decisionDateLabel: "Terminé",
+      details: "Les 11 places directes européennes sont attribuées : Espagne, Allemagne, France et Danemark (Ligue A), plus Angleterre, Pays-Bas, Suède, Italie, Norvège, Islande (première) et Irlande (barrages du 5 déc.). L'Autriche joue les barrages mondiaux.",
     },
     CONCACAF: {
       label: "CONCACAF",
@@ -992,7 +1006,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Barrages Mondiaux",
       region: "Tournoi Intercontinental",
       decisionDateLabel: "23 fév – 6 mars 2027",
-      details: "Dernière chance pour les 3 derniers billets. Six nations jouent à Rabat jusqu'au 5 déc. ; les 2 meilleures rejoignent le Salvador, Haïti, le Venezuela et le 8e vainqueur UEFA en fév–mars 2027.",
+      details: "Les 3 derniers billets se jouent en fév–mars 2027 (tirage le 10 déc.). Six finalistes restent en lice : Autriche (UEFA), Salvador et Haïti (CONCACAF), Ghana et Afrique du Sud (qualifiées à Rabat) et Venezuela (CONMEBOL).",
     },
   },
   de: {
@@ -1005,8 +1019,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "Europa",
-      decisionDateLabel: "5. Dez. 2026",
-      details: "Spanien, Deutschland, Frankreich und Dänemark sind als Liga-A-Sieger direkt dabei. Am 5. Dez. gehen die 7 bestplatzierten Gewinner der 8 Playoffs direkt nach Brasilien; Platz 8 geht in die globalen Playoffs.",
+      decisionDateLabel: "Abgeschlossen",
+      details: "Alle 11 direkten Europa-Plätze stehen fest: Spanien, Deutschland, Frankreich und Dänemark (Liga A) sowie England, Niederlande, Schweden, Italien, Norwegen, Island (Debüt) und Irland (Playoffs am 5. Dez.). Österreich geht in die globalen Playoffs.",
     },
     CONCACAF: {
       label: "CONCACAF",
@@ -1042,7 +1056,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Globale Playoffs",
       region: "Interkontinental-Turnier",
       decisionDateLabel: "23. Feb – 6. Mär 2027",
-      details: "Letzte Chance auf 3 WM-Plätze. Sechs Teams spielen bis 5. Dez. in Rabat; die Top 2 treffen im Feb–Mär 2027 auf El Salvador, Haiti, Venezuela und den 8. UEFA-Playoff-Sieger.",
+      details: "Die letzten 3 WM-Tickets fallen im Feb–Mär 2027 (Auslosung am 10. Dez.). Sechs Finalisten stehen fest: Österreich (UEFA), El Salvador & Haiti (CONCACAF), Ghana & Südafrika (Rabat-Sieger) sowie Venezuela (CONMEBOL).",
     },
   },
   ar: {
@@ -1055,8 +1069,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "أوروبا",
-      decisionDateLabel: "5 ديسمبر 2026",
-      details: "تأهلت إسبانيا وألمانيا وفرنسا والدنمارك كمتصدرات مجموعات دوري أوروبا A. وفي 5 ديسمبر تتأهل أفضل 7 منتخبات فائزة في الملحق مباشرة، بينما ينتقل الفائز الثامن للملحق العالمي.",
+      decisionDateLabel: "مكتمل",
+      details: "اكتملت المقاعد الأوروبية الـ11 المباشرة: إسبانيا وألمانيا وفرنسا والدنمارك من دوري A، ثم إنجلترا وهولندا والسويد وإيطاليا والنرويج وأيسلندا (لأول مرة) وأيرلندا من ملحق 5 ديسمبر. وانتقلت النمسا إلى الملحق العالمي.",
     },
     CONCACAF: {
       label: "CONCACAF",
@@ -1092,7 +1106,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "الملحق العالمي",
       region: "بطولة بين القارات",
       decisionDateLabel: "23 فبر – 6 مارس 2027",
-      details: "فرصة أخيرة لحسم آخر 3 بطاقات. تلعب 6 منتخبات في الرباط حتى 5 ديسمبر ليتأهل اثنان منها إلى النهائيات في فبراير–مارس 2027 مع السلفادور وهايتي وفنزويلا والفائز الثامن أوروبياً.",
+      details: "تُحسم آخر 3 بطاقات في فبراير–مارس 2027 (قرعة 10 ديسمبر) بين 6 منتخبات: النمسا (أوروبا)، السلفادور وهايتي (الكونكاكاف)، غانا وجنوب أفريقيا (المتأهلتان من الرباط)، وفنزويلا (أمريكا الجنوبية).",
     },
   },
   ja: {
@@ -1105,8 +1119,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     UEFA: {
       label: "UEFA",
       region: "欧州",
-      decisionDateLabel: "2026年12月5日",
-      details: "スペイン、ドイツ、フランス、デンマークがリーグA首位で通過。12月5日のプレーオフ8組の上位7勝者が直接出場し、8位の勝者は大陸間プレーオフへ回ります。",
+      decisionDateLabel: "確定",
+      details: "欧州直接出場11カ国がすべて確定：リーグA首位のスペイン・ドイツ・フランス・デンマークに加え、12月5日のプレーオフでイングランド、オランダ、スウェーデン、イタリア、ノルウェー、アイスランド（初出場）、アイルランドが通過。オーストリアは大陸間POへ回りました。",
     },
     CONCACAF: {
       label: "CONCACAF",
@@ -1142,7 +1156,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "大陸間PO",
       region: "大陸間プレーオフ大会",
       decisionDateLabel: "2027年2月23日〜3月6日",
-      details: "残り3枠を懸けた最終予選。6カ国が12月5日までラバトで戦い、上位2カ国がエルサルバドル、ハイチ、ベネズエラ、UEFA8位勝者と最終ラウンドで激突します。",
+      details: "残り3枠は2027年2〜3月に決定（12月10日抽選）。最終6カ国が確定：オーストリア（UEFA）、エルサルバドル・ハイチ（CONCACAF）、ガーナ・南アフリカ（ラバト通過）、ベネズエラ（CONMEBOL）。",
     },
   },
 };
@@ -1158,6 +1172,7 @@ export function getLocalizedConfederation(
 
 const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
   tr: {
+    Austria: "Avusturya",
     "El Salvador": "El Salvador",
     Haiti: "Haiti",
     Venezuela: "Venezuela",
@@ -1169,6 +1184,7 @@ const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
     "Papua New Guinea": "Papua Yeni Gine",
   },
   pt: {
+    Austria: "Áustria",
     "El Salvador": "El Salvador",
     Haiti: "Haiti",
     Venezuela: "Venezuela",
@@ -1180,6 +1196,7 @@ const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
     "Papua New Guinea": "Papua-Nova Guiné",
   },
   es: {
+    Austria: "Austria",
     "El Salvador": "El Salvador",
     Haiti: "Haití",
     Venezuela: "Venezuela",
@@ -1191,6 +1208,7 @@ const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
     "Papua New Guinea": "Papúa Nueva Guinea",
   },
   fr: {
+    Austria: "Autriche",
     "El Salvador": "Salvador",
     Haiti: "Haïti",
     Venezuela: "Venezuela",
@@ -1202,6 +1220,7 @@ const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
     "Papua New Guinea": "Papouasie-Nouvelle-Guinée",
   },
   de: {
+    Austria: "Österreich",
     "El Salvador": "El Salvador",
     Haiti: "Haiti",
     Venezuela: "Venezuela",
@@ -1213,6 +1232,7 @@ const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
     "Papua New Guinea": "Papua-Neuguinea",
   },
   ar: {
+    Austria: "النمسا",
     "El Salvador": "السلفادور",
     Haiti: "هايتي",
     Venezuela: "فنزويلا",
@@ -1224,6 +1244,7 @@ const CONTENDER_NAMES: Record<LocalizedLang, Record<string, string>> = {
     "Papua New Guinea": "بابوا غينيا الجديدة",
   },
   ja: {
+    Austria: "オーストリア",
     "El Salvador": "エルサルバドル",
     Haiti: "ハイチ",
     Venezuela: "ベネズエラ",
@@ -1253,9 +1274,20 @@ const UEFA_SECOND_LEG_24H: Record<string, string> = {
   "Dec 5 · 8:15 PM CET": "20:15 CET",
 };
 
+const FINAL_LABELS: Record<LocalizedLang, string> = {
+  tr: "Sonuç",
+  pt: "Final",
+  es: "Final",
+  fr: "Fin",
+  de: "Ende",
+  ar: "نهائي",
+  ja: "試合終了",
+};
+
 export function localizeUefaSecondLegDate(raw: string, lang: Lang): string {
   if (lang === "en") return raw;
   const misc = getLocalizedUiMisc(lang);
+  if (raw === "Dec 5 · Final") return `${misc.dec5Short} · ${FINAL_LABELS[lang]}`;
   const time24 = UEFA_SECOND_LEG_24H[raw];
   if (time24) return `${misc.dec5Short} · ${time24}`;
   if (raw === "Dec 5, 2026") return misc.dec5Full;
@@ -1263,13 +1295,13 @@ export function localizeUefaSecondLegDate(raw: string, lang: Lang): string {
 }
 
 const UEFA_VENUES: Record<LocalizedLang, Record<string, string>> = {
-  tr: { "Wembley Stadium, London": "Wembley Stadyumu, Londra", "3Arena, Stockholm": "3Arena, Stokholm" },
-  pt: { "Wembley Stadium, London": "Estádio de Wembley, Londres", "3Arena, Stockholm": "3Arena, Estocolmo" },
-  es: { "Wembley Stadium, London": "Estadio de Wembley, Londres", "3Arena, Stockholm": "3Arena, Estocolmo" },
-  fr: { "Wembley Stadium, London": "Stade de Wembley, Londres", "3Arena, Stockholm": "3Arena, Stockholm" },
-  de: { "Wembley Stadium, London": "Wembley-Stadion, London", "3Arena, Stockholm": "3Arena, Stockholm" },
-  ar: { "Wembley Stadium, London": "ملعب ويمبلي، لندن", "3Arena, Stockholm": "3Arena، ستوكهولم" },
-  ja: { "Wembley Stadium, London": "ウェンブリー・スタジアム（ロンドン）", "3Arena, Stockholm": "3アリーナ（ストックホルム）" },
+  tr: { "Wembley Stadium, London": "Wembley Stadyumu, Londra", "3Arena, Stockholm": "3Arena, Stokholm", "Aviva Stadium, Dublin": "Aviva Stadyumu, Dublin" },
+  pt: { "Wembley Stadium, London": "Estádio de Wembley, Londres", "3Arena, Stockholm": "3Arena, Estocolmo", "Aviva Stadium, Dublin": "Aviva Stadium, Dublin" },
+  es: { "Wembley Stadium, London": "Estadio de Wembley, Londres", "3Arena, Stockholm": "3Arena, Estocolmo", "Aviva Stadium, Dublin": "Estadio Aviva, Dublín" },
+  fr: { "Wembley Stadium, London": "Stade de Wembley, Londres", "3Arena, Stockholm": "3Arena, Stockholm", "Aviva Stadium, Dublin": "Aviva Stadium, Dublin" },
+  de: { "Wembley Stadium, London": "Wembley-Stadion, London", "3Arena, Stockholm": "3Arena, Stockholm", "Aviva Stadium, Dublin": "Aviva Stadium, Dublin" },
+  ar: { "Wembley Stadium, London": "ملعب ويمبلي، لندن", "3Arena, Stockholm": "3Arena، ستوكهولم", "Aviva Stadium, Dublin": "ملعب أفيفا، دبلن" },
+  ja: { "Wembley Stadium, London": "ウェンブリー・スタジアム（ロンドン）", "3Arena, Stockholm": "3アリーナ（ストックホルム）", "Aviva Stadium, Dublin": "アビバ・スタジアム（ダブリン）" },
 };
 
 export function localizeUefaVenue(venue: string | undefined, lang: Lang): string | undefined {

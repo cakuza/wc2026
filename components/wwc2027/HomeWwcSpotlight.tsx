@@ -12,7 +12,6 @@ import {
   WWC2027_QUALIFIED_TEAMS,
   WWC2027_STADIUMS,
   WWC2027_UEFA_PLAYOFF_TIES,
-  type WwcUefaPlayoffTie,
 } from "@/lib/wwc2027/data";
 import {
   BRAZIL_HOST_PIN_COORDS,
@@ -21,6 +20,7 @@ import {
 } from "@/lib/wwc2027/brazilMapPaths";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getLocalizedStadiumCopy, getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import { localizeUefaVenue } from "@/lib/wwc2027/localizedData";
 
 type DeskCopy = {
   drawClockLabel: string;
@@ -31,8 +31,7 @@ type DeskCopy = {
   filterAll: (n: number) => string;
   filterTopPots: (n: number) => string;
   uefaRuleNote: string;
-  aggPrefix: (team: string) => string;
-  dateOnlyDec5: string;
+  aggLabel: string;
   potCalcLink: string;
   drawGuideLink: string;
   mapTitle: string;
@@ -44,9 +43,8 @@ type DeskCopy = {
   favStatusHost: string;
   favStatusChampion: string;
   favStatusQualified: string;
-  favStatusPlayoff: (opp: string, hg: number, ag: number) => string;
+  favStatusPlayoffQualified: (opp: string, agg: string) => string;
   favActionSim: string;
-  favActionPlayoff: string;
 };
 
 const DESK_COPY: Record<Lang, DeskCopy> = {
@@ -55,52 +53,48 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     yourTimeLabel: "Draw (your time)",
     rioTimeLabel: "Rio (BRT)",
     followTeamLabel: "Follow a team",
-    followHint: "Pin your team to highlight play-offs and draw path",
+    followHint: "Pin your team to highlight draw path and seeding",
     filterAll: (n) => `All (${n})`,
     filterTopPots: (n) => `Top Seeds (${n})`,
-    uefaRuleNote: "8 home-and-away deciders · Top 7 winners (by UEFA qualifying standings) qualify directly; 8th gets a 2nd chance in global play-offs",
-    aggPrefix: (t) => `1st leg: ${t}`,
-    dateOnlyDec5: "5 Dec · 2nd leg",
-    potCalcLink: "Dec 5 Play-Off Scenario Calculator →",
+    uefaRuleNote: "All 8 Dec 5 ties finished · Top 7 winners qualified directly for Brazil 2027; Austria (8th) enter global play-offs",
+    aggLabel: "Agg",
+    potCalcLink: "All 29/32 Qualified Teams →",
     drawGuideLink: "Dec 11 Draw Guide →",
     mapTitle: "Brazil 8 Host Cities",
     mapSub: "Tap a city",
     venueGuideCta: "Venue guide →",
     seatsWord: "seats",
-    confedTitle: "Confederation Slots (22 / 32)",
+    confedTitle: "Confederation Slots (29 / 32)",
     confedAllLink: "All 32 slots →",
     favStatusHost: "Host · Locked Group A (A1) · Opener at Maracanã (Jun 24, 2027)",
     favStatusChampion: "Defending champions · Qualified · Projected Pot 1 seed",
     favStatusQualified: "Qualified for Brazil 2027 · Awaits Dec 11 Rio Final Draw",
-    favStatusPlayoff: (opp, hg, ag) => `Dec 5 UEFA 2nd leg vs ${opp} · Lead ${hg}–${ag} from 1st leg`,
+    favStatusPlayoffQualified: (opp, agg) => `Qualified on Dec 5 (beat ${opp} ${agg} agg) · Awaits Dec 11 Rio Draw`,
     favActionSim: "Track in Draw Simulator →",
-    favActionPlayoff: "View Dec 5 Tie & Pot Impact →",
   },
   tr: {
     drawClockLabel: "Rio Final Kurası · 11 Aralık",
     yourTimeLabel: "Kura (yerel)",
     rioTimeLabel: "Rio (BRT)",
     followTeamLabel: "Takımını takip et",
-    followHint: "Favori takımını sabitle; play-off ve kura yolunu öne çıkar",
+    followHint: "Favori takımını sabitle; kura ve torba yolunu öne çıkar",
     filterAll: (n) => `Tümü (${n})`,
     filterTopPots: (n) => `Torba 1–2 Etkili (${n})`,
-    uefaRuleNote: "8 rövanş · UEFA sıralamasına göre en iyi 7 kazanan doğrudan Brezilya'ya, 8. kazanan elenmeyip kıtalararası play-off'a",
-    aggPrefix: (t) => `İlk maç: ${t}`,
-    dateOnlyDec5: "5 Ara · 2. Maç",
-    potCalcLink: "5 Aralık Torba Hesaplayıcı →",
+    uefaRuleNote: "5 Aralık rövanşları bitti · En iyi 7 kazanan doğrudan Brezilya 2027'de; 8. sıradaki Avusturya kıtalararası play-off'ta",
+    aggLabel: "Toplam",
+    potCalcLink: "Kesinleşen 29/32 Takım →",
     drawGuideLink: "11 Aralık Kura Rehberi →",
     mapTitle: "Brezilya 8 Ev Sahibi Şehir",
     mapSub: "Şehir seç",
     venueGuideCta: "Stadyum rehberi →",
     seatsWord: "koltuk",
-    confedTitle: "Konfederasyon Kotaları (22 / 32)",
+    confedTitle: "Konfederasyon Kotaları (29 / 32)",
     confedAllLink: "Tüm 32 kontenjan →",
     favStatusHost: "Ev sahibi · A Grubu (A1) sabit · Açılış maçı Maracanã (24 Haz 2027)",
     favStatusChampion: "Son şampiyon · Kesinleşti · 1. Torba seri başı adayı",
     favStatusQualified: "Brezilya 2027 bileti kesinleşti · 11 Aralık Rio kurasını bekliyor",
-    favStatusPlayoff: (opp, hg, ag) => `5 Aralık UEFA rövanşı (${opp}) · İlk maçta ${hg}–${ag} önde`,
+    favStatusPlayoffQualified: (opp, agg) => `5 Aralık'ta kesinleşti (${opp} karşısında toplam ${agg}) · 11 Aralık kurasını bekliyor`,
     favActionSim: "Kura Simülatöründe Takip Et →",
-    favActionPlayoff: "5 Aralık Eşleşmesi & Torba Etkisi →",
   },
   es: {
     drawClockLabel: "Sorteo Final Río · 11 Dic",
@@ -110,23 +104,21 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     followHint: "Fija un equipo para destacar su camino al sorteo",
     filterAll: (n) => `Todos (${n})`,
     filterTopPots: (n) => `Impacto Bombo 1–2 (${n})`,
-    uefaRuleNote: "8 cruces · Los 7 mejores ganadores clasifican directo; el 8.º va a la repesca",
-    aggPrefix: (t) => `Ida: ${t}`,
-    dateOnlyDec5: "5 dic · Vuelta",
-    potCalcLink: "Calculadora de Bombos 5 Dic →",
+    uefaRuleNote: "Cruces del 5 dic finalizados · 7 ganadoras clasificaron directo; Austria (8.ª) va al repechaje global",
+    aggLabel: "Global",
+    potCalcLink: "Las 29/32 Clasificadas →",
     drawGuideLink: "Guía del Sorteo 11 Dic →",
     mapTitle: "8 Sedes en Brasil",
     mapSub: "Elige una sede",
     venueGuideCta: "Guía del estadio →",
     seatsWord: "asientos",
-    confedTitle: "Cupos por Confederación (22 / 32)",
+    confedTitle: "Cupos por Confederación (29 / 32)",
     confedAllLink: "Ver 32 plazas →",
     favStatusHost: "Anfitrión · Grupo A (A1) fijo · Debut en Maracaná (24 jun 2027)",
     favStatusChampion: "Vigente campeona · Clasificada · Cabeza de serie Bombo 1",
     favStatusQualified: "Clasificada para Brasil 2027 · Espera el sorteo del 11 dic",
-    favStatusPlayoff: (opp, hg, ag) => `Vuelta UEFA 5 dic vs ${opp} · Ventaja ${hg}–${ag} en la ida`,
+    favStatusPlayoffQualified: (opp, agg) => `Clasificada el 5 dic (${agg} global ante ${opp}) · Espera el sorteo del 11 dic`,
     favActionSim: "Seguir en el Simulador →",
-    favActionPlayoff: "Ver cruce del 5 dic →",
   },
   fr: {
     drawClockLabel: "Tirage Final Rio · 11 Déc",
@@ -136,127 +128,117 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     followHint: "Épinglez une sélection pour suivre son parcours",
     filterAll: (n) => `Tous (${n})`,
     filterTopPots: (n) => `Impact Chapeau 1–2 (${n})`,
-    uefaRuleNote: "8 matchs · Les 7 meilleurs vainqueurs qualifiés, le 8e en barrage mondial",
-    aggPrefix: (t) => `Aller : ${t}`,
-    dateOnlyDec5: "5 déc. · Retour",
-    potCalcLink: "Calculateur Chapeaux 5 Déc →",
+    uefaRuleNote: "Barrages du 5 déc. terminés · 7 vainqueurs qualifiés directement ; l'Autriche (8e) en barrage mondial",
+    aggLabel: "Cumul",
+    potCalcLink: "Les 29/32 Qualifiées →",
     drawGuideLink: "Guide du Tirage 11 Déc →",
     mapTitle: "8 Villes Hôtes au Brésil",
     mapSub: "Choisir une ville",
     venueGuideCta: "Guide du stade →",
     seatsWord: "places",
-    confedTitle: "Quotas par Confédération (22 / 32)",
+    confedTitle: "Quotas par Confédération (29 / 32)",
     confedAllLink: "Voir les 32 places →",
     favStatusHost: "Pays hôte · Groupe A (A1) · Ouverture au Maracanã (24 juin 2027)",
     favStatusChampion: "Championne en titre · Qualifiée · Tête de série Chapeau 1",
     favStatusQualified: "Qualifiée pour Brésil 2027 · Attend le tirage du 11 déc.",
-    favStatusPlayoff: (opp, hg, ag) => `Barrage retour 5 déc. vs ${opp} · Avantage ${hg}–${ag}`,
+    favStatusPlayoffQualified: (opp, agg) => `Qualifiée le 5 déc. (${agg} cumulé face à ${opp}) · Attend le tirage du 11 déc.`,
     favActionSim: "Suivre dans le Simulateur →",
-    favActionPlayoff: "Voir le barrage du 5 déc. →",
   },
   de: {
     drawClockLabel: "Endrunden-Auslosung Rio · 11. Dez.",
     yourTimeLabel: "Auslosung (Ortszeit)",
     rioTimeLabel: "Rio (BRT)",
     followTeamLabel: "Team verfolgen",
-    followHint: "Team anpinnen für Play-off- und Auslosungsstatus",
+    followHint: "Team anpinnen für Auslosungs- und Lostopfstatus",
     filterAll: (n) => `Alle (${n})`,
     filterTopPots: (n) => `Topf 1–2 Einfluss (${n})`,
-    uefaRuleNote: "8 Duelle · Die 7 besten Sieger direkt zur WM, der 8. ins Play-off-Turnier",
-    aggPrefix: (t) => `Hinspiel: ${t}`,
-    dateOnlyDec5: "5. Dez. · Rückspiel",
-    potCalcLink: "UEFA Topf-Rechner (5. Dez.) →",
+    uefaRuleNote: "Alle 8 Duelle vom 5. Dez. beendet · 7 Sieger direkt zur WM, Österreich (8.) in den globalen Playoffs",
+    aggLabel: "Gesamt",
+    potCalcLink: "Alle 29/32 Qualifizierten →",
     drawGuideLink: "Auslosungs-Guide (11. Dez.) →",
     mapTitle: "8 Spielorte in Brasilien",
     mapSub: "Stadt wählen",
     venueGuideCta: "Stadion-Guide →",
     seatsWord: "Plätze",
-    confedTitle: "Startplätze nach Verband (22 / 32)",
+    confedTitle: "Startplätze nach Verband (29 / 32)",
     confedAllLink: "Alle 32 Plätze →",
     favStatusHost: "Gastgeber · Gruppe A (A1) fix · Eröffnung im Maracanã (24. Juni 2027)",
     favStatusChampion: "Titelverteidiger · Qualifiziert · Topf 1 gesetzt",
     favStatusQualified: "Für Brasilien 2027 qualifiziert · Wartet auf Auslosung am 11. Dez.",
-    favStatusPlayoff: (opp, hg, ag) => `UEFA-Rückspiel 5. Dez. gg. ${opp} · ${hg}–${ag} vorne`,
+    favStatusPlayoffQualified: (opp, agg) => `Am 5. Dez. qualifiziert (${agg} gesamt gg. ${opp}) · Wartet auf Auslosung am 11. Dez.`,
     favActionSim: "Im Auslosungs-Simulator folgen →",
-    favActionPlayoff: "Play-off & Topf-Einfluss ansehen →",
   },
   pt: {
     drawClockLabel: "Sorteio Final Rio · 11 Dez",
     yourTimeLabel: "Sorteio (seu horário)",
     rioTimeLabel: "Rio (BRT)",
     followTeamLabel: "Acompanhe sua seleção",
-    followHint: "Fixe uma seleção para destacar jogos e sorteio",
+    followHint: "Fixe uma seleção para destacar o caminho no sorteio",
     filterAll: (n) => `Todos (${n})`,
     filterTopPots: (n) => `Impacto Pote 1–2 (${n})`,
-    uefaRuleNote: "8 jogos · Os 7 melhores vencedores avançam direto; o 8.º vai à repescagem",
-    aggPrefix: (t) => `Ida: ${t}`,
-    dateOnlyDec5: "5 dez · Volta",
-    potCalcLink: "Calculadora de Potes 5 Dez →",
+    uefaRuleNote: "Jogos de 5 dez encerrados · 7 vencedoras garantiram vaga direta; Áustria (8.ª) vai à repescagem mundial",
+    aggLabel: "Agregado",
+    potCalcLink: "Todas as 29/32 Classificadas →",
     drawGuideLink: "Guia do Sorteio 11 Dez →",
     mapTitle: "8 Cidades-Sede no Brasil",
     mapSub: "Escolha a cidade",
     venueGuideCta: "Guia do estádio →",
     seatsWord: "lugares",
-    confedTitle: "Vagas por Confederação (22 / 32)",
+    confedTitle: "Vagas por Confederação (29 / 32)",
     confedAllLink: "Todas as 32 vagas →",
     favStatusHost: "País-sede · Grupo A (A1) fixo · Abertura no Maracanã (24 jun 2027)",
     favStatusChampion: "Atual campeã · Classificada · Cabeça de chave Pote 1",
     favStatusQualified: "Classificada para o Brasil 2027 · Aguarda sorteio de 11 dez",
-    favStatusPlayoff: (opp, hg, ag) => `Volta UEFA 5 dez vs ${opp} · Vantagem ${hg}–${ag} na ida`,
+    favStatusPlayoffQualified: (opp, agg) => `Classificada em 5 dez (${agg} no agregado vs ${opp}) · Aguarda sorteio de 11 dez`,
     favActionSim: "Acompanhar no Simulador →",
-    favActionPlayoff: "Ver confronto de 5 dez →",
   },
   ar: {
     drawClockLabel: "قرعة ريو النهائية · 11 ديسمبر",
     yourTimeLabel: "موعد القرعة (توقيتك)",
     rioTimeLabel: "ريو (BRT)",
     followTeamLabel: "تابع منتخبك",
-    followHint: "ثبّت منتخبك لمتابعة الملحق ومسار القرعة",
+    followHint: "ثبّت منتخبك لمتابعة التصنيف ومسار القرعة",
     filterAll: (n) => `الكل (${n})`,
     filterTopPots: (n) => `تأثير التصنيف 1–2 (${n})`,
-    uefaRuleNote: "8 مواجهات · يتأهل أفضل 7 فائزين مباشرة، ويذهب الثامن إلى الملحق العالمي",
-    aggPrefix: (t) => `الذهاب: ${t}`,
-    dateOnlyDec5: "5 ديسمبر · الإياب",
-    potCalcLink: "حاسبة تصنيف 5 ديسمبر ←",
+    uefaRuleNote: "انتهت مواجهات 5 ديسمبر · تأهل أفضل 7 فائزين مباشرة للبرازيل 2027، وانتقلت النمسا (الثامنة) للملحق العالمي",
+    aggLabel: "المجموع",
+    potCalcLink: "جميع المنتخبات الـ29 المتأهلة ←",
     drawGuideLink: "دليل قرعة 11 ديسمبر ←",
     mapTitle: "8 مدن مستضيفة في البرازيل",
     mapSub: "اختر مدينة",
     venueGuideCta: "دليل الملعب ←",
     seatsWord: "مقعد",
-    confedTitle: "مقاعد الاتحادات (22 / 32)",
+    confedTitle: "مقاعد الاتحادات (29 / 32)",
     confedAllLink: "كل المقاعد الـ32 ←",
     favStatusHost: "المستضيف · المجموعة A (A1) · الافتتاح في ماراكانا (24 يونيو 2027)",
     favStatusChampion: "حامل اللقب · متأهل · مرشح للمستوى الأول",
     favStatusQualified: "تأهل إلى البرازيل 2027 · ينتظر قرعة 11 ديسمبر",
-    favStatusPlayoff: (opp, hg, ag) => `إياب أوروبا 5 ديسمبر أمام ${opp} · التقدم ${hg}–${ag}`,
+    favStatusPlayoffQualified: (opp, agg) => `تأهل في 5 ديسمبر (بمجموع ${agg} أمام ${opp}) · ينتظر قرعة 11 ديسمبر`,
     favActionSim: "تابع في محاكي القرعة ←",
-    favActionPlayoff: "عرض مواجهة 5 ديسمبر ←",
   },
   ja: {
     drawClockLabel: "リオ本大会抽選会 · 12月11日",
     yourTimeLabel: "抽選開始(現地)",
     rioTimeLabel: "リオ (BRT)",
     followTeamLabel: "注目チームをピン留め",
-    followHint: "チームを選ぶとプレーオフと抽選ルートを表示",
+    followHint: "チームを選ぶと出場状況と抽選ルートを表示",
     filterAll: (n) => `全試合 (${n})`,
     filterTopPots: (n) => `シード影響 (${n})`,
-    uefaRuleNote: "8カード · 上位7勝者が本大会出場、8番目の勝者は大陸間POへ",
-    aggPrefix: (t) => `第1戦: ${t}`,
-    dateOnlyDec5: "12月5日 · 第2戦",
-    potCalcLink: "12月5日 ポット変動計算機 →",
+    uefaRuleNote: "12月5日の全8試合が終了 · 上位7勝者が本大会出場確定、8番目オーストリアは大陸間POへ",
+    aggLabel: "合計",
+    potCalcLink: "確定29/32カ国一覧 →",
     drawGuideLink: "12月11日 抽選会ガイド →",
     mapTitle: "ブラジル 8開催都市マップ",
     mapSub: "都市を選択",
     venueGuideCta: "スタジアムガイド →",
     seatsWord: "席",
-    confedTitle: "大陸別出場枠 (22 / 32)",
+    confedTitle: "大陸別出場枠 (29 / 32)",
     confedAllLink: "全32枠を見る →",
     favStatusHost: "開催国 · グループA(A1)確定 · 開幕戦マラカナン (2027年6月24日)",
     favStatusChampion: "前回王者 · 出場確定 · ポット1最有力",
     favStatusQualified: "ブラジル2027出場確定 · 12月11日リオ抽選会待ち",
-    favStatusPlayoff: (opp, hg, ag) => `12月5日 欧州第2戦 vs ${opp} · 第1戦 ${hg}–${ag} リード`,
+    favStatusPlayoffQualified: (opp, agg) => `12月5日に本大会出場確定（${opp}に合計${agg}） · 12月11日抽選会待ち`,
     favActionSim: "抽選シミュレーターで追跡 →",
-    favActionPlayoff: "12月5日の試合とポット影響 →",
   },
 };
 
@@ -421,30 +403,6 @@ function formatDrawClock(utcIso: string, tz: string, locale: string): string {
   }
 }
 
-function formatTieKickoff(tie: WwcUefaPlayoffTie, tz: string, locale: string, fallbackDate: string): string {
-  if (!tie.secondLegUtcIso) return fallbackDate;
-  try {
-    const dt = new Date(tie.secondLegUtcIso);
-    const datePart = new Intl.DateTimeFormat(locale, {
-      timeZone: tz,
-      day: "numeric",
-      month: "short",
-    }).format(dt);
-    const timePart = isolateArabicOffsets(
-      new Intl.DateTimeFormat(locale, {
-        timeZone: tz,
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZoneName: "short",
-      }).format(dt),
-      locale,
-    );
-    return `${datePart} · ${timePart}`;
-  } catch {
-    return fallbackDate;
-  }
-}
-
 /**
  * WorldCupMatchDay V4 Tournament Command Desk (2027 FIFA Women's World Cup Brazil).
  * Built on FotMob UCL + Formula 1 + Australian Open UX principles:
@@ -527,18 +485,16 @@ export function HomeWwcSpotlight() {
     (t) => t.homeKey === favOption.key || t.awayKey === favOption.key,
   );
   let favStatus = desk.favStatusQualified;
-  let favHref = "/womens-world-cup-2027/draw#draw-simulator";
-  let favAction = desk.favActionSim;
+  const favHref = "/womens-world-cup-2027/draw#draw-simulator";
+  const favAction = desk.favActionSim;
   if (favOption.key === "brazil") {
     favStatus = desk.favStatusHost;
   } else if (favOption.key === "spain") {
     favStatus = desk.favStatusChampion;
-  } else if (favTie) {
+  } else if (favTie && favTie.outcome === "qualified_direct") {
     const oppKey = favTie.homeKey === favOption.key ? favTie.awayKey : favTie.homeKey;
     const oppName = wwcCountryName(oppKey, lang, favTie.awaySecondLeg);
-    favStatus = desk.favStatusPlayoff(oppName, favTie.firstLegHomeGoals, favTie.firstLegAwayGoals);
-    favHref = "/womens-world-cup-2027/teams#uefa-playoffs";
-    favAction = desk.favActionPlayoff;
+    favStatus = desk.favStatusPlayoffQualified(oppName, favTie.aggregateResult);
   }
 
   return (
@@ -719,9 +675,7 @@ export function HomeWwcSpotlight() {
             {visibleTies.map((tie) => {
               const hName = wwcCountryName(tie.homeKey, lang, tie.homeSecondLeg);
               const aName = wwcCountryName(tie.awayKey, lang, tie.awaySecondLeg);
-              const kickoffText = nowMs
-                ? formatTieKickoff(tie, activeTz, locale, desk.dateOnlyDec5)
-                : desk.dateOnlyDec5;
+              const isDirect = tie.outcome === "qualified_direct";
               const isPinned = tie.homeKey === favoriteKey || tie.awayKey === favoriteKey;
 
               return (
@@ -738,7 +692,9 @@ export function HomeWwcSpotlight() {
                         <Flag code={tie.homeCode} width={20} height={14} />
                         <span>{hName}</span>
                       </span>
-                      <span className="text-xs font-semibold text-faint">vs</span>
+                      <span className="rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-xs font-black text-ink tabular-nums">
+                        {tie.secondLegHomeGoals}–{tie.secondLegAwayGoals}
+                      </span>
                       <span className="inline-flex items-center gap-1.5 font-heading font-bold uppercase tracking-tight text-muted">
                         <Flag code={tie.awayCode} width={20} height={14} />
                         <span>{aName}</span>
@@ -747,25 +703,29 @@ export function HomeWwcSpotlight() {
 
                     <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs">
                       <span className="font-bold text-accentText tabular-nums">
-                        {desk.aggPrefix(hName)}{" "}
-                        <span dir={lang === "ar" ? "rtl" : "ltr"} className="inline-block">
-                          {tie.firstLegHomeGoals}–{tie.firstLegAwayGoals}
+                        {desk.aggLabel}{" "}
+                        <span dir="ltr" className="inline-block">
+                          {tie.aggregateHomeGoals}–{tie.aggregateAwayGoals}
                         </span>
                       </span>
                       {tie.secondLegVenue ? (
                         <>
                           <span className="text-lineStrong" aria-hidden="true">·</span>
-                          <span className="text-muted">{tie.secondLegVenue}</span>
+                          <span className="text-muted">{localizeUefaVenue(tie.secondLegVenue, lang)}</span>
                         </>
                       ) : null}
                     </div>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2.5 text-end">
-                    <span className="rounded bg-surfaceRaised px-2 py-1 text-[11px] font-semibold text-muted tabular-nums">
-                      <span dir={lang === "ar" ? "rtl" : "ltr"} className="inline-block">
-                        {kickoffText}
-                      </span>
+                    <span
+                      className={`rounded px-2 py-1 text-[11px] font-bold ${
+                        isDirect
+                          ? "bg-surfaceRaised wwc-emerald-text"
+                          : "bg-accent/15 text-accentText"
+                      }`}
+                    >
+                      {isDirect ? wwc.statusQualified : wwc.statusGlobalPlayoff}
                     </span>
                     <span className="text-faint transition group-hover:text-ink" aria-hidden="true">
                       ›
@@ -779,7 +739,7 @@ export function HomeWwcSpotlight() {
           {/* Honest utility links bar beneath fixtures */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surfaceRaised/70 px-4 py-2.5 sm:px-5">
             <Link
-              href="/womens-world-cup-2027/teams#uefa-playoffs"
+              href="/womens-world-cup-2027/teams"
               className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
             >
               {desk.potCalcLink}

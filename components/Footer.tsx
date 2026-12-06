@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
 import type { Lang } from "@/lib/i18n";
 import { TIMEZONES } from "@/lib/timezones";
+import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
 import { localizedWwcHref } from "@/lib/wwc2027/multilingualSeo";
 
@@ -97,7 +98,7 @@ export function Footer() {
   const WWC_2027_LINKS = [
     { href: localizedWwcHref("/womens-world-cup-2027", lang), label: wwc.crumbHub },
     { href: localizedWwcHref("/womens-world-cup-2027/draw", lang), label: wwc.subDraw },
-    { href: localizedWwcHref("/womens-world-cup-2027/teams", lang), label: wwc.subTeams(22, 32) },
+    { href: localizedWwcHref("/womens-world-cup-2027/teams", lang), label: wwc.subTeams(WWC2027_QUALIFIED_TEAMS.length, 32) },
     { href: localizedWwcHref("/womens-world-cup-2027/stadiums", lang), label: wwc.subStadiums },
   ];
 
