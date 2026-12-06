@@ -8,7 +8,7 @@ const BASE_URL = "https://www.worldcupmatchday.com";
 const PAGE_URL = `${BASE_URL}/world-cup-2026-data-sources`;
 // Dates from real git history (git log --follow -- app/world-cup-2026-data-sources/page.tsx), not invented.
 const ARTICLE_DATE_PUBLISHED = "2026-06-27T04:05:15+03:00";
-const ARTICLE_DATE_MODIFIED = "2026-07-21T11:34:56+03:00";
+const ARTICLE_DATE_MODIFIED = "2026-12-06T18:50:00+03:00";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: "How quickly do scores update during a live match?",
-    a: "For eligible live matches, WorldCupMatchDay refreshes for updates every 30 seconds during active match windows. Bounded verification checks may occur before kickoff or while final data is being reconciled.",
+    a: "During active tournament match windows, eligible pages refresh every 30 seconds (starting 15 minutes before kickoff and stopping 3 hours after kickoff). Now that the 2026 FIFA World Cup has concluded, all 104 results are served from our frozen, verified tournament archive.",
   },
   {
     q: "How often do standings update?",
@@ -96,20 +96,18 @@ export default function DataSourcesPage() {
         <p className="mb-2 font-heading text-sm font-bold uppercase tracking-[0.3em] text-accentText">About WorldCupMatchDay</p>
         <h1 className="mb-3 font-heading text-4xl font-extrabold uppercase tracking-wide text-ink">Data Sources &amp; Methodology</h1>
         <p className="mb-8 max-w-2xl text-sm text-muted">
-          WorldCupMatchDay is an independent fan site. This page explains where our World Cup 2026 data comes from,
-          how we process and display it, and how to report corrections.
+          WorldCupMatchDay is an independent fan site covering both the completed 2026 FIFA World Cup Vault
+          and the upcoming 2027 FIFA Women&apos;s World Cup in Brazil. This page explains where our data comes from,
+          how we verify and archive it, and how to report corrections.
         </p>
 
-        <Section title="Match Data and Scores">
+        <Section title="Match Data, Archive and Refresh Windows">
           <p>
-            Live scores, match status, and results normally flow from a primary third-party football data provider via an API.
-            This covers all 104 World Cup 2026 matches. When provider coverage is incomplete or conflicts with verified evidence, we perform documented reconciliation against canonical tournament records and publish a provenance-backed correction.
+            During live tournament periods, scores and match status flow from a primary third-party football data provider via an API.
+            For the completed 2026 FIFA World Cup (all 104 matches), final scores, goal events, and standings are now frozen in our verified archive. When upstream provider coverage was incomplete or conflicted with official evidence, we performed documented reconciliation against canonical tournament records and published provenance-backed corrections.
           </p>
           <p>
-            Refreshing begins 15 minutes before kickoff and stops 3 hours after kickoff. While a match is live,
-            eligible pages refresh every 30 seconds. Bounded verification checks may occur in the same window before
-            kickoff or while final data is being reconciled. There is no continuous provider polling outside match
-            windows, and cached or verified data remains available there.
+            Refreshing begins 15 minutes before kickoff and stops 3 hours after kickoff during active tournament windows, with eligible live pages updating every 30 seconds. Outside live match windows — including our frozen 2026 archive and our 2027 Women&apos;s World Cup qualification registry — there is no continuous provider polling; verified archived data is served statically.
           </p>
           <p>
             Displayed scores can lag the event itself because the upstream provider controls its own update cycle and

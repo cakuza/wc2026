@@ -115,8 +115,28 @@ export async function generateMetadata({
     const shortSched = `${name} WC 2026 — Group ${team.group} Squad`;
     title = fullSched.length <= 51 ? fullSched : shortSched;
   }
+  const stageSummarySentence = (stage: string) => {
+    switch (stage) {
+      case "Champion":
+        return `${name} won the 2026 FIFA World Cup.`;
+      case "Runner-up":
+        return `${name} finished runners-up at the 2026 FIFA World Cup.`;
+      case "Third place":
+        return `${name} finished third at the 2026 FIFA World Cup.`;
+      case "Fourth place":
+        return `${name} finished fourth at the 2026 FIFA World Cup.`;
+      case "Quarter-finalist":
+        return `${name} reached the quarter-finals at the 2026 FIFA World Cup.`;
+      case "Round of 16":
+        return `${name} reached the Round of 16 at the 2026 FIFA World Cup.`;
+      case "Round of 32 participant":
+        return `${name} reached the Round of 32 at the 2026 FIFA World Cup.`;
+      default:
+        return `${name} finished as ${stage} at the 2026 FIFA World Cup.`;
+    }
+  };
   const description = tournamentStatus.hasKnockoutJourney && tournamentStatus.currentStageLabel
-    ? `${name} are ${tournamentStatus.currentStageLabel} at the 2026 World Cup.${nextFixture ? ` Next: ${nextFixture}.` : ""} Group ${team.group} results and squad remain available as tournament history.`
+    ? `${stageSummarySentence(tournamentStatus.currentStageLabel)}${nextFixture ? ` Next: ${nextFixture}.` : ""} Full Group ${team.group} and knockout results, fixtures and squad archive.`
     : isEliminatedGroupStage
       ? `${name} were eliminated in the group stage of the 2026 FIFA World Cup${groupRankLabel ? `, finishing ${groupRankLabel} in Group ${team.group}` : ` in Group ${team.group}`}. Full group results, fixtures and squad.`
       : `${name} World Cup 2026: Group ${team.group} fixtures vs ${opponentStr}. ` +
@@ -248,7 +268,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
     },
   });
 
-  if (!hasReachedKnockoutStage) {
+  if (!hasReachedKnockoutStage && !archiveState.isComplete) {
     faqEntities.push({
       "@type": "Question",
       name: `How can ${withArticle(name)} qualify for the knockout stage at World Cup 2026?`,
@@ -257,6 +277,20 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         text:
           `${withArticle(name, true)} qualify automatically by finishing 1st or 2nd in Group ${team.group}. ` +
           `They may also advance as one of the 8 best third-placed teams across all groups.`,
+      },
+    });
+  } else if (!hasReachedKnockoutStage && archiveState.isComplete) {
+    const groupRows = snapshot.standingsByGroup[team.group] ?? [];
+    const rankIdx = groupRows.findIndex((r) => r.teamKey === team.key);
+    const rankOrdinal = rankIdx === 0 ? "1st" : rankIdx === 1 ? "2nd" : rankIdx === 2 ? "3rd" : rankIdx === 3 ? "4th" : null;
+    faqEntities.push({
+      "@type": "Question",
+      name: `Did ${withArticle(name)} reach the 2026 World Cup knockout stage?`,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text:
+          `No. ${withArticle(name, true)} were eliminated in the group stage of the 2026 FIFA World Cup` +
+          `${rankOrdinal ? `, finishing ${rankOrdinal} in Group ${team.group}` : ` in Group ${team.group}`}.`,
       },
     });
   }

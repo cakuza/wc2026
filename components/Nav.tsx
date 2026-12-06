@@ -255,7 +255,7 @@ function MobileDrawer({
       />
       <div
         ref={panelRef}
-        className="absolute right-0 top-0 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-l border-line bg-surface shadow-2xl"
+        className="absolute end-0 top-0 flex h-full w-72 max-w-[85vw] flex-col overflow-y-auto border-s border-line bg-surface shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <span className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink">
@@ -330,6 +330,27 @@ function MobileDrawer({
                 );
               })}
               <div className="my-2 border-t border-line" />
+              <Link
+                href="/world-cup-2026"
+                onClick={onClose}
+                className="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide text-muted transition hover:bg-hover hover:text-ink"
+              >
+                {t("nav_archive")}
+              </Link>
+              <Link
+                href="/faq"
+                onClick={onClose}
+                className="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide text-muted transition hover:bg-hover hover:text-ink"
+              >
+                FAQ
+              </Link>
+              <Link
+                href="/quiz"
+                onClick={onClose}
+                className="flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide text-muted transition hover:bg-hover hover:text-ink"
+              >
+                {t("nav_quiz")}
+              </Link>
               <Link
                 href="/about"
                 onClick={onClose}

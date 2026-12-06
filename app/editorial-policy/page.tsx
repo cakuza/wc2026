@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Editorial Policy — WorldCupMatchDay",
   description:
-    "Editorial policy for WorldCupMatchDay, outlining our standards for factual accuracy, verification, and independent coverage of the 2026 World Cup.",
+    "Editorial policy for WorldCupMatchDay, outlining our standards for factual accuracy, verification, and independent coverage of the 2026 World Cup archive and 2027 Women's World Cup Brazil.",
   alternates: { canonical: "https://www.worldcupmatchday.com/editorial-policy" },
 };
 
@@ -23,7 +23,7 @@ export default function EditorialPolicyPage() {
             Publisher Identity
           </h2>
           <p>
-            WorldCupMatchDay is an independent digital publication dedicated to providing reliable, fast, and trustworthy World Cup match information. We operate with full autonomy, and our coverage is created entirely for informational and fan-engagement purposes.
+            WorldCupMatchDay is an independent digital publication dedicated to providing reliable, fast, and trustworthy FIFA World Cup information across both the completed 2026 FIFA World Cup Vault and the upcoming 2027 FIFA Women&apos;s World Cup in Brazil. We operate with full autonomy, and our coverage is created entirely for informational and fan-engagement purposes.
           </p>
         </section>
 
@@ -55,7 +55,7 @@ export default function EditorialPolicyPage() {
         </section>
 
         <p className="text-xs text-faint">
-          Last updated: 19 July 2026. For inquiries or feedback on our editorial standards, contact us at worldcupmatchday@proton.me.
+          Last updated: 6 December 2026. For inquiries or feedback on our editorial standards, contact us at worldcupmatchday@proton.me.
         </p>
       </div>
     </div>

@@ -5,7 +5,7 @@ import { Flag } from "@/components/Flag";
 import { StatsNav } from "./StatsNav";
 import { countryName } from "@/lib/i18n";
 import { matchSlug, MATCHES } from "@/lib/matches";
-import { teamCodeForKey } from "@/lib/teams";
+import { slugFor, teamCodeForKey } from "@/lib/teams";
 import type { PlayerEventLeaderboards, PlayerRankingRecord, TeamLeaderboard, TeamLeaderboards, TeamStatLeaderboards, TournamentStats } from "@/lib/tournamentStats";
 import type { TournamentAward } from "@/lib/tournamentAwards";
 
@@ -31,7 +31,7 @@ function TeamChip({ leader }: { leader: TeamLeaderboard }) {
   const code = teamCodeForKey(leader.teamKey);
   const name = countryName(leader.teamKey, "en");
   return (
-    <Link href={`/teams/${leader.teamKey}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-2 text-sm font-semibold text-ink transition hover:border-accent/70 hover:bg-hover">
+    <Link href={`/teams/${slugFor(leader.teamKey)}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-2 text-sm font-semibold text-ink transition hover:border-accent/70 hover:bg-hover">
       <Flag code={code} alt="" width={20} height={14} className="shrink-0" />{name}
     </Link>
   );

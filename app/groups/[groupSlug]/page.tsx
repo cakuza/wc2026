@@ -358,11 +358,11 @@ export default async function GroupPage({
 
         <SourcesAndMethodology>
           <p>
-            Scores and match status are sourced from the primary data provider and updated every 12
-            seconds during live matches. Standings are computed from completed, synced results.
+            Final Group {letter} scores and standings are archived from verified 2026 FIFA World Cup
+            match records. Standings are calculated directly from completed group-stage results.
           </p>
           <p>
-            WorldCupMatchDay is not affiliated with FIFA. Data may be subject to a brief delay.
+            WorldCupMatchDay is not affiliated with FIFA.
           </p>
         </SourcesAndMethodology>
       </div>

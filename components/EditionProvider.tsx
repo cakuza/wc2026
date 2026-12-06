@@ -52,7 +52,7 @@ export function EditionProvider({ children }: { children: React.ReactNode }) {
         const params = new URLSearchParams(window.location.search);
         if (hash === "#2026" || params.get("edition") === "2026") {
           setPreferredEdition("2026");
-        } else if (hash === "#2027" || params.get("edition") === "2027") {
+        } else {
           setPreferredEdition("2027");
         }
       } catch {

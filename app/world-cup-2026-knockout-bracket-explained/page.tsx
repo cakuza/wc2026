@@ -8,7 +8,7 @@ const BASE_URL = "https://www.worldcupmatchday.com";
 const PAGE_URL = `${BASE_URL}/world-cup-2026-knockout-bracket-explained`;
 // Dates from real git history (git log --follow -- app/world-cup-2026-knockout-bracket-explained/page.tsx), not invented.
 const ARTICLE_DATE_PUBLISHED = "2026-06-27T04:05:15+03:00";
-const ARTICLE_DATE_MODIFIED = "2026-06-27T13:14:14+03:00";
+const ARTICLE_DATE_MODIFIED = "2026-12-06T18:50:00+03:00";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -33,32 +33,32 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "When does the 2026 World Cup knockout stage start?",
-    a: "The Round of 32 begins on 28 June 2026, once the group stage concludes on 27 June 2026. The 16 Round of 32 matches are played across six days (28 June to 3 July 2026).",
+    q: "When did the 2026 World Cup knockout stage take place?",
+    a: "The Round of 32 began on 28 June 2026, right after the group stage concluded on 27 June 2026. The 16 Round of 32 matches ran across six days (28 June to 3 July 2026), leading to the Final on 19 July 2026.",
   },
   {
-    q: "How many rounds are in the 2026 World Cup knockout stage?",
-    a: "Five rounds: Round of 32, Round of 16, Quarter-finals, Semi-finals, and the Final. There is also a Third-Place match between the two losing semi-finalists.",
+    q: "How many rounds were in the 2026 World Cup knockout stage?",
+    a: "Five rounds: Round of 32, Round of 16, Quarter-finals, Semi-finals, and the Final — plus the Third-Place match between the two losing semi-finalists (England 6–4 France).",
   },
   {
     q: "What happens if a knockout match is tied after 90 minutes?",
-    a: "The match goes to extra time — two 15-minute halves (30 minutes total). If still level after extra time, a penalty shootout decides the winner. In knockout matches at the World Cup, a draw is never the final result.",
+    a: "The match goes to extra time — two 15-minute halves (30 minutes total). If still level after extra time, a penalty shootout decides the winner. In the 2026 Final, Spain beat Argentina 1–0 after extra time via Ferran Torres's 106th-minute winner.",
   },
   {
-    q: "When is the 2026 World Cup final?",
-    a: "19 July 2026 at New York New Jersey Stadium (MetLife Stadium) in East Rutherford, New Jersey.",
+    q: "When and where was the 2026 World Cup final played?",
+    a: "19 July 2026 at New York New Jersey Stadium (MetLife Stadium) in East Rutherford, New Jersey, where Spain defeated Argentina 1–0 after extra time.",
   },
   {
-    q: "When are knockout bracket fixtures confirmed?",
-    a: "Knockout bracket matchups are confirmed once the group stage is complete on 27 June 2026. The bracket slots are based on group finishing positions, so all 32 slots become known simultaneously when the last group matches finish.",
+    q: "How were knockout bracket fixtures determined?",
+    a: "All 32 bracket slots were set by group finishing positions once the group stage concluded on 27 June 2026 — pairing the 24 top-two group finishers and the 8 best third-placed teams according to FIFA's pre-set bracket matrix.",
   },
   {
-    q: "Is there a third-place match at the 2026 World Cup?",
-    a: "Yes. The two losing semi-finalists play a third-place match on 18 July 2026, one day before the final.",
+    q: "Was there a third-place match at the 2026 World Cup?",
+    a: "Yes. England defeated France 6–4 in the third-place match on 18 July 2026 at Hard Rock Stadium in Miami, one day before the Final.",
   },
   {
-    q: "How are bracket matchups determined?",
-    a: "Bracket matchups are set by group finishing positions. For example, first place in Group A faces a specified team from another group. This structure is set by FIFA before the tournament starts, so once the group stage is complete, every bracket matchup is immediately known.",
+    q: "How are bracket matchups assigned from the groups?",
+    a: "Each Round of 32 slot maps directly to specific group finishing positions (for example, 1st in Group A vs a specified runner-up or third-placed qualifier). FIFA sets the pairing table before kickoff so every matchup locks immediately once group play finishes.",
   },
 ];
 
@@ -142,9 +142,9 @@ export default function KnockoutBracketExplainedPage() {
           Knockout Bracket Explained
         </h1>
         <p className="mb-8 max-w-2xl text-sm text-muted">
-          Once the group stage ends on 27 June 2026, 32 teams enter the knockout stage. Every match from
-          this point is win-or-go-home — no draws, no second chances. Here is how the bracket works,
-          when fixtures are confirmed, and what dates lead to the final.
+          After the group stage concluded on 27 June 2026, 32 teams entered the first-ever Round of 32
+          knockout bracket — culminating in Spain&apos;s 1–0 extra-time win over Argentina in the 19 July
+          Final. Here is how the bracket structure, rounds, and tiebreak rules worked.
         </p>
 
         {/* Quick facts */}
@@ -176,10 +176,9 @@ export default function KnockoutBracketExplainedPage() {
               8 best third-placed teams ranked across all groups.
             </p>
             <p>
-              Third-placed teams are ranked by points, then goal difference, then goals scored in their
-              three group matches. The ranking is only finalised once the last group-stage matches
-              finish on 27 June 2026 — which means the identity of all 32 bracket participants is
-              confirmed simultaneously on that date.
+              Third-placed teams were ranked by points, then goal difference, then goals scored in their
+              three group matches. Once the final group-stage matches finished on 27 June 2026, all 32
+              knockout bracket slots were confirmed simultaneously.
             </p>
           </div>
         </section>
@@ -226,27 +225,25 @@ export default function KnockoutBracketExplainedPage() {
           </div>
         </section>
 
-        {/* When bracket is confirmed */}
+        {/* Completed bracket archive note */}
         <section className="mt-8 rounded-xl border border-line bg-surface px-4 py-4">
           <h2 className="mb-2 font-heading text-base font-extrabold uppercase tracking-wide text-ink">
-            When Are Knockout Fixtures Confirmed?
+            Complete 2026 Knockout Archive
           </h2>
           <p className="text-sm leading-relaxed text-muted">
-            The bracket structure — which group position faces which — is set by FIFA before the
-            tournament. The specific teams filling each slot are only known once the group stage ends.
-            On 27 June 2026, the last group matches finish, and at that point all 32 Round of 32 matchups
-            are simultaneously confirmed. The{" "}
+            Every Round of 32, Round of 16, Quarter-final, Semi-final, Third-Place (England 6–4 France),
+            and Final (Spain 1–0 Argentina AET) result is preserved in the{" "}
             <Link href="/bracket" className="text-accentText hover:underline">
-              bracket page
+              completed knockout bracket
             </Link>{" "}
-            updates automatically as group results are synced.
+            alongside full match reports and statistics.
           </p>
         </section>
 
         {/* Internal links */}
         <div className="mt-8 flex flex-wrap gap-3">
           {[
-            { href: "/bracket", label: "Live Bracket" },
+            { href: "/bracket", label: "Final Bracket" },
             { href: "/world-cup-2026-format-explained", label: "Format Explained" },
             { href: "/world-cup-third-place-qualification", label: "Third-Place Table" },
             { href: "/groups", label: "Group Standings" },
