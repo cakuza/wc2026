@@ -117,154 +117,154 @@ export const LOCALIZED_WWC_KEYWORDS: Record<LocalizedLang, string[]> = {
 export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, LocalizedPageSeo>> = {
   tr: {
     "/womens-world-cup-2027": {
-      title: "2027 Kadınlar Dünya Kupası Brezilya",
+      title: "2027 Kadınlar Dünya Kupası Brezilya: Rehber",
       description:
-        "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık Rio Kurası, kesinleşen 29/32 takım, 8 ev sahibi stadyum ve 32 takımlı format rehberi.",
+        "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): turnuva tarihleri, 32 takımlı format, kesinleşen 29/32 takım ve 8 ev sahibi şehir rehberi.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "2027 Kadınlar Dünya Kupası Kurası: 11 Ara",
+      title: "2027 Kadınlar Dünya Kupası Kurası: Resmi Torbalar",
       description:
-        "2027 Kadınlar Dünya Kupası Final Kurası 11 Aralık 2026'da TSİ 19:30'da Rio'da (FIFA+ canlı). Kura simülatörü, 1–4. Torbalar ve konfederasyon kuralları.",
+        "7 Aralık FIFA sıralamasıyla kesinleşen 1–4. Torbalar (Brezilya A1, İspanya, İngiltere, Kanada) ve 11 Aralık TSİ 19:30 Rio Kurası simülatörü (FIFA+ canlı).",
     },
     "/womens-world-cup-2027/teams": {
-      title: "2027 Kadınlar Dünya Kupası Takımları (29/32)",
+      title: "2027 Kadınlar Dünya Kupası Katılan Takımlar 29/32",
       description:
-        "Brezilya 2027'ye katılan 29/32 takım (Brezilya, İspanya, ABD, İngiltere, İsveç, Hollanda, İzlanda), 5 Aralık UEFA play-off sonuçları ve kıta kotaları.",
+        "Brezilya 2027'ye katılan 29/32 takım (Brezilya, İspanya, İngiltere, ABD, Almanya, Fransa, Japonya, Kanada, İsveç, İzlanda), 7 Aralık torbaları ve play-off.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "2027 Kadınlar Dünya Kupası: 8 Stadyum",
+      title: "2027 Kadınlar Dünya Kupası: 8 Brezilya Stadyumu",
       description:
-        "2027 Brezilya'nın 8 resmi stadyumu: Maracanã (Açılış ve Final), Arena Itaquera (Yarı Final), Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife, Salvador.",
+        "2027 Brezilya'nın 8 resmi şehir ve stadyumu: Maracanã (Açılış ve Final), Arena Itaquera (Yarı Final), Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife, Salvador.",
     },
   },
   pt: {
     "/womens-world-cup-2027": {
-      title: "Copa do Mundo Feminina 2027 Brasil",
+      title: "Copa do Mundo Feminina 2027 Brasil: Guia e Datas",
       description:
-        "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): Sorteio em 11 dez no MAM Rio, 29/32 seleções classificadas, 8 estádios e formato.",
+        "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): datas, formato de 32 seleções, 29/32 classificadas e 8 cidades-sede oficiais.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Sorteio Copa Feminina 2027: 11 Dez & Potes",
+      title: "Sorteio Copa Feminina 2027: Potes Oficiais 11 Dez",
       description:
-        "Sorteio Final da Copa Feminina 2027 em 11 de dezembro de 2026 às 13h30 BRT no Rio (ao vivo na FIFA+). Simulador oficial, Potes 1–4 e regras de grupos.",
+        "Potes 1–4 confirmados pelo Ranking FIFA de 7 dez (Brasil A1, Espanha, Inglaterra, Canadá) para o Sorteio de 11 dez às 13h30 BRT no Rio + simulador ao vivo.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Seleções Copa Feminina 2027 (29/32)",
+      title: "Seleções Classificadas Copa Feminina 2027 (29/32)",
       description:
-        "29 de 32 seleções confirmadas para o Brasil 2027 — Brasil, Espanha, EUA, Inglaterra, Suécia, Holanda e Islândia — mais resultados dos playoffs e repescagem.",
+        "Todas as 29 seleções classificadas para o Brasil 2027 — Brasil, Espanha, Inglaterra, EUA, Canadá, Suécia, Holanda e Islândia — potes de 7 dez e repescagem.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Estádios da Copa Feminina 2027 Brasil",
+      title: "8 Estádios e Sedes da Copa Feminina 2027 Brasil",
       description:
-        "Conheça os 8 estádios oficiais do Brasil 2027: Maracanã (Abertura e Final), Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Pernambuco e Fonte Nova.",
+        "Conheça os 8 estádios e cidades-sede do Brasil 2027: Maracanã (Abertura e Final), Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Recife e Salvador.",
     },
   },
   es: {
     "/womens-world-cup-2027": {
-      title: "Mundial Femenino 2027 Brasil: Guía y Sedes",
+      title: "Mundial Femenino 2027 Brasil: Fechas y Guía",
       description:
-        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): Sorteo Final el 11 dic en Río, 29/32 selecciones clasificadas y los 8 estadios sede.",
+        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): fechas, formato de 32 equipos, 29/32 selecciones clasificadas y 8 ciudades sede.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Sorteo Mundial Femenino 2027: 11 Dic",
+      title: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
       description:
-        "Sorteo Final de Brasil 2027 el viernes 11 de diciembre de 2026 a las 13:30 BRT en Río (en vivo por FIFA+). Simulador interactivo, Bombos 1–4 y reglas.",
+        "Bombos 1–4 confirmados con el Ranking FIFA del 7 dic (Brasil A1, España, Inglaterra, Canadá) para el Sorteo del 11 dic en Río (13:30 BRT) + simulador.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Selecciones Mundial Femenino 2027 (29/32)",
+      title: "Selecciones Clasificadas Mundial Femenino 2027",
       description:
-        "29 de 32 selecciones confirmadas para Brasil 2027 — España, Brasil, EE. UU., Inglaterra, Suecia, Países Bajos e Islandia — más resultados UEFA y repechaje.",
+        "Las 29 selecciones clasificadas a Brasil 2027 — España, Brasil, Inglaterra, EE. UU., Canadá, Suecia, Países Bajos e Islandia — bombos 7 dic y repechaje.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Estadios del Mundial Femenino 2027",
+      title: "8 Estadios y Sedes Mundial Femenino 2027 Brasil",
       description:
-        "Guía de los 8 estadios oficiales de Brasil 2027: Maracaná (Inauguración y Final), Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Recife y Salvador.",
+        "Guía de las 8 ciudades y estadios oficiales de Brasil 2027: Maracaná (Inauguración y Final), Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Recife y Salvador.",
     },
   },
   fr: {
     "/womens-world-cup-2027": {
-      title: "Coupe du Monde Féminine 2027 Brésil",
+      title: "Coupe du Monde Féminine 2027 Brésil : Guide",
       description:
-        "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : tirage au sort le 11 déc. à Rio, 29/32 équipes qualifiées et les 8 stades officiels.",
+        "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : dates, format à 32 équipes, 29/32 nations qualifiées et les 8 villes hôtes.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Tirage Mondial Féminin 2027 : 11 Déc.",
+      title: "Tirage Mondial Féminin 2027 : Chapeaux Officiels",
       description:
-        "Tirage au sort final le 11 décembre 2026 à 17h30 CET à Rio (en direct sur FIFA+). Simulateur interactif, Chapeaux 1–4 et règles de séparation par continent.",
+        "Chapeaux 1–4 confirmés au classement FIFA du 7 déc. (Brésil A1, Espagne, Angleterre, Canada) pour le tirage du 11 déc. à 17h30 CET à Rio + simulateur.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Équipes Mondial Féminin 2027 (29/32)",
+      title: "Équipes Qualifiées Mondial Féminin 2027 (29/32)",
       description:
-        "29 nations sur 32 qualifiées pour Brésil 2027 — France, Espagne, Brésil, États-Unis, Angleterre, Suède, Pays-Bas — résultats des barrages UEFA et quotas.",
+        "Les 29 nations qualifiées pour Brésil 2027 — France, Espagne, Angleterre, Brésil, États-Unis, Canada, Suède, Pays-Bas — chapeaux du 7 déc. et barrages.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Stades du Mondial Féminin 2027 Brésil",
+      title: "8 Stades et Villes Hôtes Mondial Féminin 2027",
       description:
-        "Tous les 8 stades officiels au Brésil : Maracanã (Ouverture et Finale), Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife et Salvador.",
+        "Tous les 8 stades et villes hôtes au Brésil : Maracanã (Ouverture et Finale), Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife et Salvador.",
     },
   },
   de: {
     "/womens-world-cup-2027": {
-      title: "Frauen-WM 2027 Brasilien: Auslosung & Teams",
+      title: "Frauen-WM 2027 Brasilien: Termine, Guide & Format",
       description:
-        "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): Auslosung am 11. Dez. in Rio, 29/32 qualifizierte Teams und alle 8 WM-Stadien.",
+        "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): Termine, 32-Teams-Format, 29/32 qualifizierte Teams und alle 8 Spielorte.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Frauen-WM 2027 Auslosung: 11. Dez. & Töpfe",
+      title: "Frauen-WM 2027 Auslosung: Offizielle Lostöpfe",
       description:
-        "Gruppenauslosung am 11. Dezember 2026 um 17:30 MEZ in Rio (live auf FIFA+). Interaktiver Simulator, Lostöpfe 1–4, Uhrzeiten und Kontinentalregeln.",
+        "Bestätigte Lostöpfe 1–4 nach FIFA-Rangliste vom 7. Dez. (Brasilien A1, Spanien, England, Deutschland, Kanada) für die Auslosung am 11. Dez. (17:30 MEZ) + Simulator.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Teams der Frauen-WM 2027 (29/32 Fix)",
+      title: "Qualifizierte Teams Frauen-WM 2027 (29/32 Fix)",
       description:
-        "29 von 32 Teams für Brasilien 2027 fix — Deutschland, Spanien, Brasilien, USA, England, Schweden & Island — plus UEFA-Playoff-Ergebnisse und globales Playoff.",
+        "Alle 29 qualifizierten Teams für Brasilien 2027 — Deutschland, Spanien, England, Brasilien, USA, Kanada, Schweden & Island — Lostöpfe 7. Dez. & Playoffs.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Stadien der Frauen-WM 2027 Brasilien",
+      title: "8 Stadien & Spielorte der Frauen-WM 2027 Brasilien",
       description:
-        "Alle 8 Spielorte in Brasilien: Maracanã (Eröffnung & Finale), Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife & Salvador.",
+        "Alle 8 Spielorte und Stadien in Brasilien: Maracanã (Eröffnung & Finale), Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife & Salvador.",
     },
   },
   ar: {
     "/womens-world-cup-2027": {
-      title: "كأس العالم للسيدات 2027 البرازيل",
+      title: "كأس العالم للسيدات 2027 البرازيل: الدليل والمواعيد",
       description:
-        "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): قرعة ريو في 11 ديسمبر، 29 من 32 منتخباً متأهلاً، والملاعب الثمانية الرسمية.",
+        "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): المواعيد، نظام الـ32 منتخباً، 29 منتخباً متأهلاً والمدن والملاعب الثمانية الرسمية.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "قرعة كأس العالم للسيدات 2027: 11 ديسمبر",
+      title: "قرعة كأس العالم للسيدات 2027: الأوعية الرسمية",
       description:
-        "قرعة دور المجموعات في 11 ديسمبر 2026 بمتحف الفن الحديث في ريو (مباشر على FIFA+). محاكي القرعة، الأوعية 1–4، المواعيد العالمية وقواعد الفصل القاري.",
+        "الأوعية الرسمية 1–4 المعتمدة بتصنيف الفيفا 7 ديسمبر (البرازيل A1، إسبانيا، إنجلترا، كندا) لقرعة ريو في 11 ديسمبر (مباشر على FIFA+) مع محاكي القرعة.",
     },
     "/womens-world-cup-2027/teams": {
-      title: "منتخبات كأس العالم للسيدات 2027 (29/32)",
+      title: "منتخبات كأس العالم للسيدات 2027 المتأهلة (29/32)",
       description:
-        "تأهل 29 من أصل 32 منتخباً إلى البرازيل 2027 — منها البرازيل والمغرب وإسبانيا وإنجلترا والسويد وأيسلندا — مع نتائج ملحق أوروبا والملحق العالمي.",
+        "تأهل 29 من أصل 32 منتخباً إلى البرازيل 2027 — منها البرازيل والمغرب وإسبانيا وإنجلترا وكندا والسويد وأيسلندا — مع أوعية 7 ديسمبر والملحق العالمي.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "ملاعب كأس العالم للسيدات 2027 (8 ملاعب)",
+      title: "8 ملاعب ومدن مستضيفة لكأس العالم للسيدات 2027",
       description:
-        "دليل الملاعب الثمانية الرسمية في البرازيل 2027: ماراكانا (الافتتاح والنهائي)، أرينا إيتاكيرا، برازيليا، بيلو هوريزونتي، فورتاليزا، بورتو أليغري، ريسيفي وسلفادور.",
+        "دليل الملاعب والمدن الثمانية الرسمية في البرازيل 2027: ماراكانا (الافتتاح والنهائي)، أرينا إيتاكيرا، برازيليا، بيلو هوريزونتي، فورتاليزا، بورتو أليغري، ريسيفي وسلفادور.",
     },
   },
   ja: {
     "/womens-world-cup-2027": {
-      title: "2027女子ワールドカップ ブラジル大会ガイド",
+      title: "2027女子ワールドカップ ブラジル大会ガイド・日程",
       description:
-        "2027年FIFA女子ワールドカップ ブラジル大会（2027年6月24日〜7月25日）：12月11日リオ組み合わせ抽選会、確定29/32カ国、公式8スタジアム完全ガイド。",
+        "2027年FIFA女子ワールドカップ ブラジル大会（2027年6月24日〜7月25日）：大会日程、32チーム制フォーマット、確定29/32カ国、公式8開催都市ガイド。",
     },
     "/womens-world-cup-2027/draw": {
-      title: "2027女子W杯 抽選会：12月11日・ポット予想",
+      title: "2027女子W杯 抽選会：12月11日・公式ポット確定",
       description:
-        "2026年12月11日リオ開催の本大会抽選会（日本時間翌1:30・FIFA+無料配信）。抽選シミュレーター、ポット1〜4予想、大陸別制約ルールを解説。",
+        "12月7日FIFAランキングで公式ポット1〜4確定（ブラジルA1・スペイン・イングランド・日本・カナダがポット1）。12月11日リオ抽選会シミュレーター＆視聴方法。",
     },
     "/womens-world-cup-2027/teams": {
       title: "2027女子W杯 出場決定国一覧（29/32確定）",
       description:
-        "なでしこジャパン、ブラジル、スペイン、イングランド、スウェーデン、アイスランドなど29カ国が出場確定。12月5日欧州PO結果と残り3枠の大陸間POを掲載。",
+        "なでしこジャパン、ブラジル、スペイン、イングランド、アメリカ、カナダ、スウェーデン、アイスランドなど29カ国が出場確定。12月7日公式ポットと大陸間PO。",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "2027女子W杯 ブラジル公式8スタジアム",
+      title: "2027女子W杯 ブラジル公式8スタジアム・開催都市",
       description:
         "マラカナン（開幕戦・決勝）、サンパウロ、ブラジリア、ベロオリゾンテ、フォルタレザ、ポルトアレグレ、レシフェ、サルバドールの全8会場と気候データ。",
     },
@@ -383,8 +383,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Avrupa (UEFA) hariç hayır. UEFA'nın 11–12 takımı olduğu için bir grupta en fazla iki Avrupa takımı yer alabilir; diğer kıtalardan en fazla bir takım bulunur.",
     },
     {
-      q: "4 seri başı torbası ne zaman kesinleşiyor?",
-      a: "Torbalar 7 Aralık 2026 Pazartesi günü yayımlanan FIFA Kadınlar Dünya Sıralaması ile kesinleşir; ev sahibi Brezilya otomatik olarak 1. Torba A1 konumundadır.",
+      q: "7 Aralık FIFA sıralamasına göre 4 resmi torba nasıl oluştu?",
+      a: "7 Aralık 2026 FIFA Kadınlar Sıralamasıyla 1. Torba: Brezilya (A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), Kanada (#8). Hollanda (#9) ve İsveç (#10) 2. Torbada; 3 kıtalararası play-off galibi 4. Torbada yer alır.",
     },
   ],
   pt: [
@@ -397,8 +397,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Não, exceto a Europa (UEFA), que pode ter até duas seleções por grupo devido às suas 11–12 vagas.",
     },
     {
-      q: "Como são definidos os 4 potes do sorteio?",
-      a: "Pelo Ranking Feminino da FIFA de 7 de dezembro de 2026. O Brasil fica fixo no Pote 1 (posição A1) e as 3 vagas da repescagem mundial entram no Pote 4.",
+      q: "Quais seleções estão nos 4 potes oficiais (Ranking de 7 dez)?",
+      a: "Definidos pelo Ranking Feminino da FIFA de 7 de dezembro de 2026: o Pote 1 reúne Brasil (A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8). Países Baixos (#9) e Suécia (#10) lideram o Pote 2, e as 3 vagas da repescagem ficam no Pote 4.",
     },
   ],
   es: [
@@ -411,8 +411,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "No, salvo Europa (UEFA), que puede tener hasta dos equipos en un mismo grupo.",
     },
     {
-      q: "¿Cuándo se confirman los 4 bombos oficiales?",
-      a: "El lunes 7 de diciembre de 2026 según el Ranking Femenino FIFA. Brasil va fijo al Bombo 1 (A1) y los 3 cupos del repechaje mundial van al Bombo 4.",
+      q: "¿Qué selecciones integran los 4 bombos oficiales (Ranking 7 dic)?",
+      a: "Fijados por el Ranking FIFA del 7 de diciembre de 2026: el Bombo 1 incluye a Brasil (A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8). Países Bajos (#9) y Suecia (#10) encabezan el Bombo 2, y los 3 cupos del repechaje van al Bombo 4.",
     },
   ],
   fr: [
@@ -425,8 +425,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Non, sauf pour l'Europe (UEFA) qui peut compter jusqu'à deux sélections dans un même groupe.",
     },
     {
-      q: "Comment les 4 chapeaux sont-ils établis ?",
-      a: "À partir du classement mondial féminin FIFA du 7 décembre 2026. Le Brésil est placé en A1 (Chapeau 1) et les 3 barrages mondiaux figurent dans le Chapeau 4.",
+      q: "Quelle est la composition officielle des 4 chapeaux (7 déc.) ?",
+      a: "Établis au classement FIFA du 7 décembre 2026 : le Chapeau 1 réunit Brésil (A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8). Pays-Bas (#9) et Suède (#10) sont dans le Chapeau 2, et les 3 barrages mondiaux dans le Chapeau 4.",
     },
   ],
   de: [
@@ -439,8 +439,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Nein, außer Europa (UEFA): Durch 11–12 europäische Starter dürfen maximal zwei UEFA-Teams in einer Gruppe landen.",
     },
     {
-      q: "Wie werden die vier Lostöpfe festgelegt?",
-      a: "Anhand der FIFA-Frauen-Weltrangliste vom 7. Dezember 2026. Gastgeber Brasilien ist auf A1 gesetzt; die 3 Playoff-Platzhalter landen in Topf 4.",
+      q: "Welche Teams stehen in den 4 offiziellen Lostöpfen (7. Dez.)?",
+      a: "Laut FIFA-Weltrangliste vom 7. Dezember 2026: Topf 1 bilden Brasilien (A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8). Niederlande (#9) und Schweden (#10) führen Topf 2 an; die 3 Playoff-Plätze landen in Topf 4.",
     },
   ],
   ar: [
@@ -453,8 +453,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "لا، باستثناء أوروبا (UEFA) التي يُسمح بوجود منتخبين منها كحد أقصى في المجموعة الواحدة.",
     },
     {
-      q: "متى تُعتمد الأوعية الأربعة الرسمية للقرعة؟",
-      a: "يوم الإثنين 7 ديسمبر 2026 بناءً على تصنيف الفيفا للسيدات، مع تثبيت البرازيل في الوعاء الأول (A1) وإدراج مقاعد الملحق العالمي الثلاثة في الوعاء الرابع.",
+      q: "ما هي المنتخبات في الأوعية الأربعة الرسمية (تصنيف 7 ديسمبر)؟",
+      a: "وفق تصنيف الفيفا الصادر في 7 ديسمبر 2026: يضم الوعاء الأول البرازيل (A1) وإسبانيا (#1) وإنجلترا (#2) وألمانيا (#3) وأمريكا (#4) واليابان (#5) وفرنسا (#6) وكندا (#8)، وتتصدر هولندا (#9) والسويد (#10) الوعاء الثاني، وتُدرج مقاعد الملحق الثلاثة في الوعاء الرابع.",
     },
   ],
   ja: [
@@ -467,8 +467,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "欧州（UEFA・最大2カ国）を除き、同じ大陸連盟の国は同じグループに入りません。",
     },
     {
-      q: "4つのポット分けはいつ確定しますか？",
-      a: "2026年12月7日発表のFIFA女子世界ランキングで確定します。開催国ブラジルはポット1・A1固定、大陸間PO勝者3枠はポット4に入ります。",
+      q: "12月7日ランキング確定後の公式ポット分けは？",
+      a: "2026年12月7日発表のFIFA女子ランキングで確定：ポット1はブラジル（A1）・スペイン（1位）・イングランド（2位）・ドイツ（3位）・アメリカ（4位）・日本（5位）・フランス（6位）・カナダ（8位）、ポット2にオランダ（9位）とスウェーデン（10位）、ポット4に大陸間PO勝者3枠が入ります。",
     },
   ],
 };

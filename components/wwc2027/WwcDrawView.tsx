@@ -25,12 +25,12 @@ import type { WwcFaqItem } from "@/components/wwc2027/WwcHubView";
 const POT1_KEY_MAP: Record<string, string> = {
   Brazil: "brazil",
   Spain: "spain",
-  "United States": "united-states",
+  England: "england",
   Germany: "germany",
+  "United States": "united-states",
   Japan: "japan",
   France: "france",
-  England: "england",
-  Sweden: "sweden",
+  Canada: "canada",
 };
 
 export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {

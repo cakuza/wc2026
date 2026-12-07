@@ -9,31 +9,33 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/draw`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Draw: Dec 11 & Pots",
+  title: "2027 Women's World Cup Draw: Official Pots & Time",
   description:
-    "2027 FIFA Women's World Cup Draw is Dec 11, 2026 in Rio at 1:30 PM BRT (11:30 AM ET / 4:30 PM GMT). Live stream on FIFA+, Pots 1–4, Brazil A1 & draw rules.",
+    "Official Pots 1–4 set by Dec 7 FIFA Ranking for the Dec 11 Rio Draw (1:30 PM BRT / 11:30 AM ET / 4:30 PM GMT). Interactive simulator, FIFA+ stream & rules.",
   keywords: [
     "2027 Women's World Cup draw",
+    "when is the women's world cup 2027 draw",
+    "Women's World Cup 2027 official pots",
+    "2027 Women's World Cup draw simulator",
     "Women's World Cup 2027 draw date time",
     "MAM Rio draw",
-    "WWC 2027 pots",
     "how to watch Women's World Cup draw FIFA+",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/draw", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
-    title: "2027 Women's World Cup Draw — Dec 11 Time, How to Watch & Pots",
+    title: "2027 Women's World Cup Draw — Official Pots, Dec 11 Time & Simulator",
     description:
-      "Friday, December 11, 2026 at MAM Rio. Local start times (ET, CT, PT, GMT, CET, BRT), FIFA+ stream, seeding pots (Dec 7 FIFA Ranking), and confederation rules.",
+      "Friday, December 11, 2026 at MAM Rio. Official Dec 7 FIFA Ranking Pots 1–4 (Brazil A1, Spain, England, Germany, USA, Japan, France, Canada), FIFA+ stream & simulator.",
     url: URL,
     type: "website",
   },
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "2027 Women's World Cup Draw: Dec 11 & Pots",
+    title: "2027 Women's World Cup Draw: Official Pots & Time",
     description:
-      "Complete guide to the Brazil 2027 Final Draw: Dec 11, 2026 at MAM Rio, how to watch on FIFA+, Pots 1–4, and draw rules.",
+      "Official Pots 1–4 confirmed from the Dec 7 FIFA Ranking. Simulate the Dec 11 MAM Rio Draw, check global start times, and watch live on FIFA+.",
   },
 };
 
@@ -57,8 +59,8 @@ const DRAW_FAQS = [
     a: "No, except for Europe (UEFA). FIFA separates confederations so no group contains two teams from the same region, while UEFA's 11–12 qualified teams mean up to two European nations can share a group.",
   },
   {
-    q: "How are the four seeding pots decided and what about the 3 play-off winners?",
-    a: "Pots 1 through 4 (8 teams per pot) lock using the FIFA/Coca-Cola Women's World Ranking published December 7, 2026. Host Brazil automatically take Pot 1, Group A (Position A1). The 3 winners of the February 23 – March 6, 2027 global play-offs go into Pot 4 as three placeholders during the December 11 ceremony.",
+    q: "Which teams are in the four official seeding pots (Dec 7 FIFA Ranking)?",
+    a: "Set by the December 7, 2026 FIFA/Coca-Cola Women's World Ranking: Pot 1 holds host Brazil (#7, Group A Position A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8). Pot 2 features Netherlands (#9), Sweden (#10), Denmark, North Korea, Norway, Italy, Australia, and Iceland. Pot 3 contains Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica. Pot 4 holds Philippines, Cameroon, Morocco, Algeria, Malawi, plus 3 placeholders for the Feb 23 – Mar 6, 2027 global play-off winners.",
   },
 ];
 

@@ -1,6 +1,6 @@
 /**
  * Verified official facts for the 2027 FIFA Women's World Cup (Brazil),
- * accurate as of December 6, 2026 (29 of 32 teams confirmed after Dec 5 play-offs).
+ * accurate as of December 7, 2026 (29 of 32 teams confirmed + official Dec 7 FIFA Ranking pots).
  *
  * Data integrity rule: never invent unplayed group assignments, kickoff times,
  * or pending qualifiers. Pending slots explicitly carry their official
@@ -132,8 +132,8 @@ export const WWC2027_META = {
   openerTimeBrt: "17:00:00",
   openerUtcIso: "2027-06-24T20:00:00Z",
   drawVenue: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
-  registryUpdatedDate: "2026-12-06",
-  registryUpdatedDisplay: "December 6, 2026",
+  registryUpdatedDate: "2026-12-07",
+  registryUpdatedDisplay: "December 7, 2026",
 } as const;
 
 /**
@@ -672,18 +672,18 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
 ];
 
 /**
- * Projected Pot 1 contenders based on late-2026 FIFA Women's World Ranking.
- * All 8 contenders are now confirmed qualified; official pots lock Monday, December 7, 2026.
+ * Confirmed Pot 1 seeds based on the official December 7, 2026 FIFA/Coca-Cola Women's World Ranking.
+ * Host Brazil occupy Position A1; Canada (#8) moved into Pot 1 ahead of Netherlands (#9) and Sweden (#10).
  */
 export const WWC2027_PROJECTED_POT1: WwcProjectedPotEntry[] = [
-  { team: "Brazil", code: "br", status: "Host · Locked A1", note: "Automatic Pot 1 top seed in Group A" },
-  { team: "Spain", code: "es", status: "Qualified", note: "Defending champions · Top-ranked UEFA side" },
-  { team: "United States", code: "us", status: "Qualified", note: "4× champions · Qualified via CONCACAF" },
-  { team: "Germany", code: "de", status: "Qualified", note: "2× champions · UEFA League A winner" },
-  { team: "Japan", code: "jp", status: "Qualified", note: "2011 champions · Top-ranked Asian side" },
-  { team: "France", code: "fr", status: "Qualified", note: "UEFA League A winner" },
-  { team: "England", code: "gb-eng", status: "Qualified", note: "Qualified Dec 5 · Beat Ukraine 7–0 agg" },
-  { team: "Sweden", code: "se", status: "Qualified", note: "Qualified Dec 5 · Beat Scotland 2–1 agg" },
+  { team: "Brazil", code: "br", status: "Host · Locked A1", note: "FIFA #7 · Automatic Pot 1 top seed in Group A (A1)" },
+  { team: "Spain", code: "es", status: "Qualified", note: "FIFA #1 · Defending champions · Top-ranked nation" },
+  { team: "England", code: "gb-eng", status: "Qualified", note: "FIFA #2 · Rose 2 spots on Dec 7 · Beat Ukraine 7–0 agg" },
+  { team: "Germany", code: "de", status: "Qualified", note: "FIFA #3 · 2× champions · UEFA League A winner" },
+  { team: "United States", code: "us", status: "Qualified", note: "FIFA #4 · 4× champions · Qualified via CONCACAF" },
+  { team: "Japan", code: "jp", status: "Qualified", note: "FIFA #5 · 2011 champions · Top-ranked Asian side" },
+  { team: "France", code: "fr", status: "Qualified", note: "FIFA #6 · UEFA League A group winner" },
+  { team: "Canada", code: "ca", status: "Qualified", note: "FIFA #8 · CONCACAF W champions · Moved into Pot 1" },
 ];
 
 export const WWC2027_STADIUMS: WwcStadium[] = [
@@ -919,12 +919,12 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
   {
     id: "fifa-ranking-pots",
     dateIso: "2026-12-07",
-    displayDate: "December 7, 2026",
-    title: "FIFA Women's World Ranking Published (Draw Pots Set)",
+    displayDate: "December 7, 2026 · Completed",
+    title: "FIFA Women's World Ranking Published (Draw Pots Confirmed)",
     location: "FIFA",
     summary:
-      "The December 7 FIFA Ranking sets Pots 1–4 for the Final Draw. Host Brazil are placed in Pot 1, Group A (spot A1).",
-    status: "active",
+      "Published Dec 7: Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), hosts Brazil (#7, A1), and Canada (#8) make up Pot 1. Netherlands (#9) and Sweden (#10) lead Pot 2; Jamaica (#35) moved into Pot 3 and Philippines (#39) into Pot 4.",
+    status: "completed",
   },
   {
     id: "playoff-draw",

@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const archive = getArchiveState({ matches: MATCHES, liveData: snapshot.liveDataByProviderId, resolvedParticipants, now });
 
   const title = archive.isComplete
-    ? "World Cup 2026 Vault: Winner & 104 Results"
+    ? `${archive.champion} Won World Cup 2026: Results & Vault`
     : "2026 World Cup Vault: Final Weekend & Stats";
   const description = archive.isComplete
     ? `${archive.champion} beat ${archive.runnerUp} ${archive.finalResult?.homeScore}–${archive.finalResult?.awayScore} to win the 2026 World Cup. Full archive: all 104 results, bracket, standings & stats.`

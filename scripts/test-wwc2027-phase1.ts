@@ -150,7 +150,10 @@ check(stadiumsHtml.includes("Brazil 2027 Host Map"), "/womens-world-cup-2027/sta
 const drawHtml = readRoute("/womens-world-cup-2027/draw");
 check(drawHtml.includes("MAM Rio") && drawHtml.includes("December 7, 2026") && drawHtml.includes("December 10, 2026"), "/womens-world-cup-2027/draw includes MAM Rio, Dec 7 Ranking pots, and Dec 10 Play-Off Draw");
 check(drawHtml.includes("FIFA+") && drawHtml.includes("4:30 PM") && drawHtml.includes("10:30 AM"), "/womens-world-cup-2027/draw includes FIFA+ stream, UK GMT, and US CT start times");
-check(drawHtml.includes("Group H") && drawHtml.includes("Projected Pot 1 Seeds"), "/womens-world-cup-2027/draw includes Groups A–H board and Projected Pot 1 Seeds");
+check(drawHtml.includes("Group H") && drawHtml.includes("Confirmed Pot 1 Seeds"), "/womens-world-cup-2027/draw includes Groups A–H board and Confirmed Pot 1 Seeds");
+check(drawHtml.includes("Canada") && drawHtml.includes("FIFA #8") && drawHtml.includes("Official Pots &amp; Time"), "/womens-world-cup-2027/draw reflects Dec 7 official Pot 1 (Canada #8) & CTR-optimized title");
+check(teamsHtml.includes("2027 Women&#x27;s World Cup Qualified Teams (29/32)") || teamsHtml.includes("2027 Women's World Cup Qualified Teams (29/32)"), "/womens-world-cup-2027/teams title includes exact 'Qualified Teams (29/32)' phrase");
+check(hubHtml.includes("Dates &amp; Guide") && !hubHtml.includes("<title>2027 Women's World Cup Brazil — Draw"), "/womens-world-cup-2027 Hub title de-cannibalizes Draw queries in favor of /draw");
 check(drawHtml.includes('id="draw-simulator"') && drawHtml.includes("Simulate Full Draw"), "/womens-world-cup-2027/draw includes interactive FIFA Draw Simulator");
 
 // 6. 8-Language i18n parity check (en, tr, es, fr, de, pt, ar, ja)
