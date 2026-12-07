@@ -3,11 +3,11 @@
  * for the 2027 FIFA Women's World Cup (Brazil).
  *
  * Truthfulness contract:
- * - Based on the 29 teams officially confirmed as of December 6, 2026 (including all 11
+ * - Based on the 29 teams officially confirmed as of December 7, 2026 (including all 11
  *   direct European qualifiers after the Dec 5 play-offs) plus 3 Inter-Confederation
  *   Play-Off placeholders in Pot 4.
- * - Official pots are finalized by FIFA on December 7, 2026; the official Final Draw
- *   takes place on December 11, 2026 at MAM Rio.
+ * - Pots 1–4 and FIFA ranks reflect the official December 7, 2026 FIFA/Coca-Cola Women's
+ *   World Ranking ahead of the December 11, 2026 Final Draw at MAM Rio.
  * - Enforces FIFA rules strictly:
  *     1. Host Brazil fixed in Group A (Position A1).
  *     2. Max 1 team per non-UEFA confederation (AFC, CAF, CONCACAF, CONMEBOL, OFC) per group.
@@ -30,7 +30,7 @@ export interface SimTeam {
   code: string | null;
   confed: SimConfederation;
   pot: 1 | 2 | 3 | 4;
-  rank: number; // October 2026 FIFA Women's World Ranking (projected midpoint for placeholders)
+  rank: number; // Official December 7, 2026 FIFA Women's World Ranking (midpoint for placeholders)
   isHost?: boolean;
   isPlaceholder?: boolean;
 }
@@ -81,48 +81,49 @@ export interface KnockoutSimulationResult {
 }
 
 /**
- * 32-team draw field (29 confirmed teams as of Dec 6, 2026 + 3 Global Play-Off slots in Pot 4).
+ * 32-team draw field (29 confirmed teams + 3 Global Play-Off slots in Pot 4),
+ * seeded strictly by the official December 7, 2026 FIFA/Coca-Cola Women's World Ranking.
  */
 export const WWC2027_SIM_TEAMS: SimTeam[] = [
-  // Pot 1 (8 — official October 2026 FIFA Women's World Ranking order ahead of Dec 7 update)
+  // Pot 1 (8 — Host Brazil A1 + top 7 qualified nations on Dec 7, 2026 FIFA Ranking)
   { key: "brazil", name: "Brazil", code: "br", confed: "CONMEBOL", pot: 1, rank: 7, isHost: true },
   { key: "spain", name: "Spain", code: "es", confed: "UEFA", pot: 1, rank: 1 },
-  { key: "united-states", name: "United States", code: "us", confed: "CONCACAF", pot: 1, rank: 2 },
+  { key: "england", name: "England", code: "gb-eng", confed: "UEFA", pot: 1, rank: 2 },
   { key: "germany", name: "Germany", code: "de", confed: "UEFA", pot: 1, rank: 3 },
-  { key: "england", name: "England", code: "gb-eng", confed: "UEFA", pot: 1, rank: 4 },
+  { key: "united-states", name: "United States", code: "us", confed: "CONCACAF", pot: 1, rank: 4 },
   { key: "japan", name: "Japan", code: "jp", confed: "AFC", pot: 1, rank: 5 },
   { key: "france", name: "France", code: "fr", confed: "UEFA", pot: 1, rank: 6 },
-  { key: "sweden", name: "Sweden", code: "se", confed: "UEFA", pot: 1, rank: 8 },
+  { key: "canada", name: "Canada", code: "ca", confed: "CONCACAF", pot: 1, rank: 8 },
 
-  // Pot 2 (8)
-  { key: "canada", name: "Canada", code: "ca", confed: "CONCACAF", pot: 2, rank: 9 },
-  { key: "denmark", name: "Denmark", code: "dk", confed: "UEFA", pot: 2, rank: 10 },
-  { key: "north-korea", name: "North Korea", code: "kp", confed: "AFC", pot: 2, rank: 11 },
-  { key: "netherlands", name: "Netherlands", code: "nl", confed: "UEFA", pot: 2, rank: 12 },
-  { key: "italy", name: "Italy", code: "it", confed: "UEFA", pot: 2, rank: 13 },
-  { key: "australia", name: "Australia", code: "au", confed: "AFC", pot: 2, rank: 14 },
-  { key: "norway", name: "Norway", code: "no", confed: "UEFA", pot: 2, rank: 15 },
+  // Pot 2 (8 — Dec 7, 2026 FIFA Ranking #9–#16)
+  { key: "netherlands", name: "Netherlands", code: "nl", confed: "UEFA", pot: 2, rank: 9 },
+  { key: "sweden", name: "Sweden", code: "se", confed: "UEFA", pot: 2, rank: 10 },
+  { key: "denmark", name: "Denmark", code: "dk", confed: "UEFA", pot: 2, rank: 11 },
+  { key: "north-korea", name: "North Korea", code: "kp", confed: "AFC", pot: 2, rank: 12 },
+  { key: "norway", name: "Norway", code: "no", confed: "UEFA", pot: 2, rank: 13 },
+  { key: "italy", name: "Italy", code: "it", confed: "UEFA", pot: 2, rank: 14 },
+  { key: "australia", name: "Australia", code: "au", confed: "AFC", pot: 2, rank: 15 },
   { key: "iceland", name: "Iceland", code: "is", confed: "UEFA", pot: 2, rank: 16 },
 
-  // Pot 3 (8)
-  { key: "china", name: "China PR", code: "cn", confed: "AFC", pot: 3, rank: 17 },
-  { key: "south-korea", name: "South Korea", code: "kr", confed: "AFC", pot: 3, rank: 19 },
-  { key: "colombia", name: "Colombia", code: "co", confed: "CONMEBOL", pot: 3, rank: 21 },
-  { key: "ireland", name: "Republic of Ireland", code: "ie", confed: "UEFA", pot: 3, rank: 25 },
-  { key: "mexico", name: "Mexico", code: "mx", confed: "CONCACAF", pot: 3, rank: 27 },
-  { key: "new-zealand", name: "New Zealand", code: "nz", confed: "OFC", pot: 3, rank: 31 },
-  { key: "argentina", name: "Argentina", code: "ar", confed: "CONMEBOL", pot: 3, rank: 33 },
-  { key: "philippines", name: "Philippines", code: "ph", confed: "AFC", pot: 3, rank: 39 },
+  // Pot 3 (8 — Dec 7, 2026 FIFA Ranking #17–#35)
+  { key: "ireland", name: "Republic of Ireland", code: "ie", confed: "UEFA", pot: 3, rank: 17 },
+  { key: "china", name: "China PR", code: "cn", confed: "AFC", pot: 3, rank: 19 },
+  { key: "south-korea", name: "South Korea", code: "kr", confed: "AFC", pot: 3, rank: 20 },
+  { key: "colombia", name: "Colombia", code: "co", confed: "CONMEBOL", pot: 3, rank: 22 },
+  { key: "mexico", name: "Mexico", code: "mx", confed: "CONCACAF", pot: 3, rank: 28 },
+  { key: "argentina", name: "Argentina", code: "ar", confed: "CONMEBOL", pot: 3, rank: 29 },
+  { key: "new-zealand", name: "New Zealand", code: "nz", confed: "OFC", pot: 3, rank: 33 },
+  { key: "jamaica", name: "Jamaica", code: "jm", confed: "CONCACAF", pot: 3, rank: 35 },
 
-  // Pot 4 (8)
-  { key: "jamaica", name: "Jamaica", code: "jm", confed: "CONCACAF", pot: 4, rank: 42 },
-  { key: "morocco", name: "Morocco", code: "ma", confed: "CAF", pot: 4, rank: 59 },
-  { key: "cameroon", name: "Cameroon", code: "cm", confed: "CAF", pot: 4, rank: 64 },
-  { key: "algeria", name: "Algeria", code: "dz", confed: "CAF", pot: 4, rank: 82 },
-  { key: "malawi", name: "Malawi", code: "mw", confed: "CAF", pot: 4, rank: 145 },
-  { key: "po-path-a", name: "Play-Off Winner A", code: null, confed: "PLAYOFF", pot: 4, rank: 52, isPlaceholder: true },
-  { key: "po-path-b", name: "Play-Off Winner B", code: null, confed: "PLAYOFF", pot: 4, rank: 56, isPlaceholder: true },
-  { key: "po-path-c", name: "Play-Off Winner C", code: null, confed: "PLAYOFF", pot: 4, rank: 60, isPlaceholder: true },
+  // Pot 4 (8 — Dec 7, 2026 FIFA Ranking #39–#99 + 3 Global Play-Off winners)
+  { key: "philippines", name: "Philippines", code: "ph", confed: "AFC", pot: 4, rank: 39 },
+  { key: "cameroon", name: "Cameroon", code: "cm", confed: "CAF", pot: 4, rank: 60 },
+  { key: "morocco", name: "Morocco", code: "ma", confed: "CAF", pot: 4, rank: 65 },
+  { key: "algeria", name: "Algeria", code: "dz", confed: "CAF", pot: 4, rank: 73 },
+  { key: "malawi", name: "Malawi", code: "mw", confed: "CAF", pot: 4, rank: 99 },
+  { key: "po-path-a", name: "Play-Off Winner A", code: null, confed: "PLAYOFF", pot: 4, rank: 45, isPlaceholder: true },
+  { key: "po-path-b", name: "Play-Off Winner B", code: null, confed: "PLAYOFF", pot: 4, rank: 49, isPlaceholder: true },
+  { key: "po-path-c", name: "Play-Off Winner C", code: null, confed: "PLAYOFF", pot: 4, rank: 55, isPlaceholder: true },
 ];
 
 /**

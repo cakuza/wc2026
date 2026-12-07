@@ -9,30 +9,31 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/stadiums`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup: 8 Brazil Stadiums",
+  title: "2027 Women's World Cup Stadiums & 8 Host Cities",
   description:
-    "All 8 Brazil host stadiums for the 2027 Women's World Cup: Maracanã (Opener & Final), São Paulo (Semi-final), Brasília, Belo Horizonte, Fortaleza & more.",
+    "All 8 Brazil host cities & stadiums for the 2027 Women's World Cup: Maracanã (Rio), Arena Itaquera (São Paulo), Brasília, Belo Horizonte, Fortaleza & more.",
   keywords: [
     "2027 Women's World Cup stadiums",
     "Brazil 2027 host cities",
     "Maracana 2027 Women's World Cup Final",
     "Arena Itaquera Sao Paulo 2027",
+    "2027 Women's World Cup venues",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/stadiums", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Stadiums — All 8 Brazil Host Cities & Venues",
     description:
-      "All 8 official Brazil host cities, stadium capacities, and key matches for the 2027 FIFA Women's World Cup.",
+      "All 8 official Brazil host cities, stadium capacities, June–July climate data, and knockout match roles for the 2027 FIFA Women's World Cup.",
     url: URL,
     type: "website",
   },
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "2027 Women's World Cup: 8 Brazil Stadiums",
+    title: "2027 Women's World Cup Stadiums & 8 Host Cities",
     description:
-      "Capacities, women's football history, and key matches for all 8 Brazil 2027 Women's World Cup stadiums.",
+      "Capacities, climate guide, women's football history, and key matches for all 8 Brazil 2027 Women's World Cup stadiums.",
   },
 };
 

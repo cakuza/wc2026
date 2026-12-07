@@ -519,7 +519,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pot ${p}`,
     simAdvOddsLabel: "Adv%",
     simFootnote:
-      "All 29 confirmed teams are locked after Dec 5; only the 3 Pot 4 play-off spots remain open. Each % is a team's chance to finish in the top 2 of its group (sum = 200%). Official pots lock Dec 7.",
+      "Uses the official Dec 7, 2026 FIFA Women's World Ranking pots (29 confirmed teams + 3 Pot 4 play-off spots). Each % is a team's Elo chance to finish in the top 2 of its group (sum = 200%).",
     simPlayoffWinnerPrefix: "Play-Off Winner",
 
     koBtnRun: "Simulate Knockout Bracket →",
@@ -600,7 +600,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `${p}. Torba`,
     simAdvOddsLabel: "Tur%",
     simFootnote:
-      "29 takım kesinleşti; yalnızca 4. Torba'daki 3 play-off kontenjanı kaldı. Tur % oranı 2026 sonu FIFA sıralaması bazlı Elo gücünden hesaplanır (grupta ilk 2 toplam %200). Resmi torbalar 7 Aralık'ta kesinleşir.",
+      "7 Aralık 2026 resmi FIFA Kadınlar Dünya Sıralaması torbalarıyla çalışır (29 kesinleşen takım + 4. Torba'da 3 play-off kontenjanı). Tur % oranı grupta ilk 2 şansını gösterir (toplam %200).",
     simPlayoffWinnerPrefix: "Play-Off Galibi",
 
     koBtnRun: "Bu Kuradan Eleme Ağacını Simüle Et →",
@@ -681,7 +681,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Bombo ${p}`,
     simAdvOddsLabel: "Pase%",
     simFootnote:
-      "Las 29 selecciones ya están confirmadas tras el 5 dic; solo faltan 3 plazas del repechaje en el Bombo 4. El % de clasificación usa fuerza Elo del ranking femenino FIFA (top 2 suman 200%). Bombos oficiales el 7 dic.",
+      "Usa los bombos oficiales del Ranking Femenino FIFA del 7 dic 2026 (29 selecciones confirmadas + 3 plazas del repechaje en el Bombo 4). El % de clasificación usa fuerza Elo (top 2 suman 200%).",
     simPlayoffWinnerPrefix: "Ganadora Repechaje",
 
     koBtnRun: "Simular Cuadro Eliminatorio →",
@@ -762,7 +762,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Chapeau ${p}`,
     simAdvOddsLabel: "Qualif%",
     simFootnote:
-      "Les 29 nations qualifiées sont connues après le 5 déc. ; seules 3 places restent en jeu dans le Chapeau 4. Les % dérivent du classement FIFA (somme top 2 = 200%). Chapeaux officiels le 7 déc.",
+      "Utilise les chapeaux officiels du classement FIFA féminin du 7 déc. 2026 (29 nations qualifiées + 3 barrages dans le Chapeau 4). Les % dérivent du classement FIFA (somme top 2 = 200%).",
     simPlayoffWinnerPrefix: "Vainqueur Barrage",
 
     koBtnRun: "Simuler la Phase Finale →",
@@ -843,7 +843,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Topf ${p}`,
     simAdvOddsLabel: "Weiter%",
     simFootnote:
-      "Alle 29 qualifizierten Teams stehen seit 5. Dez. fest; nur 3 Playoff-Plätze in Topf 4 sind offen. Weiterkommens-% basiert auf Elo-Stärke (Top 2 = 200%). Offizielle Töpfe am 7. Dez.",
+      "Nutzt die offiziellen Lostöpfe der FIFA-Frauen-Weltrangliste vom 7. Dez. 2026 (29 qualifizierte Teams + 3 Playoff-Plätze in Topf 4). Weiterkommens-% basiert auf Elo-Stärke (Top 2 = 200%).",
     simPlayoffWinnerPrefix: "Playoff-Sieger",
 
     koBtnRun: "K.-o.-Runde simulieren →",
@@ -924,7 +924,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pote ${p}`,
     simAdvOddsLabel: "Class%",
     simFootnote:
-      "As 29 seleções já estão confirmadas após 5 dez; restam apenas 3 vagas da repescagem no Pote 4. As chances de avançar às oitavas usam o ranking FIFA (soma = 200%). Potes oficiais fecham em 7 dez.",
+      "Usa os potes oficiais do Ranking Feminino da FIFA de 7 dez 2026 (29 seleções confirmadas + 3 vagas da repescagem no Pote 4). As chances de avançar às oitavas usam força Elo (soma = 200%).",
     simPlayoffWinnerPrefix: "Vencedora Repescagem",
 
     koBtnRun: "Simular Mata-Mata deste Sorteio →",
@@ -1005,7 +1005,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `الوعاء ${p}`,
     simAdvOddsLabel: "تأهل%",
     simFootnote:
-      "تم تأكيد 29 منتخباً بعد 5 ديسمبر، وتبقت 3 مقاعد فقط للملحق في الوعاء الرابع. نسب التأهل مشتقة من تصنيف الفيفا (مجموع أول منتخبين 200%). تُعتمد الأوعية رسمياً في 7 ديسمبر.",
+      "يعتمد الأوعية الرسمية الصادرة بتصنيف الفيفا للسيدات في 7 ديسمبر 2026 (29 منتخباً متأهلاً + 3 مقاعد للملحق في الوعاء الرابع). نسب التأهل مشتقة من تصنيف الفيفا (مجموع أول منتخبين 200%).",
     simPlayoffWinnerPrefix: "الفائز من الملحق",
 
     koBtnRun: "محاكاة الأدوار الإقصائية ←",
@@ -1086,7 +1086,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `ポット ${p}`,
     simAdvOddsLabel: "突破%",
     simFootnote:
-      "12月5日終了時点で29カ国が確定済み、残りはポット4の大陸間PO3枠のみ。突破%はFIFAランキング準拠のElo強度から算出（各組上位2カ国合計200%）。公式ポットは12月7日確定。",
+      "2026年12月7日発表のFIFA女子世界ランキング公式ポットを使用（確定29カ国＋ポット4の大陸間PO3枠）。突破%は最新ランキング準拠のElo強度から算出（各組上位2カ国合計200%）。",
     simPlayoffWinnerPrefix: "大陸間PO勝者",
 
     koBtnRun: "この抽選から決勝Tをシミュレート →",

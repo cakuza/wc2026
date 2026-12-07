@@ -33,15 +33,26 @@ function main() {
     assert(!found.isPlaceholder, `Confirmed team '${confirmed.key}' is not marked as a placeholder`);
   }
 
-  // 2. Toughest Group math regression guard (fixes Pot 4 Malawi tail skew!)
+  // 2. Dec 7, 2026 Official FIFA Ranking & Pot placement regression guard
   const byKey = (k: string) => WWC2027_SIM_TEAMS.find((t) => t.key === k)!;
-  const brutalTop3WithMalawi = [byKey("england"), byKey("canada"), byKey("ireland"), byKey("malawi")];
-  const softGroupWithJamaica = [byKey("france"), byKey("australia"), byKey("new-zealand"), byKey("jamaica")];
+  assert.equal(byKey("spain").rank, 1, "Spain is FIFA #1 on Dec 7, 2026");
+  assert.equal(byKey("england").rank, 2, "England climbed to FIFA #2 on Dec 7, 2026");
+  assert.equal(byKey("united-states").rank, 4, "USA is FIFA #4 on Dec 7, 2026");
+  assert.equal(byKey("canada").pot, 1, "Canada (#8) moved into Pot 1 on Dec 7, 2026");
+  assert.equal(byKey("netherlands").pot, 2, "Netherlands (#9) is in Pot 2 on Dec 7, 2026");
+  assert.equal(byKey("sweden").pot, 2, "Sweden (#10) moved to Pot 2 on Dec 7, 2026");
+  assert.equal(byKey("jamaica").pot, 3, "Jamaica (#35) moved into Pot 3 on Dec 7, 2026");
+  assert.equal(byKey("philippines").pot, 4, "Philippines (#39) moved into Pot 4 on Dec 7, 2026");
+  assert.equal(byKey("malawi").rank, 99, "Malawi climbed to FIFA #99 on Dec 7, 2026");
+
+  // 3. Toughest Group math regression guard (fixes Pot 4 Malawi tail skew!)
+  const brutalTop3WithMalawi = [byKey("england"), byKey("sweden"), byKey("ireland"), byKey("malawi")];
+  const softGroupWithPhilippines = [byKey("france"), byKey("australia"), byKey("new-zealand"), byKey("philippines")];
   const pBrutal = computeGroupPower(brutalTop3WithMalawi);
-  const pSoft = computeGroupPower(softGroupWithJamaica);
+  const pSoft = computeGroupPower(softGroupWithPhilippines);
   assert(
     pBrutal > pSoft,
-    `Top-3 weighted Elo must rank England+Canada+Ireland+Malawi (${pBrutal}) tougher than France+Australia+NZ+Jamaica (${pSoft})`,
+    `Top-3 weighted Elo must rank England+Sweden+Ireland+Malawi (${pBrutal}) tougher than France+Australia+NZ+Philippines (${pSoft})`,
   );
 
   // 3. Deterministic reproducibility (including seed preservation)
@@ -100,7 +111,7 @@ function main() {
     }
   }
 
-  console.log(`  PASS  Toughest Group Elo guard verified (England+Canada+Ireland+Malawi ${pBrutal} > France+Australia+NZ+Jamaica ${pSoft}).`);
+  console.log(`  PASS  Dec 7 Official FIFA Pots & Toughest Group Elo guard verified (England+Sweden+Ireland+Malawi ${pBrutal} > France+Australia+NZ+Philippines ${pSoft}).`);
   console.log("  PASS  All 32 teams, 4 pots, 200/200 FIFA-rule draws, 1,600/1,600 odds sums (200%), and 50/50 Knockout simulations verified.\n");
 }
 

@@ -9,30 +9,30 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Brazil — Draw & Teams",
+  title: "2027 Women's World Cup Brazil: Dates & Guide",
   description:
-    "2027 FIFA Women's World Cup in Brazil (Jun 24–Jul 25, 2027): Dec 11 Rio Draw, 29 of 32 teams qualified (USA, Spain, England, Brazil), 8 stadiums & format.",
+    "2027 FIFA Women's World Cup in Brazil (Jun 24–Jul 25, 2027): tournament dates, 32-team format, 29 of 32 teams confirmed, 8 host cities & key milestones.",
   keywords: [
     "2027 FIFA Women's World Cup",
     "Women's World Cup 2027 Brazil",
     "WWC 2027",
-    "2027 Women's World Cup draw",
-    "2027 Women's World Cup qualified teams",
-    "Brazil 2027 stadiums",
+    "2027 Women's World Cup dates",
+    "2027 Women's World Cup format",
+    "Brazil 2027 host cities",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027", "en"),
   openGraph: {
-    title: "2027 Women's World Cup Brazil — Draw, Teams & Stadiums",
+    title: "2027 Women's World Cup Brazil — Dates, Format, Teams & Host Cities",
     description:
-      "Track Brazil 2027: December 11 Final Draw in Rio (1:30 PM BRT / 11:30 AM ET / 4:30 PM GMT), 29 of 32 confirmed teams, 8 host stadiums, and key dates.",
+      "Complete guide to Brazil 2027 (Jun 24–Jul 25, 2027): 32-team format, 29 of 32 confirmed teams, 8 host stadiums, and Dec 11 Final Draw countdown.",
     url: URL,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "2027 Women's World Cup Brazil — Draw & Teams",
+    title: "2027 Women's World Cup Brazil: Dates & Guide",
     description:
-      "June 24 – July 25, 2027 across 8 Brazil host cities. Follow the Dec 11 Final Draw, 29 confirmed teams, and stadiums.",
+      "June 24 – July 25, 2027 across 8 Brazil host cities. Explore the 32-team format, 29 confirmed teams, stadiums, and Dec 11 Rio Draw.",
   },
 };
 
@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "How many teams have qualified for Brazil 2027 so far?",
-    a: "29 of 32 teams are confirmed as of December 6, 2026: host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).",
+    a: "29 of 32 teams are confirmed as of December 7, 2026 (with draw pots set by the Dec 7 FIFA Ranking): host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).",
   },
 ];
 

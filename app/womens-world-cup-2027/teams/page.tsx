@@ -9,11 +9,12 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/teams`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Teams (29/32)",
+  title: "2027 Women's World Cup Qualified Teams (29/32)",
   description:
-    "29 of 32 teams confirmed for Brazil 2027 — Brazil, Spain, USA, England, Sweden, Netherlands, Germany, France, Iceland & Japan — plus Dec 5 play-off results.",
+    "All 29 qualified teams for Brazil 2027 (Brazil, Spain, England, USA, Germany, France, Japan, Canada, Sweden & debutants Iceland), Dec 7 pots & play-offs.",
   keywords: [
     "2027 Women's World Cup qualified teams",
+    "2027 womens world cup qualified teams",
     "WWC 2027 qualification",
     "UEFA Women's World Cup play-offs results",
     "USWNT 2027 Women's World Cup",
@@ -24,16 +25,16 @@ export const metadata: Metadata = {
     images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Qualified Teams (29/32 Confirmed)",
     description:
-      "29 of 32 teams confirmed for Brazil 2027 (USA, Brazil, Spain, England, Sweden, Netherlands, Germany, France, Japan & debutants Iceland) plus global play-offs.",
+      "All 29 qualified nations for Brazil 2027 (Brazil, Spain, England, USA, Germany, France, Japan, Canada, Netherlands, Sweden & Iceland) plus global play-offs.",
     url: URL,
     type: "website",
   },
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "2027 Women's World Cup Teams (29/32)",
+    title: "2027 Women's World Cup Qualified Teams (29/32)",
     description:
-      "All 29 countries qualified for Brazil 2027, completed Dec 5 UEFA play-off scores, and the 6 global play-off finalists.",
+      "All 29 qualified countries for Brazil 2027, Dec 7 FIFA Ranking pots, Dec 5 UEFA play-off scores, and the 6 global play-off finalists.",
   },
 };
 
