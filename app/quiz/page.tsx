@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { QuizContent } from "@/components/QuizContent";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
@@ -20,5 +21,56 @@ export const metadata: Metadata = {
 };
 
 export default function QuizPage() {
-  return <QuizContent />;
+  return (
+    <>
+      <QuizContent />
+      <div className="mx-auto max-w-3xl px-4 pb-12">
+        <section
+          aria-labelledby="quiz-guide-heading"
+          className="rounded-xl border border-line bg-surface p-5 sm:p-6"
+        >
+          <h2
+            id="quiz-guide-heading"
+            className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink"
+          >
+            What This World Cup Quiz Covers
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            Our interactive quiz tests both classic FIFA World Cup history and verified facts from
+            the landmark 48-team 2026 edition hosted across the United States, Canada, and Mexico.
+            Every question is grounded in official tournament records archived across
+            WorldCupMatchDay — no trivia guesswork or unverified rumors.
+          </p>
+          <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+            <li>
+              <strong className="text-ink">2026 Tournament Format &amp; Scale:</strong> How the
+              first 48-team World Cup expanded to 12 groups of four, 104 total matches, and a new
+              32-team knockout bracket including the eight best third-placed qualifiers.
+            </li>
+            <li>
+              <strong className="text-ink">Champions, Venues &amp; Milestones:</strong> From the
+              opening fixture at Estadio Azteca to Spain&apos;s 1–0 extra-time Final triumph over
+              Argentina at New York New Jersey Stadium (MetLife Stadium) on 19 July 2026.
+            </li>
+            <li>
+              <strong className="text-ink">All-Time World Cup Records:</strong> Multi-time champions
+              led by Brazil (five titles), Germany and Italy (four each), Argentina (three), and
+              two-time winners Spain, France, and Uruguay.
+            </li>
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+            <Link href="/world-cup-2026" className="text-accentText hover:underline">
+              Explore 2026 Vault →
+            </Link>
+            <Link href="/world-cup-2026-format-explained" className="text-accentText hover:underline">
+              48-Team Format Guide →
+            </Link>
+            <Link href="/womens-world-cup-2027" className="text-accentText hover:underline">
+              2027 Women&apos;s World Cup Brazil →
+            </Link>
+          </div>
+        </section>
+      </div>
+    </>
+  );
 }

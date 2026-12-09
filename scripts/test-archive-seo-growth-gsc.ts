@@ -260,8 +260,10 @@ async function main(): Promise<void> {
 
       const snapshot = await getTournamentLiveSnapshot();
       const resolvedDates = CANDIDATE_ARCHIVE_DATES.filter((d) => isDateFullyResolved({ date: d, liveData: snapshot.liveDataByProviderId, now: new Date() }));
-      const missingDates = resolvedDates.filter((d) => !urlSet.has(`${BASE}/world-cup-2026/results/${d}`));
-      check(missingDates.length === 0, `sitemap includes all ${resolvedDates.length} resolved date archive pages (missing: ${missingDates.length})`);
+      const leakedDates = resolvedDates.filter((d) => urlSet.has(`${BASE}/world-cup-2026/results/${d}`));
+      check(leakedDates.length === 0, `thin date-slice archive pages are intentionally excluded from sitemap (leaked: ${leakedDates.length})`);
+      const leakedTz = urls.filter((u) => /\/schedule\/[^/]+$/.test(u));
+      check(leakedTz.length === 0, `duplicate timezone schedule clones are intentionally excluded from sitemap (leaked: ${leakedTz.length})`);
 
       // Intentionally-excluded query/compare URLs must never appear.
       check(!urls.some((u) => u.includes("?date=") || u.includes("?tz=") || u.includes("/stats/compare?")), "sitemap contains no intentionally-excluded query-parameter URLs");

@@ -179,18 +179,18 @@ export function WwcTeamsView() {
             .map((entry, idx) => (
               <li
                 key={entry.team.key}
-                className="flex items-center justify-between gap-2 rounded-md border border-line bg-surfaceRaised px-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-md border border-line bg-surfaceRaised px-3 py-2"
               >
-                <span className="flex min-w-0 items-center gap-2.5">
+                <span className="flex min-w-0 flex-1 items-center gap-2">
                   <span className="w-5 shrink-0 font-heading text-[11px] font-bold text-faint tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <Flag code={entry.team.code} width={22} height={15} className="shrink-0" />
-                  <span className="truncate font-heading text-sm font-extrabold text-ink">
+                  <span className="truncate font-heading text-[13px] font-extrabold text-ink sm:text-sm">
                     {entry.localizedName}
                   </span>
                 </span>
-                <span className="shrink-0 font-heading text-[11px] font-bold uppercase tracking-wider text-muted tabular-nums">
+                <span className="shrink-0 rounded bg-surface px-1.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-muted tabular-nums">
                   {entry.potLabel}
                   {entry.rank ? ` · #${entry.rank}` : ""}
                 </span>

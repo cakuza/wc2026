@@ -276,11 +276,16 @@ function main(): void {
   check(urls.includes(`${BASE}/world-cup-2026`), "sitemap includes the archive hub /world-cup-2026");
   check(urls.includes(`${BASE}/world-cup-2026/results`), "sitemap includes the full results archive /world-cup-2026/results");
 
+  // Timezone schedule clones (/schedule/[zone]) & date-slice archives (/world-cup-2026/results/[date])
+  // are intentionally marked noindex,follow and excluded from sitemap.xml to prevent doorway/thin-content dilution.
   const dateUrls = urls.filter((u) => /\/world-cup-2026\/results\/\d{4}-\d{2}-\d{2}$/.test(u));
+  const tzUrls = urls.filter((u) => /\/schedule\/[^/]+$/.test(u));
+  check(dateUrls.length === 0, `thin date-slice pages are excluded from sitemap.xml (found ${dateUrls.length})`);
+  check(tzUrls.length === 0, `duplicate timezone schedule pages are excluded from sitemap.xml (found ${tzUrls.length})`);
   const expectedDates = CANDIDATE_ARCHIVE_DATES.filter((d) => existsSync(join(OUT_DIR, "world-cup-2026", "results", `${d}.html`)));
-  check(dateUrls.length === expectedDates.length, `sitemap includes every currently-resolved date page (${dateUrls.length} of ${CANDIDATE_ARCHIVE_DATES.length} candidates; expected ${expectedDates.length})`);
   for (const date of expectedDates) {
-    check(dateUrls.includes(`${BASE}/world-cup-2026/results/${date}`), `sitemap includes approved date page ${date}`);
+    const html = readFileSync(join(OUT_DIR, "world-cup-2026", "results", `${date}.html`), "utf8");
+    check(isNoindex(html), `date archive page /world-cup-2026/results/${date} declares noindex`);
   }
 
   console.log(`\n${passes + failures} checks run (pass: ${passes}, fail: ${failures})`);

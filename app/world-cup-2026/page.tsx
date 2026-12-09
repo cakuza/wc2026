@@ -188,6 +188,41 @@ export default async function WorldCup2026Page() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="vault-story-heading"
+        className="mb-8 rounded-xl border border-line bg-surface p-5 sm:p-6"
+      >
+        <h2
+          id="vault-story-heading"
+          className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink sm:text-xl"
+        >
+          2026 Tournament Story &amp; Key Takeaways
+        </h2>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">
+          The 2026 edition marked the largest FIFA World Cup ever staged, expanding from 32 to 48
+          nations and from 64 to 104 matches across 16 stadiums in the United States, Mexico, and
+          Canada. Opening at Mexico City&apos;s Estadio Azteca on 11 June and finishing at New York
+          New Jersey Stadium (MetLife Stadium) on 19 July, the new 12-group format introduced a
+          32-team knockout phase that also brought the eight best third-placed teams into the Round
+          of 32.
+        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">
+          Spain won their second world crown with one of the tightest defensive campaigns in modern
+          World Cup history — conceding only once across the tournament and defeating defending
+          champions Argentina 1–0 after extra time via Ferran Torres&apos;s 106th-minute winner.
+          Kylian Mbappé claimed the Golden Boot with 10 goals as France and England combined for a
+          10-goal third-place match (6–4 to England). Looking ahead, WorldCupMatchDay now actively
+          tracks the{" "}
+          <Link
+            href="/womens-world-cup-2027"
+            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+          >
+            2027 FIFA Women&apos;s World Cup in Brazil
+          </Link>{" "}
+          (32 teams, 8 Brazilian host cities, June 24 – July 25, 2027).
+        </p>
+      </section>
+
       <p className="text-xs text-faint">Tournament window: 11 June – {TOURNAMENT_FINAL_DATE}.</p>
     </div>
   );

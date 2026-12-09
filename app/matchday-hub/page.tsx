@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MatchdayHubContent } from "@/components/MatchdayHubContent";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
@@ -20,5 +21,52 @@ export const metadata: Metadata = {
 };
 
 export default function MatchdayHubPage() {
-  return <MatchdayHubContent />;
+  return (
+    <>
+      <MatchdayHubContent />
+      <div className="mx-auto max-w-4xl px-4 pb-12">
+        <section
+          aria-labelledby="hub-editions-guide-heading"
+          className="rounded-xl border border-line bg-surface p-5 sm:p-6"
+        >
+          <h2
+            id="hub-editions-guide-heading"
+            className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink"
+          >
+            Two Editions, One Authoritative Reference
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            WorldCupMatchDay keeps our concluded{" "}
+            <strong className="text-ink">2026 FIFA World Cup Vault</strong> and our live{" "}
+            <strong className="text-ink">2027 FIFA Women&apos;s World Cup Brazil</strong> coverage
+            strictly separated so historical archive data never collides with upcoming tournament
+            tracking. Every 2026 score, goalscorer minute, third-place tiebreaker table, and
+            knockout bracket path is frozen against verified final match records across all 104
+            fixtures.
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            For upcoming FIFA tournament planning, switch to our 2027 Brazil hub — featuring an
+            interactive FIFA-rule December 11 Final Draw Simulator, live qualification tracking for
+            all 29 confirmed teams, an interactive 8-city Brazilian host stadium &amp; June–July
+            climate matrix, and an official FIFA.com/tickets &amp; Brazilian Real (BRL) travel
+            guide in eight languages.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+            <Link href="/womens-world-cup-2027" className="text-accentText hover:underline">
+              2027 Brazil Hub →
+            </Link>
+            <Link href="/womens-world-cup-2027/draw" className="text-accentText hover:underline">
+              Dec 11 Draw Simulator →
+            </Link>
+            <Link href="/womens-world-cup-2027/tickets" className="text-accentText hover:underline">
+              2027 Tickets &amp; BRL Travel →
+            </Link>
+            <Link href="/world-cup-2026" className="text-accentText hover:underline">
+              2026 Tournament Vault →
+            </Link>
+          </div>
+        </section>
+      </div>
+    </>
+  );
 }

@@ -115,7 +115,11 @@ function runParityTests() {
         const canonicalMatch = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/);
         testAssert(canonicalMatch !== null && canonicalMatch[1] === "https://www.worldcupmatchday.com/today", "/today server canonical is exactly /today");
         testAssert(!html.includes("Loading schedule for your timezone..."), "/today does not contain outdated loading schedule text");
-        testAssert(html.includes("Preparing the Match Center for your local timezone."), "/today contains neutral SSR fallback text");
+        testAssert(
+          !html.includes("Preparing the Match Center for your local timezone.") &&
+            html.includes("2026 World Cup Final Archive"),
+          "/today renders full server-side archive summary instead of empty Suspense fallback",
+        );
       }
 
       // Route-specific assertions

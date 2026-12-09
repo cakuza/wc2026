@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   return {
     title,
     description,
+    robots: { index: false, follow: true },
     alternates: { canonical: `${BASE}/world-cup-2026/results/${date}` },
     openGraph: {
     images: [DEFAULT_OG_IMAGE], title, description, url: `${BASE}/world-cup-2026/results/${date}`, type: "website" },

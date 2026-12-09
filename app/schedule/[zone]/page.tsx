@@ -29,6 +29,7 @@ export async function generateMetadata({
   return {
     title: z.title,
     description: z.description,
+    robots: { index: false, follow: true },
     alternates: { canonical: `${BASE_URL}/schedule/${z.slug}` },
     openGraph: {
     images: [DEFAULT_OG_IMAGE],
