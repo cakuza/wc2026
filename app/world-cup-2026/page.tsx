@@ -219,7 +219,15 @@ export default async function WorldCup2026Page() {
           >
             2027 FIFA Women&apos;s World Cup in Brazil
           </Link>{" "}
-          (32 teams, 8 Brazilian host cities, June 24 – July 25, 2027).
+          (32 teams, 8 Brazilian host cities, June 24 – July 25, 2027). You can also explore how
+          breakout World Cup stars shape global football language in our{" "}
+          <Link
+            href="/world-cup-iconic-names-and-culture"
+            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+          >
+            iconic World Cup names and football culture guide
+          </Link>
+          .
         </p>
       </section>
 

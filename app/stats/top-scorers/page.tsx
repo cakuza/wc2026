@@ -88,6 +88,11 @@ export default async function TopScorersPage() {
           <Link href="/world-cup-2026-data-sources" className="font-semibold text-accentText underline underline-offset-2">
             data provenance methodology
           </Link>
+          . For the wider cultural story behind football&apos;s biggest names from Pelé and Mia Hamm
+          to Kylian Mbappé and Aitana Bonmatí, see our{" "}
+          <Link href="/world-cup-iconic-names-and-culture" className="font-semibold text-accentText underline underline-offset-2">
+            iconic World Cup names and football culture guide
+          </Link>
           .
         </p>
       </section>
