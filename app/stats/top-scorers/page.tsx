@@ -65,6 +65,32 @@ export default async function TopScorersPage() {
       <p className="mb-4 text-sm leading-relaxed text-muted">The final FIFA World Cup Golden Boot standings. Kylian Mbappé won the Golden Boot with 10 goals. Players tied on goals stay level here unless the available, complete tiebreak information separates them.</p>
       <StatsNav />
       {hasData ? <><TopScorersTable rows={topScorers} /><p className="-mt-3 mb-4 text-xs leading-relaxed text-faint">Assist markers are provider-recorded event data, not official FIFA assist awards. An asterisk means the available assist or minutes coverage is incomplete and is not used to break a goals tie.</p><LastUpdated isoTimestamp={snapshot.updatedAt} label="Scorer data last synced" /></> : !snapshot.isFallback ? <div className="mb-6 rounded-xl border border-line bg-surface px-4 py-4 text-sm text-faint">No scorer data available yet. This table populates once enriched goal events from completed matches are synced.</div> : null}
+      <section aria-labelledby="golden-boot-context-heading" className="mt-6 rounded-xl border border-line bg-surface p-5">
+        <h2 id="golden-boot-context-heading" className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
+          2026 Golden Boot Race &amp; Scoring Context
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          With the expanded 48-team format increasing the maximum matches for semi-finalists to eight
+          (three group matches plus five knockout rounds), the 2026 FIFA World Cup generated{" "}
+          {snapshot.tournamentStats.totalGoals} goals across {snapshot.tournamentStats.matchesPlayed}{" "}
+          matches. France forward Kylian Mbappé secured the Golden Boot with 10 goals, while
+          decisive knockout strikes — including Ferran Torres&apos;s 106th-minute Final winner for
+          Spain and a 10-goal third-place match between England and France (6–4) — shaped the final
+          standings above.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Own goals and post-extra-time penalty shootout kicks are excluded from Golden Boot totals
+          in accordance with FIFA rules. View complete assist, card, and shootout leaderboards on{" "}
+          <Link href="/stats/players" className="font-semibold text-accentText underline underline-offset-2">
+            Player Stats
+          </Link>{" "}
+          or read our{" "}
+          <Link href="/world-cup-2026-data-sources" className="font-semibold text-accentText underline underline-offset-2">
+            data provenance methodology
+          </Link>
+          .
+        </p>
+      </section>
       <div className="mt-6 flex flex-wrap gap-3">
         {[{ href: "/stats", label: "All Stats" }, { href: "/groups", label: "Group Standings" }, { href: "/world-cup-third-place-qualification", label: "Third-Place Table" }, { href: "/qualified-eliminated-teams", label: "Qualified Teams" }].map((link) => <Link key={link.href} href={link.href} className="rounded-lg border border-line bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:border-lineStrong hover:text-ink">{link.label}</Link>)}
       </div>

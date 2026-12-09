@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { StatsNav } from "@/components/StatsNav";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -93,6 +94,43 @@ export default async function TeamsStatsPage() {
           </p>
         </div>
       )}
+
+      <section
+        aria-labelledby="team-stats-summary-heading"
+        className="mt-10 rounded-xl border border-line bg-surface p-5 sm:p-6"
+      >
+        <h2
+          id="team-stats-summary-heading"
+          className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+        >
+          How the 48 Teams Performed Across Attack &amp; Defense
+        </h2>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          Every leaderboard above summarizes complete tournament totals across all 104 archived
+          2026 FIFA World Cup fixtures. England and France led the tournament with 20 goals scored
+          apiece — culminating in England&apos;s 6–4 win in the third-place playoff — while
+          runners-up Argentina finished right behind on 19 goals.
+        </p>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          Defensively, champions Spain set the standard for the expanded 48-team format by
+          conceding only one goal across their entire championship campaign and posting seven clean
+          sheets (including a 1–0 extra-time shutout in the Final). Because semifinalists played
+          eight total fixtures while group-stage exits played three, pairing raw totals with clean
+          sheets and per-match discipline gives the clearest picture of team efficiency. Use the
+          comparison tool to evaluate any two teams head to head across all archived categories.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+          <Link href="/stats/compare" className="text-accentText hover:underline">
+            Compare Any Two Teams →
+          </Link>
+          <Link href="/stats/matches" className="text-accentText hover:underline">
+            2026 Match Records →
+          </Link>
+          <Link href="/world-cup-2026" className="text-accentText hover:underline">
+            2026 Tournament Vault →
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

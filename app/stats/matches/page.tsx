@@ -150,8 +150,11 @@ export default async function MatchesStatsPage() {
         <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
           At the opposite end of the tactical spectrum, champions Spain conceded just one goal
           through their entire title campaign and shut out Argentina 1–0 after extra time in the
-          Final (106&apos; Ferran Torres) at New York New Jersey Stadium. Explore individual player
-          scoring milestones, team attack/defense rankings, or the full archived fixture ledger below.
+          Final (106&apos; Ferran Torres) at New York New Jersey Stadium. Across the 72-match group
+          stage and 32-match knockout bracket, margins tightened sharply once elimination rounds
+          began, making both extremes — high-scoring bursts and resolute shutouts — defining
+          features of the first 48-team edition. Explore individual player scoring milestones, team
+          attack/defense rankings, or the full archived fixture ledger below.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
           <Link href="/matches/match-103" className="text-accentText hover:underline">

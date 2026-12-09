@@ -61,6 +61,38 @@ export default function TeamsByConfederationPage() {
 
         <TeamsByConfederation />
 
+        <section
+          aria-labelledby="confed-expansion-guide-heading"
+          className="mt-8 rounded-xl border border-line bg-surface p-5 sm:p-6"
+        >
+          <h2
+            id="confed-expansion-guide-heading"
+            className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+          >
+            How the 48-Team Expansion Reshaped Confederation Slots
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            Expanding the Men&apos;s World Cup from 32 to 48 teams added 16 new places across every
+            FIFA confederation. Europe (UEFA) rose from 13 to 16 teams, Africa (CAF) nearly doubled
+            from five to nine direct spots, Asia (AFC) expanded from 4.5 to eight direct slots,
+            South America (CONMEBOL) increased to six automatic berths, Oceania (OFC) gained its
+            first guaranteed direct place, and Concacaf featured six representatives led by
+            co-hosts Canada, Mexico, and the United States.
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            Every nation above links directly to its complete 2026 tournament archive — including
+            group tables, match scores, and squad lists. To compare confederation slot allocations
+            for the next FIFA tournament, see our{" "}
+            <Link
+              href="/womens-world-cup-2027/teams"
+              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+            >
+              2027 Women&apos;s World Cup qualified teams tracker (29 of 32 confirmed)
+            </Link>
+            .
+          </p>
+        </section>
+
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
         {[
           { href: getTodayHref(DEFAULT_TIMEZONE), label: "Match Center" },

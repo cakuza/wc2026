@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LiveDataAutoRefresh } from "@/components/LiveDataAutoRefresh";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
 import { LiveDataUnavailableNotice } from "@/components/LiveDataUnavailableNotice";
@@ -88,6 +89,48 @@ export default async function StatsPage() {
         hasEventData={hasEventData}
         awards={archive.awards}
       />
+
+      <div className="mx-auto max-w-5xl px-4 pb-10">
+        <section
+          aria-labelledby="stats-hub-summary-heading"
+          className="mt-8 rounded-xl border border-line bg-surface p-5 sm:p-6"
+        >
+          <h2
+            id="stats-hub-summary-heading"
+            className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+          >
+            2026 World Cup Final Statistics Archive Overview
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            The first 48-team FIFA World Cup spanned 104 matches from 11 June to 19 July 2026 across
+            16 stadiums in the United States, Mexico, and Canada, finishing with{" "}
+            {snapshot.tournamentStats.totalGoals} goals ({snapshot.tournamentStats.averageGoalsPerMatch}{" "}
+            per match) and {snapshot.tournamentStats.cleanSheets} clean sheets. Champions Spain
+            allowed just one goal across the entire tournament, while England and France led all
+            teams with 20 goals each and Kylian Mbappé finished as Golden Boot winner with 10 goals.
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            Every ranking on this hub is computed directly from our frozen, canonical 2026 match
+            archive with recorded data provenance. Dive deeper into individual{" "}
+            <Link href="/stats/players" className="font-semibold text-accentText underline underline-offset-2">
+              player leaderboards
+            </Link>
+            ,{" "}
+            <Link href="/stats/teams" className="font-semibold text-accentText underline underline-offset-2">
+              team attack &amp; defense tables
+            </Link>
+            ,{" "}
+            <Link href="/stats/compare" className="font-semibold text-accentText underline underline-offset-2">
+              head-to-head comparisons
+            </Link>
+            , or switch to our active{" "}
+            <Link href="/womens-world-cup-2027" className="font-semibold text-accentText underline underline-offset-2">
+              2027 Women&apos;s World Cup Brazil hub
+            </Link>
+            .
+          </p>
+        </section>
+      </div>
     </>
   );
 }

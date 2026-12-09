@@ -317,6 +317,52 @@ export default async function TeamQualificationPage({
           </ul>
         </section>
 
+        {/* Editorial Qualification Review */}
+        {teamRow && allGroupMatchesFinished && (
+          <section
+            aria-labelledby="qual-review-heading"
+            className="mb-6 rounded-xl border border-line bg-surface p-5"
+          >
+            <h2
+              id="qual-review-heading"
+              className="font-heading text-base font-extrabold uppercase tracking-wide text-ink"
+            >
+              {name} Group {group} Qualification Review
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {qualText} Across three Group {group} fixtures against{" "}
+              {groupTeams
+                .filter((t) => t.key !== team.key)
+                .map((t) => countryName(t.key, "en"))
+                .join(", ")}
+              , {name} collected {teamPoints} point{teamPoints !== 1 ? "s" : ""} with{" "}
+              {teamRow.goalsFor} goal{teamRow.goalsFor !== 1 ? "s" : ""} scored and{" "}
+              {teamRow.goalsAgainst} conceded (goal difference{" "}
+              {teamRow.goalDifference > 0 ? `+${teamRow.goalDifference}` : teamRow.goalDifference}).
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Under the 48-team 2026 World Cup rules, the top two teams in each of the 12 groups
+              reached the Round of 32 automatically while third-placed finishers were ranked by
+              points, goal difference, and goals scored to award the final eight knockout places.
+              See {name}&apos;s full match archive on the{" "}
+              <Link
+                href={`/teams/${slug}`}
+                className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+              >
+                {name} team profile
+              </Link>{" "}
+              or review FIFA&apos;s official{" "}
+              <Link
+                href="/world-cup-2026-group-tiebreakers"
+                className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+              >
+                2026 group tiebreaker order
+              </Link>
+              .
+            </p>
+          </section>
+        )}
+
         {/* Related links */}
         <div className="flex flex-wrap gap-3">
           {[

@@ -139,6 +139,18 @@ export default async function GroupPage({
   const prevGroup = idx > 0 ? GROUP_LETTERS[idx - 1] : null;
   const nextGroup = idx < GROUP_LETTERS.length - 1 ? GROUP_LETTERS[idx + 1] : null;
 
+  const groupGoalsTotal = matches.reduce((sum, m) => {
+    const snap = snapshot.matches[matchSlug(m)];
+    return sum + (snap?.homeScore ?? 0) + (snap?.awayScore ?? 0);
+  }, 0);
+  const runnerUp = standingsRows[1];
+  const thirdPlaced = standingsRows[2];
+  const fourthPlaced = standingsRows[3];
+  const runnerUpName = runnerUp ? countryName(runnerUp.teamKey, "en") : null;
+  const thirdPlacedName = thirdPlaced ? countryName(thirdPlaced.teamKey, "en") : null;
+  const fourthPlacedName = fourthPlaced ? countryName(fourthPlaced.teamKey, "en") : null;
+  const thirdOutcome = thirdPlaced ? teamOutcomes.get(thirdPlaced.teamKey) : undefined;
+
   return (
     <>
       <LiveDataAutoRefresh intervalMs={refreshPolicy.intervalMs} />
@@ -313,6 +325,50 @@ export default async function GroupPage({
             })}
           </div>
         </section>
+
+        {/* Group Archive Summary */}
+        {allGroupMatchesFinished && leader && runnerUp && thirdPlaced && fourthPlaced && (
+          <section
+            aria-labelledby="group-archive-summary-heading"
+            className="mb-6 rounded-xl border border-line bg-surface p-5"
+          >
+            <h2
+              id="group-archive-summary-heading"
+              className="font-heading text-base font-extrabold uppercase tracking-wide text-ink"
+            >
+              Group {letter} Tournament Recap &amp; Qualification Summary
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Across all six Group {letter} matches in the 2026 FIFA World Cup, {groupGoalsTotal}{" "}
+              goals were scored ({(groupGoalsTotal / 6).toFixed(2)} per match). {leaderName} topped
+              the table on {leader.points} point{leader.points !== 1 ? "s" : ""} (
+              {leader.goalsFor} scored, {leader.goalsAgainst} conceded), followed by {runnerUpName}{" "}
+              in second place with {runnerUp.points} point{runnerUp.points !== 1 ? "s" : ""} — both
+              securing automatic Round of 32 qualification under the 48-team tournament format.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {thirdPlacedName} finished third on {thirdPlaced.points} point
+              {thirdPlaced.points !== 1 ? "s" : ""} ({thirdOutcome ? `${thirdOutcome.toLowerCase()}` : "entering the 12-group third-place ranking"}),
+              while {fourthPlacedName} concluded the group in fourth place with{" "}
+              {fourthPlaced.points} point{fourthPlaced.points !== 1 ? "s" : ""}. Compare every
+              third-place cutoff across all twelve groups on our{" "}
+              <Link
+                href="/world-cup-third-place-qualification"
+                className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+              >
+                third-place qualification table
+              </Link>{" "}
+              or follow the{" "}
+              <Link
+                href="/womens-world-cup-2027"
+                className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+              >
+                2027 Women&apos;s World Cup Brazil guide
+              </Link>
+              .
+            </p>
+          </section>
+        )}
 
         {/* Prev / next group nav */}
         <div className="mb-6 flex items-center justify-between">

@@ -58,6 +58,13 @@ export default function QuizPage() {
               two-time winners Spain, France, and Uruguay.
             </li>
           </ul>
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            Each round grades your answers immediately with brief explanations so you can verify
+            exact tournament rules, host-city milestones, and scoring totals rather than guessing.
+            Whether you are revisiting the 104-match 2026 archive or brushing up on international
+            football history ahead of the 2027 FIFA Women&apos;s World Cup in Brazil, every fact in
+            this quiz connects directly to our permanent reference guides below.
+          </p>
           <div className="mt-5 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
             <Link href="/world-cup-2026" className="text-accentText hover:underline">
               Explore 2026 Vault →

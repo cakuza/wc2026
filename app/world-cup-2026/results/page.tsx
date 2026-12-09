@@ -96,7 +96,7 @@ export default async function WorldCup2026ResultsPage() {
 
       <p className="mb-1 font-heading text-sm font-bold uppercase tracking-[0.3em] text-accentText">2026 World Cup Archive</p>
       <h1 className="mb-2 font-heading text-4xl font-extrabold uppercase tracking-wide text-ink sm:text-5xl">Full Results</h1>
-      <p className="mb-6 max-w-2xl text-sm leading-relaxed text-muted">
+      <p className="mb-4 max-w-2xl text-sm leading-relaxed text-muted">
         {completedCount} of {MATCHES.length} matches completed · {stats.totalGoals} total goals · {stats.cleanSheets} clean sheets.{" "}
         <Link href="/world-cup-2026" className="underline decoration-lineStrong underline-offset-2 hover:text-ink">Archive hub</Link>
         {" · "}
@@ -104,6 +104,37 @@ export default async function WorldCup2026ResultsPage() {
         {" · "}
         <Link href="/stats" className="underline decoration-lineStrong underline-offset-2 hover:text-ink">Statistics</Link>
       </p>
+
+      <section
+        aria-labelledby="results-archive-intro-heading"
+        className="mb-8 rounded-xl border border-line bg-surface p-5"
+      >
+        <h2
+          id="results-archive-intro-heading"
+          className="font-heading text-base font-extrabold uppercase tracking-wide text-ink"
+        >
+          Complete 104-Match 2026 World Cup Score Ledger
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Every match from opening day at Mexico City&apos;s Estadio Azteca (11 June 2026) through
+          Spain&apos;s 1–0 extra-time Final win over Argentina at New York New Jersey Stadium (19
+          July 2026) is organized below by tournament stage — from the Final and England&apos;s 6–4
+          third-place playoff back through the semi-finals, quarter-finals, Round of 16, Round of
+          32, and all 72 group-stage games.
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Select any scoreline to open its permanent match report with verified goalscorers,
+          minutes, extra-time or penalty notations, and group context. For upcoming FIFA tournament
+          fixtures, visit our{" "}
+          <Link
+            href="/womens-world-cup-2027"
+            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+          >
+            2027 FIFA Women&apos;s World Cup Brazil hub
+          </Link>
+          .
+        </p>
+      </section>
 
       <nav aria-label="Jump to stage" className="mb-8 flex flex-wrap gap-2">
         {STAGE_ORDER.map((stage) => {
