@@ -2,12 +2,14 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
+import { Flag } from "@/components/Flag";
+import { WorldCupNamingExplorer } from "@/components/WorldCupNamingExplorer";
 import { articleSchema } from "@/lib/schema";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
 const PAGE_URL = `${BASE_URL}/world-cup-iconic-names-and-culture`;
 const ARTICLE_DATE_PUBLISHED = "2026-12-10T01:05:00+03:00";
-const ARTICLE_DATE_MODIFIED = "2026-12-10T01:05:00+03:00";
+const ARTICLE_DATE_MODIFIED = "2026-12-10T01:35:00+03:00";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -16,124 +18,133 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Iconic World Cup Names & Football Culture",
+  title: "When World Cup Stars Reshape Baby Names",
   description:
-    "How FIFA World Cup heroes shape global football culture — from Brazilian mononyms and 2026 champions to documented birth-record shifts and Brazil 2027 stars.",
+    "How World Cup breakthroughs show up in public birth records — from Mbappé (17×), Iker (12×) and Mia Hamm to Brazil's mononym legends and 2027 stars.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "Iconic World Cup Names & Football Culture",
+    title: "When World Cup Stars Reshape Baby Names",
     description:
-      "From Brazilian jersey mononyms and 2026 title heroes to public birth-record trends and the stars heading toward Brazil 2027.",
+      "Public birth-record surges from Mbappé, Messi, Mia Hamm and Aitana Bonmatí, plus Brazil's mononym tradition ahead of 2027.",
     url: PAGE_URL,
     type: "website",
   },
 };
 
-const BIRTH_RECORD_MILESTONES: {
-  name: string;
-  player: string;
-  tournament: string;
-  documentedShift: string;
-}[] = [
-  {
-    name: "Mia",
-    player: "Mia Hamm (United States)",
-    tournament: "1995 & 1999 Women's World Cup",
-    documentedShift:
-      "Rose from 861 U.S. girls in 1994 to 2,738 in 1999, eventually peaking at 14,943 in 2015 and holding top-10 status a decade later.",
-  },
-  {
-    name: "Landon",
-    player: "Landon Donovan (United States)",
-    tournament: "2002 Men's World Cup",
-    documentedShift:
-      "Accelerated after Donovan's quarterfinal run from 1,881 U.S. boys in 2001 to a 2010 peak of 10,483.",
-  },
-  {
-    name: "Beckham",
-    player: "David Beckham (England)",
-    tournament: "2002 World Cup & 2007 MLS move",
-    documentedShift:
-      "Climbed from 5 U.S. boys in 2001 to 2,185 in 2025 — compared with only 3 boys in England and Wales (ONS) in 2025.",
-  },
-  {
-    name: "Iker",
-    player: "Iker Casillas (Spain)",
-    tournament: "2010 Men's World Cup",
-    documentedShift:
-      "More than 12x growth in the U.S. after Spain's first title — from 175 boys in 2009 to 2,176 in 2015.",
-  },
-  {
-    name: "Kylian",
-    player: "Kylian Mbappé (France)",
-    tournament: "2018 & 2022 Men's World Cup",
-    documentedShift:
-      "Jumped 17x in U.S. SSA records from 55 boys in 2017 to 950 in 2023 following his teenage 2018 Final goal and 2022 Final hat-trick.",
-  },
-  {
-    name: "Lionel",
-    player: "Lionel Messi (Argentina)",
-    tournament: "2022 Men's World Cup",
-    documentedShift:
-      "Nearly doubled in Argentina's RENAPER registry after the 2022 title (4,863 in 2022 to 9,505 in 2023, first and middle names combined).",
-  },
-  {
-    name: "Aitana",
-    player: "Aitana Bonmatí (Spain)",
-    tournament: "2023 Women's World Cup",
-    documentedShift:
-      "U.S. registrations rose 38% in 2023 (from 990 to 1,368) and reached 1,460 in 2024 after Spain's title and Bonmatí's Golden Ball.",
-  },
+const HERO_STATS = [
+  { value: "17×", label: "Kylian U.S. Surge", sub: "55 (2017) → 950 (2023)" },
+  { value: "12×", label: "Iker Post-2010 Jump", sub: "175 (2009) → 2,176 (2015)" },
+  { value: "~2×", label: "Lionel in Argentina", sub: "4,863 → 9,505 after Qatar" },
+  { value: "+56%", label: "Alessia & +47% Aitana", sub: "Women's WC momentum" },
 ];
 
-const BRAZIL_MONONYM_TRADITIONS: {
-  name: string;
-  era: string;
-  story: string;
-}[] = [
+const HERO_PORTRAITS = [
+  { src: "/images/culture/kylian-mbappe.jpg", alt: "Kylian Mbappé" },
+  { src: "/images/culture/lionel-messi.jpg", alt: "Lionel Messi" },
+  { src: "/images/culture/aitana-bonmati.jpg", alt: "Aitana Bonmatí" },
+  { src: "/images/culture/alessia-russo.jpg", alt: "Alessia Russo" },
+  { src: "/images/culture/pele.jpg", alt: "Pelé" },
+];
+
+const BRAZIL_MONONYMS = [
   {
     name: "Pelé",
-    era: "1958, 1962, 1970 World Cup Champion",
+    fullName: "Edson Arantes do Nascimento",
+    era: "1958 · 1962 · 1970 Champion",
+    portrait: "/images/culture/pele.jpg",
+    portraitPos: "object-[50%_15%]",
     story:
-      "Born Edson Arantes do Nascimento, he turned a childhood nickname into the single most recognizable mononym in global sport — cementing the Brazilian tradition of playing under one word on the back of a yellow shirt.",
+      "Turned a childhood nickname into football's defining mononym — cementing Brazil's tradition of wearing a single word on the back of the yellow shirt.",
   },
   {
     name: "Marta",
-    era: "Six-Time World Cup Veteran & Brazil Icon",
+    fullName: "Marta Vieira da Silva",
+    era: "6 World Cups · Brazil Icon",
+    portrait: "/images/culture/marta.jpg",
+    portraitPos: "object-[50%_18%]",
     story:
-      "Known worldwide simply by her first name, Marta Vieira da Silva became the all-time face of Brazilian women's football and unveiled Zanara, the official mascot of the 2027 FIFA Women's World Cup in Brazil.",
+      "Known globally by one given name, Marta carried Brazilian women's football across six tournaments and unveiled Zanara, the official mascot of Brazil 2027.",
   },
   {
     name: "Formiga",
-    era: "Seven Women's World Cups (1995–2019)",
+    fullName: "Miraildes Maciel Mota",
+    era: "7 World Cups (1995–2019)",
+    portrait: "/images/culture/formiga.png",
+    portraitPos: "object-[50%_15%]",
     story:
-      "Miraildes Maciel Mota's nickname — Portuguese for 'ant', earned for her tireless midfield work rate — shows how descriptive nicknames in Brazil often outlive formal surnames across decades of international play.",
+      "Portuguese for 'ant' — earned for her relentless midfield stamina — showing how descriptive Brazilian nicknames routinely outlive formal surnames.",
   },
   {
     name: "Kaká",
+    fullName: "Ricardo Izecson dos Santos Leite",
     era: "2002 World Cup Champion",
+    portrait: "/images/culture/kaka.jpg",
+    portraitPos: "object-[50%_16%]",
     story:
-      "Ricardo Izecson dos Santos Leite adopted the childhood shortening his younger brother used when trying to pronounce 'Ricardo', illustrating how affectionate family diminutives regularly reach the World Cup stage.",
+      "Adopted his younger brother's childhood attempt to say 'Ricardo', illustrating how affectionate family diminutives reach the World Cup stage.",
+  },
+];
+
+const BRAZIL_2027_STARS = [
+  { name: "Sophia", player: "Sophia Wilson", country: "United States", flag: "us", note: "2024 Olympic Gold · U.S. #5" },
+  { name: "Chloe", player: "Chloe Kelly", country: "England", flag: "gb-eng", note: "Euro Champions · U.S. #23" },
+  { name: "Naomi", player: "Naomi Girma", country: "United States", flag: "us", note: "Olympic Gold · +22% 10-yr" },
+  { name: "Catalina", player: "Cata Coll", country: "Spain", flag: "es", note: "Defending Champions · +138%" },
+  { name: "Ada", player: "Ada Hegerberg", country: "Norway", flag: "no", note: "1st Women's Ballon d'Or" },
+  { name: "Gabriela", player: "Gabi Portilho", country: "Brazil", flag: "br", note: "2027 Host Nation Star" },
+  { name: "Trinity", player: "Trinity Rodman", country: "United States", flag: "us", note: "2024 Olympic Gold" },
+  { name: "Linda", player: "Linda Caicedo", country: "Colombia", flag: "co", note: "2023 Goal of the Tournament" },
+  { name: "Alexia", player: "Alexia Putellas", country: "Spain", flag: "es", note: "2× World Player of the Year" },
+  { name: "Hinata", player: "Hinata Miyazawa", country: "Japan", flag: "jp", note: "2023 World Cup Golden Boot" },
+];
+
+const ARCHIVE_2026_HEADLINERS = [
+  {
+    eyebrow: "2026 Final Winner · 106'",
+    title: "Ferran Torres & Spain",
+    flag: "es",
+    stat: "1–0 AET vs Argentina",
+    body: "Spain conceded only one goal across all eight matches of the expanded 48-team World Cup, lifting their second title via Ferran Torres's 106th-minute strike in New York/New Jersey.",
+    href: "/matches/match-104",
+    cta: "Read Match 104 Final Report →",
+  },
+  {
+    eyebrow: "2026 Golden Boot Winner",
+    title: "Kylian Mbappé",
+    flag: "fr",
+    stat: "10 Goals for France",
+    body: "Already responsible for a 17× U.S. naming surge after 2018 and 2022, Mbappé kept his name atop world football by leading all 2026 scorers with 10 goals.",
+    href: "/stats/top-scorers",
+    cta: "View 2026 Top Scorers →",
+  },
+  {
+    eyebrow: "Highest-Scoring 2026 Match",
+    title: "Saka & Bellingham (England)",
+    flag: "gb-eng",
+    stat: "England 6–4 France",
+    body: "England and France closed the penultimate day in Miami with a 10-goal third-place thriller featuring Bukayo Saka and Jude Bellingham — the scoring peak of the 104-match archive.",
+    href: "/matches/match-103",
+    cta: "Read Match 103 Report →",
   },
 ];
 
 const FAQS = [
   {
-    q: "Why do FIFA World Cup tournaments influence baby-naming trends?",
-    a: "A World Cup concentrates global television, streaming, and social attention into one summer month every four years. Unlike club seasons split across domestic leagues, a breakout World Cup run repeats a player's name across millions of households simultaneously, often accelerating names that were already gaining familiarity.",
+    q: "Why do FIFA World Cup tournaments show up in national birth records?",
+    a: "A World Cup concentrates global broadcast and social attention into one summer month every four years. Unlike club seasons split across domestic leagues, a breakout tournament repeats a player's name across millions of households at once, often accelerating names that were already gaining familiarity.",
   },
   {
-    q: "Do World Cup spikes prove a single match caused a naming boom?",
+    q: "Do tournament spikes prove a single match caused a naming boom?",
     a: "No. Demographic researchers treat tournament summers as timing catalysts rather than sole causes. Several documented climbers — including Mia in the 1990s and Aitana in the 2020s — were already trending upward before a World Cup victory amplified their visibility.",
   },
   {
-    q: "Why do so many Brazilian footballers wear a single name on their shirts?",
-    a: "Portuguese naming conventions typically include multiple family surnames, so Brazilian everyday life and football culture favor a single given name, affectionate diminutive (such as Kaká or Gabi), or descriptive nickname (such as Pelé or Formiga). That tradition will be front and center when Brazil hosts the 2027 Women's World Cup.",
+    q: "Why did Beckham surge in the United States but barely register in England?",
+    a: "Naming conventions differ sharply across countries. American parents frequently adopt surnames as given names, helping Beckham climb from 5 U.S. boys in 2001 to 2,185 in 2025, whereas UK ONS records listed just 3 boys named Beckham in England and Wales in 2025.",
   },
   {
-    q: "Which 2026 World Cup stars left the biggest mark on the archive?",
-    a: "Spain captured the expanded 48-team 2026 FIFA World Cup with Ferran Torres scoring the 106th-minute extra-time winner in the 1–0 Final over Argentina, while France forward Kylian Mbappé finished atop the Golden Boot table with 10 goals.",
+    q: "Why do so many Brazilian footballers go by a single name on their shirts?",
+    a: "Portuguese naming customs typically combine multiple family surnames, so Brazilian everyday life and football culture favor a single given name (Marta), family diminutive (Kaká, Gabi), or descriptive nickname (Pelé, Formiga).",
   },
   {
     q: "Is WorldCupMatchDay affiliated with FIFA?",
@@ -152,35 +163,13 @@ const faqLd = {
 };
 
 const articleLd = articleSchema({
-  headline: "Iconic World Cup Names & Football Culture (1930–2027)",
+  headline: "When World Cup Stars Reshape Baby Names & Football Culture",
   description:
-    "How FIFA World Cup heroes shape global football culture — from Brazilian mononyms and 2026 champions to documented birth-record shifts and Brazil 2027 stars.",
+    "How World Cup breakthroughs show up in public birth records — from Mbappé (17×), Iker (12×) and Mia Hamm to Brazil's mononym legends and 2027 stars.",
   url: PAGE_URL,
   datePublished: ARTICLE_DATE_PUBLISHED,
   dateModified: ARTICLE_DATE_MODIFIED,
 });
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-9">
-      <h2 className="mb-3 font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl">
-        {title}
-      </h2>
-      <div className="space-y-3.5 text-sm leading-relaxed text-muted">{children}</div>
-    </section>
-  );
-}
-
-function InfoCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl border border-line bg-surface px-4 py-3">
-      <div className="font-heading text-lg font-extrabold text-ink">{value}</div>
-      <div className="font-heading text-[10px] font-bold uppercase tracking-widest text-faint">
-        {label}
-      </div>
-    </div>
-  );
-}
 
 export default function WorldCupIconicNamesAndCulturePage() {
   return (
@@ -198,289 +187,312 @@ export default function WorldCupIconicNamesAndCulturePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
       />
 
-      <div className="mx-auto max-w-3xl px-4 py-8">
+      <div className="mx-auto max-w-5xl px-4 py-8">
         <BreadcrumbNav items={breadcrumbs} />
-        <p className="mb-2 font-heading text-sm font-bold uppercase tracking-[0.28em] text-accentText">
-          World Cup Culture · 1930–2027
-        </p>
-        <h1 className="mb-3 font-heading text-3xl font-extrabold uppercase tracking-wide text-ink sm:text-4xl">
-          Iconic World Cup Names &amp; Global Football Culture
-        </h1>
-        <p className="mb-6 max-w-2xl text-sm leading-relaxed text-muted">
-          Trophies decide the history books, but the names shouted from stands and broadcast booths
-          often travel much further than the final whistle. From Brazil&apos;s famous single-name
-          jersey tradition to documented waves in national birth registers — and from the{" "}
-          <Link
-            href="/world-cup-2026"
-            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-          >
-            2026 FIFA World Cup archive
-          </Link>{" "}
-          to the upcoming{" "}
-          <Link
-            href="/womens-world-cup-2027"
-            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-          >
-            2027 Women&apos;s World Cup in Brazil
-          </Link>{" "}
-          — here is how football&apos;s biggest stage leaves a permanent mark on language and naming
-          culture.
-        </p>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <InfoCard label="Archive Scope" value="104 Matches" />
-          <InfoCard label="2026 Goals" value="308 Scored" />
-          <InfoCard label="Brazil 2027" value="32 Nations" />
-          <InfoCard label="Public Registries" value="5 Countries" />
-        </div>
-
-        <Section title="Why World Cup Summers Turn Players Into Household Names">
-          <p>
-            Club football commands fierce loyalty, yet its audience is fragmented across leagues,
-            time zones, and pay-TV subscriptions. A FIFA World Cup compresses an entire sport into
-            one shared global calendar. Over four to six weeks, casual viewers and lifelong
-            supporters hear the same decisive names repeated during penalty shootouts, stoppage-time
-            winners, and trophy lifts.
-          </p>
-          <p>
-            That cultural concentration explains why single tournament moments linger for decades.
-            Supporters who never watched a regular-season league match still recognize the names
-            behind 1958, 1986, 1999, 2010, 2022, and 2026. Over time, those names migrate from
-            replica shirts and street-football nicknames into pop culture, sports journalism, and
-            even official civil birth registries across multiple continents.
-          </p>
-        </Section>
-
-        <Section title="How World Cup Breakthroughs Appear in Public Birth Records">
-          <p>
-            Public civil registries — including the U.S. Social Security Administration (SSA), the
-            UK Office for National Statistics (ONS), Spain&apos;s INE, France&apos;s INSEE, and
-            Argentina&apos;s RENAPER — offer a rare, measurable way to see when a football hero
-            crosses from sports coverage into everyday family life.
-          </p>
-          <p>
-            Crucially, demographic timing does not mean a single goal acted as the only cause. Names
-            like <strong>Mia</strong> in the 1990s or <strong>Aitana</strong> in the early 2020s
-            were already gaining momentum before major tournament runs accelerated their climb.
-            Still, the year-by-year inflection points around World Cup summers are unmistakable,
-            and they often diverge sharply between home countries and international markets —
-            especially in the United States, where surnames such as <strong>Beckham</strong> took
-            off far faster as given names than they did in England and Wales.
-          </p>
-
-          <div className="my-4 overflow-hidden rounded-xl border border-line bg-surface">
-            <div className="border-b border-line bg-canvas/50 px-4 py-3">
-              <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-ink">
-                Documented World Cup Naming Shifts in Public Birth Registries
-              </span>
+        {/* Magazine-Grade Visual Hero + Integrated Almanac Strip */}
+        <header className="overflow-hidden rounded-2xl border border-lineStrong bg-surface">
+          <div className="relative overflow-hidden">
+            {/* Background Stadium Photo + Dark Scrim */}
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg"
+                alt=""
+                width={1200}
+                height={750}
+                className="h-full w-full object-cover object-center opacity-25"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(105deg, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.88) 55%, rgba(10,22,40,0.72) 100%)",
+                }}
+              />
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead>
-                  <tr className="border-b border-line font-heading text-[11px] font-bold uppercase tracking-widest text-faint">
-                    <th className="px-4 py-2.5">Name</th>
-                    <th className="px-4 py-2.5">Player &amp; Tournament</th>
-                    <th className="px-4 py-2.5">Recorded Shift</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-line">
-                  {BIRTH_RECORD_MILESTONES.map((row) => (
-                    <tr key={row.name}>
-                      <td className="whitespace-nowrap px-4 py-3 font-heading text-sm font-extrabold text-ink">
-                        {row.name}
-                      </td>
-                      <td className="px-4 py-3 text-xs text-muted">
-                        <span className="font-semibold text-ink">{row.player}</span>
-                        <br />
-                        <span className="text-faint">{row.tournament}</span>
-                      </td>
-                      <td className="px-4 py-3 text-xs leading-relaxed text-muted">
-                        {row.documentedShift}
-                      </td>
-                    </tr>
+
+            <div className="relative z-10 grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.45fr_auto] lg:items-end">
+              <div>
+                <p className="font-heading text-xs font-extrabold uppercase tracking-[0.26em] text-accentText">
+                  Data Feature · World Cup Culture (1993–2027)
+                </p>
+                <h1 className="mt-2 font-heading text-3xl font-black uppercase leading-[1.06] tracking-wide text-white sm:text-5xl">
+                  When World Cup Stars Reshape Baby Names &amp; Football Culture
+                </h1>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-[15px]">
+                  Some fans buy the shirt; others give the name to a child. Across five national
+                  civil registries, World Cup breakthroughs from Mia Hamm and Iker Casillas to
+                  Kylian Mbappé, Lionel Messi, and Aitana Bonmatí show up as unmistakable spikes —
+                  echoing Brazil&apos;s iconic single-name jersey culture ahead of the 2027
+                  Women&apos;s World Cup.
+                </p>
+              </div>
+
+              {/* Overlapping Featured Player Portrait Stack */}
+              <div className="flex flex-col items-start lg:items-end">
+                <div className="flex -space-x-3">
+                  {HERO_PORTRAITS.map((p) => (
+                    <div
+                      key={p.alt}
+                      className="h-14 w-14 overflow-hidden rounded-full border-2 border-[#0a1628] bg-surfaceRaised shadow-md sm:h-16 sm:w-16"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={p.src}
+                        alt={p.alt}
+                        width={128}
+                        height={128}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
                   ))}
-                </tbody>
-              </table>
+                </div>
+                <p className="mt-2 font-heading text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                  5 Civil Registries · 1993–2025 Data + Brazil 2027
+                </p>
+              </div>
             </div>
           </div>
 
-          <p>
-            One of the most striking patterns in those records is how women&apos;s football has
-            driven both long-term classics and rapid modern surges. From Mia Hamm&apos;s 1999
-            breakthrough and Carli Lloyd&apos;s 2015 Final hat-trick to Aitana Bonmatí&apos;s 2023
-            Golden Ball and England forward Alessia Russo&apos;s consecutive major finals, women&apos;s
-            tournaments consistently leave a clear imprint on national registries. For the full
-            year-by-year U.S. Social Security birth charts, cross-Atlantic country comparisons, and
-            pronunciation notes across 25 men&apos;s and women&apos;s stars, see BabyNameScore&apos;s
-            data study on{" "}
-            <a
-              href="https://www.babynamescore.com/soccer-baby-names"
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              soccer baby names in U.S. birth records
-            </a>
-            .
-          </p>
-        </Section>
-
-        <Section title="Brazil's Mononym Tradition & The Road to Brazil 2027">
-          <p>
-            No football nation shapes global naming culture quite like Brazil. Because Portuguese
-            naming customs commonly combine maternal and paternal surnames into long full names,
-            Brazilian players and supporters naturally distill identities down to a single given
-            name, family diminutive, or vivid nickname. When the{" "}
-            <Link
-              href="/womens-world-cup-2027"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              2027 FIFA Women&apos;s World Cup
-            </Link>{" "}
-            arrives in South America for the first time (June 24 – July 25, 2027 across eight
-            Brazilian host cities), that tradition will sit directly in the global spotlight.
-          </p>
-
-          <div className="grid gap-3 pt-1 sm:grid-cols-2">
-            {BRAZIL_MONONYM_TRADITIONS.map((item) => (
-              <div
-                key={item.name}
-                className="rounded-xl border border-line bg-surface p-4"
-              >
-                <p className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
-                  {item.name}
+          {/* Integrated 4-Tile Story-Specific Stat Strip */}
+          <div className="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-4">
+            {HERO_STATS.map((tile) => (
+              <div key={tile.label} className="bg-surface px-4 py-3.5 sm:px-5">
+                <p className="font-heading text-2xl font-black tabular-nums text-accentText sm:text-3xl">
+                  {tile.value}
                 </p>
-                <p className="mt-0.5 font-heading text-[11px] font-bold uppercase tracking-wider text-accentText">
-                  {item.era}
+                <p className="mt-0.5 font-heading text-xs font-extrabold uppercase tracking-wide text-ink">
+                  {tile.label}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted">{item.story}</p>
+                <p className="mt-0.5 text-[11px] text-faint">{tile.sub}</p>
               </div>
             ))}
           </div>
+        </header>
 
-          <p>
-            Ahead of the{" "}
+        {/* Section 01: Interactive Portrait & Growth Multiplier Explorer */}
+        <section className="mt-10" aria-labelledby="section-birth-records-heading">
+          <div className="mb-5">
+            <p className="font-heading text-xs font-extrabold uppercase tracking-[0.22em] text-accentText">
+              01 · Public Civil Registries
+            </p>
+            <h2
+              id="section-birth-records-heading"
+              className="mt-1 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+            >
+              8 World Cup Breakthroughs Tracked in Birth Records
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+              Club football splits attention across domestic leagues, whereas a World Cup puts one
+              tournament into millions of homes for a full month. Public records from the U.S.
+              Social Security Administration (SSA), UK ONS, Spain INE, France INSEE, and Argentina
+              RENAPER capture that ripple — though researchers treat tournaments as timing
+              catalysts rather than sole causes, since names like Mia and Aitana were already rising
+              before their biggest summers.
+            </p>
+          </div>
+
+          <WorldCupNamingExplorer />
+        </section>
+
+        {/* Section 02: Brazil's Mononym Tradition & 10 Stars for Brazil 2027 */}
+        <section className="mt-12" aria-labelledby="section-brazil-mononyms-heading">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.22em]">
+                02 · Road to Brazil 2027
+              </p>
+              <h2
+                id="section-brazil-mononyms-heading"
+                className="mt-1 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+              >
+                Brazil&apos;s Single-Name Jersey Tradition &amp; 2027 Stars
+              </h2>
+            </div>
+            <Link
+              href="/womens-world-cup-2027"
+              className="rounded-md border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+            >
+              2027 Women&apos;s World Cup Hub →
+            </Link>
+          </div>
+
+          <p className="mb-5 max-w-3xl text-sm leading-relaxed text-muted">
+            No football culture shapes naming identity quite like Brazil. Because Portuguese full
+            names routinely combine multiple family surnames, Brazilian footballers condense
+            themselves onto the back of a shirt as a single given name, affectionate diminutive, or
+            vivid nickname — a tradition that takes center stage when South America hosts its first{" "}
             <Link
               href="/womens-world-cup-2027/draw"
               className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
             >
-              Rio de Janeiro Final Draw
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/womens-world-cup-2027/teams"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              32-team tournament lineup
+              Women&apos;s World Cup (June 24 – July 25, 2027)
             </Link>
-            , a new wave of women&apos;s stars is poised to define the 2027 summer across every
-            confederation — from defending champions Spain (Aitana Bonmatí, Alexia Putellas, Cata
-            Coll) and hosts Brazil (Gabi Portilho) to England (Alessia Russo, Chloe Kelly), the
-            United States (Sophia Wilson, Naomi Girma, Trinity Rodman), Norway (Ada Hegerberg),
-            Colombia (Linda Caicedo), and 2023 Golden Boot winner Hinata Miyazawa of Japan. Even
-            the tournament&apos;s official mascot, <strong>Zanara</strong> — introduced in São
-            Paulo by Marta — reflects how modern World Cups weave Brazilian identity into every
-            detail of the event.
+            .
           </p>
-        </Section>
 
-        <Section title="Names That Defined the 2026 FIFA World Cup Archive">
-          <p>
-            The newly concluded 48-team 2026 FIFA World Cup across the United States, Canada, and
-            Mexico added its own chapter of unforgettable names across 104 matches and 308 goals.
-            Champions{" "}
-            <Link
-              href="/teams/spain"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              Spain
-            </Link>{" "}
-            built a historic defensive run — conceding just one goal across eight matches — before{" "}
-            <strong>Ferran Torres</strong> struck the 106th-minute extra-time winner in{" "}
-            <Link
-              href="/matches/match-104"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              Spain&apos;s 1–0 Final victory over Argentina
-            </Link>{" "}
-            at New York New Jersey Stadium.
-          </p>
-          <p>
-            In the individual scoring race,{" "}
-            <Link
-              href="/teams/france"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              France
-            </Link>{" "}
-            forward <strong>Kylian Mbappé</strong> extended his remarkable World Cup legacy by
-            winning the{" "}
-            <Link
-              href="/stats/top-scorers"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              2026 Golden Boot with 10 goals
-            </Link>
-            , while{" "}
-            <Link
-              href="/teams/england"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              England
-            </Link>{" "}
-            and France produced the tournament&apos;s highest-scoring game — a{" "}
-            <Link
-              href="/matches/match-103"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              6–4 third-place thriller in Miami
-            </Link>{" "}
-            featuring goals from <strong>Bukayo Saka</strong> and{" "}
-            <strong>Jude Bellingham</strong>. Together with{" "}
-            <Link
-              href="/teams/argentina"
-              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
-            >
-              Argentina
-            </Link>
-            &apos;s run to a second consecutive Final, those headline performances ensure 2026&apos;s
-            leading names will echo straight into the next World Cup cycle.
-          </p>
-        </Section>
+          {/* 4 Brazil Mononym Portrait Cards */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {BRAZIL_MONONYMS.map((legend) => (
+              <div
+                key={legend.name}
+                className="flex gap-4 rounded-xl border border-line bg-surface p-4 sm:p-5"
+              >
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-lineStrong bg-surfaceRaised sm:h-24 sm:w-24">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={legend.portrait}
+                    alt={`${legend.name} (${legend.fullName})`}
+                    width={192}
+                    height={192}
+                    loading="lazy"
+                    className={`h-full w-full object-cover ${legend.portraitPos}`}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <Flag code="br" alt="" width={20} height={14} />
+                    <h3 className="font-heading text-lg font-black uppercase tracking-wide text-ink">
+                      {legend.name}
+                    </h3>
+                  </div>
+                  <p className="mt-0.5 text-[11px] font-semibold text-accentText">{legend.era}</p>
+                  <p className="text-[11px] text-faint">{legend.fullName}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{legend.story}</p>
+                </div>
+              </div>
+            ))}
+          </div>
 
-        <div className="mt-8 flex flex-wrap gap-3 text-sm">
-          {[
-            { href: "/world-cup-2026", label: "2026 Tournament Vault" },
-            { href: "/stats/top-scorers", label: "2026 Top Scorers" },
-            { href: "/teams", label: "All 48 Teams" },
-            { href: "/womens-world-cup-2027", label: "2027 Women's World Cup" },
-            { href: "/womens-world-cup-2027/stadiums", label: "8 Brazil Host Cities" },
-          ].map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="rounded-lg border border-line bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wide text-muted transition hover:border-lineStrong hover:text-ink"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </div>
+          {/* 10 Brazil 2027 Stars Multi-Flag Showcase Grid */}
+          <div className="mt-6 rounded-xl border border-line bg-surface p-5">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-heading text-sm font-extrabold uppercase tracking-wider text-ink sm:text-base">
+                10 Women&apos;s World Cup Stars Heading Toward Brazil 2027
+              </h3>
+              <span className="font-heading text-[11px] font-bold uppercase tracking-widest text-faint">
+                Mascot: Zanara · Unveiled by Marta
+              </span>
+            </div>
+            <p className="mb-4 text-xs leading-relaxed text-muted sm:text-sm">
+              Alongside Aitana Bonmatí and Alessia Russo above, ten headline names across seven
+              contending nations will carry the global spotlight across Brazil&apos;s eight host
+              stadiums in 2027:
+            </p>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {BRAZIL_2027_STARS.map((s) => (
+                <div
+                  key={s.player}
+                  className="rounded-lg border border-line/80 bg-canvas/50 px-3 py-2.5"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <Flag code={s.flag} alt="" width={18} height={12} />
+                    <span className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink">
+                      {s.name}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate text-xs font-semibold text-muted">{s.player}</p>
+                  <p className="mt-0.5 text-[11px] text-faint">{s.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section className="mt-10">
-          <h2 className="mb-3 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink">
-            FAQ
-          </h2>
-          <div className="space-y-3">
-            {FAQS.map((f) => (
-              <div key={f.q} className="rounded-xl border border-line bg-surface p-4">
-                <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
-                  {f.q}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{f.a}</p>
+        {/* Section 03: 2026 Archive Headliners */}
+        <section className="mt-12" aria-labelledby="section-2026-headliners-heading">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-heading text-xs font-extrabold uppercase tracking-[0.22em] text-accentText">
+                03 · 2026 Archive Legacy
+              </p>
+              <h2
+                id="section-2026-headliners-heading"
+                className="mt-1 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+              >
+                The Names That Defined the 2026 FIFA World Cup
+              </h2>
+            </div>
+            <Link
+              href="/world-cup-2026"
+              className="rounded-md border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+            >
+              Explore 2026 Vault →
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {ARCHIVE_2026_HEADLINERS.map((card) => (
+              <div
+                key={card.title}
+                className="flex flex-col justify-between rounded-xl border border-line bg-surface p-5"
+              >
+                <div>
+                  <p className="font-heading text-[10px] font-extrabold uppercase tracking-[0.2em] text-accentText">
+                    {card.eyebrow}
+                  </p>
+                  <div className="mt-1.5 flex items-center gap-2">
+                    <Flag code={card.flag} alt="" width={20} height={14} />
+                    <h3 className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink">
+                      {card.title}
+                    </h3>
+                  </div>
+                  <p className="mt-1 font-heading text-xs font-bold uppercase tracking-wider text-faint">
+                    {card.stat}
+                  </p>
+                  <p className="mt-2.5 text-xs leading-relaxed text-muted sm:text-[13px]">
+                    {card.body}
+                  </p>
+                </div>
+                <Link
+                  href={card.href}
+                  className="mt-4 inline-block font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
+                >
+                  {card.cta}
+                </Link>
               </div>
             ))}
           </div>
         </section>
+
+        {/* Section 04: Collapsible FAQ Accordions */}
+        <section className="mt-12" aria-labelledby="section-culture-faq-heading">
+          <h2
+            id="section-culture-faq-heading"
+            className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink"
+          >
+            Frequently Asked Questions
+          </h2>
+          <div className="divide-y divide-line rounded-xl border border-line bg-surface">
+            {FAQS.map((f, idx) => (
+              <details key={f.q} open={idx === 0} className="group p-4 sm:p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                  <span>{f.q}</span>
+                  <span
+                    className="shrink-0 text-accentText transition group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    ▾
+                  </span>
+                </summary>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Compact, Legally Complete Wikimedia Commons Attribution Footer */}
+        <footer className="mt-10 border-t border-line pt-4 text-[11px] leading-relaxed text-faint">
+          <p>
+            <strong className="font-semibold text-muted">Photo credits (Wikimedia Commons):</strong>{" "}
+            Kylian Mbappé &amp; Lionel Messi — Bryan Berlin (CC BY-SA 4.0) · Aitana Bonmatí — Barcex
+            (CC BY-SA 4.0) · Alessia Russo — Katie Chan (CC BY-SA 4.0) · Landon Donovan &amp; Marta
+            — Hameltion (CC BY-SA 4.0) · Iker Casillas — Web Summit (CC BY 2.0) · David Beckham —
+            Soccer Aid for UNICEF (CC BY 3.0) · Kaká — Evgeny Asmolov (CC BY-SA 3.0) · Formiga — TV
+            Brasil / EBC (CC BY 3.0) · Mia Hamm — John Mena (Public Domain) · Pelé (Public Domain).
+          </p>
+        </footer>
       </div>
     </>
   );

@@ -55,6 +55,20 @@ export function HomeVaultDirectory({
           </Link>
         ))}
       </div>
+      {lang === "en" && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface/80 px-4 py-2.5 text-xs">
+          <span className="text-muted">
+            <strong className="font-heading uppercase tracking-wide text-ink">Data Feature:</strong>{" "}
+            How World Cup stars from Pelé and Mia Hamm to Mbappé and Aitana reshape baby-naming records.
+          </span>
+          <Link
+            href="/world-cup-iconic-names-and-culture"
+            className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
+          >
+            Read Naming Culture Guide →
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
