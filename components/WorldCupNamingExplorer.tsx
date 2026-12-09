@@ -98,7 +98,7 @@ export const NAMING_STARS: NamingStar[] = [
     barBeforePct: 68,
     barPeakPct: 100,
     portrait: "/images/culture/aitana-bonmati.jpg",
-    portraitPosition: "object-[50%_14%]",
+    portraitPosition: "object-center",
     accentHex: "#ef4444",
     summary:
       "Already climbing in the U.S., Aitana jumped 38% in 2023 as Spain lifted the Women's World Cup and Bonmatí swept world player honors.",
@@ -138,7 +138,7 @@ export const NAMING_STARS: NamingStar[] = [
     barBeforePct: 8,
     barPeakPct: 100,
     portrait: "/images/culture/iker-casillas.jpg",
-    portraitPosition: "object-[50%_16%]",
+    portraitPosition: "object-center",
     accentHex: "#f59e0b",
     summary:
       "After Casillas lifted Spain's first World Cup in Johannesburg, the Basque given name grew more than twelvefold in U.S. records over five years.",
@@ -158,7 +158,7 @@ export const NAMING_STARS: NamingStar[] = [
     barBeforePct: 2,
     barPeakPct: 100,
     portrait: "/images/culture/david-beckham.jpg",
-    portraitPosition: "object-[50%_18%]",
+    portraitPosition: "object-center",
     accentHex: "#94a3b8",
     summary:
       "Barely registered in 2001, Beckham grew 437× in the U.S. following the 2002 World Cup and LA Galaxy era — while remaining rare in England.",
@@ -178,7 +178,7 @@ export const NAMING_STARS: NamingStar[] = [
     barBeforePct: 18,
     barPeakPct: 100,
     portrait: "/images/culture/landon-donovan.jpg",
-    portraitPosition: "object-[50%_14%]",
+    portraitPosition: "object-center",
     accentHex: "#3b82f6",
     summary:
       "Already rising before Korea/Japan 2002, Landon surged after Donovan's knockout goal against Mexico and stayed climbing for eight more years.",

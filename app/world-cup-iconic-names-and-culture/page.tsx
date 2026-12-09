@@ -80,7 +80,7 @@ const BRAZIL_MONONYMS = [
     fullName: "Ricardo Izecson dos Santos Leite",
     era: "2002 World Cup Champion",
     portrait: "/images/culture/kaka.jpg",
-    portraitPos: "object-[50%_16%]",
+    portraitPos: "object-center",
     story:
       "Adopted his younger brother's childhood attempt to say 'Ricardo', illustrating how affectionate family diminutives reach the World Cup stage.",
   },
@@ -486,11 +486,12 @@ export default function WorldCupIconicNamesAndCulturePage() {
         <footer className="mt-10 border-t border-line pt-4 text-[11px] leading-relaxed text-faint">
           <p>
             <strong className="font-semibold text-muted">Photo credits (Wikimedia Commons):</strong>{" "}
-            Kylian Mbappé &amp; Lionel Messi — Bryan Berlin (CC BY-SA 4.0) · Aitana Bonmatí — Barcex
-            (CC BY-SA 4.0) · Alessia Russo — Katie Chan (CC BY-SA 4.0) · Landon Donovan &amp; Marta
-            — Hameltion (CC BY-SA 4.0) · Iker Casillas — Web Summit (CC BY 2.0) · David Beckham —
-            Soccer Aid for UNICEF (CC BY 3.0) · Kaká — Evgeny Asmolov (CC BY-SA 3.0) · Formiga — TV
-            Brasil / EBC (CC BY 3.0) · Mia Hamm — John Mena (Public Domain) · Pelé (Public Domain).
+            Kylian Mbappé &amp; Lionel Messi — Bryan Berlin (CC BY-SA 4.0) · Aitana Bonmatí —
+            MichaelEmilio (CC BY-SA 4.0) · Alessia Russo — Katie Chan (CC BY-SA 4.0) · Iker
+            Casillas — Dmitry Neymyrok (CC BY-SA 3.0) · David Beckham (CC BY-SA 3.0) &amp; Landon
+            Donovan (CC BY 3.0) — Regular Daddy · Kaká — Reto Stauffer (CC BY-SA 2.0 de) · Marta —
+            Hameltion (CC BY-SA 4.0) · Formiga — TV Brasil / EBC (CC BY 3.0) · Mia Hamm — John Mena
+            (Public Domain) · Pelé (Public Domain).
           </p>
         </footer>
       </div>
