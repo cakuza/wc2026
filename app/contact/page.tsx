@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact WorldCupMatchDay",
   description:
-    "Get in touch with WorldCupMatchDay — feedback, corrections, or general enquiries about our FIFA World Cup 2026 fan site.",
+    "Get in touch with WorldCupMatchDay — feedback, data corrections, or enquiries about our 2026 FIFA World Cup archive and 2027 Women's World Cup Brazil guide.",
   alternates: { canonical: "https://www.worldcupmatchday.com/contact" },
 };
 
@@ -35,7 +35,7 @@ export default function ContactPage() {
             worldcupmatchday@proton.me
           </a>
           <p className="mt-3 text-xs text-faint">
-            Response times vary. Since the tournament has concluded, we review messages and apply data corrections periodically. General inquiries may take longer depending on developer availability.
+            Response times vary. We actively maintain our 2027 FIFA Women&apos;s World Cup Brazil coverage (draw, teams, stadiums, tickets, and fixtures) and review corrections for the concluded 2026 FIFA World Cup archive periodically. General inquiries may take longer depending on developer availability.
           </p>
         </div>
 

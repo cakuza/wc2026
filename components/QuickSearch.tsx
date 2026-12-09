@@ -335,6 +335,7 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
     const drawHref = localizedWwcHref("/womens-world-cup-2027/draw", lang);
     const teamsHref = localizedWwcHref("/womens-world-cup-2027/teams", lang);
     const stadiumsHref = localizedWwcHref("/womens-world-cup-2027/stadiums", lang);
+    const ticketsHref = localizedWwcHref("/womens-world-cup-2027/tickets", lang);
     const list: SearchItem[] = [
       // Core interactive tools & landmark pages
       {
@@ -345,7 +346,17 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
         edition: "2027",
         category: copy.catTool,
         flagCode: "br",
-        keywords: "draw simulator kura simulatoru pot torba rio mam elo",
+        keywords: "draw simulator kura simulatoru pot torba rio mam elo netflix zanara",
+      },
+      {
+        id: "tool-tickets-27",
+        label: `${wwc.navLabel} — ${wwc.crumbTickets}`,
+        sub: "FIFA.com/tickets · BRL · Visa Presale",
+        href: ticketsHref,
+        edition: "2027",
+        category: copy.catTool,
+        flagCode: "br",
+        keywords: "tickets ingressos bilet entradas billets fifa visa presale brazil currency brl real travel zanara mascot",
       },
       {
         id: "tool-pot-calc",

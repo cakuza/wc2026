@@ -63,11 +63,13 @@ export interface WwcCopy {
   subDraw: string;
   subTeams: (confirmed: number, total: number) => string;
   subStadiums: string;
+  subTickets: string;
   crumbHome: string;
   crumbHub: string;
   crumbDraw: string;
   crumbTeams: string;
   crumbStadiums: string;
+  crumbTickets: string;
 
   // Countdown
   cdDays: string;
@@ -122,6 +124,11 @@ export interface WwcCopy {
   hubRemainingHeading: string;
   hubRemainingLink: string;
   hubSpotsRemaining: (n: number) => string;
+  hubMascotEyebrow: string;
+  hubMascotHeading: string;
+  hubMascotBody: string;
+  hubMascotCtaDraw: string;
+  hubMascotCtaTickets: string;
   hubFaqHeading: string;
 
   // Team note tags
@@ -141,6 +148,8 @@ export interface WwcCopy {
   drawCdExpired: string;
   drawWatchHeading: string;
   drawWatchBody: string;
+  drawWatchBroadcasts: string;
+  drawWatchCeremony: string;
   drawTimesHeading: string;
   drawTimesNote: string;
   drawRulesHeading: string;
@@ -159,6 +168,7 @@ export interface WwcCopy {
   drawPlayoffBody: string;
   drawCtaTeams: (confirmed: number) => string;
   drawCtaStadiums: string;
+  drawCtaTickets: string;
   drawFaqHeading: string;
 
   // Teams page
@@ -190,6 +200,10 @@ export interface WwcCopy {
   confirmedByRegionHeading: string;
   confirmedCountLabel: (c: number, t: number, d: string) => string;
   playoffPathwayLabel: string;
+  teamsAzHeading: (confirmed: number, total: number) => string;
+  teamsAzSub: string;
+  teamsAzPlayoffNote: string;
+  teamsCtaTickets: string;
 
   // Stadiums page
   stadiumsEyebrow: string;
@@ -212,11 +226,13 @@ const EN: WwcCopy = {
   subDraw: "Dec 11 Draw",
   subTeams: (c, t) => `Teams (${c}/${t})`,
   subStadiums: "8 Stadiums",
+  subTickets: "Tickets",
   crumbHome: "Home",
   crumbHub: "2027 Women's World Cup",
   crumbDraw: "Final Draw",
   crumbTeams: "Qualified Teams",
   crumbStadiums: "Host Stadiums",
+  crumbTickets: "Tickets & Travel",
 
   cdDays: "Days",
   cdHours: "Hours",
@@ -271,6 +287,12 @@ const EN: WwcCopy = {
   hubRemainingHeading: "Remaining 3 Spots to Fill",
   hubRemainingLink: "See Dec 5 UEFA Results & Global Play-Offs →",
   hubSpotsRemaining: (n) => `${n} spot${n > 1 ? "s" : ""} remaining`,
+  hubMascotEyebrow: "Official Tournament Mascot · Unveiled Dec 6, 2026",
+  hubMascotHeading: "Meet Zanara — Brazil 2027 Official Mascot",
+  hubMascotBody:
+    "Unveiled by Brazilian legend Marta at CCXP in São Paulo on December 6, 2026, Zanara is a colorful macaw native to Brazil's Atlantic Forest. She joins the December 11 Final Draw in Rio de Janeiro alongside official host-city and ticket announcements.",
+  hubMascotCtaDraw: "Dec 11 Draw Ceremony →",
+  hubMascotCtaTickets: "Tickets & Brazil Travel Guide →",
   hubFaqHeading: "Frequently Asked Questions",
 
   tagHostGroupA: "Host · Group A",
@@ -290,6 +312,10 @@ const EN: WwcCopy = {
   drawWatchHeading: "How to Watch Live",
   drawWatchBody:
     "Stream the ceremony live and free worldwide on FIFA+ (website and mobile/TV apps). Regional FIFA broadcast partners will also carry live coverage across the Americas, Europe, and Asia-Pacific.",
+  drawWatchBroadcasts:
+    "Broadcasts: Free worldwide on FIFA+, live in the United States on Netflix (coverage 10:30 AM ET / draw 11:30 AM ET), and in Australia on Network 10 & Paramount+ (3:30 AM AEDT Dec 12).",
+  drawWatchCeremony:
+    "Ceremony & Mascot: Conducted by Julie Ertz and Dame Sarai Bareman, assisted by Formiga, Kaká, Rebeca Andrade, and Jade Picon, with live music by Ludmilla and Marina Sena plus official mascot Zanara.",
   drawTimesHeading: "Draw Start Times Worldwide",
   drawTimesNote: "BRT = Brasília Time (UTC-3), Rio de Janeiro local time.",
   drawRulesHeading: "Draw Rules & Continent Limits",
@@ -318,9 +344,10 @@ const EN: WwcCopy = {
   drawSlotPending: "Drawn Dec 11",
   drawPlayoffHeading: "One Day Earlier: Inter-Confederation Play-Off Draw (Dec 10)",
   drawPlayoffBody:
-    "On Thursday, December 10, 2026 at 11:00 AM BRT (9:00 AM ET / 2:00 PM GMT), FIFA conducts the draw for the final phase of the Inter-Confederation Play-Off Tournament (February 23 – March 6, 2027). The 3 winners take the three Pot 4 play-off spots drawn into Groups A–H on December 11.",
+    "On Thursday, December 10, 2026 at 11:00 AM BRT (9:00 AM ET / 2:00 PM GMT), FIFA conducts the draw for the final phase of the Inter-Confederation Play-Off Tournament (February 23 – March 6, 2027). Based on the Dec 7 FIFA Ranking, top-three seeds Austria (#23), Venezuela (#42), and Haiti (#45) are placed into three separate paths against Ghana (#55), South Africa (#49), and El Salvador (no same-confederation clash). The 3 winners take the Pot 4 play-off spots drawn into Groups A–H on December 11.",
   drawCtaTeams: (c) => `See All ${c} Confirmed Teams`,
   drawCtaStadiums: "All 8 Host Stadiums",
+  drawCtaTickets: "Tickets & Travel Guide",
   drawFaqHeading: "Draw FAQ",
 
   teamsEyebrow: "2027 FIFA Women's World Cup · Brazil",
@@ -353,6 +380,10 @@ const EN: WwcCopy = {
   confirmedByRegionHeading: "All Confirmed Nations by Region",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} Confirmed · ${d}`,
   playoffPathwayLabel: "Teams in play-off pathway:",
+  teamsAzHeading: (c, t) => `A–Z Country List (${c} of ${t} Confirmed)`,
+  teamsAzSub: "Alphabetical quick-reference directory of all 29 nations qualified for Brazil 2027, with Dec 7 FIFA seeding pots.",
+  teamsAzPlayoffNote: "Dec 10 Play-Off Draw seedings: Austria (#23), Venezuela (#42), and Haiti (#45) are seeded into three separate paths against Ghana (#55), South Africa (#49), and El Salvador.",
+  teamsCtaTickets: "Tickets & Brazil Travel Guide →",
 
   stadiumsEyebrow: "2027 FIFA Women's World Cup · June 24 – July 25, 2027",
   stadiumsH1: "8 Official Brazil Host Stadiums",
@@ -375,11 +406,13 @@ const TR: WwcCopy = {
   subDraw: "11 Aralık Kurası",
   subTeams: (c, t) => `Takımlar (${c}/${t})`,
   subStadiums: "8 Stadyum",
+  subTickets: "Biletler",
   crumbHome: "Ana Sayfa",
   crumbHub: "2027 Kadınlar Dünya Kupası",
   crumbDraw: "Final Kurası",
   crumbTeams: "Katılan Takımlar",
   crumbStadiums: "Ev Sahibi Stadyumlar",
+  crumbTickets: "Bilet ve Seyahat",
 
   cdDays: "Gün",
   cdHours: "Saat",
@@ -434,6 +467,12 @@ const TR: WwcCopy = {
   hubRemainingHeading: "Kalan 3 Kontenjan Nasıl Dolacak?",
   hubRemainingLink: "5 Aralık UEFA Sonuçları & Kıtalararası Play-Off →",
   hubSpotsRemaining: (n) => `${n} kontenjan kaldı`,
+  hubMascotEyebrow: "Resmi Turnuva Maskotu · 6 Aralık 2026'da Tanıtıldı",
+  hubMascotHeading: "Zanara ile Tanışın — Brezilya 2027 Resmi Maskotu",
+  hubMascotBody:
+    "6 Aralık 2026'da São Paulo'daki CCXP'de Brezilyalı efsane Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na özgü renkli bir ara papağanı. Zanara, 11 Aralık Rio Final Kurası'nda da sahnede yer alacak.",
+  hubMascotCtaDraw: "11 Aralık Kura Töreni →",
+  hubMascotCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
   hubFaqHeading: "Sık Sorulan Sorular",
 
   tagHostGroupA: "Ev Sahibi · A Grubu",
@@ -453,6 +492,10 @@ const TR: WwcCopy = {
   drawWatchHeading: "Canlı Nasıl İzlenir?",
   drawWatchBody:
     "Kura töreni tüm dünyada FIFA+ (web sitesi, mobil ve TV uygulamaları) üzerinden canlı ve ücretsiz yayınlanacak. Bölgesel resmi FIFA yayıncıları da töreni canlı yayınlayacak.",
+  drawWatchBroadcasts:
+    "Yayınlar: Küresel ücretsiz FIFA+ yayınının yanı sıra ABD'de Netflix (yayın 10:30 ET / kura 11:30 ET), Avustralya'da Network 10 ve Paramount+ ekranlarında.",
+  drawWatchCeremony:
+    "Tören ve Maskot: Sunucular Julie Ertz ve Dame Sarai Bareman; yardımcılar Formiga, Kaká, Rebeca Andrade ve Jade Picon; müzikte Ludmilla ve Marina Sena ile resmi maskot Zanara sahnede.",
   drawTimesHeading: "Dünya Geneli Kura Saatleri",
   drawTimesNote: "BRT = Brezilya Saati (UTC-3), Rio de Janeiro yerel saati.",
   drawRulesHeading: "Kura Prosedürü ve Konfederasyon Kuralları",
@@ -480,9 +523,10 @@ const TR: WwcCopy = {
   drawSlotPending: "11 Aralık'ta Çekilir",
   drawPlayoffHeading: "Bir Gün Önce: Kıtalararası Play-Off Kurası (10 Aralık)",
   drawPlayoffBody:
-    "10 Aralık 2026 Perşembe günü saat 11:00 BRT'de (17:00 TSİ), FIFA Şubat–Mart 2027 kıtalararası play-off final aşaması eşleşmelerini çekecek. Bu turnuvanın 3 galibi, 11 Aralık'ta 4. Torba'dan A–H gruplarına dağıtılan son 3 kontenjanı alacak.",
+    "10 Aralık 2026 Perşembe günü saat 11:00 BRT'de (17:00 TSİ), FIFA Şubat–Mart 2027 kıtalararası play-off final aşaması eşleşmelerini çekecek. 7 Aralık sıralamasına göre Avusturya (#23), Venezuela (#42) ve Haiti (#45) seri başı olarak 3 ayrı yola ayrılıyor; Gana (#55), Güney Afrika (#49) ve El Salvador onlara rakip çekilecek (aynı kıta eşleşmesi yok). 3 galip 11 Aralık'ta 4. Torba'daki kontenjanları alacak.",
   drawCtaTeams: (c) => `Kesinleşen ${c} Takımı Gör`,
   drawCtaStadiums: "8 Stadyumun Tamamı",
+  drawCtaTickets: "Bilet ve Seyahat Rehberi",
   drawFaqHeading: "Kura Hakkında Sık Sorulanlar",
 
   teamsEyebrow: "2027 FIFA Kadınlar Dünya Kupası · Brezilya",
@@ -515,6 +559,10 @@ const TR: WwcCopy = {
   confirmedByRegionHeading: "Bölgelere Göre Kesinleşen Tüm Ülkeler",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} Kesinleşti · ${d}`,
   playoffPathwayLabel: "Play-off yolundaki takımlar:",
+  teamsAzHeading: (c, t) => `A'dan Z'ye Ülke Listesi (${c} / ${t} Kesinleşti)`,
+  teamsAzSub: "Brezilya 2027'ye katılmayı garantileyen 29 ülkenin alfabetik hızlı listesi ve 7 Aralık FIFA kura torbaları.",
+  teamsAzPlayoffNote: "10 Aralık Play-Off Kurası seri başları: Avusturya (#23), Venezuela (#42) ve Haiti (#45) üç ayrı yolda Gana (#55), Güney Afrika (#49) ve El Salvador ile eşleşecek.",
+  teamsCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
 
   stadiumsEyebrow: "2027 FIFA Kadınlar Dünya Kupası · 24 Haziran – 25 Temmuz 2027",
   stadiumsH1: "Brezilya'daki 8 Resmi Turnuva Stadyumu",
@@ -538,11 +586,13 @@ const PT: WwcCopy = {
   subDraw: "Sorteio 11 Dez",
   subTeams: (c, t) => `Seleções (${c}/${t})`,
   subStadiums: "8 Estádios",
+  subTickets: "Ingressos",
   crumbHome: "Início",
   crumbHub: "Copa Feminina 2027",
   crumbDraw: "Sorteio Final",
   crumbTeams: "Seleções Classificadas",
   crumbStadiums: "Estádios-Sede",
+  crumbTickets: "Ingressos e Viagem",
   cdDays: "Dias",
   cdHours: "Horas",
   cdMin: "Min",
@@ -594,6 +644,12 @@ const PT: WwcCopy = {
   hubRemainingHeading: "3 Vagas Restantes",
   hubRemainingLink: "Ver Resultados UEFA (5 Dez) e Repescagem →",
   hubSpotsRemaining: (n) => `${n} vaga${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`,
+  hubMascotEyebrow: "Mascote Oficial · Revelada em 6 Dez 2026",
+  hubMascotHeading: "Conheça Zanara — Mascote Oficial do Brasil 2027",
+  hubMascotBody:
+    "Apresentada por Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é uma arara colorida nativa da Mata Atlântica brasileira e presença confirmada no Sorteio Final de 11 de dezembro no Rio de Janeiro.",
+  hubMascotCtaDraw: "Cerimônia do Sorteio 11 Dez →",
+  hubMascotCtaTickets: "Guia de Ingressos e Viagem →",
   hubFaqHeading: "Perguntas Frequentes",
   tagHostGroupA: "Anfitriã · Grupo A",
   tagDefendingChamp: "Atual campeã",
@@ -611,6 +667,10 @@ const PT: WwcCopy = {
   drawWatchHeading: "Como Assistir ao Vivo",
   drawWatchBody:
     "Assista ao vivo e de graça no mundo todo pela FIFA+ (site e aplicativos). Emissoras parceiras regionais também transmitirão o evento.",
+  drawWatchBroadcasts:
+    "Transmissões: Ao vivo e grátis no mundo todo na FIFA+, nos EUA na Netflix (10h30 ET / sorteio 11h30 ET) e na Austrália na Network 10 e Paramount+.",
+  drawWatchCeremony:
+    "Cerimônia e Mascote: Condução de Julie Ertz e Dame Sarai Bareman, com Formiga, Kaká, Rebeca Andrade e Jade Picon, shows de Ludmilla e Marina Sena e a mascote oficial Zanara.",
   drawTimesHeading: "Horários do Sorteio pelo Mundo",
   drawTimesNote: "BRT = Horário de Brasília (UTC-3), hora local no Rio de Janeiro.",
   drawRulesHeading: "Procedimento do Sorteio e Separação por Confederação",
@@ -636,9 +696,10 @@ const PT: WwcCopy = {
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Sorteio 11 Dez",
   drawPlayoffHeading: "Um Dia Antes: Sorteio da Repescagem Mundial (10 Dez)",
-  drawPlayoffBody: "Na quinta-feira, 10 de dezembro de 2026 às 11h00 BRT, a FIFA sorteia os confrontos da fase final da repescagem mundial (23 fev – 6 mar 2027), que definirá as 3 últimas vagas do Pote 4.",
+  drawPlayoffBody: "Na quinta-feira, 10 de dezembro de 2026 às 11h00 BRT, a FIFA sorteia os confrontos da fase final da repescagem mundial (23 fev – 6 mar 2027). Pelo Ranking de 7 dez, Áustria (#23), Venezuela (#42) e Haiti (#45) são cabeças de chave em três chaves separadas contra Gana (#55), África do Sul (#49) e El Salvador (sem duelos da mesma confederação).",
   drawCtaTeams: (c) => `Ver Todas as ${c} Seleções`,
   drawCtaStadiums: "Explorar 8 Estádios",
+  drawCtaTickets: "Ingressos e Viagem",
   drawFaqHeading: "Dúvidas sobre o Sorteio",
   teamsEyebrow: "Copa do Mundo Feminina 2027 · Brasil",
   teamsH1: (c, t) => `Seleções Classificadas (${c} de ${t})`,
@@ -669,6 +730,10 @@ const PT: WwcCopy = {
   confirmedByRegionHeading: "Todas as Seleções Confirmadas por Região",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} Confirmadas · ${d}`,
   playoffPathwayLabel: "Seleções na rota da repescagem:",
+  teamsAzHeading: (c, t) => `Lista de Países de A a Z (${c} de ${t})`,
+  teamsAzSub: "Lista alfabética rápida de todas as 29 seleções classificadas para o Brasil 2027 com os potes oficiais de 7 dez.",
+  teamsAzPlayoffNote: "Cabeças de chave no sorteio da repescagem (10 dez): Áustria (#23), Venezuela (#42) e Haiti (#45) contra Gana (#55), África do Sul (#49) e El Salvador.",
+  teamsCtaTickets: "Guia de Ingressos e Viagem →",
   stadiumsEyebrow: "Copa do Mundo Feminina 2027 · 24 jun – 25 jul 2027",
   stadiumsH1: "8 Estádios Oficiais no Brasil",
   stadiumsLead: (cap) =>
@@ -691,11 +756,13 @@ const ES: WwcCopy = {
   subDraw: "Sorteo 11 Dic",
   subTeams: (c, t) => `Selecciones (${c}/${t})`,
   subStadiums: "8 Estadios",
+  subTickets: "Entradas",
   crumbHome: "Inicio",
   crumbHub: "Mundial Femenino 2027",
   crumbDraw: "Sorteo Final",
   crumbTeams: "Clasificadas",
   crumbStadiums: "Estadios Sede",
+  crumbTickets: "Entradas y Viaje",
   cdDays: "Días",
   cdHours: "Horas",
   cdMin: "Min",
@@ -747,6 +814,12 @@ const ES: WwcCopy = {
   hubRemainingHeading: "3 Plazas Restantes",
   hubRemainingLink: "Ver Resultados UEFA (5 Dic) y Repechaje →",
   hubSpotsRemaining: (n) => `${n} plaza${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`,
+  hubMascotEyebrow: "Mascota Oficial · Presentada el 6 Dic 2026",
+  hubMascotHeading: "Conoce a Zanara — Mascota Oficial de Brasil 2027",
+  hubMascotBody:
+    "Presentada por Marta el 6 de diciembre de 2026 en la CCXP de São Paulo, Zanara es una guacamaya de la Mata Atlántica brasileña y estará presente en el Sorteo Final del 11 de diciembre en Río.",
+  hubMascotCtaDraw: "Ceremonia del Sorteo 11 Dic →",
+  hubMascotCtaTickets: "Guía de Entradas y Viaje →",
   hubFaqHeading: "Preguntas Frecuentes",
   tagHostGroupA: "Anfitriona · Grupo A",
   tagDefendingChamp: "Campeona vigente",
@@ -763,6 +836,10 @@ const ES: WwcCopy = {
   drawCdExpired: "Ceremonia del Sorteo en Vivo / Completada",
   drawWatchHeading: "Cómo Verlo en Vivo",
   drawWatchBody: "Transmisión gratuita y en directo para todo el mundo en FIFA+ (web y apps), junto con los canales oficiales de cada región.",
+  drawWatchBroadcasts:
+    "Emisión: Gratis en todo el mundo por FIFA+, en directo en EE. UU. en Netflix (cobertura 10:30 ET / sorteo 11:30 ET) y en Australia en Network 10 y Paramount+.",
+  drawWatchCeremony:
+    "Ceremonia y Mascota: Conducen Julie Ertz y Dame Sarai Bareman junto a Formiga, Kaká, Rebeca Andrade y Jade Picon; música de Ludmilla y Marina Sena y la mascota oficial Zanara.",
   drawTimesHeading: "Horarios del Sorteo en el Mundo",
   drawTimesNote: "BRT = Hora de Brasilia (UTC-3), hora local en Río de Janeiro.",
   drawRulesHeading: "Procedimiento y Reglas de Confederaciones",
@@ -788,9 +865,10 @@ const ES: WwcCopy = {
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Sorteo 11 Dic",
   drawPlayoffHeading: "Un Día Antes: Sorteo del Repechaje Mundial (10 Dic)",
-  drawPlayoffBody: "El jueves 10 de diciembre de 2026 a las 11:00 BRT, la FIFA sortea las llaves finales del repechaje mundial (23 feb – 6 mar 2027) que definirán los últimos 3 boletos.",
+  drawPlayoffBody: "El jueves 10 de diciembre de 2026 a las 11:00 BRT, la FIFA sortea las llaves finales del repechaje mundial (23 feb – 6 mar 2027). Según el Ranking del 7 dic, Austria (#23), Venezuela (#42) y Haití (#45) son cabezas de serie en tres rutas separadas frente a Ghana (#55), Sudáfrica (#49) y El Salvador (sin cruces de la misma confederación).",
   drawCtaTeams: (c) => `Ver las ${c} Clasificadas`,
   drawCtaStadiums: "Explorar los 8 Estadios",
+  drawCtaTickets: "Entradas y Viaje",
   drawFaqHeading: "Preguntas sobre el Sorteo",
   teamsH1: (c, t) => `Selecciones Clasificadas (${c} de ${t})`,
   teamsLeadBeforeLink: (c, r) =>
@@ -820,6 +898,10 @@ const ES: WwcCopy = {
   confirmedByRegionHeading: "Todas las Selecciones Confirmadas por Región",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} Confirmadas · ${d}`,
   playoffPathwayLabel: "Selecciones en ruta de repechaje:",
+  teamsAzHeading: (c, t) => `Lista de Países A–Z (${c} de ${t})`,
+  teamsAzSub: "Directorio alfabético rápido de las 29 selecciones clasificadas a Brasil 2027 con sus bombos oficiales del 7 dic.",
+  teamsAzPlayoffNote: "Cabezas de serie del repechaje (10 dic): Austria (#23), Venezuela (#42) y Haití (#45) ante Ghana (#55), Sudáfrica (#49) y El Salvador.",
+  teamsCtaTickets: "Guía de Entradas y Viaje →",
   stadiumsEyebrow: "Copa Mundial Femenina 2027 · 24 jun – 25 jul 2027",
   stadiumsH1: "8 Estadios Oficiales en Brasil",
   stadiumsLead: (cap) =>
@@ -842,11 +924,13 @@ const FR: WwcCopy = {
   subDraw: "Tirage 11 Déc",
   subTeams: (c, t) => `Équipes (${c}/${t})`,
   subStadiums: "8 Stades",
+  subTickets: "Billets",
   crumbHome: "Accueil",
   crumbHub: "Mondial Féminin 2027",
   crumbDraw: "Tirage au Sort",
   crumbTeams: "Équipes Qualifiées",
   crumbStadiums: "Stades Hôtes",
+  crumbTickets: "Billets & Voyage",
   cdDays: "Jours",
   cdHours: "Heures",
   cdMin: "Min",
@@ -897,6 +981,12 @@ const FR: WwcCopy = {
   hubRemainingHeading: "3 Places Restantes",
   hubRemainingLink: "Résultats UEFA (5 Déc) & Barrages Mondiaux →",
   hubSpotsRemaining: (n) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`,
+  hubMascotEyebrow: "Mascotte Officielle · Dévoilée le 6 Déc. 2026",
+  hubMascotHeading: "Découvrez Zanara — Mascotte Officielle de Brésil 2027",
+  hubMascotBody:
+    "Dévoilée par Marta le 6 décembre 2026 à la CCXP de São Paulo, Zanara est un ara coloré de la forêt atlantique brésilienne, présente au tirage du 11 décembre à Rio.",
+  hubMascotCtaDraw: "Cérémonie du Tirage 11 Déc →",
+  hubMascotCtaTickets: "Billets & Guide Voyage Brésil →",
   hubFaqHeading: "Questions Fréquentes",
   tagHostGroupA: "Pays hôte · Groupe A",
   tagDefendingChamp: "Tenante du titre",
@@ -913,6 +1003,10 @@ const FR: WwcCopy = {
   drawCdExpired: "Cérémonie du Tirage en Direct / Terminée",
   drawWatchHeading: "Comment Regarder en Direct",
   drawWatchBody: "Suivez la cérémonie en direct et gratuitement dans le monde entier sur FIFA+ (web et applications), ainsi que chez les diffuseurs régionaux.",
+  drawWatchBroadcasts:
+    "Diffusion : Gratuit dans le monde entier sur FIFA+, en direct aux États-Unis sur Netflix (10h30 ET / tirage 11h30 ET) et en Australie sur Network 10 & Paramount+.",
+  drawWatchCeremony:
+    "Cérémonie & Mascotte : Animée par Julie Ertz et Dame Sarai Bareman avec Formiga, Kaká, Rebeca Andrade et Jade Picon ; concerts de Ludmilla et Marina Sena et la mascotte Zanara.",
   drawTimesHeading: "Horaires du Tirage dans le Monde",
   drawTimesNote: "BRT = Heure de Brasília (UTC-3), heure locale à Rio de Janeiro.",
   drawRulesHeading: "Procédure et Règles par Confédération",
@@ -938,9 +1032,10 @@ const FR: WwcCopy = {
   drawGroupLabel: (g) => `Groupe ${g}`,
   drawSlotPending: "Tirage 11 Déc",
   drawPlayoffHeading: "La Veille : Tirage des Barrages Mondiaux (10 Déc)",
-  drawPlayoffBody: "Jeudi 10 décembre 2026 à 11h00 BRT (15h00 CET), la FIFA tire au sort les matchs de la phase finale des barrages intercontinentaux (23 fév – 6 mars 2027).",
+  drawPlayoffBody: "Jeudi 10 décembre 2026 à 11h00 BRT (15h00 CET), la FIFA tire au sort la phase finale des barrages intercontinentaux (23 fév – 6 mars 2027). Selon le classement du 7 déc., Autriche (#23), Venezuela (#42) et Haïti (#45) sont têtes de série dans trois voies distinctes face au Ghana (#55), à l'Afrique du Sud (#49) et au Salvador.",
   drawCtaTeams: (c) => `Voir les ${c} Qualifiées`,
   drawCtaStadiums: "Explorer les 8 Stades",
+  drawCtaTickets: "Billets & Voyage",
   drawFaqHeading: "Questions sur le Tirage",
   teamsEyebrow: "Coupe du Monde Féminine 2027 · Brésil",
   teamsH1: (c, t) => `Équipes Qualifiées (${c} sur ${t})`,
@@ -971,6 +1066,10 @@ const FR: WwcCopy = {
   confirmedByRegionHeading: "Toutes les Nations Qualifiées par Région",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} Qualifiées · ${d}`,
   playoffPathwayLabel: "Équipes en route pour les barrages :",
+  teamsAzHeading: (c, t) => `Liste des Pays A–Z (${c} sur ${t})`,
+  teamsAzSub: "Liste alphabétique complète des 29 nations qualifiées pour Brésil 2027 avec leurs chapeaux officiels du 7 déc.",
+  teamsAzPlayoffNote: "Têtes de série du tirage des barrages (10 déc.) : Autriche (#23), Venezuela (#42) et Haïti (#45) face au Ghana (#55), à l'Afrique du Sud (#49) et au Salvador.",
+  teamsCtaTickets: "Billets & Guide Voyage →",
   stadiumsEyebrow: "Coupe du Monde Féminine 2027 · 24 juin – 25 juil 2027",
   stadiumsH1: "8 Stades Officiels au Brésil",
   stadiumsLead: (cap) =>
@@ -993,11 +1092,13 @@ const DE: WwcCopy = {
   subDraw: "Auslosung 11. Dez",
   subTeams: (c, t) => `Teams (${c}/${t})`,
   subStadiums: "8 Stadien",
+  subTickets: "Tickets",
   crumbHome: "Startseite",
   crumbHub: "Frauen-WM 2027",
   crumbDraw: "Auslosung",
   crumbTeams: "Qualifizierte Teams",
   crumbStadiums: "Stadien",
+  crumbTickets: "Tickets & Reise",
   cdDays: "Tage",
   cdHours: "Std",
   cdMin: "Min",
@@ -1048,6 +1149,12 @@ const DE: WwcCopy = {
   hubRemainingHeading: "3 Offene Plätze",
   hubRemainingLink: "UEFA-Ergebnisse (5. Dez) & Globale Playoffs →",
   hubSpotsRemaining: (n) => `${n} ${n === 1 ? "Platz" : "Plätze"} offen`,
+  hubMascotEyebrow: "Offizielles Maskottchen · Vorgestellt am 6. Dez. 2026",
+  hubMascotHeading: "Zanara — Das offizielle Maskottchen für Brasilien 2027",
+  hubMascotBody:
+    "Am 6. Dezember 2026 von Marta auf der CCXP in São Paulo vorgestellt: Zanara ist ein farbenfroher Ara aus Brasiliens Atlantischem Regenwald und Gast bei der Auslosung am 11. Dezember in Rio.",
+  hubMascotCtaDraw: "Auslosungs-Zeremonie 11. Dez →",
+  hubMascotCtaTickets: "Tickets & Brasilien-Guide →",
   hubFaqHeading: "Häufige Fragen",
   tagHostGroupA: "Gastgeber · Gruppe A",
   tagDefendingChamp: "Titelverteidiger",
@@ -1064,6 +1171,10 @@ const DE: WwcCopy = {
   drawCdExpired: "Auslosung läuft / beendet",
   drawWatchHeading: "Live verfolgen",
   drawWatchBody: "Die Auslosung läuft weltweit kostenlos im Livestream auf FIFA+ (Web und App) sowie bei regionalen TV-Partnern.",
+  drawWatchBroadcasts:
+    "Übertragung: Weltweit kostenlos auf FIFA+, in den USA live bei Netflix (Vorbericht 10:30 ET / Auslosung 11:30 ET) und in Australien bei Network 10 & Paramount+.",
+  drawWatchCeremony:
+    "Zeremonie & Maskottchen: Moderiert von Julie Ertz und Dame Sarai Bareman mit Formiga, Kaká, Rebeca Andrade und Jade Picon; Live-Musik von Ludmilla und Marina Sena sowie Maskottchen Zanara.",
   drawTimesHeading: "Startzeiten weltweit",
   drawTimesNote: "BRT = Brasília-Zeit (UTC-3), Ortszeit in Rio de Janeiro.",
   drawRulesHeading: "Auslosungsregeln & Konföderationstrennung",
@@ -1089,9 +1200,10 @@ const DE: WwcCopy = {
   drawGroupLabel: (g) => `Gruppe ${g}`,
   drawSlotPending: "Auslosung 11. Dez",
   drawPlayoffHeading: "Einen Tag vorher: Playoff-Auslosung (10. Dez)",
-  drawPlayoffBody: "Am Donnerstag, 10. Dezember 2026 um 11:00 BRT (15:00 MEZ) lost die FIFA die Finalrunde der interkontinentalen Playoffs (23. Feb – 6. März 2027) aus.",
+  drawPlayoffBody: "Am Donnerstag, 10. Dezember 2026 um 11:00 BRT (15:00 MEZ) lost die FIFA die Finalrunde der interkontinentalen Playoffs (23. Feb – 6. März 2027) aus. Laut FIFA-Rangliste vom 7. Dez. sind Österreich (#23), Venezuela (#42) und Haiti (#45) in drei getrennten Pfaden gesetzt gegen Ghana (#55), Südafrika (#49) und El Salvador.",
   drawCtaTeams: (c) => `Alle ${c} Qualifizierten ansehen`,
   drawCtaStadiums: "8 WM-Stadien entdecken",
+  drawCtaTickets: "Tickets & Reise",
   drawFaqHeading: "Häufige Fragen zur Auslosung",
   teamsEyebrow: "FIFA Frauen-WM 2027 · Brasilien",
   teamsH1: (c, t) => `Qualifizierte Teams (${c} von ${t})`,
@@ -1122,6 +1234,10 @@ const DE: WwcCopy = {
   confirmedByRegionHeading: "Alle Qualifizierten Nationen nach Region",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} Qualifiziert · ${d}`,
   playoffPathwayLabel: "Teams im Playoff-Weg:",
+  teamsAzHeading: (c, t) => `Länderliste A–Z (${c} von ${t} Fix)`,
+  teamsAzSub: "Alphabetische Übersicht aller 29 für Brasilien 2027 qualifizierten Nationen inklusive Lostopf (Stand 7. Dez.).",
+  teamsAzPlayoffNote: "Setzliste Playoff-Auslosung (10. Dez.): Österreich (#23), Venezuela (#42) und Haiti (#45) gesetzt gegen Ghana (#55), Südafrika (#49) und El Salvador.",
+  teamsCtaTickets: "Tickets & Brasilien-Guide →",
   stadiumsEyebrow: "FIFA Frauen-WM 2027 · 24. Jun – 25. Jul 2027",
   stadiumsH1: "8 Offizielle WM-Stadien in Brasilien",
   stadiumsLead: (cap) =>
@@ -1144,11 +1260,13 @@ const AR: WwcCopy = {
   subDraw: "قرعة 11 ديسمبر",
   subTeams: (c, t) => `المنتخبات (${c}/${t})`,
   subStadiums: "8 ملاعب",
+  subTickets: "التذاكر",
   crumbHome: "الرئيسية",
   crumbHub: "كأس العالم للسيدات 2027",
   crumbDraw: "القرعة النهائية",
   crumbTeams: "المنتخبات المتأهلة",
   crumbStadiums: "الملاعب المستضيفة",
+  crumbTickets: "التذاكر والسفر",
   cdDays: "يوم",
   cdHours: "ساعة",
   cdMin: "دقيقة",
@@ -1200,6 +1318,12 @@ const AR: WwcCopy = {
   hubRemainingHeading: "3 مقاعد متبقية",
   hubRemainingLink: "نتائج ملحق أوروبا (5 ديسمبر) والملحق العالمي ←",
   hubSpotsRemaining: (n) => `${n} مقاعد متبقية`,
+  hubMascotEyebrow: "التميمة الرسمية · كُشف عنها في 6 ديسمبر 2026",
+  hubMascotHeading: "تعرّف على زانارا (Zanara) — تميمة البرازيل 2027",
+  hubMascotBody:
+    "كشفت الأسطورة البرازيلية مارتا في 6 ديسمبر 2026 بساو باولو عن التميمة الرسمية زانارا، ببغاء مكاو ملون من غابات البرازيل الأطلسية، وتشارك في حفل قرعة 11 ديسمبر في ريو دي جانيرو.",
+  hubMascotCtaDraw: "حفل قرعة 11 ديسمبر ←",
+  hubMascotCtaTickets: "دليل التذاكر والسفر للبرازيل ←",
   hubFaqHeading: "الأسئلة الشائعة",
   tagHostGroupA: "المستضيف · المجموعة A",
   tagDefendingChamp: "حاملة اللقب",
@@ -1216,6 +1340,10 @@ const AR: WwcCopy = {
   drawCdExpired: "بدء / اكتمال حفل القرعة",
   drawWatchHeading: "كيف تشاهد البث المباشر",
   drawWatchBody: "شاهد حفل القرعة مجاناً ومباشرة حول العالم عبر منصة \u2066FIFA+\u2069 بالإضافة إلى القنوات الناقلة الإقليمية المعتمدة.",
+  drawWatchBroadcasts:
+    "القنوات الناقلة: مجاناً حول العالم عبر FIFA+، ومباشرة في الولايات المتحدة على Netflix (10:30 ET / القرعة 11:30 ET)، وفي أستراليا على Network 10 وParamount+.",
+  drawWatchCeremony:
+    "الحفل والتميمة: بتقديم جولي إيرتز وساراي باريمان ومشاركة فورميغا وكاكا وريبيكا أندرادي وجيد بيكون، وعروض لودميلا ومارينا سينا مع التميمة الرسمية زانارا (Zanara).",
   drawTimesHeading: "مواعيد القرعة حول العالم",
   drawTimesNote: "BRT = توقيت برازيليا (UTC-3)، التوقيت المحلي لريو دي جانيرو.",
   drawRulesHeading: "إجراءات القرعة وقواعد فصل القارات",
@@ -1241,9 +1369,10 @@ const AR: WwcCopy = {
   drawGroupLabel: (g) => `المجموعة ${g}`,
   drawSlotPending: "قرعة 11 ديسمبر",
   drawPlayoffHeading: "قبلها بيوم: قرعة الملحق العالمي (10 ديسمبر)",
-  drawPlayoffBody: "يوم الخميس 10 ديسمبر 2026 الساعة 11:00 صباحاً بتوقيت برازيليا (17:00 مكة)، تُجري الفيفا قرعة المرحلة النهائية للملحق العالمي (23 فبراير – 6 مارس 2027) لحسم آخر 3 بطاقات للوعاء الرابع.",
+  drawPlayoffBody: "يوم الخميس 10 ديسمبر 2026 الساعة 11:00 صباحاً بتوقيت برازيليا (17:00 مكة)، تُجري الفيفا قرعة المرحلة النهائية للملحق العالمي (23 فبراير – 6 مارس 2027). وفق تصنيف 7 ديسمبر، تتصدر النمسا (#23) وفنزويلا (#42) وهايتي (#45) ثلاثة مسارات منفصلة ضد غانا (#55) وجنوب أفريقيا (#49) والسلفادور دون مواجهات من نفس القارة.",
   drawCtaTeams: (c) => `عرض المنتخبات الـ ${c} المتأهلة`,
   drawCtaStadiums: "استكشف الملاعب الثمانية",
+  drawCtaTickets: "التذاكر والسفر",
   drawFaqHeading: "أسئلة حول القرعة",
   teamsEyebrow: "كأس العالم للسيدات 2027 · البرازيل",
   teamsH1: (c, t) => `المنتخبات المتأهلة (${c} من ${t})`,
@@ -1274,6 +1403,10 @@ const AR: WwcCopy = {
   confirmedByRegionHeading: "جميع المنتخبات المؤكدة حسب القارة",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} متأهل · ${d}`,
   playoffPathwayLabel: "منتخبات مسار الملحق:",
+  teamsAzHeading: (c, t) => `القائمة الأبجدية للمنتخبات (${c} من ${t})`,
+  teamsAzSub: "قائمة سريعة مرتبة أبجدياً لجميع المنتخبات الـ29 المتأهلة إلى البرازيل 2027 مع أوعية 7 ديسمبر الرسمية.",
+  teamsAzPlayoffNote: "تصنيف قرعة الملحق (10 ديسمبر): النمسا (#23) وفنزويلا (#42) وهايتي (#45) على رأس 3 مسارات ضد غانا (#55) وجنوب أفريقيا (#49) والسلفادور.",
+  teamsCtaTickets: "دليل التذاكر والسفر ←",
   stadiumsEyebrow: "كأس العالم للسيدات 2027 · 24 يونيو – 25 يوليو 2027",
   stadiumsH1: "8 ملاعب رسمية في البرازيل",
   stadiumsLead: (cap) =>
@@ -1296,11 +1429,13 @@ const JA: WwcCopy = {
   subDraw: "12/11 抽選会",
   subTeams: (c, t) => `出場国 (${c}/${t})`,
   subStadiums: "8スタジアム",
+  subTickets: "チケット",
   crumbHome: "ホーム",
   crumbHub: "2027女子ワールドカップ",
   crumbDraw: "組み合わせ抽選会",
   crumbTeams: "出場決定国",
   crumbStadiums: "開催スタジアム",
+  crumbTickets: "チケット＆旅行",
   cdDays: "日",
   cdHours: "時間",
   cdMin: "分",
@@ -1351,6 +1486,12 @@ const JA: WwcCopy = {
   hubRemainingHeading: "残り3枠の行方",
   hubRemainingLink: "12/5 欧州PO結果＆大陸間PO →",
   hubSpotsRemaining: (n) => `残り ${n} 枠`,
+  hubMascotEyebrow: "大会公式マスコット · 2026年12月6日発表",
+  hubMascotHeading: "公式マスコット「ザナラ（Zanara）」誕生",
+  hubMascotBody:
+    "2026年12月6日にサンパウロCCXPでマルタによってお披露目されたザナラ（Zanara）は、ブラジルの大西洋岸森林に生息する鮮やかなコンゴウインコ。12月11日のリオ抽選会にも登場します。",
+  hubMascotCtaDraw: "12/11 抽選会セレモニー →",
+  hubMascotCtaTickets: "チケット＆ブラジル旅行ガイド →",
   hubFaqHeading: "よくある質問",
   tagHostGroupA: "開催国 · グループA",
   tagDefendingChamp: "前回王者",
@@ -1367,6 +1508,10 @@ const JA: WwcCopy = {
   drawCdExpired: "抽選会 ライブ配信中 / 終了",
   drawWatchHeading: "ライブ視聴方法",
   drawWatchBody: "世界中のファンがFIFA+（ウェブサイトおよびアプリ）で無料ライブ配信を視聴できます。各地域の公式放送局でも中継されます。",
+  drawWatchBroadcasts:
+    "放送・配信：世界向けFIFA+無料配信のほか、米国ではNetflix（事前番組10:30 ET／抽選11:30 ET）、豪州ではNetwork 10・Paramount+でライブ放送。",
+  drawWatchCeremony:
+    "司会＆マスコット：進行はジュリー・アーツ＆サライ・ベアマン、アシスタントにフォルミガ、カカ、レベッカ・アンドラーデ、ジェイド・ピコン、音楽はルドミラ＆マリーナ・セナ、公式マスコット「ザナラ（Zanara）」も登場。",
   drawTimesHeading: "世界の抽選会開始時間",
   drawTimesNote: "BRT = ブラジリア時間 (UTC-3)、リオデジャネイロ現地時間。",
   drawRulesHeading: "抽選手順と大陸連盟の制約ルール",
@@ -1392,9 +1537,10 @@ const JA: WwcCopy = {
   drawGroupLabel: (g) => `グループ ${g}`,
   drawSlotPending: "12月11日抽選",
   drawPlayoffHeading: "前日開催：大陸間プレーオフ抽選会（12月10日）",
-  drawPlayoffBody: "2026年12月10日(木) 11:00 BRT（日本時間 23:00 JST）に、最後の3枠を懸けた大陸間プレーオフ決勝ラウンド（2027年2月23日〜3月6日）の組み合わせ抽選が行われます。",
+  drawPlayoffBody: "2026年12月10日(木) 11:00 BRT（日本時間 23:00 JST）に、大陸間プレーオフ決勝ラウンド（2027年2月23日〜3月6日）の組み合わせ抽選が行われます。12月7日FIFAランキングに基づき、オーストリア（23位）・ベネズエラ（42位）・ハイチ（45位）が3つの別パスにシードされ、ガーナ（55位）・南アフリカ（49位）・エルサルバドルと対戦します（同大陸対戦回避）。",
   drawCtaTeams: (c) => `決定済み${c}カ国を見る`,
   drawCtaStadiums: "8スタジアムを見る",
+  drawCtaTickets: "チケット＆旅行ガイド",
   drawFaqHeading: "抽選会に関するFAQ",
   teamsEyebrow: "2027 FIFA 女子ワールドカップ · ブラジル",
   teamsH1: (c, t) => `出場決定チーム (${c} / ${t})`,
@@ -1425,6 +1571,10 @@ const JA: WwcCopy = {
   confirmedByRegionHeading: "地域別の出場確定国",
   confirmedCountLabel: (c, t, d) => `${c} / ${t} 決定 · ${d}`,
   playoffPathwayLabel: "プレーオフ進出候補:",
+  teamsAzHeading: (c, t) => `出場決定国一覧リスト（${c} / ${t} 確定）`,
+  teamsAzSub: "ブラジル2027出場が確定した全29カ国のクイック一覧と12月7日公式シードポット。",
+  teamsAzPlayoffNote: "12月10日大陸間PO抽選シード：オーストリア（23位）・ベネズエラ（42位）・ハイチ（45位）が3パスにシード、対戦相手はガーナ（55位）・南アフリカ（49位）・エルサルバドル。",
+  teamsCtaTickets: "チケット＆ブラジル旅行ガイド →",
   stadiumsEyebrow: "2027 FIFA 女子ワールドカップ · 2027年6月24日 – 7月25日",
   stadiumsH1: "ブラジル公式8スタジアム",
   stadiumsLead: (cap) =>

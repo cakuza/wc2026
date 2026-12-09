@@ -14,6 +14,7 @@ import {
   WWC2027_QUALIFIED_TEAMS,
   WWC2027_UEFA_PLAYOFF_TIES,
 } from "@/lib/wwc2027/data";
+import { WWC2027_SIM_TEAMS } from "@/lib/wwc2027/drawSimulator";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
 import {
@@ -140,6 +141,66 @@ export function WwcTeamsView() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* A–Z Alphabetical Country List (29/32 Confirmed) */}
+      <section aria-labelledby="wwc-teams-az-heading" className="mt-9 rounded-lg border border-line bg-surface p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2
+              id="wwc-teams-az-heading"
+              className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
+            >
+              {wwc.teamsAzHeading(confirmed, WWC2027_META.totalTeams)}
+            </h2>
+            <p className="mt-1 max-w-[70ch] text-xs leading-[1.6] text-muted sm:text-sm">
+              {wwc.teamsAzSub}
+            </p>
+          </div>
+          <Link
+            href={wwcHref("/womens-world-cup-2027/tickets")}
+            className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
+          >
+            {wwc.teamsCtaTickets}
+          </Link>
+        </div>
+
+        <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {[...WWC2027_QUALIFIED_TEAMS]
+            .map((team) => {
+              const sim = WWC2027_SIM_TEAMS.find((s) => s.key === team.key);
+              const localizedName = wwcCountryName(team.key, lang, team.name);
+              const potNum = sim?.pot ?? 4;
+              const potLabel =
+                wwc.drawPots[potNum - 1]?.pot.split(" (")[0].split("（")[0] ?? `Pot ${potNum}`;
+              return { team, localizedName, potLabel, rank: sim?.rank };
+            })
+            .sort((a, b) => a.localizedName.localeCompare(b.localizedName, lang))
+            .map((entry, idx) => (
+              <li
+                key={entry.team.key}
+                className="flex items-center justify-between gap-2 rounded-md border border-line bg-surfaceRaised px-3 py-2"
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="w-5 shrink-0 font-heading text-[11px] font-bold text-faint tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <Flag code={entry.team.code} width={22} height={15} className="shrink-0" />
+                  <span className="truncate font-heading text-sm font-extrabold text-ink">
+                    {entry.localizedName}
+                  </span>
+                </span>
+                <span className="shrink-0 font-heading text-[11px] font-bold uppercase tracking-wider text-muted tabular-nums">
+                  {entry.potLabel}
+                  {entry.rank ? ` · #${entry.rank}` : ""}
+                </span>
+              </li>
+            ))}
+        </ol>
+
+        <p className="mt-4 border-t border-line pt-3 text-xs leading-[1.6] text-muted">
+          {wwc.teamsAzPlayoffNote}
+        </p>
       </section>
 
       {/* Confirmed Teams grouped by region — delivered immediately as promised by H1 */}

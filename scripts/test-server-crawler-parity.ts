@@ -192,7 +192,8 @@ function runParityTests() {
       if (route === "/privacy") {
         testAssert(html.includes("We may use Google AdSense or similar advertising services if advertising is enabled"), "Privacy page has truthful conditional AdSense copy");
         testAssert(!html.includes("We use Google AdSense, a third-party advertising service"), "Privacy page does not claim active-AdSense");
-        testAssert(html.includes("EFFECTIVE: 19 JULY 2026"), "Privacy page has updated effective date 19 JULY 2026");
+        testAssert(html.includes("EFFECTIVE: 9 DECEMBER 2026"), "Privacy page has updated effective date 9 DECEMBER 2026");
+        testAssert(html.includes("2027 FIFA Women"), "Privacy page covers active 2027 Women's World Cup coverage alongside 2026 archive");
       }
 
       if (route === "/editorial-policy") {

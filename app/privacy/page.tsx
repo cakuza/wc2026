@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     heading: "WHO WE ARE",
-    body: "WorldCupMatchDay is an independent fan-operated website covering the FIFA World Cup 2026. We are not affiliated with FIFA or any national football federation.",
+    body: "WorldCupMatchDay is an independent fan-operated website covering both our complete 2026 FIFA World Cup archive and the upcoming 2027 FIFA Women's World Cup in Brazil. We are not affiliated with FIFA or any national football federation.",
   },
   {
     heading: "DATA WE COLLECT",
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
         PRIVACY POLICY
       </h1>
       <p className="mb-8 font-heading text-xs font-bold tracking-widest text-faint">
-        EFFECTIVE: 19 JULY 2026
+        EFFECTIVE: 9 DECEMBER 2026
       </p>
 
       <div className="space-y-7">

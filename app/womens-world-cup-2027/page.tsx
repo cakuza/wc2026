@@ -58,6 +58,10 @@ const FAQS = [
     q: "How many teams have qualified for Brazil 2027 so far?",
     a: "29 of 32 teams are confirmed as of December 7, 2026 (with draw pots set by the Dec 7 FIFA Ranking): host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).",
   },
+  {
+    q: "Who is the official mascot of the 2027 FIFA Women's World Cup?",
+    a: "The official mascot is Zanara, a colorful macaw native to Brazil's Atlantic Forest. Unveiled by Marta on December 6, 2026 at CCXP in São Paulo, Zanara also appears at the December 11 Final Draw ceremony in Rio de Janeiro.",
+  },
 ];
 
 export default function WomensWorldCup2027HubPage() {

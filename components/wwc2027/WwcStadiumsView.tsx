@@ -391,6 +391,12 @@ export function WwcStadiumsView() {
         >
           {wwc.stadiumsCtaTeams(confirmedCount, WWC2027_META.totalTeams)}
         </Link>
+        <Link
+          href={wwcHref("/womens-world-cup-2027/tickets")}
+          className="rounded-md border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+        >
+          {wwc.drawCtaTickets}
+        </Link>
       </div>
 
       <WwcLanguageBar basePath="/womens-world-cup-2027/stadiums" />

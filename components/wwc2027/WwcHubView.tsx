@@ -353,9 +353,45 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
         })()}
       </section>
 
+      {/* Official Mascot: Zanara + Tickets & Travel CTA */}
+      <section
+        aria-labelledby="wwc-hub-mascot-heading"
+        className="mb-10 rounded-lg border border-line border-t-2 border-t-accent bg-surface p-5"
+      >
+        <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.2em]">
+          {wwc.hubMascotEyebrow}
+        </p>
+        <h2
+          id="wwc-hub-mascot-heading"
+          className="mt-1.5 font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
+        >
+          {wwc.hubMascotHeading}
+        </h2>
+        <p className="mt-2 max-w-[70ch] text-sm leading-[1.65] text-muted sm:text-[15px]">
+          {wwc.hubMascotBody}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            href={wwcHref("/womens-world-cup-2027/tickets")}
+            className="rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+          >
+            {wwc.hubMascotCtaTickets}
+          </Link>
+          <Link
+            href={wwcHref("/womens-world-cup-2027/draw")}
+            className="rounded-md border border-lineStrong bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+          >
+            {wwc.hubMascotCtaDraw}
+          </Link>
+        </div>
+      </section>
+
       {/* FAQ — Collapsible native accordions */}
-      <section className="mb-6">
-        <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
+      <section aria-labelledby="wwc-hub-faq-heading" className="mb-6">
+        <h2
+          id="wwc-hub-faq-heading"
+          className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+        >
           {wwc.hubFaqHeading}
         </h2>
         <div className="divide-y divide-line rounded-lg border border-line bg-surface">
