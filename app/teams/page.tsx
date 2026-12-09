@@ -52,6 +52,37 @@ export default async function TeamsPage() {
 
       <TeamsDirectory classifications={classifications} finalists={finalists} statusLabels={statusLabels} />
 
+      <section
+        aria-labelledby="teams-directory-overview-heading"
+        className="mt-8 rounded-xl border border-line bg-surface p-5 sm:p-6"
+      >
+        <h2
+          id="teams-directory-overview-heading"
+          className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+        >
+          About the 48-Team 2026 World Cup Field
+        </h2>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">
+          The 2026 FIFA World Cup expanded from 32 to 48 national teams across six confederations:
+          UEFA (16 nations), CAF (9), AFC (8), CONMEBOL (6), Concacaf (6, including co-hosts
+          Canada, Mexico, and the United States), OFC (1), plus two inter-confederation play-off
+          winners. Thirty-two sides advanced from the 12 opening groups into the inaugural Round of
+          32 knockout bracket, while 16 nations exited after three group matches.
+        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">
+          Select any nation above to inspect its archived 2026 campaign summary, verified match
+          scorelines, goalscorers, group standings, and squad list. Looking for the next FIFA World
+          Cup? Track all 29 confirmed qualifiers for the{" "}
+          <Link
+            href="/womens-world-cup-2027/teams"
+            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+          >
+            2027 FIFA Women&apos;s World Cup in Brazil
+          </Link>
+          .
+        </p>
+      </section>
+
       <div className="mt-8 flex flex-wrap gap-3 text-sm">
         {[
           { href: "/groups", label: "Groups" },

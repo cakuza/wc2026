@@ -302,6 +302,45 @@ export default async function QualifiedEliminatedPage() {
           </ul>
         </div>
 
+        {/* Editorial qualification archive summary */}
+        <section
+          aria-labelledby="qual-archive-summary-heading"
+          className="mb-6 rounded-xl border border-line bg-surface p-5"
+        >
+          <h2
+            id="qual-archive-summary-heading"
+            className="font-heading text-base font-extrabold uppercase tracking-wide text-ink"
+          >
+            How the 48-Team Group Stage Cut Narrowed to 32
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            For the first time in FIFA World Cup history, two-thirds of the opening field advanced
+            past the group stage in 2026: all 12 group winners and 12 runners-up (24 teams) earned
+            automatic Round of 32 places, while eight of the 12 third-placed sides survived via the
+            tournament-wide third-place ranking. Sixteen nations were eliminated after completing
+            three group matches — all 12 fourth-placed sides plus the four lowest-ranked
+            third-placed teams.
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            By contrast, the upcoming{" "}
+            <Link
+              href="/womens-world-cup-2027"
+              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+            >
+              2027 FIFA Women&apos;s World Cup in Brazil
+            </Link>{" "}
+            retains the classic 32-team structure (eight groups of four, top two directly to the
+            Round of 16, no third-place cutoff). Explore every 2026 knockout matchup on our{" "}
+            <Link
+              href="/bracket"
+              className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+            >
+              complete 2026 bracket
+            </Link>
+            .
+          </p>
+        </section>
+
         {/* Related links */}
         <div className="flex flex-wrap gap-3">
           {[

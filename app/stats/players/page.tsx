@@ -120,6 +120,47 @@ export default async function PlayersStatsPage() {
           </p>
         </div>
       )}
+
+      <section
+        aria-labelledby="player-stats-methodology-heading"
+        className="mt-10 rounded-xl border border-line bg-surface p-5 sm:p-6"
+      >
+        <h2
+          id="player-stats-methodology-heading"
+          className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+        >
+          2026 Individual Player Leaders &amp; Event Coverage
+        </h2>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          The leaderboards above aggregate verified individual match events across all{" "}
+          {snapshot.tournamentStats.matchesPlayed} completed matches of the 2026 FIFA World Cup
+          (308 total goals). Kylian Mbappé finished atop the Golden Boot race with 10 goals for
+          France, while Ferran Torres scored the decisive 106th-minute extra-time winner in
+          Spain&apos;s 1–0 Final triumph over Argentina at New York New Jersey Stadium.
+        </p>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          Penalty shootout conversions and misses are separated from open-play and in-match penalty
+          goals so Golden Boot totals strictly reflect FIFA&apos;s scoring rules. Because the
+          expanded 48-team format added a Round of 32 — giving finalists up to eight matches instead
+          of seven — individual goal and discipline leaderboards reflect both group-stage output
+          and deep knockout endurance across the tournament. Explore full team attack and defense
+          metrics or compare two nations side by side across the archive below.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+          <Link href="/stats/top-scorers" className="text-accentText hover:underline">
+            Full Golden Boot Table →
+          </Link>
+          <Link href="/stats/teams" className="text-accentText hover:underline">
+            48-Team Attack &amp; Defense →
+          </Link>
+          <Link href="/stats/compare" className="text-accentText hover:underline">
+            Head-to-Head Team Compare →
+          </Link>
+          <Link href="/womens-world-cup-2027" className="text-accentText hover:underline">
+            2027 Women&apos;s World Cup Brazil →
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

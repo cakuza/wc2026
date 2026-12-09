@@ -457,7 +457,12 @@ export default async function MatchPage({
             <p className="mt-2 text-sm leading-relaxed text-muted">
               {match.group
                 ? `This Group ${match.group} fixture counted toward the 12-group opening round of the first 48-team World Cup, where the top two nations in each group and the eight best third-placed finishers advanced to the Round of 32.`
-                : `This ${stageLabel ?? "knockout"} tie formed part of the single-elimination 32-team bracket leading to Spain's 1–0 extra-time Final victory over Argentina at New York New Jersey Stadium on 19 July 2026.`}
+                : `This ${stageLabel ?? "knockout"} tie formed part of the single-elimination 32-team bracket leading to Spain's 1–0 extra-time Final victory over Argentina at New York New Jersey Stadium on 19 July 2026.`}{" "}
+              Final scoreboard records, venue details ({venueStr}), and verified match events are
+              preserved permanently inside WorldCupMatchDay&apos;s 104-match 2026 tournament archive.
+              Readers can inspect both nations&apos; full campaign histories, group or knockout
+              bracket progression, and statistical leaders directly through the reference links
+              below.
             </p>
             <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
               {homeSlug && (

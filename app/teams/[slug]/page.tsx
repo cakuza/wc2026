@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TeamDetail } from "@/components/TeamDetail";
 import { LiveDataUnavailableNotice } from "@/components/LiveDataUnavailableNotice";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { TEAMS, slugFor, teamBySlug, teamsInGroup, withArticle } from "@/lib/teams";
+import { letterToGroupSlug } from "@/lib/groupSlug";
 import { MATCHES, matchesInGroup, ARCHIVE_DEFAULT_DATE } from "@/lib/matches";
 import { squadFor } from "@/lib/squads";
 import { countryName } from "@/lib/i18n";
@@ -310,6 +312,56 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
       (e.matchId !== undefined && teamMatchSlugs.has(e.matchId)),
   );
 
+  // Verified campaign summary metrics computed strictly from canonical match records
+  const groupRows = snapshot.standingsByGroup[team.group] ?? [];
+  const groupRow = groupRows.find((r) => r.teamKey === team.key);
+  const groupRankIdx = groupRow ? groupRows.indexOf(groupRow) : -1;
+  const groupRankOrd =
+    groupRankIdx === 0 ? "1st" : groupRankIdx === 1 ? "2nd" : groupRankIdx === 2 ? "3rd" : groupRankIdx === 3 ? "4th" : null;
+
+  let totalPlayed = 0;
+  let totalWins = 0;
+  let totalDraws = 0;
+  let totalLosses = 0;
+  let totalGf = 0;
+  let totalGa = 0;
+  let totalCs = 0;
+  const resultSnippets: string[] = [];
+
+  for (const m of teamMatches) {
+    const snap = snapshot.matches[matchSlug(m)];
+    if (!snap || snap.status !== "FINISHED" || snap.homeScore === null || snap.awayScore === null) continue;
+    const hKey = "matchNumber" in m ? getResolvedHomeTeam(m, resolvedParticipants) : m.homeKey;
+    const aKey = "matchNumber" in m ? getResolvedAwayTeam(m, resolvedParticipants) : m.awayKey;
+    const isHome = hKey === team.key;
+    const oppKey = isHome ? aKey : hKey;
+    if (!oppKey || oppKey === "tbd") continue;
+    const gf = isHome ? snap.homeScore : snap.awayScore;
+    const ga = isHome ? snap.awayScore : snap.homeScore;
+    totalPlayed++;
+    totalGf += gf;
+    totalGa += ga;
+    if (ga === 0) totalCs++;
+    if (gf > ga) totalWins++;
+    else if (gf < ga) totalLosses++;
+    else totalDraws++;
+    const oppName = countryName(oppKey, "en");
+    resultSnippets.push(`${gf}–${ga} vs ${oppName}`);
+  }
+
+  const finishSentence =
+    tournamentStatus.hasKnockoutJourney && tournamentStatus.currentStageLabel
+      ? tournamentStatus.currentStageLabel === "Champion"
+        ? `${withArticle(name, true)} won the 2026 FIFA World Cup title.`
+        : tournamentStatus.currentStageLabel === "Runner-up"
+          ? `${withArticle(name, true)} finished as runners-up at the 2026 FIFA World Cup.`
+          : tournamentStatus.currentStageLabel === "Third place"
+            ? `${withArticle(name, true)} claimed third place at the 2026 FIFA World Cup.`
+            : tournamentStatus.currentStageLabel === "Fourth place"
+              ? `${withArticle(name, true)} reached the semi-finals and finished fourth at the 2026 FIFA World Cup.`
+              : `${withArticle(name, true)} advanced out of Group ${team.group} and finished as a ${tournamentStatus.currentStageLabel} at the 2026 FIFA World Cup.`
+      : `${withArticle(name, true)} competed in Group ${team.group} of the expanded 48-team 2026 FIFA World Cup${groupRankOrd ? `, finishing ${groupRankOrd}` : ""} and exiting at the group stage.`;
+
   return (
     <>
       <script
@@ -343,6 +395,59 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         resolvedParticipants={resolvedParticipants}
         isTournamentComplete={archiveState.isComplete}
       />
+
+      {totalPlayed > 0 && (
+        <div className="mx-auto max-w-4xl px-4 pb-10">
+          <section
+            aria-labelledby="team-campaign-summary-heading"
+            className="mt-6 rounded-xl border border-line bg-surface p-5 sm:p-6"
+          >
+            <h2
+              id="team-campaign-summary-heading"
+              className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+            >
+              {name} 2026 World Cup Campaign Summary
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              {finishSentence} Drawn alongside {teammates.join(", ")} in Group {team.group}
+              {groupRow ? ` (${groupRow.points} group point${groupRow.points !== 1 ? "s" : ""})` : ""},{" "}
+              {withArticle(name)} played {totalPlayed} tournament match{totalPlayed !== 1 ? "es" : ""} in
+              the United States, Mexico, and Canada, compiling a record of {totalWins} win
+              {totalWins !== 1 ? "s" : ""}, {totalDraws} draw{totalDraws !== 1 ? "s" : ""}, and{" "}
+              {totalLosses} loss{totalLosses !== 1 ? "es" : ""} with {totalGf} goal
+              {totalGf !== 1 ? "s" : ""} scored, {totalGa} conceded, and {totalCs} clean sheet
+              {totalCs !== 1 ? "s" : ""}.
+            </p>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              Verified match scorelines across {name}&apos;s 2026 archive:{" "}
+              {resultSnippets.join(" · ")}. All scores, goalscorer minutes, and squad records above
+              are preserved in our permanent 104-match 2026 FIFA World Cup Vault, alongside live
+              tracking for the{" "}
+              <Link
+                href="/womens-world-cup-2027"
+                className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+              >
+                2027 FIFA Women&apos;s World Cup in Brazil
+              </Link>
+              .
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+              <Link href={`/groups/${letterToGroupSlug(team.group)}`} className="text-accentText hover:underline">
+                Final Group {team.group} Standings →
+              </Link>
+              <Link href="/bracket" className="text-accentText hover:underline">
+                2026 Knockout Bracket →
+              </Link>
+              <Link href="/stats/compare" className="text-accentText hover:underline">
+                Compare {name} Head-to-Head →
+              </Link>
+              <Link href="/world-cup-2026" className="text-accentText hover:underline">
+                2026 Vault Hub →
+              </Link>
+            </div>
+          </section>
+        </div>
+      )}
     </>
   );
 }
