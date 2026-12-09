@@ -58,7 +58,7 @@ export const NAMING_STARS: NamingStar[] = [
     barBeforePct: 6,
     barPeakPct: 100,
     portrait: "/images/culture/mia-hamm.jpg",
-    portraitPosition: "object-[45%_15%]",
+    portraitPosition: "object-center",
     accentHex: "#dc2626",
     summary:
       "Nearly tripled from 861 in 1994 to 2,738 during the 1999 Women's World Cup summer — and never faded, staying a top-10 U.S. classic.",
