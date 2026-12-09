@@ -100,6 +100,7 @@ export function Footer() {
     { href: localizedWwcHref("/womens-world-cup-2027/draw", lang), label: wwc.subDraw },
     { href: localizedWwcHref("/womens-world-cup-2027/teams", lang), label: wwc.subTeams(WWC2027_QUALIFIED_TEAMS.length, 32) },
     { href: localizedWwcHref("/womens-world-cup-2027/stadiums", lang), label: wwc.subStadiums },
+    { href: localizedWwcHref("/womens-world-cup-2027/tickets", lang), label: wwc.subTickets },
   ];
 
   const VAULT_2026_LINKS = [

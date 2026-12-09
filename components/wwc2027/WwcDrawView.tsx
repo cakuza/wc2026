@@ -84,6 +84,10 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
               {wwc.drawWatchHeading}
             </p>
             <p className="mt-2 text-sm leading-[1.65] text-muted">{wwc.drawWatchBody}</p>
+            <ul className="mt-3 space-y-1.5 border-t border-line/70 pt-3 text-xs leading-[1.6] text-muted">
+              <li>{wwc.drawWatchBroadcasts}</li>
+              <li>{wwc.drawWatchCeremony}</li>
+            </ul>
           </div>
         </div>
 
@@ -217,12 +221,21 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
           >
             {wwc.drawCtaStadiums}
           </Link>
+          <Link
+            href={wwcHref("/womens-world-cup-2027/tickets")}
+            className="rounded-md border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+          >
+            {wwc.drawCtaTickets}
+          </Link>
         </div>
       </section>
 
       {/* FAQ — Collapsible native accordions */}
-      <section className="mt-9">
-        <h2 className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl">
+      <section aria-labelledby="wwc-draw-faq-heading" className="mt-9">
+        <h2
+          id="wwc-draw-faq-heading"
+          className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+        >
           {wwc.drawFaqHeading}
         </h2>
         <div className="divide-y divide-line rounded-lg border border-line bg-surface">

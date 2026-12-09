@@ -86,7 +86,7 @@ check("Today page FAQ details concluded final date", todayHtml.includes("Final c
 
 // 7. Contact page /contact
 const contactHtml = readPageHtml("/contact");
-check("Contact page disclaims concluded tournament response times", contactHtml.includes("Since the tournament has concluded, we review messages"));
+check("Contact page covers active 2027 WWC updates and concluded 2026 archive corrections", contactHtml.includes("2027 FIFA Women") && contactHtml.includes("concluded 2026 FIFA World Cup archive"));
 
 // 8. Editorial policy page /editorial-policy
 const editorialHtml = readPageHtml("/editorial-policy");

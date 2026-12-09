@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { breadcrumbLd } from "@/components/BreadcrumbNav";
+import { WwcTicketsView } from "@/components/wwc2027/WwcTicketsView";
+import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
+import { buildWwcAlternates } from "@/lib/wwc2027/multilingualSeo";
+import { getWwcTicketsCopy } from "@/lib/wwc2027/ticketsData";
+
+const BASE = "https://www.worldcupmatchday.com";
+const URL = `${BASE}/womens-world-cup-2027/tickets`;
+
+export const metadata: Metadata = {
+  title: "2027 Women's World Cup Tickets & Brazil Travel",
+  description:
+    "Official FIFA.com/tickets sales phases for Brazil 2027 (packages, Visa Presale after Dec 11 Draw, General Public), FIFA ID rules & Brazilian Real (BRL) travel guide.",
+  keywords: [
+    "2027 Women's World Cup tickets",
+    "FIFA Women's World Cup 2027 tickets",
+    "Brazil 2027 tickets Visa presale",
+    "FIFA.com/tickets 2027",
+    "Brazil currency BRL World Cup 2027",
+    "2027 Women's World Cup Brazil travel guide",
+  ],
+  alternates: buildWwcAlternates("/womens-world-cup-2027/tickets", "en"),
+  openGraph: {
+    images: [WWC2027_OG_IMAGE],
+    title: "2027 Women's World Cup Tickets — Official Phases & Brazil Travel Guide",
+    description:
+      "Track official FIFA.com/tickets sales phases (Visa Presale after Dec 11 Draw, General Public) plus Brazilian Real (BRL) payments and travel tips across 8 host cities.",
+    url: URL,
+    type: "website",
+  },
+  twitter: {
+    images: [WWC2027_OG_IMAGE.url],
+    card: "summary_large_image",
+    title: "2027 Women's World Cup Tickets & Brazil Travel",
+    description:
+      "Official FIFA.com/tickets phases after Dec 11 Draw + Brazilian Real (BRL) currency and 8-city travel guide for Brazil 2027.",
+  },
+};
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "2027 Women's World Cup", href: "/womens-world-cup-2027" },
+  { label: "Tickets & Travel" },
+];
+
+export default function Wwc2027TicketsPage() {
+  const tk = getWwcTicketsCopy("en");
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: tk.faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <WwcTicketsView />
+    </>
+  );
+}

@@ -64,6 +64,7 @@ const wwcRoutes = [
   "/womens-world-cup-2027/draw",
   "/womens-world-cup-2027/teams",
   "/womens-world-cup-2027/stadiums",
+  "/womens-world-cup-2027/tickets",
 ];
 for (const r of wwcRoutes) {
   check(sitemapXml.includes(`<loc>${BASE}${r}</loc>`), `sitemap.xml includes ${r}`);
@@ -119,6 +120,7 @@ for (const r of wwcRoutes) {
 const hubHtml = readRoute("/womens-world-cup-2027");
 check(hubHtml.includes("Defending champions"), "/womens-world-cup-2027 highlights defending champions Spain");
 check(hubHtml.includes("32-nation format: 8 groups of 4"), "/womens-world-cup-2027 explains clean 32-team format vs 2026");
+check(hubHtml.includes("Zanara") && hubHtml.includes("Atlantic Forest"), "/womens-world-cup-2027 features official mascot Zanara editorial card & FAQ");
 
 const teamsHtml = readRoute("/womens-world-cup-2027/teams");
 for (const t of WWC2027_QUALIFIED_TEAMS) {
@@ -135,6 +137,7 @@ check(
   "/womens-world-cup-2027/teams lists verified Dec 5 UEFA 2nd-leg aggregates & newly qualified teams",
 );
 check(teamsHtml.includes('role="region"') && teamsHtml.includes('tabindex="0"'), "/womens-world-cup-2027/teams uses accessible scrollable table wrapper");
+check(teamsHtml.includes("A–Z Country List") && teamsHtml.includes("Venezuela (#42)"), "/womens-world-cup-2027/teams renders A–Z Country List and Dec 10 play-off seedings");
 
 const stadiumsHtml = readRoute("/womens-world-cup-2027/stadiums");
 for (const st of WWC2027_STADIUMS) {
@@ -149,12 +152,19 @@ check(stadiumsHtml.includes("Brazil 2027 Host Map"), "/womens-world-cup-2027/sta
 
 const drawHtml = readRoute("/womens-world-cup-2027/draw");
 check(drawHtml.includes("MAM Rio") && drawHtml.includes("December 7, 2026") && drawHtml.includes("December 10, 2026"), "/womens-world-cup-2027/draw includes MAM Rio, Dec 7 Ranking pots, and Dec 10 Play-Off Draw");
-check(drawHtml.includes("FIFA+") && drawHtml.includes("4:30 PM") && drawHtml.includes("10:30 AM"), "/womens-world-cup-2027/draw includes FIFA+ stream, UK GMT, and US CT start times");
+check(drawHtml.includes("FIFA+") && drawHtml.includes("Netflix") && drawHtml.includes("Julie Ertz") && drawHtml.includes("Zanara") && drawHtml.includes("4:30 PM") && drawHtml.includes("10:30 AM"), "/womens-world-cup-2027/draw includes FIFA+, Netflix, ceremony cast, Zanara, UK GMT, and US CT start times");
+check(drawHtml.includes("Austria (#23)") && drawHtml.includes("Venezuela (#42)") && drawHtml.includes("Haiti (#45)"), "/womens-world-cup-2027/draw includes Dec 10 Inter-Confederation Play-Off seedings");
 check(drawHtml.includes("Group H") && drawHtml.includes("Confirmed Pot 1 Seeds"), "/womens-world-cup-2027/draw includes Groups A–H board and Confirmed Pot 1 Seeds");
 check(drawHtml.includes("Canada") && drawHtml.includes("FIFA #8") && drawHtml.includes("Official Pots &amp; Time"), "/womens-world-cup-2027/draw reflects Dec 7 official Pot 1 (Canada #8) & CTR-optimized title");
 check(teamsHtml.includes("2027 Women&#x27;s World Cup Qualified Teams (29/32)") || teamsHtml.includes("2027 Women's World Cup Qualified Teams (29/32)"), "/womens-world-cup-2027/teams title includes exact 'Qualified Teams (29/32)' phrase");
 check(hubHtml.includes("Dates &amp; Guide") && !hubHtml.includes("<title>2027 Women's World Cup Brazil — Draw"), "/womens-world-cup-2027 Hub title de-cannibalizes Draw queries in favor of /draw");
 check(drawHtml.includes('id="draw-simulator"') && drawHtml.includes("Simulate Full Draw"), "/womens-world-cup-2027/draw includes interactive FIFA Draw Simulator");
+
+const ticketsHtml = readRoute("/womens-world-cup-2027/tickets");
+check(ticketsHtml.includes("FIFA.com/tickets") && ticketsHtml.includes("Visa Presale") && ticketsHtml.includes("FIFA ID"), "/womens-world-cup-2027/tickets covers official FIFA.com/tickets sales phases & FIFA ID");
+check(ticketsHtml.includes("Brazilian Real (BRL") && ticketsHtml.includes("Pix"), "/womens-world-cup-2027/tickets covers Brazil currency (BRL) & payment basics");
+check(ticketsHtml.includes('role="region"') && ticketsHtml.includes('tabindex="0"'), "/womens-world-cup-2027/tickets uses accessible scrollable responsive table wrapper");
+check(ticketsHtml.includes('"@type":"FAQPage"') || ticketsHtml.includes('"@type": "FAQPage"'), "/womens-world-cup-2027/tickets emits FAQPage JSON-LD");
 
 // 6. 8-Language i18n parity check (en, tr, es, fr, de, pt, ar, ja)
 const enCopy = getWwcCopy("en");

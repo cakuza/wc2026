@@ -11,13 +11,15 @@ export type WwcSectionPath =
   | "/womens-world-cup-2027"
   | "/womens-world-cup-2027/draw"
   | "/womens-world-cup-2027/teams"
-  | "/womens-world-cup-2027/stadiums";
+  | "/womens-world-cup-2027/stadiums"
+  | "/womens-world-cup-2027/tickets";
 
 export const WWC_SECTION_PATHS: readonly WwcSectionPath[] = [
   "/womens-world-cup-2027",
   "/womens-world-cup-2027/draw",
   "/womens-world-cup-2027/teams",
   "/womens-world-cup-2027/stadiums",
+  "/womens-world-cup-2027/tickets",
 ];
 
 export function isLocalizedLang(value: string): value is LocalizedLang {
@@ -136,6 +138,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "2027 Brezilya'nın 8 resmi şehir ve stadyumu: Maracanã (Açılış ve Final), Arena Itaquera (Yarı Final), Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife, Salvador.",
     },
+    "/womens-world-cup-2027/tickets": {
+      title: "2027 Kadınlar Dünya Kupası Bilet ve Brezilya",
+      description:
+        "Brezilya 2027 resmi FIFA.com/tickets satış aşamaları (Visa Ön Satış, Genel Satış), FIFA ID kuralları, Brezilya Reali (BRL) para birimi ve 8 şehir seyahat rehberi.",
+    },
   },
   pt: {
     "/womens-world-cup-2027": {
@@ -157,6 +164,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "8 Estádios e Sedes da Copa Feminina 2027 Brasil",
       description:
         "Conheça os 8 estádios e cidades-sede do Brasil 2027: Maracanã (Abertura e Final), Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Recife e Salvador.",
+    },
+    "/womens-world-cup-2027/tickets": {
+      title: "Ingressos Copa Feminina 2027: Fases e Guia Brasil",
+      description:
+        "Como comprar ingressos oficiais da Copa Feminina 2027 em FIFA.com/tickets: pacotes, Pré-venda Visa após 11 dez, Venda Geral, moeda Real (BRL) e viagem às 8 sedes.",
     },
   },
   es: {
@@ -180,6 +192,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Guía de las 8 ciudades y estadios oficiales de Brasil 2027: Maracaná (Inauguración y Final), Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Recife y Salvador.",
     },
+    "/womens-world-cup-2027/tickets": {
+      title: "Entradas Mundial Femenino 2027: Fases y Viaje",
+      description:
+        "Guía oficial de entradas FIFA.com/tickets para Brasil 2027: Preventa Visa tras el sorteo del 11 dic, Venta General, Real brasileño (BRL) y logística en 8 sedes.",
+    },
   },
   fr: {
     "/womens-world-cup-2027": {
@@ -201,6 +218,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "8 Stades et Villes Hôtes Mondial Féminin 2027",
       description:
         "Tous les 8 stades et villes hôtes au Brésil : Maracanã (Ouverture et Finale), Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife et Salvador.",
+    },
+    "/womens-world-cup-2027/tickets": {
+      title: "Billets Mondial Féminin 2027 : Phases et Brésil",
+      description:
+        "Billetterie officielle FIFA.com/tickets Brésil 2027 : prévente Visa après le tirage du 11 déc., vente générale, devise Real (BRL) et conseils voyage dans les 8 villes.",
     },
   },
   de: {
@@ -224,6 +246,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Alle 8 Spielorte und Stadien in Brasilien: Maracanã (Eröffnung & Finale), Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, Porto Alegre, Recife & Salvador.",
     },
+    "/womens-world-cup-2027/tickets": {
+      title: "Frauen-WM 2027 Tickets: Phasen & Brasilien-Guide",
+      description:
+        "Offizielle FIFA.com/tickets Verkaufsphasen für Brasilien 2027: Visa-Vorverkauf nach 11. Dez., freier Verkauf, Brasilianischer Real (BRL) und Reisetipps.",
+    },
   },
   ar: {
     "/womens-world-cup-2027": {
@@ -245,6 +272,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "8 ملاعب ومدن مستضيفة لكأس العالم للسيدات 2027",
       description:
         "دليل الملاعب والمدن الثمانية الرسمية في البرازيل 2027: ماراكانا (الافتتاح والنهائي)، أرينا إيتاكيرا، برازيليا، بيلو هوريزونتي، فورتاليزا، بورتو أليغري، ريسيفي وسلفادور.",
+    },
+    "/womens-world-cup-2027/tickets": {
+      title: "تذاكر كأس العالم للسيدات 2027 ودليل السفر",
+      description:
+        "مراحل بيع التذاكر الرسمية عبر FIFA.com/tickets (البيع المسبق لـ Visa والبيع العام بعد 11 ديسمبر) مع دليل الريال البرازيلي (BRL) والسفر في البرازيل.",
     },
   },
   ja: {
@@ -268,6 +300,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "マラカナン（開幕戦・決勝）、サンパウロ、ブラジリア、ベロオリゾンテ、フォルタレザ、ポルトアレグレ、レシフェ、サルバドールの全8会場と気候データ。",
     },
+    "/womens-world-cup-2027/tickets": {
+      title: "2027女子W杯チケット購入方法・日程＆ブラジル旅行",
+      description:
+        "FIFA.com/tickets公式販売フェーズ（12/11抽選後のVisa先行・一般販売）、FIFA ID登録手順、ブラジル通貨レアル（BRL）と現地観戦ガイド。",
+    },
   },
 };
 
@@ -285,6 +322,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "2027 formatı 2026 Erkekler Dünya Kupası'ndan nasıl ayrılıyor?",
       a: "Brezilya 2027 klasik 32 takımlı (8 grup × 4 takım, 64 maç) formatı koruyor; her gruptan ilk 2 takım doğrudan Son 16'ya çıkıyor, Son 32 ve en iyi üçüncüler tablosu yok.",
     },
+    {
+      q: "2027 Kadınlar Dünya Kupası'nın resmi maskotu kimdir?",
+      a: "Resmi maskot, Brezilya'nın Atlantik Ormanı'na özgü renkli bir ara papağanı olan Zanara'dır. 6 Aralık 2026'da Marta tarafından São Paulo'daki CCXP'de tanıtıldı ve 11 Aralık Rio Kurası'nda sahnede olacak.",
+    },
   ],
   pt: [
     {
@@ -298,6 +339,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "Qual é a diferença do formato de 2027 para a Copa masculina de 2026?",
       a: "O Brasil 2027 mantém 32 seleções em 8 grupos de 4 (64 jogos). As duas melhores de cada grupo avançam direto às oitavas de final, sem fase de 32 nem melhores terceiros.",
+    },
+    {
+      q: "Qual é o nome da mascote oficial da Copa do Mundo Feminina 2027?",
+      a: "A mascote oficial é Zanara, uma arara colorida nativa da Mata Atlântica, revelada em 6 de dezembro de 2026 por Marta na CCXP em São Paulo e presença confirmada no Sorteio de 11 de dezembro no Rio.",
     },
   ],
   es: [
@@ -313,6 +358,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "¿En qué se diferencia el formato 2027 del Mundial masculino 2026?",
       a: "Brasil 2027 mantiene el formato clásico de 32 selecciones (8 grupos de 4, 64 partidos): las dos primeras de cada grupo pasan directo a octavos, sin mejores terceros.",
     },
+    {
+      q: "¿Quién es la mascota oficial del Mundial Femenino 2027?",
+      a: "La mascota oficial es Zanara, una guacamaya de la Mata Atlántica de Brasil, presentada el 6 de diciembre de 2026 por Marta en la CCXP de São Paulo y presente en el Sorteo del 11 de diciembre.",
+    },
   ],
   fr: [
     {
@@ -326,6 +375,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "En quoi le format 2027 diffère-t-il du Mondial masculin 2026 ?",
       a: "Brésil 2027 conserve 32 équipes (8 groupes de 4, 64 matchs) : les deux premières de chaque groupe accèdent directement aux huitièmes de finale.",
+    },
+    {
+      q: "Qui est la mascotte officielle de la Coupe du Monde Féminine 2027 ?",
+      a: "La mascotte officielle s'appelle Zanara, un ara de la forêt atlantique brésilienne, dévoilée le 6 décembre 2026 par Marta à la CCXP de São Paulo et invitée du tirage du 11 décembre à Rio.",
     },
   ],
   de: [
@@ -341,6 +394,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "Wie unterscheidet sich das WM-Format 2027 von der Männer-WM 2026?",
       a: "Brasilien 2027 bleibt beim 32-Team-Format (8 Vierergruppen, 64 Spiele): Nur die Top 2 jeder Gruppe erreichen direkt das Achtelfinale.",
     },
+    {
+      q: "Wie heißt das offizielle Maskottchen der Frauen-WM 2027?",
+      a: "Das offizielle Maskottchen heißt Zanara — ein Ara aus Brasiliens Atlantischem Regenwald, am 6. Dezember 2026 von Marta auf der CCXP in São Paulo vorgestellt und am 11. Dezember bei der Auslosung in Rio dabei.",
+    },
   ],
   ar: [
     {
@@ -355,6 +412,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "كيف يختلف نظام 2027 عن كأس العالم 2026 للرجال؟",
       a: "تحتفظ البرازيل 2027 بنظام 32 منتخباً في 8 مجموعات (64 مباراة)، ويتأهل الأول والثاني مباشرة إلى دور الـ16 دون حسابات أفضل ثوالث.",
     },
+    {
+      q: "ما اسم التميمة الرسمية لكأس العالم للسيدات 2027؟",
+      a: "التميمة الرسمية هي زانارا (Zanara)، ببغاء مكاو ملون من غابات البرازيل الأطلسية، كشفت عنها مارتا في 6 ديسمبر 2026 بساو باولو وتشارك في حفل قرعة 11 ديسمبر في ريو.",
+    },
   ],
   ja: [
     {
@@ -368,6 +429,10 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "2027年大会の形式は2026年男子W杯とどう違いますか？",
       a: "ブラジル2027は32チーム制（4チーム×8組・全64試合）を維持し、各組上位2チームが直接ラウンド16へ進みます。",
+    },
+    {
+      q: "2027年FIFA女子ワールドカップの公式マスコットは？",
+      a: "ブラジルの大西洋岸森林に生息するコンゴウインコをモチーフにした「ザナラ（Zanara）」です。2026年12月6日にサンパウロCCXPでマルタによってお披露目され、12月11日のリオ抽選会にも登場します。",
     },
   ],
 };

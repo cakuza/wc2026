@@ -107,6 +107,13 @@ function PrimaryIcon({ href }: { href: string }) {
           <circle cx="12" cy="10" r="3" />
         </svg>
       );
+    case "/womens-world-cup-2027/tickets":
+      return (
+        <svg {...common} xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+          <path d="M13 5v2M13 17v2M13 11v2" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -411,6 +418,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
     { basePath: "/womens-world-cup-2027/draw" as const, label: wwc.subDraw },
     { basePath: "/womens-world-cup-2027/teams" as const, label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
     { basePath: "/womens-world-cup-2027/stadiums" as const, label: wwc.subStadiums },
+    { basePath: "/womens-world-cup-2027/tickets" as const, label: wwc.subTickets },
   ].map((item) => ({
     href: routeLang ? localizedWwcHref(item.basePath, routeLang) : item.basePath,
     basePath: item.basePath,
@@ -422,8 +430,8 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
     (l) => l.href !== "/womens-world-cup-2027",
   );
 
-  // Mobile 4-slot primary bar — strictly scoped to the active edition.
-  const mobilePrimary2027 = wwcDesktopLinks;
+  // Mobile 4-slot primary bar — strictly scoped to the active edition (Tickets lives in MobileDrawer + hub/draw/footer).
+  const mobilePrimary2027 = wwcDesktopLinks.slice(0, 4);
 
   const mobilePrimary2026 = getPrimaryLinks(isTournamentComplete).map((l) =>
     l.href === "/womens-world-cup-2027"
