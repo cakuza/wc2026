@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
 import { TEAMS, slugFor, GROUP_LETTERS } from "@/lib/teams";
-import { TIMEZONE_SLUGS } from "@/lib/timezones";
 import { assertWorldCupData } from "@/lib/dataIntegrity";
 import { letterToGroupSlug } from "@/lib/groupSlug";
-import { MATCHES, matchSlug, ARCHIVE_DEFAULT_DATE } from "@/lib/matches";
-import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
-import { isDateFullyResolved } from "@/lib/archiveLifecycle";
-import { CANDIDATE_ARCHIVE_DATES } from "@/lib/archiveDates";
+import { MATCHES, matchSlug } from "@/lib/matches";
 import { LOCALIZED_LANGS, WWC_SECTION_PATHS } from "@/lib/wwc2027/multilingualSeo";
 
 const BASE = "https://www.worldcupmatchday.com";
@@ -32,29 +28,9 @@ export const dynamic = "force-static";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   assertWorldCupData();
 
-  const snapshot = await getTournamentLiveSnapshot();
-  const now = new Date(ARCHIVE_DEFAULT_DATE);
-
   const matchPages: MetadataRoute.Sitemap = MATCHES.map((match) => ({
     url: `${BASE}/matches/${matchSlug(match)}`,
     lastModified: SITEMAP_DATES.ARCHIVE_DATA_CLOSEOUT,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const resolvedDates = CANDIDATE_ARCHIVE_DATES.filter((date) =>
-    isDateFullyResolved({ date, liveData: snapshot.liveDataByProviderId, now })
-  );
-  const datePages: MetadataRoute.Sitemap = resolvedDates.map((date) => ({
-    url: `${BASE}/world-cup-2026/results/${date}`,
-    lastModified: SITEMAP_DATES.ARCHIVE_DATA_CLOSEOUT,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const timezonePages: MetadataRoute.Sitemap = TIMEZONE_SLUGS.map((slug) => ({
-    url: `${BASE}/schedule/${slug}`,
-    lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -140,12 +116,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/world-cup-2026-group-tiebreakers`,          changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/world-cup-2026-knockout-bracket-explained`, changeFrequency: "monthly", priority: 0.7 },
 
-    // Cluster pages
+    // Cluster pages (timezone schedule clones & date-slice archives are noindex,follow and omitted)
     ...groupPages,
-    ...timezonePages,
     ...teamPages,
     ...teamQualPages,
     ...matchPages,
-    ...datePages,
   ];
 }

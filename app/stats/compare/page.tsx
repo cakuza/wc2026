@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { StatsNav } from "@/components/StatsNav";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
@@ -57,6 +58,61 @@ export default async function CompareStatsPage() {
           teamsList={teamsList}
           teamStatLeaderboards={teamStatLeaderboards}
         />
+
+        <section
+          aria-labelledby="compare-guide-heading"
+          className="mt-10 rounded-xl border border-line bg-surface p-5 sm:p-6"
+        >
+          <h2
+            id="compare-guide-heading"
+            className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink"
+          >
+            2026 Tournament Benchmarks &amp; Comparison Guide
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            Select any two of the 48 participating nations above to contrast cumulative 2026 FIFA
+            World Cup totals side by side across all 104 archived matches. Because teams eliminated
+            in the group stage played three games while finalists played eight under the expanded
+            48-team format (including the new Round of 32), raw counting totals should always be
+            read alongside per-match efficiency and defensive record.
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <article className="rounded-lg border border-line bg-surfaceRaised p-4">
+              <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-accentText">
+                Defensive Control vs. Attacking Volume (Finalists)
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Champions Spain built their title run on extraordinary defensive control — scoring 14
+                goals while conceding just 1 across the entire tournament with 7 clean sheets.
+                Runners-up Argentina produced heavier attacking output with 19 goals scored (8
+                conceded, 2 clean sheets), illustrating two distinct tactical profiles that both
+                reached New York New Jersey Stadium.
+              </p>
+            </article>
+            <article className="rounded-lg border border-line bg-surfaceRaised p-4">
+              <h3 className="font-heading text-sm font-extrabold uppercase tracking-wide text-accentText">
+                Highest-Scoring Attacks (20 Goals Each)
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                Third-place finishers England and fourth-place France finished level as the
+                tournament&apos;s top-scoring teams with 20 goals apiece, capped by England&apos;s
+                6–4 victory in the 10-goal third-place playoff at Hard Rock Stadium. Use the selector
+                above to compare either attack against group-stage or quarter-final rivals.
+              </p>
+            </article>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-3 text-xs font-heading font-bold uppercase tracking-wider">
+            <Link href="/stats/teams" className="text-accentText hover:underline">
+              Full 48-Team Leaderboard →
+            </Link>
+            <Link href="/stats/top-scorers" className="text-accentText hover:underline">
+              2026 Golden Boot &amp; Top Scorers →
+            </Link>
+            <Link href="/bracket" className="text-accentText hover:underline">
+              Complete Knockout Bracket →
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

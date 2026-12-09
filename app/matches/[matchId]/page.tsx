@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
 import { LiveDataUnavailableNotice } from "@/components/LiveDataUnavailableNotice";
 import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { MatchDetail } from "@/components/MatchDetail";
 import { countryName } from "@/lib/i18n";
+import { letterToGroupSlug } from "@/lib/groupSlug";
+import { slugFor } from "@/lib/teams";
 import { getGoalEventCompleteness } from "@/lib/goalEventCompleteness";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { matchBySlug, MATCHES, matchSlug, matchUtcDate } from "@/lib/matches";
@@ -15,7 +18,7 @@ import type { MatchEvents } from "@/lib/matchEvents";
 import { readStaticMatchEvents } from "@/lib/staticArchiveReader";
 
 
-import { buildMatchSportsEventSchema } from "@/lib/sportsEventSchema";
+import { buildFactualMatchDescription, buildMatchSportsEventSchema } from "@/lib/sportsEventSchema";
 
 export const revalidate = 60;
 // export const dynamic = "force-dynamic"; // removed for ISR
@@ -349,6 +352,37 @@ export default async function MatchPage({
     (e) => (e.providerMatchId !== undefined && String(e.providerMatchId) === providerId) || e.matchId === matchId
   );
 
+  const homeScoreVal = snap?.homeScore ?? null;
+  const awayScoreVal = snap?.awayScore ?? null;
+  const factualSummary = buildFactualMatchDescription({
+    match,
+    homeName,
+    awayName,
+    status: snap?.status ?? "SCHEDULED",
+    homeScore: homeScoreVal,
+    awayScore: awayScoreVal,
+    scoreDuration: snap?.live?.scoreDuration ?? null,
+    stageLabel,
+  });
+  const totalGoals =
+    homeScoreVal !== null && awayScoreVal !== null ? homeScoreVal + awayScoreVal : null;
+  const formattedScorers = (snap?.scorers ?? [])
+    .filter((s) => Boolean(s.playerName))
+    .map((s) => {
+      const minText =
+        s.displayMinute ||
+        s.minuteLabel ||
+        (s.minute !== null
+          ? s.stoppageTime
+            ? `${s.minute}+${s.stoppageTime}'`
+            : `${s.minute}'`
+          : "");
+      const suffix = s.isOwnGoal ? " (OG)" : s.isPenalty ? " (pen.)" : "";
+      return `${s.playerName}${minText ? ` (${minText})` : ""}${suffix}`;
+    });
+  const homeSlug = homeKey && homeKey !== "tbd" ? slugFor(homeKey) : null;
+  const awaySlug = awayKey && awayKey !== "tbd" ? slugFor(awayKey) : null;
+
   return (
     <>
       <LiveSnapshotDebug snapshotId={snapshot.snapshotId} generatedAt={snapshot.generatedAt} />
@@ -383,8 +417,8 @@ export default async function MatchPage({
         live={live}
         status={snap?.status ?? "SCHEDULED"}
         liveDataUnavailable={snap?.liveDataUnavailable ?? false}
-        homeScore={snap?.homeScore ?? null}
-        awayScore={snap?.awayScore ?? null}
+        homeScore={homeScoreVal}
+        awayScore={awayScoreVal}
         scorers={snap?.scorers ?? []}
         goalEventCompleteness={goalEventCompleteness}
         primaryProviderFetchedAt={snapshot.primaryProviderFetchedAt}
@@ -396,6 +430,65 @@ export default async function MatchPage({
         resolvedParticipants={resolvedParticipants}
         knockoutPreviewData={knockoutPreviewData}
       />
+
+      {isCompleted && (
+        <div className="mx-auto max-w-4xl px-4 pb-10">
+          <section
+            aria-labelledby="match-archive-summary-heading"
+            className="mt-6 rounded-xl border border-line bg-surface p-5 sm:p-6"
+          >
+            <h2
+              id="match-archive-summary-heading"
+              className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
+            >
+              Match Archive Summary
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {factualSummary} Played on {dateStr} as part of the permanent 2026 FIFA World Cup
+              Vault
+              {totalGoals === 0
+                ? ", the match ended scoreless with both defenses recording a clean sheet."
+                : formattedScorers.length > 0
+                  ? `, the ${totalGoals}-goal fixture featured verified goals from ${formattedScorers.join(", ")}.`
+                  : totalGoals !== null
+                    ? `, producing ${totalGoals} goal${totalGoals !== 1 ? "s" : ""} across the contest.`
+                    : "."}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {match.group
+                ? `This Group ${match.group} fixture counted toward the 12-group opening round of the first 48-team World Cup, where the top two nations in each group and the eight best third-placed finishers advanced to the Round of 32.`
+                : `This ${stageLabel ?? "knockout"} tie formed part of the single-elimination 32-team bracket leading to Spain's 1–0 extra-time Final victory over Argentina at New York New Jersey Stadium on 19 July 2026.`}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+              {homeSlug && (
+                <Link href={`/teams/${homeSlug}`} className="text-accentText hover:underline">
+                  {homeName} 2026 Profile →
+                </Link>
+              )}
+              {awaySlug && (
+                <Link href={`/teams/${awaySlug}`} className="text-accentText hover:underline">
+                  {awayName} 2026 Profile →
+                </Link>
+              )}
+              {match.group ? (
+                <Link
+                  href={`/groups/${letterToGroupSlug(match.group)}`}
+                  className="text-accentText hover:underline"
+                >
+                  Final Group {match.group} Table →
+                </Link>
+              ) : (
+                <Link href="/bracket" className="text-accentText hover:underline">
+                  2026 Knockout Bracket →
+                </Link>
+              )}
+              <Link href="/womens-world-cup-2027" className="text-accentText hover:underline">
+                2027 Women&apos;s World Cup Brazil →
+              </Link>
+            </div>
+          </section>
+        </div>
+      )}
     </>
   );
 }

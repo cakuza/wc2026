@@ -129,6 +129,7 @@ export interface WwcCopy {
   hubMascotBody: string;
   hubMascotCtaDraw: string;
   hubMascotCtaTickets: string;
+  hubMascotFacts: { label: string; value: string }[];
   hubFaqHeading: string;
 
   // Team note tags
@@ -293,6 +294,11 @@ const EN: WwcCopy = {
     "Unveiled by Brazilian legend Marta at CCXP in São Paulo on December 6, 2026, Zanara is a colorful macaw native to Brazil's Atlantic Forest. She joins the December 11 Final Draw in Rio de Janeiro alongside official host-city and ticket announcements.",
   hubMascotCtaDraw: "Dec 11 Draw Ceremony →",
   hubMascotCtaTickets: "Tickets & Brazil Travel Guide →",
+  hubMascotFacts: [
+    { label: "Unveiled", value: "Dec 6, 2026 · CCXP São Paulo (by Marta)" },
+    { label: "Inspiration", value: "Macaw native to Brazil's Atlantic Forest" },
+    { label: "Next Stage", value: "Dec 11, 2026 · Final Draw at MAM Rio" },
+  ],
   hubFaqHeading: "Frequently Asked Questions",
 
   tagHostGroupA: "Host · Group A",
@@ -473,6 +479,11 @@ const TR: WwcCopy = {
     "6 Aralık 2026'da São Paulo'daki CCXP'de Brezilyalı efsane Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na özgü renkli bir ara papağanı. Zanara, 11 Aralık Rio Final Kurası'nda da sahnede yer alacak.",
   hubMascotCtaDraw: "11 Aralık Kura Töreni →",
   hubMascotCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
+  hubMascotFacts: [
+    { label: "Tanıtım", value: "6 Aralık 2026 · CCXP São Paulo (Marta)" },
+    { label: "İlham", value: "Brezilya Atlantik Ormanı ara papağanı" },
+    { label: "Sıradaki Sahne", value: "11 Aralık 2026 · MAM Rio Final Kurası" },
+  ],
   hubFaqHeading: "Sık Sorulan Sorular",
 
   tagHostGroupA: "Ev Sahibi · A Grubu",
@@ -650,6 +661,11 @@ const PT: WwcCopy = {
     "Apresentada por Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é uma arara colorida nativa da Mata Atlântica brasileira e presença confirmada no Sorteio Final de 11 de dezembro no Rio de Janeiro.",
   hubMascotCtaDraw: "Cerimônia do Sorteio 11 Dez →",
   hubMascotCtaTickets: "Guia de Ingressos e Viagem →",
+  hubMascotFacts: [
+    { label: "Revelação", value: "6 dez 2026 · CCXP São Paulo (por Marta)" },
+    { label: "Inspiração", value: "Arara nativa da Mata Atlântica brasileira" },
+    { label: "Próxima Aparição", value: "11 dez 2026 · Sorteio Final no MAM Rio" },
+  ],
   hubFaqHeading: "Perguntas Frequentes",
   tagHostGroupA: "Anfitriã · Grupo A",
   tagDefendingChamp: "Atual campeã",
@@ -820,6 +836,11 @@ const ES: WwcCopy = {
     "Presentada por Marta el 6 de diciembre de 2026 en la CCXP de São Paulo, Zanara es una guacamaya de la Mata Atlántica brasileña y estará presente en el Sorteo Final del 11 de diciembre en Río.",
   hubMascotCtaDraw: "Ceremonia del Sorteo 11 Dic →",
   hubMascotCtaTickets: "Guía de Entradas y Viaje →",
+  hubMascotFacts: [
+    { label: "Presentación", value: "6 dic 2026 · CCXP São Paulo (por Marta)" },
+    { label: "Inspiración", value: "Guacamaya de la Mata Atlántica de Brasil" },
+    { label: "Próximo Evento", value: "11 dic 2026 · Sorteo Final en MAM Río" },
+  ],
   hubFaqHeading: "Preguntas Frecuentes",
   tagHostGroupA: "Anfitriona · Grupo A",
   tagDefendingChamp: "Campeona vigente",
@@ -987,6 +1008,11 @@ const FR: WwcCopy = {
     "Dévoilée par Marta le 6 décembre 2026 à la CCXP de São Paulo, Zanara est un ara coloré de la forêt atlantique brésilienne, présente au tirage du 11 décembre à Rio.",
   hubMascotCtaDraw: "Cérémonie du Tirage 11 Déc →",
   hubMascotCtaTickets: "Billets & Guide Voyage Brésil →",
+  hubMascotFacts: [
+    { label: "Révélation", value: "6 déc. 2026 · CCXP São Paulo (par Marta)" },
+    { label: "Inspiration", value: "Ara de la forêt atlantique brésilienne" },
+    { label: "Prochaine Étape", value: "11 déc. 2026 · Tirage Final au MAM Rio" },
+  ],
   hubFaqHeading: "Questions Fréquentes",
   tagHostGroupA: "Pays hôte · Groupe A",
   tagDefendingChamp: "Tenante du titre",
@@ -1155,6 +1181,11 @@ const DE: WwcCopy = {
     "Am 6. Dezember 2026 von Marta auf der CCXP in São Paulo vorgestellt: Zanara ist ein farbenfroher Ara aus Brasiliens Atlantischem Regenwald und Gast bei der Auslosung am 11. Dezember in Rio.",
   hubMascotCtaDraw: "Auslosungs-Zeremonie 11. Dez →",
   hubMascotCtaTickets: "Tickets & Brasilien-Guide →",
+  hubMascotFacts: [
+    { label: "Vorstellung", value: "6. Dez. 2026 · CCXP São Paulo (durch Marta)" },
+    { label: "Vorbild", value: "Ara aus Brasiliens Atlantischem Regenwald" },
+    { label: "Nächster Auftritt", value: "11. Dez. 2026 · Auslosung im MAM Rio" },
+  ],
   hubFaqHeading: "Häufige Fragen",
   tagHostGroupA: "Gastgeber · Gruppe A",
   tagDefendingChamp: "Titelverteidiger",
@@ -1324,6 +1355,11 @@ const AR: WwcCopy = {
     "كشفت الأسطورة البرازيلية مارتا في 6 ديسمبر 2026 بساو باولو عن التميمة الرسمية زانارا، ببغاء مكاو ملون من غابات البرازيل الأطلسية، وتشارك في حفل قرعة 11 ديسمبر في ريو دي جانيرو.",
   hubMascotCtaDraw: "حفل قرعة 11 ديسمبر ←",
   hubMascotCtaTickets: "دليل التذاكر والسفر للبرازيل ←",
+  hubMascotFacts: [
+    { label: "الكشف الرسمي", value: "6 ديسمبر 2026 · ساو باولو (بمشاركة مارتا)" },
+    { label: "الإلهام", value: "ببغاء مكاو من غابات البرازيل الأطلسية" },
+    { label: "الظهور القادم", value: "11 ديسمبر 2026 · حفل القرعة في ريو" },
+  ],
   hubFaqHeading: "الأسئلة الشائعة",
   tagHostGroupA: "المستضيف · المجموعة A",
   tagDefendingChamp: "حاملة اللقب",
@@ -1492,6 +1528,11 @@ const JA: WwcCopy = {
     "2026年12月6日にサンパウロCCXPでマルタによってお披露目されたザナラ（Zanara）は、ブラジルの大西洋岸森林に生息する鮮やかなコンゴウインコ。12月11日のリオ抽選会にも登場します。",
   hubMascotCtaDraw: "12/11 抽選会セレモニー →",
   hubMascotCtaTickets: "チケット＆ブラジル旅行ガイド →",
+  hubMascotFacts: [
+    { label: "発表日", value: "2026年12月6日 · サンパウロCCXP（マルタ登壇）" },
+    { label: "モチーフ", value: "ブラジル大西洋岸森林のコンゴウインコ" },
+    { label: "次の登場", value: "2026年12月11日 · リオ組み合わせ抽選会" },
+  ],
   hubFaqHeading: "よくある質問",
   tagHostGroupA: "開催国 · グループA",
   tagDefendingChamp: "前回王者",

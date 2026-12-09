@@ -356,33 +356,48 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
       {/* Official Mascot: Zanara + Tickets & Travel CTA */}
       <section
         aria-labelledby="wwc-hub-mascot-heading"
-        className="mb-10 rounded-lg border border-line border-t-2 border-t-accent bg-surface p-5"
+        className="mb-10 rounded-lg border border-line border-t-2 border-t-accent bg-surface p-5 sm:p-6"
       >
-        <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.2em]">
-          {wwc.hubMascotEyebrow}
-        </p>
-        <h2
-          id="wwc-hub-mascot-heading"
-          className="mt-1.5 font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
-        >
-          {wwc.hubMascotHeading}
-        </h2>
-        <p className="mt-2 max-w-[70ch] text-sm leading-[1.65] text-muted sm:text-[15px]">
-          {wwc.hubMascotBody}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href={wwcHref("/womens-world-cup-2027/tickets")}
-            className="rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
-          >
-            {wwc.hubMascotCtaTickets}
-          </Link>
-          <Link
-            href={wwcHref("/womens-world-cup-2027/draw")}
-            className="rounded-md border border-lineStrong bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
-          >
-            {wwc.hubMascotCtaDraw}
-          </Link>
+        <div className="grid gap-5 md:grid-cols-[1.35fr_1fr] md:items-center">
+          <div>
+            <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.2em]">
+              {wwc.hubMascotEyebrow}
+            </p>
+            <h2
+              id="wwc-hub-mascot-heading"
+              className="mt-1.5 font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
+            >
+              {wwc.hubMascotHeading}
+            </h2>
+            <p className="mt-2 max-w-[64ch] text-sm leading-[1.65] text-muted sm:text-[15px]">
+              {wwc.hubMascotBody}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                href={wwcHref("/womens-world-cup-2027/tickets")}
+                className="rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+              >
+                {wwc.hubMascotCtaTickets}
+              </Link>
+              <Link
+                href={wwcHref("/womens-world-cup-2027/draw")}
+                className="rounded-md border border-lineStrong bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+              >
+                {wwc.hubMascotCtaDraw}
+              </Link>
+            </div>
+          </div>
+
+          <dl className="divide-y divide-line rounded-md border border-line bg-surfaceRaised px-4 py-1 text-xs sm:text-sm">
+            {wwc.hubMascotFacts.map((fact) => (
+              <div key={fact.label} className="py-2.5">
+                <dt className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-faint">
+                  {fact.label}
+                </dt>
+                <dd className="mt-0.5 font-semibold text-ink">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

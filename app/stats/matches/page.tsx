@@ -129,7 +129,45 @@ export default async function MatchesStatsPage() {
         )}
       </section>
 
-
+      <section
+        aria-labelledby="match-records-summary-heading"
+        className="rounded-xl border border-line bg-surface p-5 sm:p-6"
+      >
+        <h2
+          id="match-records-summary-heading"
+          className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink"
+        >
+          2026 Scoring &amp; Defensive Summary Across {matchesPlayed} Matches
+        </h2>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          The expanded 48-team 2026 FIFA World Cup produced {snapshot.tournamentStats.totalGoals}{" "}
+          total goals across {matchesPlayed} matches — an average of{" "}
+          {snapshot.tournamentStats.averageGoalsPerMatch} goals per game — alongside {cleanSheets}{" "}
+          clean sheets. The scoring peak arrived on the penultimate day in Miami, where England
+          defeated France 6–4 in a 10-goal third-place playoff featuring strikes from Bukayo Saka,
+          Jude Bellingham, and Kylian Mbappé.
+        </p>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          At the opposite end of the tactical spectrum, champions Spain conceded just one goal
+          through their entire title campaign and shut out Argentina 1–0 after extra time in the
+          Final (106&apos; Ferran Torres) at New York New Jersey Stadium. Explore individual player
+          scoring milestones, team attack/defense rankings, or the full archived fixture ledger below.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
+          <Link href="/matches/match-103" className="text-accentText hover:underline">
+            France 4–6 England Report →
+          </Link>
+          <Link href="/matches/match-104" className="text-accentText hover:underline">
+            Spain 1–0 Argentina Final →
+          </Link>
+          <Link href="/stats/top-scorers" className="text-accentText hover:underline">
+            Top Scorers Leaderboard →
+          </Link>
+          <Link href="/world-cup-2026/results" className="text-accentText hover:underline">
+            All 104 Archived Results →
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

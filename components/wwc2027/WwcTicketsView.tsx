@@ -49,7 +49,7 @@ export function WwcTicketsView() {
       {/* Official Portal Disclosure & Direct Link */}
       <section
         aria-label={tk.officialBannerLabel}
-        className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-lineStrong border-t-2 border-t-accent bg-surface p-5"
+        className="mt-7 flex flex-col items-start justify-between gap-4 rounded-lg border border-lineStrong border-t-2 border-t-accent bg-surface p-5 sm:flex-row sm:items-center"
       >
         <div className="min-w-0 flex-1">
           <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.2em]">
@@ -63,7 +63,7 @@ export function WwcTicketsView() {
           href="https://www.fifa.com/tickets"
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+          className="w-full shrink-0 rounded-md bg-accent px-4 py-2.5 text-center font-heading text-xs font-extrabold tracking-wide text-onAccent transition hover:opacity-90 sm:w-auto"
         >
           {tk.officialPortalCta}
         </a>
@@ -88,7 +88,7 @@ export function WwcTicketsView() {
           className="wwc-table-wrapper mt-4 rounded-lg border border-line bg-surface"
         >
           <table
-            className="wwc-stadiums-table w-full text-start text-sm"
+            className="wwc-stadiums-table wwc-tickets-table w-full text-start text-sm"
             style={phasesTableVars}
           >
             <caption

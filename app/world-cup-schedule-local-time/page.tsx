@@ -89,13 +89,91 @@ export default function LocalTimeHubPage() {
         ))}
       </div>
 
+      {/* Authoritative 2027 Brazil & 2026 Archive Time Zone Conversion Guide */}
+      <section aria-labelledby="tz-conversion-guide-heading" className="mt-10">
+        <h2
+          id="tz-conversion-guide-heading"
+          className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink"
+        >
+          How World Cup Kickoff Conversions Work (2026 Archive &amp; 2027 Brazil)
+        </h2>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          The 2026 FIFA World Cup spanned four North American host time zones (Pacific, Mountain,
+          Central, and Eastern Daylight Time across the United States, Canada, and Mexico), making
+          local kickoff conversion essential for European, Asian, and South American viewers. Every
+          archived fixture on our{" "}
+          <Link href="/schedule" className="font-semibold text-accentText underline underline-offset-2">
+            interactive Schedule page
+          </Link>{" "}
+          and regional views below is anchored to official UTC timestamps and converted cleanly to
+          your device or selected time zone.
+        </p>
+        <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted">
+          Looking ahead to the{" "}
+          <Link
+            href="/womens-world-cup-2027"
+            className="font-semibold text-accentText underline underline-offset-2"
+          >
+            2027 FIFA Women&apos;s World Cup in Brazil
+          </Link>{" "}
+          (June 24 – July 25, 2027), kickoff planning is even simpler: all eight official Brazilian
+          host cities — from Rio de Janeiro and São Paulo to Fortaleza and Porto Alegre — share a
+          single time zone, <strong>Brasília Time (BRT, UTC-3)</strong>, with no daylight saving
+          time shifts during June and July.
+        </p>
+
+        <div
+          tabIndex={0}
+          role="region"
+          aria-labelledby="tz-offset-table-caption"
+          className="wwc-table-wrapper mt-5 rounded-xl border border-line bg-surface"
+        >
+          <table className="w-full text-start text-xs sm:text-sm">
+            <caption
+              id="tz-offset-table-caption"
+              className="border-b border-line bg-surfaceRaised px-4 py-3 text-start font-heading text-xs font-extrabold uppercase tracking-wider text-ink sm:text-sm"
+            >
+              Major Viewer Regions vs. Brazil 2027 Host Time (BRT · UTC-3)
+            </caption>
+            <thead>
+              <tr className="border-b border-line bg-surfaceRaised font-heading text-[11px] font-bold uppercase tracking-wider text-faint">
+                <th scope="col" className="px-4 py-2.5 text-start">Region / Time Zone</th>
+                <th scope="col" className="px-4 py-2.5 text-start">Dec 11 Draw (13:30 BRT)</th>
+                <th scope="col" className="px-4 py-2.5 text-start">Jun–Jul 2027 Offset vs. BRT</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line/60">
+              {[
+                { region: "Brazil Host Cities (BRT · UTC-3)", draw: "1:30 PM BRT", offset: "Host time (0h)" },
+                { region: "US & Canada Eastern (EST / EDT)", draw: "11:30 AM EST", offset: "-1 hour (EDT · UTC-4)" },
+                { region: "UK & Ireland (GMT / BST)", draw: "4:30 PM GMT", offset: "+4 hours (BST · UTC+1)" },
+                { region: "Central Europe (CET / CEST)", draw: "5:30 PM CET", offset: "+5 hours (CEST · UTC+2)" },
+                { region: "Turkey (TRT · UTC+3)", draw: "7:30 PM TRT", offset: "+6 hours (no DST)" },
+                { region: "India (IST · UTC+5:30)", draw: "10:00 PM IST", offset: "+8h 30m (no DST)" },
+                { region: "Japan (JST · UTC+9)", draw: "1:30 AM JST (Dec 12)", offset: "+12 hours (no DST)" },
+                { region: "Australia East (AEDT / AEST)", draw: "3:30 AM AEDT (Dec 12)", offset: "+13 hours (AEST · UTC+10)" },
+              ].map((row) => (
+                <tr key={row.region}>
+                  <th scope="row" className="px-4 py-2.5 text-start font-heading font-extrabold text-ink">
+                    {row.region}
+                  </th>
+                  <td className="px-4 py-2.5 font-semibold text-ink tabular-nums">{row.draw}</td>
+                  <td className="px-4 py-2.5 text-muted">{row.offset}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Core links */}
       <div className="mt-8 flex flex-wrap gap-3 text-sm">
         {[
           { href: getTodayHref(DEFAULT_TIMEZONE), label: "Match Center" },
-          { href: "/schedule", label: "Schedule" },
-          { href: "/bracket", label: "Bracket" },
-          { href: "/teams", label: "Teams" },
+          { href: "/schedule", label: "2026 Schedule" },
+          { href: "/bracket", label: "2026 Bracket" },
+          { href: "/womens-world-cup-2027/draw", label: "2027 Dec 11 Draw Times" },
+          { href: "/womens-world-cup-2027/tickets", label: "2027 Brazil Tickets & Travel" },
         ].map((l) => (
           <Link
             key={l.href}
