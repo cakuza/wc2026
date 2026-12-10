@@ -201,7 +201,7 @@ export const NAMING_STARS: NamingStar[] = [
     tournament: "Nov 2012 Messi's First Son · 2014 Brazil World Cup Captain",
     badge: "31× Climb · #50 Boy Name",
     registryLabel: "U.S. SSA · #50 U.S. boy-name rank ('25)",
-    catalystTag: "2012–14 Spotlight",
+    catalystTag: "31× Climb (2011–2025)",
     points: [
       { year: "2011", value: 188, note: "Pre-2012" },
       { year: "2017", value: 1766, note: "9× climb" },

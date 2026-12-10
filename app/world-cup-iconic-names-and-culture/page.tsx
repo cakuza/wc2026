@@ -72,7 +72,7 @@ const BRAZIL_MONONYMS = [
     portrait: "/images/culture/pele.jpg",
     portraitPos: "object-center",
     story:
-      "Turned a boyhood schoolyard nickname into football's defining mononym — cementing Brazil's custom of wearing a single personal identifier rather than a formal surname on the yellow shirt.",
+      "FIFA did not print player names on World Cup shirts until 1994 — Pelé wore a blank #10 across 1958, 1962, and 1970 — yet his boyhood nickname established Brazil's single-name football identity long before jersey lettering arrived.",
   },
   {
     name: "Marta",
@@ -135,22 +135,22 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     cta: "2026 Final Match 104 Report →",
   },
   {
-    eyebrow: "Second-Wave Rebound Test",
-    givenNameFocus: "Kylian",
-    players: "Kylian Mbappé · France #10",
-    flag: "fr",
+    eyebrow: "Shirt Diminutive → Given Name",
+    givenNameFocus: "Rodri",
+    players: "Rodri (Rodrigo Hernández) · Spain",
+    flag: "es",
     portraits: [
       {
-        src: "/images/culture/kylian-mbappe-back10.jpg",
-        alt: "Kylian Mbappé France 2026 World Cup portrait",
+        src: "/images/culture/rodri-2026.jpg",
+        alt: "Rodri holding the 2026 FIFA World Cup Golden Ball trophy",
         pos: "object-center",
       },
     ],
-    catalyst: "2026 Golden Boot (10 Goals in North America)",
+    catalyst: "2026 FIFA World Cup Golden Ball Winner",
     namingThesis:
-      "After peaking at 950 U.S. baby boys in 2023 and cooling to 448 in 2025, Kylian offers a clean demographic test: whether leading a North American World Cup in scoring sparks a second birth-record wave or confirms a single-peak cycle.",
-    href: "/stats/top-scorers",
-    cta: "2026 Golden Boot Standings →",
+      "After Spain's 2008–2010 era, Catalan diminutive Xavi jumped 13× (21 → 272 U.S. boys) as a standalone first name. Wearing RODRI rather than Rodrigo while winning the 2026 Golden Ball puts that same short-form crossover to the test.",
+    href: "/world-cup-2026",
+    cta: "2026 Awards & Vault →",
   },
   {
     eyebrow: "Mainstream vs. Rare Name",
@@ -427,7 +427,7 @@ export default function WorldCupIconicNamesAndCulturePage() {
                       </h3>
                     </div>
                     <p className="mt-0.5 text-xs font-semibold text-ink">{card.players}</p>
-                    <p className="mt-0.5 text-[11px] text-faint">{card.catalyst}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">{card.catalyst}</p>
                   </div>
 
                   <p className="mt-3 text-xs leading-relaxed text-muted sm:text-[13px]">
@@ -457,7 +457,7 @@ export default function WorldCupIconicNamesAndCulturePage() {
                 id="section-brazil-mononyms-heading"
                 className="mt-1 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
               >
-                Single-Name Shirt Heritage &amp; 10 Stars Heading Into Brazil 2027
+                Brazil&apos;s Mononym Heritage &amp; 2027 Shirt-Name Watch
               </h2>
             </div>
             <Link
@@ -557,7 +557,7 @@ export default function WorldCupIconicNamesAndCulturePage() {
         <footer className="mt-10 space-y-2 border-t border-line pt-4 text-[11px] leading-relaxed text-faint">
           <p>
             <strong className="font-semibold text-muted">Photo credits (Wikimedia Commons):</strong>{" "}
-            Kylian Mbappé (2), Lionel Messi, Ferran Torres, Jude Bellingham, Bukayo Saka, Sophia
+            Kylian Mbappé, Lionel Messi, Ferran Torres, Rodri, Jude Bellingham, Bukayo Saka, Sophia
             Wilson, Naomi Girma, Gabi Portilho, Trinity Rodman, Linda Caicedo &amp; Mallory Swanson
             — Bryan Berlin (CC BY-SA 4.0) · Aitana Bonmatí &amp; Cata Coll — MichaelEmilio (CC BY-SA
             4.0) · Alexia Putellas — EL Loko Foto (CC BY 4.0) · Alessia Russo — Katie Chan (CC BY-SA
