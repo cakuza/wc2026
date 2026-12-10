@@ -71,7 +71,8 @@ export const NAMING_STARS: NamingStar[] = [
     portraitPosition: "object-[50%_18%]",
     summary:
       "After Mbappé became the first teenager since Pelé to score in a World Cup Final (2018) and hit a Final hat-trick in Qatar (2022), U.S. counts climbed seventeenfold before settling at eight times their 2017 baseline.",
-    domesticRegistryPill: "Home registry (FR INSEE, 2025): ~175 boys in France vs. 448 in U.S. (~5× birth pool)",
+    domesticRegistryPill:
+      "Home registry (FR INSEE, 2025): ~175 boys in France (~2× higher per-capita than U.S.)",
   },
   {
     id: "mia",
@@ -224,7 +225,7 @@ export const NAMING_STARS: NamingStar[] = [
       { year: "2025", value: 2185, note: "#168 high", isHighlight: true },
     ],
     portrait: "/images/culture/david-beckham.jpg",
-    portraitPosition: "object-top",
+    portraitPosition: "object-center",
     summary:
       "Sitting right at the 5-birth SSA reporting threshold in 2001, Beckham surged across America via his 2002 captaincy, 2007 LA Galaxy move, U.S. surname-as-given-name habits, and 2014 NFL headlines — while England shunned it.",
     domesticRegistryPill: "Home registry (UK ONS, 2025): Just 3 boys in England & Wales (>120× higher per-capita in U.S.)",
@@ -237,12 +238,12 @@ export const NAMING_STARS: NamingStar[] = [
     flagCode: "us",
     category: "mens",
     tournament: "2002 FIFA World Cup Best Young Player & Quarterfinalist",
-    badge: "6× Peak (2010)",
+    badge: "~6× Peak (2010)",
     registryLabel: "U.S. SSA · Boys · #127 in 2025",
     catalystTag: "2002 Quarterfinals",
     points: [
       { year: "2001", value: 1881, note: "Pre-2002" },
-      { year: "2010", value: 10483, note: "6× peak", isHighlight: true },
+      { year: "2010", value: 10483, note: "5.6× peak", isHighlight: true },
       { year: "2025", value: 2840, note: "#127 steady" },
     ],
     portrait: "/images/culture/landon-donovan.jpg",
@@ -349,12 +350,12 @@ export function WorldCupNamingExplorer() {
     { id: "all", label: "All Benchmarks", count: NAMING_STARS.length },
     {
       id: "mens",
-      label: "Men's World Cup",
+      label: "Men's Stars",
       count: NAMING_STARS.filter((s) => s.category === "mens").length,
     },
     {
       id: "womens",
-      label: "Women's World Cup",
+      label: "Women's Stars",
       count: NAMING_STARS.filter((s) => s.category === "womens").length,
     },
   ];
@@ -390,21 +391,21 @@ export function WorldCupNamingExplorer() {
           })}
         </div>
 
-        {/* Distinct Analytical Color Key (Sky = Men's WC, Gold = Women's WC — zero red/green clash) */}
+        {/* Distinct Analytical Color Key (Sky = Men's Stars, Gold = Women's Stars — zero red/green clash) */}
         <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-muted">
           <span className="inline-flex items-center gap-1.5">
             <span
               className="inline-block h-2.5 w-2.5 rounded-sm bg-sky-400 [html[data-theme=light]_&]:bg-sky-600"
               aria-hidden="true"
             />
-            Men&apos;s World Cup
+            Men&apos;s Stars
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
               className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-400 [html[data-theme=light]_&]:bg-amber-600"
               aria-hidden="true"
             />
-            Women&apos;s World Cup
+            Women&apos;s Stars
           </span>
           <span className="hidden text-faint sm:inline">· Zero-based benchmark years</span>
         </div>
@@ -414,10 +415,11 @@ export function WorldCupNamingExplorer() {
       <p className="mb-5 rounded-lg border border-line/70 bg-surface/60 px-3.5 py-2 text-[11px] leading-relaxed text-faint">
         <strong className="font-semibold text-muted">Registry scale note:</strong> Columns plot
         official annual U.S. SSA first-name counts from a zero baseline (SSA suppresses &lt;5
-        births/yr); each international card also cites domestic 2023–2025 tallies from{" "}
-        <span className="text-muted">ARG RENAPER</span> (first &amp; middle names),{" "}
-        <span className="text-muted">ES INE</span>, <span className="text-muted">UK ONS</span>, and{" "}
-        <span className="text-muted">FR INSEE</span>.
+        births/yr); where European or South American agencies publish annual files, cards also cite
+        domestic tallies from <span className="text-muted">ARG RENAPER</span> (first &amp; middle
+        names), <span className="text-muted">ES INE</span>,{" "}
+        <span className="text-muted">UK ONS</span>, and <span className="text-muted">FR INSEE</span>
+        .
       </p>
 
       {/* 10 Illustrated Portrait & Zero-Based Benchmark Column Cards */}

@@ -34,9 +34,9 @@ export const metadata: Metadata = {
 };
 
 const HERO_STATS = [
-  { value: "17×", label: "Mia U.S. Climb", sub: "861 (1994) → 14,943 peak · Still #6" },
+  { value: "31×", label: "Thiago U.S. Climb", sub: "188 (2011) → 5,835 (#50 U.S.)" },
   { value: "17×", label: "Kylian U.S. Surge", sub: "55 (2017) → 950 after 2 WC Finals" },
-  { value: "~2×", label: "Lionel in Argentina", sub: "4,863 → 9,505 post-Qatar (RENAPER)" },
+  { value: "#6 U.S.", label: "Mia 30-Year Classic", sub: "861 ('94) → 2,738 ('99 WWC) → 14,943" },
   { value: "2,185 vs 3", label: "Beckham U.S. vs UK", sub: "2025 births: SSA vs England & Wales" },
 ];
 
@@ -56,7 +56,7 @@ const BRAZIL_MONONYMS = [
     portrait: "/images/culture/pele.jpg",
     portraitPos: "object-center",
     story:
-      "Turned an boyhood schoolyard nickname into football's defining mononym — cementing Brazil's custom of wearing a single personal identifier rather than a formal surname on the yellow shirt.",
+      "Turned a boyhood schoolyard nickname into football's defining mononym — cementing Brazil's custom of wearing a single personal identifier rather than a formal surname on the yellow shirt.",
   },
   {
     name: "Marta",
@@ -126,8 +126,8 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     portraits: [
       {
         src: "/images/culture/kylian-mbappe-back10.jpg",
-        alt: "Kylian Mbappé number 10 shirt celebration at the 2026 World Cup",
-        pos: "object-top",
+        alt: "Kylian Mbappé France 2026 World Cup portrait",
+        pos: "object-center",
       },
     ],
     catalyst: "2026 Golden Boot (10 Goals in North America)",
@@ -143,13 +143,13 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     flag: "gb-eng",
     portraits: [
       {
-        src: "/images/culture/bukayo-saka.jpg",
-        alt: "Bukayo Saka 2026 World Cup portrait",
+        src: "/images/culture/jude-bellingham.jpg",
+        alt: "Jude Bellingham 2026 World Cup portrait",
         pos: "object-center",
       },
       {
-        src: "/images/culture/jude-bellingham.jpg",
-        alt: "Jude Bellingham 2026 World Cup portrait",
+        src: "/images/culture/bukayo-saka.jpg",
+        alt: "Bukayo Saka 2026 World Cup portrait",
         pos: "object-center",
       },
     ],
@@ -458,11 +458,11 @@ export default function WorldCupIconicNamesAndCulturePage() {
                         />
                       </div>
                     ) : (
-                      <div className="flex items-center -space-x-2.5">
+                      <div className="flex items-center -space-x-2">
                         {card.portraits.map((p) => (
                           <div
                             key={p.src}
-                            className="h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-surface bg-surfaceRaised shadow-sm ring-1 ring-lineStrong"
+                            className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-surface bg-surfaceRaised shadow-sm ring-1 ring-lineStrong"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
@@ -554,9 +554,9 @@ export default function WorldCupIconicNamesAndCulturePage() {
             4.0) · Chloe Kelly (CC BY 2.0) &amp; Hinata Miyazawa (CC BY 4.0) — James Boyes · Ada
             Hegerberg — Steffen Prößdorf (CC BY-SA 4.0) · Thiago Silva — Granada (CC BY-SA 4.0) ·
             Iker Casillas — Dmitry Neymyrok (CC BY-SA 3.0) · Landon Donovan — Jarrett Campbell (CC
-            BY 2.0) · Formiga — Frenchyfoot (CC BY-SA 4.0) · Kaká — Reto Stauffer (CC BY-SA 2.0 de)
-            · Marta — Hameltion (CC BY-SA 4.0) · Mia Hamm — Rob Poetsch (CC BY-SA 2.0) · David
-            Beckham &amp; Pelé (Public Domain).
+            BY 2.0) · David Beckham — Soccer Aid for UNICEF (CC BY 3.0) · Formiga — TV Brasil / EBC
+            (CC BY 3.0) · Kaká — Reto Stauffer (CC BY-SA 2.0 de) · Marta — Hameltion (CC BY-SA 4.0)
+            · Mia Hamm — Rob Poetsch (CC BY-SA 2.0) · Pelé (Public Domain).
           </p>
           <p>
             WorldCupMatchDay is an independent football archive and tournament guide and is not

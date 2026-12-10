@@ -99,7 +99,7 @@ export const BRAZIL_2027_STARS: Brazil2027Star[] = [
     trend10YrPct: 45,
     meaningOrigin: "“Noble” · Germanic / Hebrew",
     sociologicalNote:
-      "Up 45% in a decade as part of the short turn-of-the-century revival (Ada, Mia, Alma) across both Europe and North America.",
+      "Up 45% in a decade as part of the vintage two-syllable revival (Ada, Mia, Alma) across both Europe and North America.",
     portrait: "/images/culture/ada-hegerberg.jpg",
   },
   {
@@ -115,7 +115,7 @@ export const BRAZIL_2027_STARS: Brazil2027Star[] = [
     trend10YrPct: -23,
     meaningOrigin: "“God is my strength” · Hebrew, via Portuguese",
     sociologicalNote:
-      "Enduring Portuguese and Spanish classic (#317 U.S.) shortened on Portilho's Brazil shirt to the affectionate diminutive Gabi.",
+      "Enduring Portuguese and Spanish classic (#317 in U.S.) — shortened on Portilho's Brazil shirt to the diminutive Gabi.",
     portrait: "/images/culture/gabi-portilho.jpg",
   },
   {
@@ -178,7 +178,7 @@ export const BRAZIL_2027_STARS: Brazil2027Star[] = [
     births2025: 24,
     usRank2025: 5302,
     trend10YrPct: 4,
-    meaningOrigin: "Often “sunny place” (kanji-dependent) · Japanese",
+    meaningOrigin: "Often “sunny place” — kanji-dependent · Japanese",
     sociologicalNote:
       "A top-tier modern name in Japan that remains genuinely rare in U.S. records at 24 births/yr (too small a base for % swings).",
     portrait: "/images/culture/hinata-miyazawa.jpg",
