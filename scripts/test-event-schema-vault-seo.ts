@@ -96,44 +96,38 @@ async function runTests() {
     }) as any;
 
     assert(schema["@context"] === "https://schema.org", `${matchId}: Invalid @context`);
-    assert(schema["@type"] === "SportsEvent", `${matchId}: Invalid @type`);
-    assert(schema["@id"] === `https://www.worldcupmatchday.com/matches/${matchId}#sports-event`, `${matchId}: Invalid @id`);
+    assert(schema["@type"] === "Article", `${matchId}: Completed archive match @type must be Article`);
+    assert(schema["@id"] === `https://www.worldcupmatchday.com/matches/${matchId}#match-report`, `${matchId}: Invalid @id`);
+    assert(typeof schema.headline === "string" && schema.headline.length > 15 && schema.headline.length <= 110, `${matchId}: Invalid headline`);
     assert(typeof schema.description === "string" && schema.description.length > 25, `${matchId}: Short or missing description`);
     assert(schema.url === `https://www.worldcupmatchday.com/matches/${matchId}`, `${matchId}: Invalid URL`);
-    assert(Boolean(schema.startDate), `${matchId}: Missing startDate`);
-    assert(Boolean(schema.endDate), `${matchId}: Missing endDate`);
+    assert(Boolean(schema.datePublished), `${matchId}: Missing datePublished`);
+    assert(Boolean(schema.dateModified), `${matchId}: Missing dateModified`);
     assert(
-      Date.parse(schema.endDate) - Date.parse(schema.startDate) === 120 * 60 * 1000,
-      `${matchId}: Regular match endDate must be +120m after startDate`,
+      Date.parse(schema.dateModified) - Date.parse(schema.datePublished) === 120 * 60 * 1000,
+      `${matchId}: Regular match dateModified must be +120m after datePublished`,
     );
     assert(schema.offers === undefined, `${matchId}: Must not fabricate offers for non-ticketing archive page`);
-    assert(schema.eventStatus === "https://schema.org/EventCompleted", `${matchId}: Invalid eventStatus`);
-    assert(schema.eventAttendanceMode === "https://schema.org/OfflineEventAttendanceMode", `${matchId}: Invalid eventAttendanceMode`);
-    assert(schema.sport === "Soccer", `${matchId}: Invalid sport`);
     assert(schema.inLanguage === "en", `${matchId}: Missing inLanguage`);
 
     // Location checks
-    const loc = schema.location;
-    assert(loc["@type"] === "Place", `${matchId}: Location @type must be Place`);
-    assert(Boolean(loc["@id"]), `${matchId}: Location missing @id`);
-    assert(Boolean(loc.name), `${matchId}: Location missing name`);
+    const loc = schema.contentLocation;
+    assert(loc["@type"] === "Place", `${matchId}: contentLocation @type must be Place`);
+    assert(Boolean(loc["@id"]), `${matchId}: contentLocation missing @id`);
+    assert(Boolean(loc.name), `${matchId}: contentLocation missing name`);
     assert(loc.address["@type"] === "PostalAddress", `${matchId}: Address @type must be PostalAddress`);
     assert(Boolean(loc.address.streetAddress), `${matchId}: Address missing streetAddress`);
     assert(Boolean(loc.address.addressLocality), `${matchId}: Address missing addressLocality`);
     assert(Boolean(loc.address.postalCode), `${matchId}: Address missing postalCode`);
     assert(Boolean(loc.address.addressCountry), `${matchId}: Address missing addressCountry`);
 
-    // Image & Team checks
+    // Image, Team & Author checks
     assert(Array.isArray(schema.image) && schema.image[0] === `https://www.worldcupmatchday.com/matches/${matchId}/opengraph-image`, `${matchId}: Invalid image array`);
-    assert(schema.homeTeam["@type"] === "SportsTeam" && Boolean(schema.homeTeam["@id"]), `${matchId}: Invalid homeTeam`);
-    assert(schema.awayTeam["@type"] === "SportsTeam" && Boolean(schema.awayTeam["@id"]), `${matchId}: Invalid awayTeam`);
-    assert(Array.isArray(schema.competitor) && schema.competitor.length === 2, `${matchId}: Invalid competitor array`);
-    assert(Array.isArray(schema.performer) && schema.performer.length === 2, `${matchId}: Invalid performer array`);
-
-    // Organizer checks
-    assert(schema.organizer["@type"] === "Organization", `${matchId}: Organizer @type must be Organization`);
-    assert(schema.organizer.name === "FIFA", `${matchId}: Organizer name must be FIFA`);
-    assert(schema.organizer.url === "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/", `${matchId}: Organizer url invalid: ${schema.organizer.url}`);
+    assert(Array.isArray(schema.about) && schema.about.length === 2, `${matchId}: Invalid about SportsTeam array`);
+    assert(schema.about[0]["@type"] === "SportsTeam" && Boolean(schema.about[0]["@id"]), `${matchId}: Invalid homeTeam in about`);
+    assert(schema.about[1]["@type"] === "SportsTeam" && Boolean(schema.about[1]["@id"]), `${matchId}: Invalid awayTeam in about`);
+    assert(Array.isArray(schema.author) && schema.author[0]["@type"] === "Organization" && schema.author[0].name === "WorldCupMatchDay" && Boolean(schema.author[0].url), `${matchId}: Invalid author`);
+    assert(schema.publisher["@type"] === "Organization" && schema.publisher.name === "WorldCupMatchDay", `${matchId}: Invalid publisher`);
   }
   console.log("✔ Structural coverage for all 104 match SportsEvent schemas verified.");
 
@@ -158,12 +152,12 @@ async function runTests() {
     stageLabel: "Final",
   }) as any;
 
-  assert(schema104.name === "Spain 1–0 Argentina — 2026 FIFA World Cup Final", `Match 104 name mismatch: ${schema104.name}`);
+  assert(schema104.headline === "Spain 1–0 Argentina — 2026 FIFA World Cup Final", `Match 104 headline mismatch: ${schema104.headline}`);
   assert(schema104.description === "Spain defeated Argentina 1–0 after extra time in the 2026 FIFA World Cup Final at New York New Jersey Stadium (MetLife Stadium).", `Match 104 description mismatch: ${schema104.description}`);
-  assert(schema104.location.name === "New York New Jersey Stadium (MetLife Stadium)", "Match 104 venue name mismatch");
+  assert(schema104.contentLocation.name === "New York New Jersey Stadium (MetLife Stadium)", "Match 104 venue name mismatch");
   assert(
-    Date.parse(schema104.endDate) - Date.parse(schema104.startDate) === 165 * 60 * 1000,
-    `Match 104 (AET) endDate must be +165m after startDate`,
+    Date.parse(schema104.dateModified) - Date.parse(schema104.datePublished) === 165 * 60 * 1000,
+    `Match 104 (AET) dateModified must be +165m after datePublished`,
   );
 
   // Match 103 (Third-place Match: France 4–6 England FT)
@@ -207,8 +201,8 @@ async function runTests() {
 
   assert(schema74.description.includes("after a penalty shootout"), `Penalty shootout match description missing shootout detail: ${schema74.description}`);
   assert(
-    Date.parse(schema74.endDate) - Date.parse(schema74.startDate) === 165 * 60 * 1000,
-    `Match 74 (PEN) endDate must be +165m after startDate`,
+    Date.parse(schema74.dateModified) - Date.parse(schema74.datePublished) === 165 * 60 * 1000,
+    `Match 74 (PEN) dateModified must be +165m after datePublished`,
   );
 
   // Group Match (Match 1: Mexico 2–0 South Africa)
