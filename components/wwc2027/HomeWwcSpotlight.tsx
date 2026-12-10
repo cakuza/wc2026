@@ -1035,6 +1035,11 @@ export function HomeWwcSpotlight() {
           <Link href="/world-cup-2026-teams-by-confederation" className="text-muted transition hover:text-ink">
             {vault.link48Teams}
           </Link>
+          {lang === "en" && (
+            <Link href="/world-cup-iconic-names-and-culture" className="text-muted transition hover:text-ink">
+              Iconic Names &amp; Culture
+            </Link>
+          )}
         </nav>
       </section>
     </div>

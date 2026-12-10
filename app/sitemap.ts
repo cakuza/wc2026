@@ -13,6 +13,7 @@ const SITEMAP_DATES = {
   SERVER_PARITY_CLOSEOUT: new Date("2026-07-21T00:00:00Z"),
   WWC2027_PHASE1_LAUNCH: new Date("2026-12-04T00:00:00Z"),
   WWC2027_TICKETS_LAUNCH: new Date("2026-12-09T00:00:00Z"),
+  CULTURE_GUIDE_LAUNCH: new Date("2026-12-10T00:00:00Z"),
   PRIVACY_EFFECTIVE_DATE: new Date("2026-12-09T00:00:00Z"),
   TERMS_EFFECTIVE_DATE: new Date("2026-06-01T00:00:00Z"),
 } as const;
@@ -115,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/world-cup-2026-format-explained`,           changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/world-cup-2026-group-tiebreakers`,          changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/world-cup-2026-knockout-bracket-explained`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/world-cup-iconic-names-and-culture`,        lastModified: SITEMAP_DATES.CULTURE_GUIDE_LAUNCH, changeFrequency: "monthly", priority: 0.7 },
 
     // Cluster pages (timezone schedule clones & date-slice archives are noindex,follow and omitted)
     ...groupPages,

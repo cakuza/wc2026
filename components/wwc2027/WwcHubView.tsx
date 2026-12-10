@@ -385,6 +385,14 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
               >
                 {wwc.hubMascotCtaDraw}
               </Link>
+              {lang === "en" && (
+                <Link
+                  href="/world-cup-iconic-names-and-culture"
+                  className="rounded-md border border-line bg-surfaceRaised px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-muted transition hover:border-accent hover:text-ink"
+                >
+                  Brazil&apos;s Naming Culture →
+                </Link>
+              )}
             </div>
           </div>
 

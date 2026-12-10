@@ -444,6 +444,11 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
               <Link href="/world-cup-2026" className="text-accentText hover:underline">
                 2026 Vault Hub →
               </Link>
+              {["brazil", "spain", "argentina", "france", "unitedStates", "england"].includes(team.key) && (
+                <Link href="/world-cup-iconic-names-and-culture" className="text-accentText hover:underline">
+                  World Cup Naming Culture →
+                </Link>
+              )}
             </div>
           </section>
         </div>

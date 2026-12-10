@@ -88,6 +88,7 @@ export default async function TeamsPage() {
           { href: "/groups", label: "Groups" },
           { href: "/schedule", label: "Schedule" },
           { href: "/world-cup-2026-teams-by-confederation", label: "About the confederations" },
+          { href: "/world-cup-iconic-names-and-culture", label: "Iconic Names & Culture" },
         ].map((l) => (
           <Link
             key={l.href}
