@@ -88,13 +88,15 @@ function main() {
 
       const counts = new Map<string, number>();
       for (const t of grp.teams) {
-        counts.set(t.confed, (counts.get(t.confed) ?? 0) + 1);
+        for (const c of t.blockedConfeds ?? [t.confed]) {
+          counts.set(c, (counts.get(c) ?? 0) + 1);
+        }
       }
       for (const [confed, count] of counts.entries()) {
         if (confed === "UEFA") {
-          assert(count <= 2, `[seed ${seed}] Group ${grp.group} UEFA count (${count}) <= 2`);
+          assert(count <= 2, `[seed ${seed}] Group ${grp.group} UEFA count (${count}) <= 2 (incl. Path 1 AUT/SLV)`);
         } else {
-          assert(count <= 1, `[seed ${seed}] Group ${grp.group} ${confed} count (${count}) <= 1`);
+          assert(count <= 1, `[seed ${seed}] Group ${grp.group} ${confed} count (${count}) <= 1 (incl. Dec 10 Play-Off paths)`);
         }
       }
     }

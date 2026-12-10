@@ -132,8 +132,8 @@ export const WWC2027_META = {
   openerTimeBrt: "17:00:00",
   openerUtcIso: "2027-06-24T20:00:00Z",
   drawVenue: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
-  registryUpdatedDate: "2026-12-07",
-  registryUpdatedDisplay: "December 7, 2026",
+  registryUpdatedDate: "2026-12-10",
+  registryUpdatedDisplay: "December 10, 2026",
 } as const;
 
 /**
@@ -479,7 +479,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "scheduled",
     decisionDateLabel: "Feb 23 – Mar 6, 2027",
     details:
-      "Final 3 World Cup spots decided in Feb–Mar 2027 (Dec 10 draw). Six finalists remain: Austria (UEFA), El Salvador & Haiti (CONCACAF), Ghana & South Africa (Rabat preliminary winners), and Venezuela (CONMEBOL).",
+      "Drawn Dec 10 in Rio for Feb 23 – Mar 6, 2027 single-match finals: Path 1 Austria vs. El Salvador · Path 2 Venezuela vs. South Africa · Path 3 Haiti vs. Ghana. The 3 winners claim the Pot 4 play-off spots.",
     activeContenders: [
       "Austria",
       "El Salvador",
@@ -930,12 +930,12 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     id: "playoff-draw",
     dateIso: "2026-12-10",
     timeBrt: "11:00:00",
-    displayDate: "Dec 10, 2026 · 11:00 AM BRT (9:00 AM ET / 2:00 PM GMT)",
-    title: "Global Play-Off Tournament Draw",
+    displayDate: "December 10, 2026 · Completed",
+    title: "Global Play-Off Tournament Draw Completed",
     location: "Rio de Janeiro, Brazil",
     summary:
-      "Sets the match bracket for the Feb–Mar 2027 global play-offs, which decide the final 3 World Cup teams.",
-    status: "upcoming",
+      "Drawn Dec 10 in Rio: Path 1 Austria vs. El Salvador · Path 2 Venezuela vs. South Africa · Path 3 Haiti vs. Ghana (single-match finals Feb 23 – Mar 6, 2027; dual-confederation limits locked for Pot 4).",
+    status: "completed",
   },
   {
     id: "final-draw",
