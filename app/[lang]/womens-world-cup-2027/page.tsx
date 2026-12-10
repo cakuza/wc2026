@@ -103,13 +103,23 @@ export default async function LocalizedWwc2027HubPage({
     })),
     location: {
       "@type": "Place",
-      name: "Estádio do Maracanã & 7 Host Stadiums across Brazil",
+      name: "Estádio do Maracanã",
       address: {
         "@type": "PostalAddress",
+        streetAddress: "Av. Pres. Castelo Branco, Portão 3 — Maracanã",
         addressLocality: "Rio de Janeiro",
         addressRegion: "RJ",
+        postalCode: "20271-130",
         addressCountry: "BR",
       },
+    },
+    offers: {
+      "@type": "Offer",
+      url: "https://www.fifa.com/tickets",
+      price: 30,
+      priceCurrency: "BRL",
+      availability: "https://schema.org/PreOrder",
+      validFrom: "2026-12-14T10:00:00-03:00",
     },
     organizer: {
       "@type": "Organization",

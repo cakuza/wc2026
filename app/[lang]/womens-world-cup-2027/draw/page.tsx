@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcDrawView } from "@/components/wwc2027/WwcDrawView";
 import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
-import { WWC2027_META } from "@/lib/wwc2027/data";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
 import {
   buildWwcAlternates,
@@ -76,44 +75,16 @@ export default async function LocalizedWwc2027DrawPage({
     { label: wwc.crumbDraw },
   ];
 
-  const drawEndDate = new Date(
-    new Date(WWC2027_META.drawUtcIso).getTime() + 120 * 60 * 1000,
-  )
-    .toISOString()
-    .replace(".000Z", "Z");
-
-  const drawEventLd = {
+  const webPageLd = {
     "@context": "https://schema.org",
-    "@type": "Event",
+    "@type": "WebPage",
     name: seo.title,
     description: seo.description,
-    startDate: WWC2027_META.drawUtcIso,
-    endDate: drawEndDate,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url,
     inLanguage: lang,
-    image: [WWC2027_OG_IMAGE.url],
-    performer: {
-      "@type": "PerformingGroup",
-      name: "FIFA",
-    },
-    location: {
-      "@type": "Place",
-      name: "Museum of Modern Art (MAM Rio)",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Av. Infante Dom Henrique, 85 — Parque do Flamengo",
-        addressLocality: "Rio de Janeiro",
-        addressRegion: "RJ",
-        postalCode: "20021-140",
-        addressCountry: "BR",
-      },
-    },
-    organizer: {
-      "@type": "Organization",
-      name: "FIFA",
-      url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: WWC2027_OG_IMAGE.url,
     },
   };
 
@@ -131,7 +102,7 @@ export default async function LocalizedWwc2027DrawPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE)) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(drawEventLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <WwcDrawView faqs={faqs} />
     </>
