@@ -30,26 +30,49 @@ export type NamingStar = {
 
 export const NAMING_STARS: NamingStar[] = [
   {
-    id: "thiago",
-    givenName: "Thiago",
-    player: "Thiago Silva · Messi family catalyst",
-    country: "Brazil / Argentina",
-    flagCode: "br",
+    id: "lionel",
+    givenName: "Lionel",
+    player: "Lionel Messi",
+    country: "Argentina",
+    flagCode: "ar",
     category: "mens",
-    tournament: "Nov 2012 Catalyst · 2014 Brazil World Cup Captain",
-    badge: "31× U.S. Climb · #50",
-    registryLabel: "U.S. SSA · Boys · #50 in 2025",
-    catalystTag: "2012–14 Catalyst",
+    tournament: "2022 World Cup Champion & Golden Ball · 2026 Finalist",
+    badge: "~2× in Argentina",
+    registryLabel: "ARG RENAPER · First & middle names",
+    catalystTag: "Dec 2022 World Cup Title",
     points: [
-      { year: "2011", value: 188, note: "Pre-2012" },
-      { year: "2017", value: 1766, note: "9× climb" },
-      { year: "2025", value: 5835, note: "31× high", isHighlight: true },
+      { year: "2022", value: 4863, note: "Pre-Final yr" },
+      { year: "2023", value: 9505, note: "Post-Qatar (~2×)", isHighlight: true },
     ],
-    portrait: "/images/culture/thiago-silva.jpg",
+    portrait: "/images/culture/lionel-messi.jpg",
+    portraitPosition: "object-[50%_18%]",
+    summary:
+      "In Argentina's national civil registry, babies registered with Lionel as a first or middle name nearly doubled in the calendar year after Argentina lifted the 2022 trophy in Lusail.",
+    domesticRegistryPill:
+      "Also in U.S. SSA: 161 boys (2008) → 609 peak (2023, 4×) → 419 in 2025 (#659 U.S. boy-name rank)",
+  },
+  {
+    id: "beckham",
+    givenName: "Beckham",
+    player: "David Beckham",
+    country: "England",
+    flagCode: "gb-eng",
+    category: "mens",
+    tournament: "2002 England Captain · 2007 MLS Move · U.S. Surname Custom",
+    badge: "2,185 U.S. vs 3 UK",
+    registryLabel: "U.S. SSA · #168 U.S. boy-name rank ('25)",
+    catalystTag: "2002 WC & 2007 MLS",
+    points: [
+      { year: "2001", value: 5, note: "SSA floor" },
+      { year: "2007", value: 173, note: "MLS move" },
+      { year: "2025", value: 2185, note: "#168 boy name", isHighlight: true },
+    ],
+    portrait: "/images/culture/david-beckham.jpg",
     portraitPosition: "object-center",
     summary:
-      "U.S. registrations more than doubled the year after Lionel Messi named his first son Thiago in late 2012, stayed visible under Brazil captain Thiago Silva in 2014, and compounded alongside wider Hispanic and Brazilian-American adoption.",
-    domesticRegistryPill: "U.S. 2025 Rank #50 overall — highest-ranked boys' name in the 25-player study",
+      "Sitting at the 5-birth SSA privacy floor in 2001, Beckham surged in America via his 2002 captaincy, 2007 LA Galaxy move, U.S. surname-as-first-name culture, and 2014 Odell Beckham Jr. headlines — while England barely used it.",
+    domesticRegistryPill:
+      "Home registry (UK ONS, 2025): Only 3 baby boys in England & Wales (>120× higher per-capita in U.S.)",
   },
   {
     id: "kylian",
@@ -60,7 +83,7 @@ export const NAMING_STARS: NamingStar[] = [
     category: "mens",
     tournament: "2018 Final Scorer · 2022 Final Hat-Trick · 2026 Golden Boot",
     badge: "17× Peak (2023)",
-    registryLabel: "U.S. SSA · Boys · #622 in 2025",
+    registryLabel: "U.S. SSA · #622 U.S. boy-name rank ('25)",
     catalystTag: "2018 & 2022 Finals",
     points: [
       { year: "2017", value: 55, note: "Pre-2018" },
@@ -70,9 +93,9 @@ export const NAMING_STARS: NamingStar[] = [
     portrait: "/images/culture/kylian-mbappe.jpg",
     portraitPosition: "object-[50%_18%]",
     summary:
-      "After Mbappé became the first teenager since Pelé to score in a World Cup Final (2018) and hit a Final hat-trick in Qatar (2022), U.S. counts climbed seventeenfold before settling at eight times their 2017 baseline.",
+      "After Mbappé scored as a teenager in the 2018 Final and hit a Final hat-trick in 2022, U.S. registrations rose seventeenfold by 2023 before cooling to 448 in 2025 — still eight times its 2017 level.",
     domesticRegistryPill:
-      "Home registry (FR INSEE, 2025): ~175 boys in France (~2× higher per-capita than U.S.)",
+      "Home registry (FR INSEE, 2025): ~175 baby boys in France (~2× higher per-capita than U.S.)",
   },
   {
     id: "mia",
@@ -82,109 +105,21 @@ export const NAMING_STARS: NamingStar[] = [
     flagCode: "us",
     category: "womens",
     tournament: "1995 & 1999 Women's World Cup · 1996 Olympic Gold",
-    badge: "17× Peak · Still #6",
-    registryLabel: "U.S. SSA · Girls · #6 in 2025",
-    catalystTag: "1995–99 WWC Run",
+    badge: "3.2× in '99 · #6 Today",
+    registryLabel: "U.S. SSA · #6 U.S. girl-name rank ('25)",
+    catalystTag: "1995–99 WWC Era",
     points: [
       { year: "1994", value: 861, note: "Pre-1995" },
-      { year: "1999", value: 2738, note: "WWC title" },
-      { year: "2015", value: 14943, note: "17× peak", isHighlight: true },
-      { year: "2025", value: 11078, note: "Still #6" },
+      { year: "1999", value: 2738, note: "3.2× WWC yr" },
+      { year: "2015", value: 14943, note: "All-time high", isHighlight: true },
+      { year: "2025", value: 11078, note: "#6 girl name" },
     ],
     portrait: "/images/culture/mia-hamm.jpg",
     portraitPosition: "object-center",
     summary:
-      "Tripled from 861 in 1994 to 2,738 during the 1999 Women's World Cup summer. Rather than fading after Hamm retired, Mia crossed into mainstream American culture and remains a top-10 staple three decades later.",
-    domesticRegistryPill: "U.S. 2025 Rank #6 overall (11,078 girls) — longest-lasting top-10 crossover",
-  },
-  {
-    id: "lionel",
-    givenName: "Lionel",
-    player: "Lionel Messi",
-    country: "Argentina",
-    flagCode: "ar",
-    category: "mens",
-    tournament: "2009 1st Ballon d'Or · 2022 World Cup Champion",
-    badge: "~2× ARG · 4× U.S.",
-    registryLabel: "U.S. SSA · Boys · #659 in 2025",
-    catalystTag: "Dec 2022 Qatar Title",
-    points: [
-      { year: "2008", value: 161, note: "Pre-2009" },
-      { year: "2023", value: 609, note: "4× post-WC", isHighlight: true },
-      { year: "2025", value: 419, note: "2.6× vs '08" },
-    ],
-    portrait: "/images/culture/lionel-messi.jpg",
-    portraitPosition: "object-[50%_18%]",
-    summary:
-      "Gradually quadrupled across U.S. records between Messi's first World Player award (2009) and the year after Qatar 2022 — while Argentina's own civil registry saw babies registered with Lionel nearly double in a single year.",
-    domesticRegistryPill: "Home registry (ARG RENAPER, 1st & middle): 4,863 (2022) → 9,505 (2023 Post-Title)",
-  },
-  {
-    id: "aitana",
-    givenName: "Aitana",
-    player: "Aitana Bonmatí",
-    country: "Spain",
-    flagCode: "es",
-    category: "womens",
-    tournament: "2023 Women's World Cup Champion & Golden Ball",
-    badge: "+47% Peak (2024)",
-    registryLabel: "U.S. SSA · Girls · #211 in 2025",
-    catalystTag: "2023 WWC Title",
-    points: [
-      { year: "2022", value: 990, note: "Pre-2023" },
-      { year: "2023", value: 1368, note: "+38% WWC" },
-      { year: "2024", value: 1460, note: "+47% peak", isHighlight: true },
-      { year: "2025", value: 1435, note: "+45% vs '22" },
-    ],
-    portrait: "/images/culture/aitana-bonmati.jpg",
-    portraitPosition: "object-center",
-    summary:
-      "Already rising steadily in the U.S. since 2015, Aitana jumped 38% in 2023 as Spain won the Women's World Cup and Bonmatí swept Golden Ball honors — holding within 25 births of its all-time U.S. high in 2025.",
-    domesticRegistryPill: "Home registry (ES INE, 2025): 793 girls in Spain (~6× higher per-capita than U.S.)",
-  },
-  {
-    id: "alessia",
-    givenName: "Alessia",
-    player: "Alessia Russo",
-    country: "England",
-    flagCode: "gb-eng",
-    category: "womens",
-    tournament: "Euro 2022 Winner · 2023 Women's World Cup Finalist",
-    badge: "+56% Peak (2024)",
-    registryLabel: "U.S. SSA · Girls · #326 in 2025",
-    catalystTag: "Euro 2022 & '23 Final",
-    points: [
-      { year: "2021", value: 717, note: "Pre-Euro" },
-      { year: "2024", value: 1122, note: "+56% peak", isHighlight: true },
-      { year: "2025", value: 937, note: "+31% vs '21" },
-    ],
-    portrait: "/images/culture/alessia-russo.jpg",
-    portraitPosition: "object-[50%_16%]",
-    summary:
-      "Accelerated across American birth files after Russo scored four times during England's Euro 2022 run and helped carry the Lionesses into the 2023 World Cup Final, peaking 56% above 2021 in 2024.",
-    domesticRegistryPill: "Home registry (UK ONS, 2025): 160 girls in England & Wales vs. 937 in U.S. (~6× pool)",
-  },
-  {
-    id: "mallory",
-    givenName: "Mallory",
-    player: "Mallory Swanson",
-    country: "United States",
-    flagCode: "us",
-    category: "womens",
-    tournament: "2024 Olympic Gold-Medal Match Winner vs. Brazil",
-    badge: "+42% Since 2022",
-    registryLabel: "U.S. SSA · Girls · #372 in 2025",
-    catalystTag: "2024 Olympic Final",
-    points: [
-      { year: "2022", value: 583, note: "2022 base" },
-      { year: "2024", value: 768, note: "+32% vs '22" },
-      { year: "2025", value: 825, note: "+42% vs '22", isHighlight: true },
-    ],
-    portrait: "/images/culture/mallory-swanson.jpg",
-    portraitPosition: "object-center",
-    summary:
-      "After sliding for three decades to a 2020 trough of 521 U.S. births, Mallory stabilized at 583 in 2022 and rose 42% over the next three years as Swanson returned from injury to score the 2024 Olympic final winner.",
-    domesticRegistryPill: "Reversed a 30-year U.S. decline (521 low in 2020 → 825 in 2025, #372 overall)",
+      "More than tripled from 861 to 2,738 between 1994 and the 1999 Women's World Cup Final at the Rose Bowl, before detaching from sports entirely to spend the next two decades as a top-10 American classic.",
+    domesticRegistryPill:
+      "2025 U.S. baby-name rank: #6 among all girls (11,078 births) — three decades of staying power",
   },
   {
     id: "iker",
@@ -195,7 +130,7 @@ export const NAMING_STARS: NamingStar[] = [
     category: "mens",
     tournament: "2010 FIFA World Cup Champion & Spain Captain",
     badge: "12× Peak (2015)",
-    registryLabel: "U.S. SSA · Boys · #390 in 2025",
+    registryLabel: "U.S. SSA · #390 U.S. boy-name rank ('25)",
     catalystTag: "2010 WC Title",
     points: [
       { year: "2009", value: 175, note: "Pre-2010" },
@@ -205,30 +140,33 @@ export const NAMING_STARS: NamingStar[] = [
     portrait: "/images/culture/iker-casillas.jpg",
     portraitPosition: "object-center",
     summary:
-      "When Casillas captained Spain to their first World Cup trophy in Johannesburg, the Basque given name multiplied twelvefold across U.S. birth certificates within five years and settled nearly five times above 2009.",
-    domesticRegistryPill: "Home registry (ES INE, 2025): 501 boys in Spain (~7× higher per-capita than U.S.)",
+      "After Casillas lifted Spain's first World Cup in Johannesburg, the Basque given name multiplied twelvefold across U.S. birth certificates within five years and settled nearly five times above its 2009 baseline.",
+    domesticRegistryPill:
+      "Home registry (ES INE, 2025): 501 baby boys in Spain (~7× higher per-capita than U.S.)",
   },
   {
-    id: "beckham",
-    givenName: "Beckham",
-    player: "David Beckham",
-    country: "England",
-    flagCode: "gb-eng",
-    category: "mens",
-    tournament: "2002 England Captain · 2007 MLS Move · U.S. Surname Trend",
-    badge: "2,185 U.S. vs 3 UK",
-    registryLabel: "U.S. SSA · Boys · #168 in 2025",
-    catalystTag: "2002 WC & 2007 MLS",
+    id: "aitana",
+    givenName: "Aitana",
+    player: "Aitana Bonmatí",
+    country: "Spain",
+    flagCode: "es",
+    category: "womens",
+    tournament: "2023 Women's World Cup Champion & Golden Ball",
+    badge: "+47% Peak (2024)",
+    registryLabel: "U.S. SSA · #211 U.S. girl-name rank ('25)",
+    catalystTag: "2023 WWC Title",
     points: [
-      { year: "2001", value: 5, note: "SSA floor" },
-      { year: "2007", value: 173, note: "MLS arrival" },
-      { year: "2025", value: 2185, note: "#168 high", isHighlight: true },
+      { year: "2022", value: 990, note: "Pre-2023" },
+      { year: "2023", value: 1368, note: "+38% WWC" },
+      { year: "2024", value: 1460, note: "+47% peak", isHighlight: true },
+      { year: "2025", value: 1435, note: "+45% vs '22" },
     ],
-    portrait: "/images/culture/david-beckham.jpg",
+    portrait: "/images/culture/aitana-bonmati.jpg",
     portraitPosition: "object-center",
     summary:
-      "Sitting right at the 5-birth SSA reporting threshold in 2001, Beckham surged across America via his 2002 captaincy, 2007 LA Galaxy move, U.S. surname-as-given-name habits, and 2014 NFL headlines — while England shunned it.",
-    domesticRegistryPill: "Home registry (UK ONS, 2025): Just 3 boys in England & Wales (>120× higher per-capita in U.S.)",
+      "Already climbing in both Spain and the U.S. before 2023, Aitana jumped 38% in U.S. files the year Spain won the Women's World Cup and Bonmatí won the Golden Ball — holding near its high in 2025.",
+    domesticRegistryPill:
+      "Home registry (ES INE, 2025): 793 baby girls in Spain (~6× higher per-capita than U.S.)",
   },
   {
     id: "landon",
@@ -237,20 +175,90 @@ export const NAMING_STARS: NamingStar[] = [
     country: "United States",
     flagCode: "us",
     category: "mens",
-    tournament: "2002 FIFA World Cup Best Young Player & Quarterfinalist",
+    tournament: "2002 Best Young Player · 2010 Algeria Stoppage-Time Winner",
     badge: "~6× Peak (2010)",
-    registryLabel: "U.S. SSA · Boys · #127 in 2025",
-    catalystTag: "2002 Quarterfinals",
+    registryLabel: "U.S. SSA · #127 U.S. boy-name rank ('25)",
+    catalystTag: "2002 & 2010 WC Runs",
     points: [
       { year: "2001", value: 1881, note: "Pre-2002" },
       { year: "2010", value: 10483, note: "5.6× peak", isHighlight: true },
-      { year: "2025", value: 2840, note: "#127 steady" },
+      { year: "2025", value: 2840, note: "#127 boy name" },
     ],
     portrait: "/images/culture/landon-donovan.jpg",
     portraitPosition: "object-top",
     summary:
-      "Already climbing before Korea/Japan 2002, Landon accelerated after twenty-year-old Donovan scored against Mexico in the Round of 16 and compounded for eight more years past 10,000 annual births.",
-    domesticRegistryPill: "U.S. 2025 Rank #127 overall (2,840 boys) — still 50% above its pre-2002 count",
+      "Accelerated after twenty-year-old Donovan scored against Mexico in 2002 and reached its all-time 10,483-birth peak in 2010 — the exact summer of his 91st-minute World Cup winner against Algeria.",
+    domesticRegistryPill:
+      "2025 U.S. baby-name rank: #127 among boys (2,840 births) — still 50% above pre-2002",
+  },
+  {
+    id: "thiago",
+    givenName: "Thiago",
+    player: "Thiago Silva · Latin American wave",
+    country: "Brazil / Argentina",
+    flagCode: "br",
+    category: "mens",
+    tournament: "Nov 2012 Messi's First Son · 2014 Brazil World Cup Captain",
+    badge: "31× Climb · #50 Boy Name",
+    registryLabel: "U.S. SSA · #50 U.S. boy-name rank ('25)",
+    catalystTag: "2012–14 Spotlight",
+    points: [
+      { year: "2011", value: 188, note: "Pre-2012" },
+      { year: "2017", value: 1766, note: "9× climb" },
+      { year: "2025", value: 5835, note: "#50 boy name", isHighlight: true },
+    ],
+    portrait: "/images/culture/thiago-silva.jpg",
+    portraitPosition: "object-center",
+    summary:
+      "Propelled primarily by broader Hispanic and Brazilian-American naming trends, Thiago also received back-to-back football boosts when Messi named his first son Thiago in late 2012 (doubling U.S. counts in 2013) and Thiago Silva captained host Brazil in 2014.",
+    domesticRegistryPill:
+      "2025 U.S. baby-name rank: #50 among all boys — most-given boys' name in the 25-player table",
+  },
+  {
+    id: "alessia",
+    givenName: "Alessia",
+    player: "Alessia Russo",
+    country: "England",
+    flagCode: "gb-eng",
+    category: "womens",
+    tournament: "Euro 2022 Winner · 2023 Women's World Cup Finalist",
+    badge: "+56% Peak (2024)",
+    registryLabel: "U.S. SSA · #326 U.S. girl-name rank ('25)",
+    catalystTag: "2022–23 Finals Run",
+    points: [
+      { year: "2021", value: 717, note: "Pre-Euro" },
+      { year: "2024", value: 1122, note: "+56% peak", isHighlight: true },
+      { year: "2025", value: 937, note: "+31% vs '21" },
+    ],
+    portrait: "/images/culture/alessia-russo.jpg",
+    portraitPosition: "object-[50%_16%]",
+    summary:
+      "Coinciding with wider English-speaking adoption of Italian-root names, U.S. counts for Alessia rose 56% between 2021 and 2024 as Russo starred in England's Euro 2022 title and 2023 World Cup Final run.",
+    domesticRegistryPill:
+      "Home registry (UK ONS, 2025): 160 baby girls in England & Wales (matching U.S. per-capita rate)",
+  },
+  {
+    id: "mallory",
+    givenName: "Mallory",
+    player: "Mallory Swanson",
+    country: "United States",
+    flagCode: "us",
+    category: "womens",
+    tournament: "2023 USWNT Scoring Run · 2024 Olympic Final Winner vs. Brazil",
+    badge: "+42% Since 2022",
+    registryLabel: "U.S. SSA · #372 U.S. girl-name rank ('25)",
+    catalystTag: "2023–24 USWNT Return",
+    points: [
+      { year: "2022", value: 583, note: "2022 base" },
+      { year: "2024", value: 768, note: "+32% vs '22" },
+      { year: "2025", value: 825, note: "+42% vs '22", isHighlight: true },
+    ],
+    portrait: "/images/culture/mallory-swanson.jpg",
+    portraitPosition: "object-center",
+    summary:
+      "After falling for three decades to a 2020 low of 521 births, Mallory turned upward during Swanson's early-2023 USWNT tear and climbed 42% above 2022 following her 2024 Olympic gold-medal winner against Brazil.",
+    domesticRegistryPill:
+      "2025 U.S. baby-name rank: #372 among girls (up from 521 low in 2020 to 825 in 2025)",
   },
 ];
 
@@ -258,11 +266,15 @@ function BenchmarkColumns({ star }: { star: NamingStar }) {
   const isWomens = star.category === "womens";
   const maxVal = Math.max(...star.points.map((p) => p.value), 1);
 
-  const gridColsClass = star.points.length === 4 ? "grid-cols-4" : "grid-cols-3";
+  const gridColsClass =
+    star.points.length === 2
+      ? "grid-cols-2"
+      : star.points.length === 4
+        ? "grid-cols-4"
+        : "grid-cols-3";
 
   return (
     <div className="mt-4 rounded-lg border border-line/80 bg-canvas/65 p-3">
-      {/* Explicit Registry & Catalyst Header */}
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px]">
         <span className="font-heading font-extrabold uppercase tracking-wider text-muted">
           {star.registryLabel}
@@ -278,7 +290,6 @@ function BenchmarkColumns({ star }: { star: NamingStar }) {
         </span>
       </div>
 
-      {/* Zero-Based Discrete Benchmark Column Chart (Zero Non-Linear Time Distortion) */}
       <div
         role="img"
         aria-label={`${star.givenName} benchmark annual births (${star.registryLabel}): ${star.points
@@ -287,14 +298,14 @@ function BenchmarkColumns({ star }: { star: NamingStar }) {
       >
         <div className={`grid items-end gap-2.5 px-1 ${gridColsClass}`}>
           {star.points.map((p) => {
-            const heightPct = Math.max((p.value / maxVal) * 100, 3);
+            const heightPct = Math.max((p.value / maxVal) * 100, 4);
             const barColorClass = p.isHighlight
               ? isWomens
                 ? "bg-amber-400 [html[data-theme=light]_&]:bg-amber-600"
                 : "bg-sky-400 [html[data-theme=light]_&]:bg-sky-600"
               : isWomens
-                ? "bg-amber-400/35 [html[data-theme=light]_&]:bg-amber-600/35"
-                : "bg-sky-400/35 [html[data-theme=light]_&]:bg-sky-600/35";
+                ? "bg-amber-400/60 [html[data-theme=light]_&]:bg-amber-600/55"
+                : "bg-sky-400/60 [html[data-theme=light]_&]:bg-sky-600/55";
 
             const valueColorClass = p.isHighlight
               ? isWomens
@@ -304,16 +315,14 @@ function BenchmarkColumns({ star }: { star: NamingStar }) {
 
             return (
               <div key={p.year} className="flex flex-col items-center">
-                {/* Crisp Non-Condensed Barlow Tabular Count (583 never misread as 683!) */}
                 <span
                   className={`mb-1 font-body text-xs font-bold tabular-nums tracking-tight ${valueColorClass}`}
                 >
                   {p.value.toLocaleString("en-US")}
                 </span>
-                {/* Fixed-Height Zero-Based Column Track */}
                 <div className="flex h-12 w-full items-end justify-center rounded-t bg-surfaceRaised/55 px-1.5 pt-1">
                   <div
-                    className={`w-full max-w-[44px] rounded-t transition-all ${barColorClass}`}
+                    className={`w-full max-w-[52px] rounded-t transition-all ${barColorClass}`}
                     style={{ height: `${heightPct.toFixed(1)}%` }}
                   />
                 </div>
@@ -322,7 +331,6 @@ function BenchmarkColumns({ star }: { star: NamingStar }) {
           })}
         </div>
 
-        {/* Explicit Zero Baseline */}
         <div className="flex items-center gap-1.5 border-t border-lineStrong/80 pt-1.5">
           <div className={`grid w-full gap-2.5 px-1 ${gridColsClass}`}>
             {star.points.map((p) => (
@@ -362,11 +370,10 @@ export function WorldCupNamingExplorer() {
 
   return (
     <div>
-      {/* Interactive Filter Bar + Non-Clashing Sky/Amber Key */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div
           role="tablist"
-          aria-label="Filter World Cup naming records"
+          aria-label="Filter football naming records"
           className="inline-flex flex-wrap gap-1.5 rounded-lg border border-line bg-surface p-1"
         >
           {tabs.map((tab) => {
@@ -391,7 +398,6 @@ export function WorldCupNamingExplorer() {
           })}
         </div>
 
-        {/* Distinct Analytical Color Key (Sky = Men's Stars, Gold = Women's Stars — zero red/green clash) */}
         <div className="flex flex-wrap items-center gap-4 text-[11px] font-semibold text-muted">
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -407,22 +413,21 @@ export function WorldCupNamingExplorer() {
             />
             Women&apos;s Stars
           </span>
-          <span className="hidden text-faint sm:inline">· Zero-based benchmark years</span>
+          <span className="hidden text-faint sm:inline">· Zero-based annual counts</span>
         </div>
       </div>
 
-      {/* Visible Statistical Scale & Privacy Note (Never Buried in Collapsed FAQ) */}
       <p className="mb-5 rounded-lg border border-line/70 bg-surface/60 px-3.5 py-2 text-[11px] leading-relaxed text-faint">
-        <strong className="font-semibold text-muted">Registry scale note:</strong> Columns plot
-        official annual U.S. SSA first-name counts from a zero baseline (SSA suppresses &lt;5
-        births/yr); where European or South American agencies publish annual files, cards also cite
-        domestic tallies from <span className="text-muted">ARG RENAPER</span> (first &amp; middle
-        names), <span className="text-muted">ES INE</span>,{" "}
-        <span className="text-muted">UK ONS</span>, and <span className="text-muted">FR INSEE</span>
-        .
+        <strong className="font-semibold text-muted">How to read the ranks:</strong> Every{" "}
+        <span className="text-muted">#rank</span> on this page refers to official{" "}
+        <strong className="font-semibold text-muted">2025 U.S. baby-name popularity rank</strong>{" "}
+        (among 1.71M newborn boys or 1.61M newborn girls; SSA suppresses &lt;5 births/yr). Lionel
+        plots Argentina&apos;s national <span className="text-muted">RENAPER</span> tally directly,
+        while European cards include domestic 2025 counts from{" "}
+        <span className="text-muted">UK ONS</span>, <span className="text-muted">ES INE</span>, and{" "}
+        <span className="text-muted">FR INSEE</span>.
       </p>
 
-      {/* 10 Illustrated Portrait & Zero-Based Benchmark Column Cards */}
       <div className="grid gap-4 md:grid-cols-2">
         {visible.map((star) => {
           const isWomens = star.category === "womens";
@@ -432,7 +437,6 @@ export function WorldCupNamingExplorer() {
               className="flex flex-col justify-between overflow-hidden rounded-xl border border-line bg-surface p-4 transition hover:border-lineStrong sm:p-5"
             >
               <div>
-                {/* Top Row: Portrait + Identity + Category/Growth Badge */}
                 <div className="flex items-start gap-3.5">
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-lineStrong bg-surfaceRaised sm:h-[88px] sm:w-[88px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -468,7 +472,6 @@ export function WorldCupNamingExplorer() {
                   </div>
                 </div>
 
-                {/* Honest Zero-Based Benchmark Columns */}
                 <BenchmarkColumns star={star} />
 
                 <p className="mt-3 text-xs leading-relaxed text-muted sm:text-[13px]">
@@ -476,7 +479,6 @@ export function WorldCupNamingExplorer() {
                 </p>
               </div>
 
-              {/* Elevated Home-Country / National Rank Pill */}
               <div className="mt-3 rounded-md border border-line/70 bg-surfaceRaised/50 px-2.5 py-1.5 text-[11px] font-medium text-muted">
                 {star.domesticRegistryPill}
               </div>
@@ -485,49 +487,31 @@ export function WorldCupNamingExplorer() {
         })}
       </div>
 
-      {/* Balanced, High-Trust Full Dataset & Year-by-Year Curves Attribution Box */}
+      {/* Generous, Zero-Gimmick Editorial Data Strip (Gives the Other 6 Numbers Upfront — No Teaser Trap!) */}
       <aside
-        aria-labelledby="featured-dataset-heading"
-        className="mt-6 rounded-xl border border-lineStrong bg-surfaceRaised/80 p-5 sm:p-6"
+        aria-label="Additional players in the 1993–2025 registry dataset"
+        className="mt-5 rounded-xl border border-line bg-surface/80 px-4 py-3.5 text-xs leading-relaxed text-muted sm:px-5 sm:py-4"
       >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-heading text-[11px] font-extrabold uppercase tracking-[0.2em] text-faint">
-              Underlying Multi-Registry Compilation · 1993–2025
-            </p>
-            <h3
-              id="featured-dataset-heading"
-              className="mt-1 font-heading text-lg font-extrabold uppercase tracking-wide text-ink"
-            >
-              Explore All 25 Players &amp; Continuous 33-Year Annual Curves
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
-              The ten cards above compare discrete benchmark years so uneven time gaps are never
-              warped. The full 25-player table plots every single calendar year from 1993 to 2025 —
-              including <strong className="text-ink">Cristiano</strong> (9 → 267 peak, 30×),{" "}
-              <strong className="text-ink">Endrick</strong> (7 → 161, 23×),{" "}
-              <strong className="text-ink">Xavi</strong> (21 → 272, 13×),{" "}
-              <strong className="text-ink">Neymar</strong> (&lt;5 → 499),{" "}
-              <strong className="text-ink">Carli</strong> (+43% after 2015), and{" "}
-              <strong className="text-ink">Harper Beckham</strong> — alongside vetted name origins
-              and pronunciation notes.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <a
-              href="https://www.babynamescore.com/soccer-baby-names"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center gap-2 rounded-lg border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-ink transition hover:border-sky-400 hover:text-sky-300 [html[data-theme=light]_&]:hover:text-sky-700 sm:text-sm"
-            >
-              <span>Explore all 25 players &amp; 1993–2025 curves</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <p className="mt-2 text-[11px] text-faint lg:text-right">
-              babynamescore.com · Compiled from SSA, ONS, INE, INSEE &amp; RENAPER
-            </p>
-          </div>
-        </div>
+        <p>
+          <strong className="font-heading text-xs font-extrabold uppercase tracking-wider text-ink">
+            Also tracked in the 25-player U.S. SSA compilation:
+          </strong>{" "}
+          <strong className="text-ink">Cristiano</strong> (9 boys in 2003 → 267 peak in 2015; 152
+          in &apos;25) · <strong className="text-ink">Neymar</strong> (&lt;5 in 2009 → 499 in 2014;
+          53 in &apos;25) · <strong className="text-ink">Xavi</strong> (21 in 2007 → 272 in 2011;
+          112 in &apos;25) · <strong className="text-ink">Endrick</strong> (7 in 2022 → 161 in 2024;
+          143 in &apos;25) · <strong className="text-ink">Carli</strong> (110 girls in 2014 → 157
+          after 2015 Final) · <strong className="text-ink">Harper</strong> (2,634 girls in 2010 →
+          10,803 peak in 2016 after Harper Beckham&apos;s birth).{" "}
+          <a
+            href="https://www.babynamescore.com/soccer-baby-names"
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+          >
+            Full year-by-year 1993–2025 curves &amp; agency notes at BabyNameScore ↗
+          </a>
+        </p>
       </aside>
     </div>
   );
