@@ -10,7 +10,7 @@ import { articleSchema } from "@/lib/schema";
 const BASE_URL = "https://www.worldcupmatchday.com";
 const PAGE_URL = `${BASE_URL}/world-cup-iconic-names-and-culture`;
 const ARTICLE_DATE_PUBLISHED = "2026-12-10T01:05:00+03:00";
-const ARTICLE_DATE_MODIFIED = "2026-12-10T04:20:00+03:00";
+const ARTICLE_DATE_MODIFIED = "2026-12-10T13:48:00+03:00";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -77,11 +77,11 @@ const BRAZIL_MONONYMS = [
   {
     name: "Marta",
     fullName: "Marta Vieira da Silva",
-    era: "6 World Cups · 17 Tournament Goals",
+    era: "6 World Cups (2003–2023) · 17 Goals",
     portrait: "/images/culture/marta.jpg",
     portraitPos: "object-[50%_18%]",
     story:
-      "Known worldwide by one given name, Marta scored across five consecutive Women's World Cups (2003–2019) — holding the all-time men's or women's World Cup scoring record ahead of Brazil's home tournament.",
+      "Known worldwide by one given name, Marta played in six Women's World Cups (2003–2023) and scored across five straight editions (2003–2019) — holding the all-time men's or women's World Cup scoring record ahead of Brazil's home tournament.",
   },
   {
     name: "Formiga",
@@ -149,8 +149,8 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     catalyst: "2026 FIFA World Cup Golden Ball Winner",
     namingThesis:
       "After Spain's 2008–2010 era, Catalan diminutive Xavi jumped 13× (21 → 272 U.S. boys) as a standalone first name. Wearing RODRI rather than Rodrigo while winning the 2026 Golden Ball puts that same short-form crossover to the test.",
-    href: "/world-cup-2026",
-    cta: "2026 Awards & Vault →",
+    href: "/stats",
+    cta: "2026 Official Awards & Stats →",
   },
   {
     eyebrow: "Mainstream vs. Rare Name",
@@ -171,7 +171,7 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     ],
     catalyst: "10-Goal Third-Place Classic (England 6–4 France)",
     namingThesis:
-      "England's 10-goal Miami thriller showcased two opposite naming profiles side by side: Jude (already a top-200 English-language boy name suited to a Landon-style nudge) and Yoruba given name Bukayo (“adds to happiness”), testing the rare-name discovery path.",
+      "England's 10-goal Miami thriller showcased two opposite naming profiles side by side: Jude (already an established top-200 boy name, much like Landon before 2002) and Yoruba given name Bukayo (“adds to happiness”), testing the rare-name discovery path.",
     href: "/matches/match-103",
     cta: "Match 103 6–4 Report →",
   },
@@ -522,17 +522,17 @@ export default function WorldCupIconicNamesAndCulturePage() {
           <Brazil2027StarsShowcase />
         </section>
 
-        {/* Section 04: Methodology & Per-Capita Scale */}
+        {/* Section 04: Methodology, Per-Capita Scale & Official Primary Sources */}
         <section className="mt-12" aria-labelledby="section-culture-faq-heading">
           <div className="mb-4">
             <p className="font-heading text-xs font-extrabold uppercase tracking-[0.22em] text-sky-300 [html[data-theme=light]_&]:text-sky-700">
-              04 · Methodology &amp; Registry Notes
+              04 · Methodology &amp; Official Sources
             </p>
             <h2
               id="section-culture-faq-heading"
               className="mt-1 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink"
             >
-              Population Scale, Longevity &amp; Release Timing
+              Population Scale, Longevity &amp; Primary Registries
             </h2>
           </div>
 
@@ -551,6 +551,89 @@ export default function WorldCupIconicNamesAndCulturePage() {
                 <p className="mt-2.5 text-sm leading-relaxed text-muted">{f.a}</p>
               </details>
             ))}
+          </div>
+
+          <div className="mt-4 rounded-xl border border-line bg-surface/80 p-4 text-xs leading-relaxed text-muted sm:p-5">
+            <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-ink">
+              Official Civil Registries &amp; 2026 Tournament Sources
+            </p>
+            <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+              <li>
+                <strong className="text-ink">United States (SSA):</strong>{" "}
+                <a
+                  href="https://www.ssa.gov/oact/babynames/"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  Social Security Administration Baby Names (1880–2025)
+                </a>
+              </li>
+              <li>
+                <strong className="text-ink">Argentina (RENAPER):</strong>{" "}
+                <a
+                  href="https://www.argentina.gob.ar/interior/renaper/estadistica-de-poblacion"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  Registro Nacional de las Personas · Population Statistics
+                </a>
+              </li>
+              <li>
+                <strong className="text-ink">United Kingdom (ONS):</strong>{" "}
+                <a
+                  href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/bulletins/babynamesenglandandwales/latest"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  Office for National Statistics · England &amp; Wales Baby Names
+                </a>
+              </li>
+              <li>
+                <strong className="text-ink">Spain (INE):</strong>{" "}
+                <a
+                  href="https://www.ine.es/widgets/nombApell/index.shtml"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  Instituto Nacional de Estadística · Nombres y Apellidos
+                </a>
+              </li>
+              <li>
+                <strong className="text-ink">France (INSEE):</strong>{" "}
+                <a
+                  href="https://insee.fr/fr/statistiques/8595130?sommaire=8595113"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  Fichier des prénoms (1900–2025 · rounded to nearest 5)
+                </a>
+              </li>
+              <li>
+                <strong className="text-ink">FIFA 2026 World Cup Records:</strong>{" "}
+                <a
+                  href="https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/award-winners"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  2026 Official Award Winners
+                </a>{" "}
+                &amp;{" "}
+                <a
+                  href="https://www.fifa.com/en/articles/overall-tournament-review-spain-argentina"
+                  target="_blank"
+                  rel="noopener"
+                  className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                >
+                  Spain–Argentina Tournament Review
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
 

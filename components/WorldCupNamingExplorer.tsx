@@ -25,6 +25,12 @@ export type NamingStar = {
   portrait: string;
   portraitPosition?: string;
   summary: string;
+  deepLink?: {
+    prefix: string;
+    anchor: string;
+    href: string;
+    suffix: string;
+  };
   domesticRegistryPill: string;
 };
 
@@ -93,9 +99,15 @@ export const NAMING_STARS: NamingStar[] = [
     portrait: "/images/culture/kylian-mbappe.jpg",
     portraitPosition: "object-[50%_18%]",
     summary:
-      "After Mbappé scored as a teenager in the 2018 Final and hit a Final hat-trick in 2022, U.S. registrations rose seventeenfold by 2023 before cooling to 448 in 2025 — still eight times its 2017 level.",
+      "After Mbappé scored as a teenager in the 2018 Final and hit a Final hat-trick in 2022, U.S. registrations rose seventeenfold by 2023 before cooling to 448 in 2025 — still eight times its 2017 level",
+    deepLink: {
+      prefix: " (see the full ",
+      anchor: "Kylian name meaning and U.S. trend",
+      href: "https://www.babynamescore.com/name/kylian",
+      suffix: ").",
+    },
     domesticRegistryPill:
-      "Home registry (FR INSEE, 2025): ~175 baby boys in France (~2× higher per-capita than U.S.)",
+      "Home registry (FR INSEE, 2025): ~175 baby boys in France (INSEE rounds to nearest 5; ~2× U.S. per-capita)",
   },
   {
     id: "mia",
@@ -212,7 +224,7 @@ export const NAMING_STARS: NamingStar[] = [
     summary:
       "Propelled primarily by broader Hispanic and Brazilian-American naming trends, Thiago also received back-to-back football boosts when Messi named his first son Thiago in late 2012 (doubling U.S. counts in 2013) and Thiago Silva captained host Brazil in 2014.",
     domesticRegistryPill:
-      "2025 U.S. baby-name rank: #50 among all boys — most-given boys' name in the 25-player table",
+      "2025 U.S. baby-name rank: #50 among all boys (5,835 births) — most-given boys' name among the 10 benchmarks",
   },
   {
     id: "alessia",
@@ -476,6 +488,20 @@ export function WorldCupNamingExplorer() {
 
                 <p className="mt-3 text-xs leading-relaxed text-muted sm:text-[13px]">
                   {star.summary}
+                  {star.deepLink ? (
+                    <>
+                      {star.deepLink.prefix}
+                      <a
+                        href={star.deepLink.href}
+                        target="_blank"
+                        rel="noopener"
+                        className="font-semibold text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
+                      >
+                        {star.deepLink.anchor}
+                      </a>
+                      {star.deepLink.suffix}
+                    </>
+                  ) : null}
                 </p>
               </div>
 
@@ -487,30 +513,21 @@ export function WorldCupNamingExplorer() {
         })}
       </div>
 
-      {/* Generous, Zero-Gimmick Editorial Data Strip (Gives the Other 6 Numbers Upfront — No Teaser Trap!) */}
+      {/* Additional Verified World Cup Spikes in U.S. SSA Files */}
       <aside
-        aria-label="Additional players in the 1993–2025 registry dataset"
+        aria-label="Additional players tracked in U.S. SSA birth records"
         className="mt-5 rounded-xl border border-line bg-surface/80 px-4 py-3.5 text-xs leading-relaxed text-muted sm:px-5 sm:py-4"
       >
         <p>
           <strong className="font-heading text-xs font-extrabold uppercase tracking-wider text-ink">
-            Also tracked in the 25-player U.S. SSA compilation:
+            Additional tournament spikes in U.S. SSA records:
           </strong>{" "}
-          <strong className="text-ink">Cristiano</strong> (9 boys in 2003 → 267 peak in 2015; 152
-          in &apos;25) · <strong className="text-ink">Neymar</strong> (&lt;5 in 2009 → 499 in 2014;
-          53 in &apos;25) · <strong className="text-ink">Xavi</strong> (21 in 2007 → 272 in 2011;
-          112 in &apos;25) · <strong className="text-ink">Endrick</strong> (7 in 2022 → 161 in 2024;
+          <strong className="text-ink">Neymar</strong> (&lt;5 boys in 2009 → 499 peak in 2014; 53 in
+          &apos;25) · <strong className="text-ink">Xavi</strong> (21 in 2007 → 272 in 2011; 112 in
+          &apos;25) · <strong className="text-ink">Cristiano</strong> (9 in 2003 → 267 peak in 2015;
+          152 in &apos;25) · <strong className="text-ink">Endrick</strong> (7 in 2022 → 161 in 2024;
           143 in &apos;25) · <strong className="text-ink">Carli</strong> (110 girls in 2014 → 157
-          after 2015 Final) · <strong className="text-ink">Harper</strong> (2,634 girls in 2010 →
-          10,803 peak in 2016 after Harper Beckham&apos;s birth).{" "}
-          <a
-            href="https://www.babynamescore.com/soccer-baby-names"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
-          >
-            Full year-by-year 1993–2025 curves &amp; agency notes at BabyNameScore ↗
-          </a>
+          after 2015 Women&apos;s World Cup Final).
         </p>
       </aside>
     </div>
