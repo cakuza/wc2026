@@ -29,6 +29,8 @@ export interface SimTeam {
   name: string;
   code: string | null;
   confed: SimConfederation;
+  /** Dual-confederation restrictions for Pot 4 Inter-Confederation Play-Off paths (drawn Dec 10, 2026). */
+  blockedConfeds?: readonly Exclude<SimConfederation, "PLAYOFF">[];
   pot: 1 | 2 | 3 | 4;
   rank: number; // Official December 7, 2026 FIFA Women's World Ranking (midpoint for placeholders)
   isHost?: boolean;
@@ -115,15 +117,42 @@ export const WWC2027_SIM_TEAMS: SimTeam[] = [
   { key: "new-zealand", name: "New Zealand", code: "nz", confed: "OFC", pot: 3, rank: 33 },
   { key: "jamaica", name: "Jamaica", code: "jm", confed: "CONCACAF", pot: 3, rank: 35 },
 
-  // Pot 4 (8 — Dec 7, 2026 FIFA Ranking #39–#99 + 3 Global Play-Off winners)
+  // Pot 4 (8 — Dec 7, 2026 FIFA Ranking #39–#99 + 3 Dec 10 Official Global Play-Off Paths)
   { key: "philippines", name: "Philippines", code: "ph", confed: "AFC", pot: 4, rank: 39 },
   { key: "cameroon", name: "Cameroon", code: "cm", confed: "CAF", pot: 4, rank: 60 },
   { key: "morocco", name: "Morocco", code: "ma", confed: "CAF", pot: 4, rank: 65 },
   { key: "algeria", name: "Algeria", code: "dz", confed: "CAF", pot: 4, rank: 73 },
   { key: "malawi", name: "Malawi", code: "mw", confed: "CAF", pot: 4, rank: 99 },
-  { key: "po-path-a", name: "Play-Off Winner A", code: null, confed: "PLAYOFF", pot: 4, rank: 45, isPlaceholder: true },
-  { key: "po-path-b", name: "Play-Off Winner B", code: null, confed: "PLAYOFF", pot: 4, rank: 49, isPlaceholder: true },
-  { key: "po-path-c", name: "Play-Off Winner C", code: null, confed: "PLAYOFF", pot: 4, rank: 55, isPlaceholder: true },
+  {
+    key: "po-path-1",
+    name: "Play-Off Winner 1 (AUT/SLV)",
+    code: null,
+    confed: "PLAYOFF",
+    blockedConfeds: ["UEFA", "CONCACAF"],
+    pot: 4,
+    rank: 35,
+    isPlaceholder: true,
+  },
+  {
+    key: "po-path-2",
+    name: "Play-Off Winner 2 (VEN/RSA)",
+    code: null,
+    confed: "PLAYOFF",
+    blockedConfeds: ["CONMEBOL", "CAF"],
+    pot: 4,
+    rank: 45,
+    isPlaceholder: true,
+  },
+  {
+    key: "po-path-3",
+    name: "Play-Off Winner 3 (HAI/GHA)",
+    code: null,
+    confed: "PLAYOFF",
+    blockedConfeds: ["CONCACAF", "CAF"],
+    pot: 4,
+    rank: 50,
+    isPlaceholder: true,
+  },
 ];
 
 /**
@@ -221,11 +250,21 @@ function shuffle<T>(arr: readonly T[], rng: () => number): T[] {
 }
 
 export function canPlaceInGroup(groupTeams: readonly SimTeam[], candidate: SimTeam): boolean {
-  if (candidate.confed === "UEFA") {
-    const uefaCount = groupTeams.filter((t) => t.confed === "UEFA").length;
-    return uefaCount < 2;
+  if (candidate.confed === "PLAYOFF" && groupTeams.some((t) => t.confed === "PLAYOFF")) {
+    return false;
   }
-  return !groupTeams.some((t) => t.confed === candidate.confed);
+  const candidateConfeds = candidate.blockedConfeds ?? [candidate.confed];
+  for (const c of candidateConfeds) {
+    const existingCount = groupTeams.filter((t) =>
+      (t.blockedConfeds ?? [t.confed]).includes(c as never),
+    ).length;
+    if (c === "UEFA") {
+      if (existingCount >= 2) return false;
+    } else if (existingCount >= 1) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function assignPotBacktrack(
@@ -270,29 +309,41 @@ export function simulateWwcDraw(seed?: number): DrawSimulationResult {
       ? Math.abs(Math.floor(seed)) || 100001
       : generateDrawSeed();
   const rng = mulberry32(resolvedSeed);
-  const groups: SimTeam[][] = Array.from({ length: 8 }, () => []);
-
-  // Pot 1: Host Brazil fixed in Group A (A1); remaining 7 Pot 1 seeds shuffled into B–H
   const pot1 = WWC2027_SIM_TEAMS.filter((t) => t.pot === 1);
   const host = pot1.find((t) => t.isHost);
   if (!host) throw new Error("Missing host nation Brazil in Pot 1");
-  groups[0].push(host);
-  const otherPot1 = shuffle(pot1.filter((t) => !t.isHost), rng);
-  for (let i = 0; i < otherPot1.length; i++) {
-    groups[i + 1].push(otherPot1[i]);
-  }
 
-  // Pots 2, 3, 4: Solve sequentially with exact backtracking
-  for (const potNum of [2, 3, 4] as const) {
-    const potTeams = shuffle(
-      WWC2027_SIM_TEAMS.filter((t) => t.pot === potNum),
-      rng,
-    );
-    const used = Array(8).fill(false);
-    const ok = assignPotBacktrack(potTeams, 0, groups, used, rng);
-    if (!ok) {
-      throw new Error(`Unable to place Pot ${potNum} without breaking FIFA confederation rules`);
+  // Retry across deterministic RNG draws if a rare Pot 2–3 layout leaves 0 valid Pot 4 slots
+  // under FIFA's dual-confederation play-off path constraints (FIFA draw computer lookahead).
+  let groups: SimTeam[][] = [];
+  let solvedAll = false;
+  for (let attempt = 0; attempt < 64; attempt++) {
+    groups = Array.from({ length: 8 }, () => []);
+    groups[0].push(host);
+    const otherPot1 = shuffle(pot1.filter((t) => !t.isHost), rng);
+    for (let i = 0; i < otherPot1.length; i++) {
+      groups[i + 1].push(otherPot1[i]);
     }
+
+    let potsOk = true;
+    for (const potNum of [2, 3, 4] as const) {
+      const potTeams = shuffle(
+        WWC2027_SIM_TEAMS.filter((t) => t.pot === potNum),
+        rng,
+      );
+      const used = Array(8).fill(false);
+      if (!assignPotBacktrack(potTeams, 0, groups, used, rng)) {
+        potsOk = false;
+        break;
+      }
+    }
+    if (potsOk) {
+      solvedAll = true;
+      break;
+    }
+  }
+  if (!solvedAll) {
+    throw new Error("Unable to place all 4 pots without breaking FIFA confederation rules");
   }
 
   const simulated: SimulatedGroup[] = SIM_GROUP_LETTERS.map((letter, idx) => {

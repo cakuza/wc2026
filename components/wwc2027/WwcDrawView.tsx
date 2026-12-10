@@ -227,6 +227,14 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
           >
             {wwc.drawCtaTickets}
           </Link>
+          {!routeLang && lang === "en" ? (
+            <Link
+              href="/world-cup-iconic-names-and-culture"
+              className="rounded-md border border-line bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-muted transition hover:border-lineStrong hover:text-ink"
+            >
+              Brazil&apos;s Shirt &amp; Naming Culture →
+            </Link>
+          ) : null}
         </div>
       </section>
 

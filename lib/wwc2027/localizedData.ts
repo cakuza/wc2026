@@ -499,10 +499,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "7 Aralık'ta yayımlandı: İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), ev sahibi Brezilya (#7, A1) ve Kanada (#8) 1. Torbada; Hollanda (#9) ve İsveç (#10) 2. Torbada yer aldı.",
     },
     "playoff-draw": {
-      displayDate: "10 Ara 2026 · 11:00 BRT (17:00 TSİ)",
+      displayDate: "10 Aralık 2026 · Tamamlandı",
       location: "Rio de Janeiro, Brezilya",
-      title: "Kıtalararası Play-Off Kurası",
-      summary: "Son 3 Dünya Kupası biletini belirleyecek Şubat–Mart 2027 Kıtalararası Play-Off eşleşmeleri çekilir.",
+      title: "Kıtalararası Play-Off Kurası Çekildi",
+      summary: "Eşleşmeler kesinleşti (23 Şub – 6 Mar 2027): Yol 1 Avusturya – El Salvador · Yol 2 Venezuela – Güney Afrika · Yol 3 Haiti – Gana.",
     },
     "final-draw": {
       displayDate: "11 Ara 2026 · 13:30 BRT (19:30 TSİ)",
@@ -543,10 +543,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Publicado em 7 dez: Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6), Brasil (#7, A1) e Canadá (#8) formam o Pote 1; Países Baixos (#9) e Suécia (#10) lideram o Pote 2.",
     },
     "playoff-draw": {
-      displayDate: "10 dez 2026 · 11h00 BRT",
+      displayDate: "10 de dezembro de 2026 · Concluído",
       location: "Rio de Janeiro, Brasil",
-      title: "Sorteio da Repescagem Mundial",
-      summary: "Define os confrontos da fase final da Repescagem Mundial (fev–mar 2027), que vale as últimas 3 vagas.",
+      title: "Sorteio da Repescagem Mundial Concluído",
+      summary: "Confrontos definidos (23 fev – 6 mar 2027): Chave 1 Áustria x El Salvador · Chave 2 Venezuela x África do Sul · Chave 3 Haiti x Gana.",
     },
     "final-draw": {
       displayDate: "11 dez 2026 · 13h30 BRT",
@@ -587,10 +587,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Publicado el 7 dic: España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6), Brasil (#7, A1) y Canadá (#8) integran el Bombo 1; Países Bajos (#9) y Suecia (#10) encabezan el Bombo 2.",
     },
     "playoff-draw": {
-      displayDate: "10 dic 2026 · 11:00 BRT",
+      displayDate: "10 de diciembre de 2026 · Completado",
       location: "Río de Janeiro, Brasil",
-      title: "Sorteo del Repechaje Mundial",
-      summary: "Define los cruces de la fase final del repechaje (feb–mar 2027) por los últimos 3 boletos al Mundial.",
+      title: "Sorteo del Repechaje Mundial Completado",
+      summary: "Cruces definidos (23 feb – 6 mar 2027): Ruta 1 Austria vs. El Salvador · Ruta 2 Venezuela vs. Sudáfrica · Ruta 3 Haití vs. Ghana.",
     },
     "final-draw": {
       displayDate: "11 dic 2026 · 13:30 BRT",
@@ -631,10 +631,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Publié le 7 déc. : Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6), Brésil (#7, A1) et Canada (#8) composent le Chapeau 1 ; Pays-Bas (#9) et Suède (#10) mènent le Chapeau 2.",
     },
     "playoff-draw": {
-      displayDate: "10 déc. 2026 · 11h00 BRT (15h00 CET)",
+      displayDate: "10 décembre 2026 · Terminé",
       location: "Rio de Janeiro, Brésil",
-      title: "Tirage des barrages intercontinentaux",
-      summary: "Détermine le tableau de la phase finale des barrages mondiaux (fév–mars 2027) pour les 3 derniers billets.",
+      title: "Tirage des barrages intercontinentaux terminé",
+      summary: "Affiches tirées au sort (23 fév – 6 mars 2027) : Voie 1 Autriche – Salvador · Voie 2 Venezuela – Afrique du Sud · Voie 3 Haïti – Ghana.",
     },
     "final-draw": {
       displayDate: "11 déc. 2026 · 13h30 BRT (17h30 CET)",
@@ -675,10 +675,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Am 7. Dez. erschienen: Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6), Brasilien (#7, A1) und Kanada (#8) bilden Topf 1; Niederlande (#9) und Schweden (#10) führen Topf 2 an.",
     },
     "playoff-draw": {
-      displayDate: "10. Dez. 2026 · 11:00 BRT (15:00 MEZ)",
+      displayDate: "10. Dezember 2026 · Abgeschlossen",
       location: "Rio de Janeiro, Brasilien",
-      title: "Auslosung der Interkontinental-Playoffs",
-      summary: "Legt die K.-o.-Pfade für die Endrunde im Februar/März 2027 fest, in der die letzten 3 WM-Tickets vergeben werden.",
+      title: "Auslosung der Interkontinental-Playoffs beendet",
+      summary: "Paarungen ausgelost (23. Feb – 6. März 2027): Pfad 1 Österreich – El Salvador · Pfad 2 Venezuela – Südafrika · Pfad 3 Haiti – Ghana.",
     },
     "final-draw": {
       displayDate: "11. Dez. 2026 · 13:30 BRT (17:30 MEZ)",
@@ -719,10 +719,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "صدر في 7 ديسمبر: إسبانيا (#1) وإنجلترا (#2) وألمانيا (#3) وأمريكا (#4) واليابان (#5) وفرنسا (#6) والبرازيل (#7، A1) وكندا (#8) في الوعاء الأول؛ وتتصدر هولندا (#9) والسويد (#10) الوعاء الثاني.",
     },
     "playoff-draw": {
-      displayDate: "10 ديسمبر 2026 · 11:00 BRT (17:00 مكة)",
+      displayDate: "10 ديسمبر 2026 · مكتمل",
       location: "ريو دي جانيرو، البرازيل",
-      title: "قرعة الملحق العالمي",
-      summary: "تحدد مسارات المرحلة النهائية من الملحق العالمي (فبراير–مارس 2027) لحسم آخر 3 بطاقات للمونديال.",
+      title: "اكتمال قرعة الملحق العالمي",
+      summary: "المواجهات الفاصلة (23 فبراير – 6 مارس 2027): النمسا ضد السلفادور · فنزويلا ضد جنوب أفريقيا · هايتي ضد غانا.",
     },
     "final-draw": {
       displayDate: "11 ديسمبر 2026 · 13:30 BRT (19:30 مكة)",
@@ -763,10 +763,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "12月7日発表：スペイン（1位）、イングランド（2位）、ドイツ（3位）、アメリカ（4位）、日本（5位）、フランス（6位）、開催国ブラジル（7位・A1）、カナダ（8位）がポット1、オランダ（9位）・スウェーデン（10位）がポット2に確定。",
     },
     "playoff-draw": {
-      displayDate: "2026年12月10日 · 11:00 BRT（日本時間 23:00 JST）",
+      displayDate: "2026年12月10日 · 完了",
       location: "リオデジャネイロ（ブラジル）",
-      title: "大陸間プレーオフ抽選会",
-      summary: "最後の出場3枠を争う2027年2〜3月の大陸間プレーオフ最終ラウンドの組み合わせを決定します。",
+      title: "大陸間プレーオフ抽選会 完了",
+      summary: "決勝3カード確定（2027年2月23日〜3月6日）：パス1 オーストリア vs エルサルバドル・パス2 ベネズエラ vs 南アフリカ・パス3 ハイチ vs ガーナ。",
     },
     "final-draw": {
       displayDate: "2026年12月11日 · 13:30 BRT（日本時間翌1:30）",
@@ -856,7 +856,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Kıtalararası Play-Off",
       region: "Kıtalararası Turnuva",
       decisionDateLabel: "23 Şub – 6 Mar 2027",
-      details: "Son 3 Dünya Kupası bileti Şubat–Mart 2027'de (kura 10 Aralık) belli olacak. 6 finalist kesinleşti: Avusturya (UEFA), El Salvador ve Haiti (CONCACAF), Gana ve Güney Afrika (Rabat galipleri) ve Venezuela (CONMEBOL).",
+      details: "10 Aralık kurasıyla tek maçlık play-off finalleri kesinleşti: Yol 1 Avusturya – El Salvador · Yol 2 Venezuela – Güney Afrika · Yol 3 Haiti – Gana. 3 galip 4. Torba kontenjanlarını alacak.",
     },
   },
   pt: {
@@ -906,7 +906,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Repescagem Mundial",
       region: "Torneio Intercontinental",
       decisionDateLabel: "23 fev – 6 mar 2027",
-      details: "Últimas 3 vagas decididas em fev–mar 2027 (sorteio em 10 dez). Seis finalistas seguem vivas: Áustria (UEFA), El Salvador e Haiti (CONCACAF), Gana e África do Sul (vencedoras de Rabat) e Venezuela (CONMEBOL).",
+      details: "Confrontos únicos definidos no sorteio de 10 dez: Chave 1 Áustria x El Salvador · Chave 2 Venezuela x África do Sul · Chave 3 Haiti x Gana. As 3 vencedoras ocupam as vagas do Pote 4.",
     },
   },
   es: {
@@ -956,7 +956,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Repechaje Mundial",
       region: "Torneo Intercontinental",
       decisionDateLabel: "23 feb – 6 mar 2027",
-      details: "Últimos 3 boletos decididos en feb–mar 2027 (sorteo el 10 dic). Seis selecciones finalistas: Austria (UEFA), El Salvador y Haití (CONCACAF), Ghana y Sudáfrica (ganadoras en Rabat) y Venezuela (CONMEBOL).",
+      details: "Cruces únicos sorteados el 10 dic en Río: Ruta 1 Austria vs. El Salvador · Ruta 2 Venezuela vs. Sudáfrica · Ruta 3 Haití vs. Ghana. Las 3 ganadoras ocupan los cupos del Bombo 4.",
     },
   },
   fr: {
@@ -1006,7 +1006,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Barrages Mondiaux",
       region: "Tournoi Intercontinental",
       decisionDateLabel: "23 fév – 6 mars 2027",
-      details: "Les 3 derniers billets se jouent en fév–mars 2027 (tirage le 10 déc.). Six finalistes restent en lice : Autriche (UEFA), Salvador et Haïti (CONCACAF), Ghana et Afrique du Sud (qualifiées à Rabat) et Venezuela (CONMEBOL).",
+      details: "Finales à match unique tirées le 10 déc. à Rio : Voie 1 Autriche – Salvador · Voie 2 Venezuela – Afrique du Sud · Voie 3 Haïti – Ghana. Les 3 vainqueurs prennent les places du Chapeau 4.",
     },
   },
   de: {
@@ -1056,7 +1056,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "Globale Playoffs",
       region: "Interkontinental-Turnier",
       decisionDateLabel: "23. Feb – 6. Mär 2027",
-      details: "Die letzten 3 WM-Tickets fallen im Feb–Mär 2027 (Auslosung am 10. Dez.). Sechs Finalisten stehen fest: Österreich (UEFA), El Salvador & Haiti (CONCACAF), Ghana & Südafrika (Rabat-Sieger) sowie Venezuela (CONMEBOL).",
+      details: "Am 10. Dez. in Rio ausgeloste K.-o.-Endspiele: Pfad 1 Österreich – El Salvador · Pfad 2 Venezuela – Südafrika · Pfad 3 Haiti – Ghana. Die 3 Sieger nehmen die Topf-4-Plätze ein.",
     },
   },
   ar: {
@@ -1106,7 +1106,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "الملحق العالمي",
       region: "بطولة بين القارات",
       decisionDateLabel: "23 فبر – 6 مارس 2027",
-      details: "تُحسم آخر 3 بطاقات في فبراير–مارس 2027 (قرعة 10 ديسمبر) بين 6 منتخبات: النمسا (أوروبا)، السلفادور وهايتي (الكونكاكاف)، غانا وجنوب أفريقيا (المتأهلتان من الرباط)، وفنزويلا (أمريكا الجنوبية).",
+      details: "مباريات الحسم الفردية بعد قرعة 10 ديسمبر في ريو: المسار 1 النمسا ضد السلفادور · المسار 2 فنزويلا ضد جنوب أفريقيا · المسار 3 هايتي ضد غانا، ويتأهل الفائزون الثلاثة ضمن الوعاء الرابع.",
     },
   },
   ja: {
@@ -1156,7 +1156,7 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
       label: "大陸間PO",
       region: "大陸間プレーオフ大会",
       decisionDateLabel: "2027年2月23日〜3月6日",
-      details: "残り3枠は2027年2〜3月に決定（12月10日抽選）。最終6カ国が確定：オーストリア（UEFA）、エルサルバドル・ハイチ（CONCACAF）、ガーナ・南アフリカ（ラバト通過）、ベネズエラ（CONMEBOL）。",
+      details: "12月10日リオ抽選で決勝3カードが確定：パス1 オーストリア vs エルサルバドル・パス2 ベネズエラ vs 南アフリカ・パス3 ハイチ vs ガーナ（勝者3カ国がポット4枠を獲得）。",
     },
   },
 };
