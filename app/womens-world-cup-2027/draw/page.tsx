@@ -2,7 +2,6 @@ import { WWC2027_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcDrawView } from "@/components/wwc2027/WwcDrawView";
-import { WWC2027_META } from "@/lib/wwc2027/data";
 import { buildWwcAlternates } from "@/lib/wwc2027/multilingualSeo";
 
 const BASE = "https://www.worldcupmatchday.com";
@@ -65,44 +64,17 @@ const DRAW_FAQS = [
 ];
 
 export default function Wwc2027DrawPage() {
-  const drawEndDate = new Date(
-    new Date(WWC2027_META.drawUtcIso).getTime() + 120 * 60 * 1000,
-  )
-    .toISOString()
-    .replace(".000Z", "Z");
-
-  const drawEventLd = {
+  const webPageLd = {
     "@context": "https://schema.org",
-    "@type": "Event",
-    name: "2027 FIFA Women's World Cup Final Draw",
+    "@type": "WebPage",
+    name: "2027 FIFA Women's World Cup Final Draw — Official Pots & Simulator",
     description:
-      "Official Final Draw ceremony assigning the 32 nations (including host Brazil in Group A, Position A1) into eight four-team groups for the 2027 FIFA Women's World Cup.",
-    startDate: WWC2027_META.drawUtcIso,
-    endDate: drawEndDate,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      "Official Final Draw guide, seeding pots 1–4, confederation rules, FIFA+ broadcast schedule, and interactive simulator for the 2027 FIFA Women's World Cup in Brazil.",
     url: URL,
-    image: [WWC2027_OG_IMAGE.url],
-    performer: {
-      "@type": "PerformingGroup",
-      name: "FIFA",
-    },
-    location: {
-      "@type": "Place",
-      name: "Museum of Modern Art (MAM Rio)",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Av. Infante Dom Henrique, 85 — Parque do Flamengo",
-        addressLocality: "Rio de Janeiro",
-        addressRegion: "RJ",
-        postalCode: "20021-140",
-        addressCountry: "BR",
-      },
-    },
-    organizer: {
-      "@type": "Organization",
-      name: "FIFA",
-      url: "https://www.fifa.com/en/tournaments/womens/womensworldcup/brazil-2027",
+    inLanguage: "en",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: WWC2027_OG_IMAGE.url,
     },
   };
 
@@ -119,7 +91,7 @@ export default function Wwc2027DrawPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE)) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(drawEventLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <WwcDrawView faqs={DRAW_FAQS} />
     </>
