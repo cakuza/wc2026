@@ -782,7 +782,9 @@ export function HomeWwcSpotlight() {
                 {BRAZIL_STATE_PATHS.map((st) => {
                   const isNorth = st.region === "north";
                   const isHostState = HOST_STATE_UFS.has(st.uf);
-                  const isSelectedState = st.uf === activeStadium.state;
+                  const isSelectedState =
+                    st.uf === activeStadium.state ||
+                    (activeStadium.state === "DF" && st.uf === "GO");
                   const fill = isSelectedState
                     ? "rgb(var(--color-accent) / 0.30)"
                     : isHostState
