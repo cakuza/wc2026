@@ -116,31 +116,71 @@ export function buildMatchSportsEventSchema(args: {
       : 120;
   const endDateObj = new Date(startDateObj.getTime() + durationMinutes * 60 * 1000);
 
+  const fullTitle = `${eventName} — 2026 FIFA World Cup${groupOrStage ? ` ${groupOrStage}` : ""}`;
+  const placeNode = {
+    "@type": "Place",
+    "@id": `${BASE_URL}/venues/${venueRecord.key}#place`,
+    name: args.match.venue ?? venueRecord.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: venueRecord.streetAddress,
+      addressLocality: venueRecord.addressLocality,
+      ...(venueRecord.addressRegion ? { addressRegion: venueRecord.addressRegion } : {}),
+      postalCode: venueRecord.postalCode,
+      addressCountry: venueRecord.addressCountry,
+    },
+  };
+
+  // Completed historical 2026 Vault matches are permanent editorial match archive reports,
+  // not upcoming bookable ticketed events (preventing false GSC Event 'Missing field offers'
+  // warnings without fabricating ticket prices).
+  if (isCompleted) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${BASE_URL}/matches/${args.matchId}#match-report`,
+      headline: fullTitle,
+      name: fullTitle,
+      description,
+      url: `${BASE_URL}/matches/${args.matchId}`,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${BASE_URL}/matches/${args.matchId}`,
+      },
+      image: [`${BASE_URL}/matches/${args.matchId}/opengraph-image`],
+      datePublished: startDateObj.toISOString(),
+      dateModified: endDateObj.toISOString(),
+      author: [
+        {
+          "@type": "Organization",
+          name: "WorldCupMatchDay",
+          url: `${BASE_URL}/`,
+        },
+      ],
+      publisher: {
+        "@type": "Organization",
+        name: "WorldCupMatchDay",
+        url: `${BASE_URL}/`,
+      },
+      about: [homeTeamNode, awayTeamNode],
+      contentLocation: placeNode,
+      inLanguage: "en",
+    };
+  }
+
   return {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     "@id": `${BASE_URL}/matches/${args.matchId}#sports-event`,
-    name: `${eventName} — 2026 FIFA World Cup${groupOrStage ? ` ${groupOrStage}` : ""}`,
+    name: fullTitle,
     description,
     url: `${BASE_URL}/matches/${args.matchId}`,
     startDate: startDateObj.toISOString(),
     endDate: endDateObj.toISOString(),
-    eventStatus: isCompleted ? "https://schema.org/EventCompleted" : "https://schema.org/EventScheduled",
+    eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     sport: "Soccer",
-    location: {
-      "@type": "Place",
-      "@id": `${BASE_URL}/venues/${venueRecord.key}#place`,
-      name: args.match.venue ?? venueRecord.name,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: venueRecord.streetAddress,
-        addressLocality: venueRecord.addressLocality,
-        ...(venueRecord.addressRegion ? { addressRegion: venueRecord.addressRegion } : {}),
-        postalCode: venueRecord.postalCode,
-        addressCountry: venueRecord.addressCountry,
-      },
-    },
+    location: placeNode,
     image: [`${BASE_URL}/matches/${args.matchId}/opengraph-image`],
     homeTeam: homeTeamNode,
     awayTeam: awayTeamNode,
