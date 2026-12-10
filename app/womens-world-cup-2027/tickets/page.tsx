@@ -11,21 +11,21 @@ const URL = `${BASE}/womens-world-cup-2027/tickets`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Tickets & Brazil Travel",
   description:
-    "Official FIFA.com/tickets sales phases for Brazil 2027 (packages, Visa Presale after Dec 11 Draw, General Public), FIFA ID rules & Brazilian Real (BRL) travel guide.",
+    "Dec 14–21 Visa Presale for all 64 Brazil 2027 matches (from BRL 30 / ~$5), mobile-only ticket app rule, $80.90 Brazil e-Visa & June–July winter travel guide.",
   keywords: [
     "2027 Women's World Cup tickets",
-    "FIFA Women's World Cup 2027 tickets",
-    "Brazil 2027 tickets Visa presale",
-    "FIFA.com/tickets 2027",
-    "Brazil currency BRL World Cup 2027",
-    "2027 Women's World Cup Brazil travel guide",
+    "Women's World Cup 2027 Visa presale December 14",
+    "Brazil 2027 tickets price BRL 30",
+    "Brazil e-Visa 2027 Women's World Cup",
+    "FIFA Women's World Cup Tickets mobile app",
+    "2027 Women's World Cup Brazil travel weather flights",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/tickets", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
-    title: "2027 Women's World Cup Tickets — Official Phases & Brazil Travel Guide",
+    title: "2027 Women's World Cup Tickets — Dec 14–21 Visa Presale & Brazil Travel Guide",
     description:
-      "Track official FIFA.com/tickets sales phases (Visa Presale after Dec 11 Draw, General Public) plus Brazilian Real (BRL) payments and travel tips across 8 host cities.",
+      "Official Dec 14–21 Visa Presale for all 64 matches (from BRL 30 / ~$5), mobile ticket app rule, $80.90 Brazil e-Visa, June–July climate & domestic flight tips.",
     url: URL,
     type: "website",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2027 Women's World Cup Tickets & Brazil Travel",
     description:
-      "Official FIFA.com/tickets phases after Dec 11 Draw + Brazilian Real (BRL) currency and 8-city travel guide for Brazil 2027.",
+      "Dec 14–21 Visa Presale (all 64 matches from BRL 30 / ~$5), mobile app entry rule, $80.90 e-Visa & 8-city winter travel guide.",
   },
 };
 
