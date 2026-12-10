@@ -3,18 +3,18 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Use — WorldCupMatchDay",
   description:
-    "Terms of use for WorldCupMatchDay. Fan site, not affiliated with FIFA. Content provided for informational purposes only.",
+    "Terms of use for WorldCupMatchDay — independent coverage of the 2026 FIFA World Cup Vault and the 2027 FIFA Women's World Cup in Brazil. Not affiliated with FIFA.",
   alternates: { canonical: "https://www.worldcupmatchday.com/terms" },
 };
 
 const SECTIONS = [
   {
     heading: "ABOUT THIS SITE",
-    body: "WorldCupMatchDay is an independent fan website created to provide informational content about the FIFA World Cup 2026. This site is not affiliated with, endorsed by, or connected to FIFA, any national football association, or any official tournament body.",
+    body: "WorldCupMatchDay is an independent football editorial and data website providing coverage of the 2026 FIFA World Cup archive and the 2027 FIFA Women's World Cup in Brazil. This site is not affiliated with, endorsed by, or connected to FIFA, any national football association, or any official tournament body.",
   },
   {
     heading: "INFORMATIONAL PURPOSES ONLY",
-    body: "All content on WorldCupMatchDay — including fixture schedules, squad lists, group standings, match results, and statistics — is provided for general informational and entertainment purposes only. While we strive for accuracy, we make no warranties regarding the completeness, accuracy, or timeliness of any content. Official match information should always be verified with FIFA or the relevant national federation.",
+    body: "All content on WorldCupMatchDay — including fixture schedules, draw guides, host-city travel guides, squad lists, group standings, match results, and statistics — is provided for general informational and editorial purposes only. While we strive for accuracy, we make no warranties regarding the completeness, accuracy, or timeliness of any content. Official match and ticketing information should always be verified with FIFA or the relevant national federation.",
   },
   {
     heading: "INTELLECTUAL PROPERTY",
@@ -56,7 +56,7 @@ export default function TermsPage() {
         TERMS OF USE
       </h1>
       <p className="mb-8 font-heading text-xs font-bold tracking-widest text-faint">
-        EFFECTIVE: 1 JUNE 2026
+        EFFECTIVE: 10 DECEMBER 2026
       </p>
 
       <div className="space-y-7">
