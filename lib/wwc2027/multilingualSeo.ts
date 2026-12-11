@@ -9,6 +9,7 @@ export type LocalizedLang = (typeof LOCALIZED_LANGS)[number];
 
 export type WwcSectionPath =
   | "/womens-world-cup-2027"
+  | "/womens-world-cup-2027/groups"
   | "/womens-world-cup-2027/draw"
   | "/womens-world-cup-2027/teams"
   | "/womens-world-cup-2027/stadiums"
@@ -16,6 +17,7 @@ export type WwcSectionPath =
 
 export const WWC_SECTION_PATHS: readonly WwcSectionPath[] = [
   "/womens-world-cup-2027",
+  "/womens-world-cup-2027/groups",
   "/womens-world-cup-2027/draw",
   "/womens-world-cup-2027/teams",
   "/womens-world-cup-2027/stadiums",
@@ -86,12 +88,14 @@ export const LOCALIZED_WWC_KEYWORDS: Record<LocalizedLang, string[]> = {
   ],
   es: [
     "Mundial Femenino 2027",
+    "Mundial Femenil 2027 grupos y calendario",
     "Entradas Mundial Femenino 2027 preventa Visa precios",
     "Visa para Brasil Mundial Femenino 2027 guía de viaje",
     "Selecciones clasificadas y estadios Brasil 2027",
   ],
   fr: [
     "Coupe du Monde Féminine 2027",
+    "Coupe du Monde Féminine 2027 groupes et calendrier",
     "Billets Mondial Féminin 2027 prévente Visa tarifs",
     "Voyage Brésil 2027 visa météo vols intérieurs",
     "Équipes qualifiées et stades Brésil 2027",
@@ -123,6 +127,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık resmi A–H grupları, 24 Haz Brezilya–Yeni Zelanda açılışı, 8 stadyum ve bilet rehberi.",
     },
+    "/womens-world-cup-2027/groups": {
+      title: "2027 Kadınlar Dünya Kupası Gruplar ve Fikstür",
+      description:
+        "2027 FIFA Kadınlar Dünya Kupası resmi A–H grupları ve 64 maçlık turnuva fikstürü (24 Haz Brezilya–Yeni Zelanda açılışı, grup tarihleri ve Son 16–Final tablosu).",
+    },
     "/womens-world-cup-2027/draw": {
       title: "2027 Kadınlar Dünya Kupası Kurası: Resmi Torbalar",
       description:
@@ -150,6 +159,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): Grupos A–H oficiais, abertura Brasil x Nova Zelândia no Maracanã, 8 sedes e ingressos.",
     },
+    "/womens-world-cup-2027/groups": {
+      title: "Grupos e Tabela da Copa Feminina 2027 Brasil",
+      description:
+        "Grupos oficiais A–H e tabela completa dos 64 jogos da Copa do Mundo Feminina 2027 no Brasil: datas do Brasil no Grupo A, confrontos e chaveamento até a Final.",
+    },
     "/womens-world-cup-2027/draw": {
       title: "Sorteio Copa Feminina 2027: Potes Oficiais 11 Dez",
       description:
@@ -175,7 +189,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Mundial Femenino 2027 Brasil: Fechas y Guía",
       description:
-        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): Grupos A–H oficiales, debut Brasil vs Nueva Zelanda, 8 ciudades sede y entradas.",
+        "Mundial Femenino / Mundial Femenil 2027 en Brasil (24 jun–25 jul 2027): Grupos A–H oficiales, fechas de México y España, 8 ciudades sede y entradas Visa.",
+    },
+    "/womens-world-cup-2027/groups": {
+      title: "Grupos y Calendario Mundial Femenino 2027",
+      description:
+        "Grupos oficiales A–H y calendario de los 64 partidos del Mundial Femenino / Mundial Femenil 2027 en Brasil: fechas de México, España, Argentina, Colombia y llaves.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
@@ -204,8 +223,13 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : Groupes A–H officiels, ouverture Brésil–Nouvelle-Zélande, 8 villes hôtes et billets.",
     },
+    "/womens-world-cup-2027/groups": {
+      title: "Groupes Coupe du Monde Féminine 2027 & Matchs",
+      description:
+        "Groupes officiels A–H et calendrier complet des 64 matchs de la Coupe du Monde Féminine 2027 au Brésil : dates de la France (Groupe F), poules et phase finale.",
+    },
     "/womens-world-cup-2027/draw": {
-      title: "Tirage Mondial Féminin 2027 : Chapeaux Officiels",
+      title: "Tirage Coupe du Monde Féminine 2027 : Groupes",
       description:
         "Résultat officiel du tirage du 11 déc. à Rio : Groupes A–H confirmés (France en F avec Islande, Cameroun et Jamaïque ; Brésil–Nouvelle-Zélande en ouverture).",
     },
@@ -230,6 +254,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "Frauen-WM 2027 Brasilien: Termine, Guide & Format",
       description:
         "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): offizielle Gruppen A–H, Eröffnung Brasilien–Neuseeland, 8 Stadien und Ticket-Infos.",
+    },
+    "/womens-world-cup-2027/groups": {
+      title: "Frauen-WM 2027 Gruppen & Spielplan Brasilien",
+      description:
+        "Offizielle Gruppen A–H und kompletter 64-Spiele-Plan der FIFA Frauen-WM 2027 in Brasilien: alle Termine für Deutschland (Gruppe E), Gruppenspiele & K.-o.-Runde.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Frauen-WM 2027 Auslosung: Offizielle Lostöpfe",
@@ -258,6 +287,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): المجموعات الرسمية A–H، افتتاح البرازيل ونيوزيلندا، الملاعب الثمانية ودليل التذاكر.",
     },
+    "/womens-world-cup-2027/groups": {
+      title: "مجموعات وجدول مباريات كأس العالم للسيدات 2027",
+      description:
+        "المجموعات الرسمية A–H وجدول المباريات الـ64 الكامل لكأس العالم للسيدات 2027 في البرازيل: مواعيد المغرب والجزائر والبرازيل والأدوار الإقصائية حتى النهائي.",
+    },
     "/womens-world-cup-2027/draw": {
       title: "قرعة كأس العالم للسيدات 2027: الأوعية الرسمية",
       description:
@@ -284,6 +318,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "2027女子ワールドカップ ブラジル大会ガイド・日程",
       description:
         "2027年FIFA女子ワールドカップ ブラジル大会（6月24日〜7月25日）：公式グループA〜H決定、開幕戦ブラジルvsニュージーランド、日本はG組、公式8会場ガイド。",
+    },
+    "/womens-world-cup-2027/groups": {
+      title: "2027女子W杯 グループ一覧・全64試合日程表",
+      description:
+        "2027年FIFA女子ワールドカップ ブラジル大会の公式グループA〜H組み合わせと全64試合スケジュール。なでしこジャパン（G組）の日程と決勝トーナメント表。",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027女子W杯 抽選会：12月11日・公式ポット確定",
@@ -347,8 +386,8 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
   ],
   es: [
     {
-      q: "¿Cuándo se juega el Mundial Femenino 2027 y cuál es el partido inaugural?",
-      a: "Del 24 de junio al 25 de julio de 2027 en 8 sedes de Brasil. El partido inaugural oficial es Brasil vs. Nueva Zelanda el jueves 24 de junio de 2027 en el Estadio Maracaná de Río de Janeiro.",
+      q: "¿Cuándo se juega el Mundial Femenino (Mundial Femenil) 2027 y cuál es el partido inaugural?",
+      a: "Del 24 de junio al 25 de julio de 2027 en 8 sedes de Brasil. El partido inaugural del Mundial Femenil 2027 es Brasil vs. Nueva Zelanda el jueves 24 de junio de 2027 en el Estadio Maracaná de Río de Janeiro.",
     },
     {
       q: "¿Cómo quedaron los Grupos A–H en el Sorteo Final del 11 de diciembre?",
@@ -480,8 +519,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Sorteados el 11 dic 2026 en el MAM Río: Grupo A: Brasil, Nueva Zelanda, Corea del Norte, Ruta 1 (Austria/El Salvador). Grupo B: Inglaterra, Marruecos, Colombia, Dinamarca. Grupo C: España, Australia, Malaui, Argentina. Grupo D: Canadá, China, Italia, Ruta 2 (Venezuela/Sudáfrica). Grupo E: Alemania, Ruta 3 (Haití/Ghana), Corea del Sur, Noruega. Grupo F: Francia, Islandia, Camerún, Jamaica. Grupo G: Japón, México, Países Bajos, Argelia. Grupo H: EE. UU., Filipinas, Irlanda, Suecia.",
     },
     {
-      q: "¿Cuál es el partido inaugural y los duelos destacados confirmados?",
-      a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 en el Maracaná de Río, luego enfrenta a Corea del Norte en São Paulo (29 jun) y a la Ruta 1 en Brasilia (4 jul). En el Grupo H, Suecia y Estados Unidos jugarán el 8 de julio de 2027 en Porto Alegre.",
+      q: "¿Cuál es el partido inaugural y cuándo juega México en el Mundial Femenil 2027?",
+      a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 en el Maracaná de Río. En el Grupo G del Mundial Femenil 2027, México (G2) juega ante Japón (28 jun), Argelia (3 jul) y Países Bajos (8 jul), mientras Suecia y EE. UU. cierran el Grupo H el 8 de julio en Porto Alegre.",
     },
     {
       q: "¿Pueden coincidir dos selecciones de la misma confederación?",
