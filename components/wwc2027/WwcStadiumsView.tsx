@@ -8,6 +8,7 @@ import { useLang } from "@/components/LanguageProvider";
 import { WwcBrazilMap } from "@/components/wwc2027/WwcBrazilMap";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WWC2027_META, WWC2027_QUALIFIED_TEAMS, WWC2027_STADIUMS } from "@/lib/wwc2027/data";
+import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
 import {
   getBrazilRegionLabel,
@@ -44,6 +45,7 @@ export function WwcStadiumsView() {
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
   const misc = getLocalizedUiMisc(lang);
+  const predictorCta = getBracketPredictorCopy(lang).jumpCta.replace("↓", lang === "ar" ? "←" : "→");
   const totalCapacity = WWC2027_STADIUMS.reduce((sum, s) => sum + s.capacity, 0);
   const maxCapacity = Math.max(...WWC2027_STADIUMS.map((s) => s.capacity));
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
@@ -378,10 +380,36 @@ export function WwcStadiumsView() {
         })}
       </section>
 
+      <section aria-labelledby="wwc-stadiums-faq-heading" className="mt-9">
+        <h2
+          id="wwc-stadiums-faq-heading"
+          className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+        >
+          {wwc.stadiumsFaqHeading}
+        </h2>
+        <div className="divide-y divide-line rounded-lg border border-line bg-surface">
+          {wwc.stadiumsFaqs.map((f, idx) => (
+            <details key={f.q} open={idx === 0} className="group p-4 sm:p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                <span>{f.q}</span>
+                <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+              </summary>
+              <p className="mt-2 text-sm leading-[1.65] text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <div className="mt-8 flex flex-wrap gap-2.5">
         <Link
-          href={wwcHref("/womens-world-cup-2027/draw")}
+          href={`${wwcHref("/womens-world-cup-2027/groups")}#bracket-predictor`}
           className="rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+        >
+          {predictorCta}
+        </Link>
+        <Link
+          href={wwcHref("/womens-world-cup-2027/draw")}
+          className="rounded-md border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
         >
           {wwc.stadiumsCtaDraw}
         </Link>

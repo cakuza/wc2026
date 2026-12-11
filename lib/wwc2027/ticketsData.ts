@@ -59,7 +59,7 @@ const EN: WwcTicketsCopy = {
   officialPortalCta: "Visit FIFA.com/tickets ↗",
   phasesHeading: "Official FIFA Ticket Sales Phases & BRL 30 Pricing",
   phasesLead:
-    "FIFA closed Phase 1 packages on December 8 with 596,521 tickets sold (including 518,333 in the first 24 hours and a 90-minute sellout of the Brazil Team Pass). Single-match tickets for all 64 games — including the July 25 Final at Maracanã — launch on December 14 after the December 11 Final Draw locks every fixture.",
+    "FIFA closed Phase 1 multi-match packages on December 8 with 596,521 tickets sold (including 518,333 in the first 24 hours and a 90-minute sellout of the Brazil Team Pass). Following the December 11 MAM Rio Final Draw that locked every group fixture, single-match tickets for all 64 games — including the July 25 Final at Maracanã — launch on December 14.",
   phasesTableCaption: "2027 FIFA Women's World Cup Official Ticket Sales Calendar",
   colPhase: "Sales Phase",
   colTiming: "Official Window",
@@ -123,8 +123,8 @@ const EN: WwcTicketsCopy = {
       body: "FIFA does not operate physical ticket booths at the 8 host arenas during the tournament; every purchase and guest transfer happens digitally.",
     },
     {
-      title: "Official Hospitality packages:",
-      body: "Fans seeking guaranteed lounge seating or multi-match corporate hospitality can purchase directly through FIFA's official hospitality portal.",
+      title: "Multi-match ticket packages (Team Pass, Arena Pass) & Official Hospitality:",
+      body: "FIFA's three official package tiers are Team Pass (3 group matches of one nation, starting from BRL 205 in Phase 1), Arena Pass (stadium-specific multi-match bundles with up to 27% savings), and Official FIFA Hospitality packages (guaranteed lounge seating and matchday hospitality sold directly via FIFA's official hospitality portal alongside the Dec 14–21 Visa Single-Match Presale).",
     },
     {
       title: "Use only FIFA's Official Resale Platform:",
@@ -195,15 +195,15 @@ const EN: WwcTicketsCopy = {
     },
     {
       q: "How should fans plan domestic flights between host cities in Brazil?",
-      a: "All 8 host cities operate on Brasília Time (BRT, UTC-3), but distances reach 3,193 km (~4.5 hours by air) from Fortaleza to Porto Alegre. Wait for the December 11 Final Draw match calendar before booking non-refundable domestic flights on GOL, LATAM, or Azul, and anchor your trip in 1–2 regional base cities. Only Rio de Janeiro to São Paulo (~430 km) is practical by 6-hour coach or 1-hour shuttle flight.",
+      a: "All 8 host cities operate on Brasília Time (BRT, UTC-3), but distances reach 3,193 km (~4.5 hours by air) from Fortaleza to Porto Alegre. Use the confirmed December 11 MAM Rio 64-match schedule before booking domestic flights on GOL, LATAM, or Azul, and anchor your trip in 1–2 regional base cities. Only Rio de Janeiro to São Paulo (~430 km) is practical by 6-hour coach or 1-hour shuttle flight.",
     },
     {
       q: "Do international visitors need a CPF or Pix to pay in Brazil?",
       a: "No. While Brazilian residents use Pix (which requires a local CPF tax ID), international fans can pay almost everywhere with contactless Visa, Mastercard, Apple Pay, or Google Pay. Always choose 'Charge in BRL' on card machines to avoid dynamic currency conversion fees, and use ATMs inside airports or shopping malls.",
     },
     {
-      q: "Which cities host Brazil's group matches and when is the 64-match schedule out?",
-      a: "As Group A top seed (A1), host nation Brazil's three group-stage venues are locked: June 24, 2027 at Estádio do Maracanã (Rio de Janeiro), June 29 at Arena Itaquera (São Paulo), and July 4 at Estádio Nacional Mané Garrincha (Brasília). FIFA publishes the complete 64-match schedule for all 32 teams immediately after the December 11, 2026 Final Draw.",
+      q: "What 2027 Women's World Cup ticket packages exist and where does Brazil play?",
+      a: "FIFA offers three official multi-match package formats — Team Pass (following one nation's 3 group games, from BRL 205 in Phase 1), Arena Pass (city/venue bundles saving up to 27%), and Official FIFA Hospitality lounge packages — plus single-match tickets for all 64 confirmed fixtures starting December 14 (from BRL 30). Following the December 11 Final Draw, host Brazil (A1) plays New Zealand on June 24 at Maracanã (Rio), North Korea on June 29 at Arena Itaquera (São Paulo), and Play-Off Path 1 on July 4 at Mané Garrincha (Brasília).",
     },
   ],
 };
@@ -283,8 +283,8 @@ const TR: WwcTicketsCopy = {
       body: "Turnuva boyunca 8 stadyumun hiçbirinde fiziksel gişe satışı yapılmayacak; tüm satın alma ve misafir bilet transferleri dijitaldir.",
     },
     {
-      title: "Resmi Hospitality paketleri:",
-      body: "Özel loca ve ağırlama hizmetli maç paketleri yalnızca FIFA'nın resmi hospitality kanalı üzerinden satılır.",
+      title: "Çoklu maç paketleri (Team Pass, Arena Pass) ve Resmi Hospitality:",
+      body: "FIFA'nın üç resmi paket formatı Team Pass (bir ülkenin 3 grup maçı, 1. Aşamada R$ 205'ten başladı), Arena Pass (tek stadyum paketlerinde %27'ye varan indirim) ve FIFA Resmi Hospitality (özel loca/ağırlama paketleri) olup, 14–21 Aralık Visa Ön Satışı'nda ise 64 maçın tek maçlık biletleri R$ 30'dan satışa çıkar.",
     },
     {
       title: "Yalnızca FIFA Resmi Yeniden Satış Platformu'nu kullanın:",
@@ -355,15 +355,15 @@ const TR: WwcTicketsCopy = {
     },
     {
       q: "Brezilya içinde şehirler arası uçuş ve konaklama nasıl planlanmalı?",
-      a: "8 şehir tek saat dilimini (BRT, UTC-3) paylaşır ancak Fortaleza ile Porto Alegre arası 3.193 km'dir (~4,5 saat uçuş). İadesiz GOL, LATAM veya Azul uçuşlarını 11 Aralık Kurası sonrasında açıklanacak 64 maçlık takvime göre alın ve 1–2 üs şehir belirleyin. Yalnızca Rio–São Paulo hattı (~430 km) 6 saatlik otobüs veya 1 saatlik mekik uçuşla çok kolay geçilir.",
+      a: "8 şehir tek saat dilimini (BRT, UTC-3) paylaşır ancak Fortaleza ile Porto Alegre arası 3.193 km'dir (~4,5 saat uçuş). 11 Aralık MAM Rio Kurası ile kesinleşen 64 maçlık resmi fikstüre göre GOL, LATAM veya Azul uçuşlarınızı planlayın ve 1–2 üs şehir belirleyin. Yalnızca Rio–São Paulo hattı (~430 km) 6 saatlik otobüs veya 1 saatlik mekik uçuşla çok kolay geçilir.",
     },
     {
       q: "Brezilya'da ödeme yaparken CPF veya Pix gerekiyor mu?",
       a: "Hayır. Pix yalnızca Brezilya banka hesabı ve CPF numarası olan yerel kullanıcılar içindir. Yabancı ziyaretçiler 8 şehirde temassız Visa/Mastercard ve Apple/Google Pay ile rahatça ödeme yapabilir; POS cihazında her zaman BRL cinsinden ödeme seçin.",
     },
     {
-      q: "Ev sahibi Brezilya grup maçlarını hangi şehirlerde oynayacak ve 64 maçlık fikstür ne zaman çıkıyor?",
-      a: "A Grubu seribaşı (A1) Brezilya'nın üç grup maçı şimdiden kesinleşti: 24 Haziran 2027 Rio de Janeiro (Maracanã), 29 Haziran São Paulo (Arena Itaquera) ve 4 Temmuz Brasília (Mané Garrincha). Tüm 32 takımın 64 maçlık tam fikstürü 11 Aralık 2026 Rio Kurası'nın hemen ardından FIFA tarafından yayınlanacak.",
+      q: "2027 Kadınlar Dünya Kupası bilet paketleri nelerdir ve Brezilya maçları nerede?",
+      a: "FIFA üç resmi paket tipi sunar: Team Pass (bir takımın 3 grup maçı, R$ 205'ten), Arena Pass (%27'ye varan stadyum paketi indirimi) ve FIFA Resmi Hospitality loca paketleri; ayrıca 14–21 Aralık'ta 64 maçın tek maçlık biletleri R$ 30'dan açılır. 11 Aralık kurasıyla kesinleşen A Grubu'nda Brezilya (A1) 24 Haziran'da Rio Maracanã'da Yeni Zelanda, 29 Haziran'da São Paulo Arena Itaquera'da Kuzey Kore ve 4 Temmuz'da Brasília Mané Garrincha'da Yol 1 galibiyle oynuyor.",
     },
   ],
 };
@@ -443,8 +443,8 @@ const PT: WwcTicketsCopy = {
       body: "Não haverá comercialização presencial nas 8 arenas durante o Mundial; compras e transferências a convidados são totalmente digitais.",
     },
     {
-      title: "Pacotes de Hospitalidade Oficial:",
-      body: "Camarotes e experiências VIP oficiais devem ser adquiridos diretamente no portal oficial de hospitalidade da FIFA.",
+      title: "Pacotes de múltiplos jogos (Team Pass, Arena Pass) e Hospitalidade Oficial:",
+      body: "A FIFA estrutura três formatos oficiais de pacotes — Team Pass (3 jogos de grupo de uma seleção, a partir de R$ 205 na Fase 1), Arena Pass (pacote por estádio com até 27% de economia) e Hospitalidade Oficial FIFA (camarotes e lounges VIP no portal oficial da FIFA) — enquanto a Pré-venda Visa (14 a 21 dez) libera ingressos avulsos para todos os 64 jogos a partir de R$ 30.",
     },
     {
       title: "Evite cambistas e revendas fora do sistema FIFA:",
@@ -502,8 +502,8 @@ const PT: WwcTicketsCopy = {
       a: "A Pré-venda Exclusiva Visa vai de segunda-feira, 14 de dezembro de 2026, às 10h00 (BRT), até segunda-feira, 21 de dezembro de 2026, às 06h00 (BRT), em FIFA.com/tickets. Estarão disponíveis ingressos avulsos para todas as 64 partidas (incluindo a Final no Maracanã), com Categoria 3 selecionada a partir de R$ 30 (~US$ 5) e meia-entrada a partir de R$ 15 conforme a Lei Geral da Copa. Na Fase 1 foram vendidos 596.521 ingressos.",
     },
     {
-      q: "Em quais cidades e datas o Brasil joga na fase de grupos de 2027?",
-      a: "Cabeça de chave A1, a Seleção Brasileira já tem suas três sedes da fase de grupos confirmadas: estreia em 24 de junho de 2027 no Maracanã (Rio de Janeiro), segundo jogo em 29 de junho na Arena Itaquera (São Paulo) e terceiro jogo em 4 de julho no Mané Garrincha (Brasília). A tabela completa dos 64 jogos sai logo após o Sorteio de 11 de dezembro.",
+      q: "Quais pacotes de ingressos existem e onde o Brasil joga na fase de grupos?",
+      a: "A FIFA trabalha com três pacotes oficiais (Team Pass de seleção a partir de R$ 205 na Fase 1, Arena Pass por estádio com até 27% de desconto e pacotes VIP de Hospitalidade Oficial FIFA), além dos ingressos avulsos para todos os 64 jogos a partir de 14 de dezembro (desde R$ 30). Após o Sorteio de 11 de dezembro, o Brasil (A1) enfrenta a Nova Zelândia em 24 de junho no Maracanã (Rio), a Coreia do Norte em 29 de junho na Arena Itaquera (São Paulo) e a vencedora da Chave 1 em 4 de julho no Mané Garrincha (Brasília).",
     },
     {
       q: "Ingresso impresso, PDF ou print de tela serão aceitos nos estádios?",
@@ -519,7 +519,7 @@ const PT: WwcTicketsCopy = {
     },
     {
       q: "Como planejar voos domésticos entre as sedes da Copa Feminina 2027?",
-      a: "Todas as 8 sedes operam no mesmo fuso (BRT, UTC-3), porém Fortaleza a Porto Alegre tem 3.193 km (~4h30 de voo). Espere a tabela pós-Sorteio de 11 de dezembro antes de emitir voos na GOL, LATAM ou Azul e escolha 1 ou 2 cidades-base; por via terrestre, só Rio ↔ São Paulo (~430 km, 6h de ônibus ou 1h na Ponte Aérea) vale a pena.",
+      a: "Todas as 8 sedes operam no mesmo fuso (BRT, UTC-3), porém Fortaleza a Porto Alegre tem 3.193 km (~4h30 de voo). Consulte a tabela oficial dos 64 jogos definida no Sorteio de 11 de dezembro antes de emitir voos na GOL, LATAM ou Azul e escolha 1 ou 2 cidades-base; por via terrestre, só Rio ↔ São Paulo (~430 km, 6h de ônibus ou 1h na Ponte Aérea) vale a pena.",
     },
     {
       q: "Turistas estrangeiros precisam de CPF ou Pix para pagar no Brasil?",
@@ -603,8 +603,8 @@ const ES: WwcTicketsCopy = {
       body: "No habrá boleterías físicas abiertas en ninguno de los 8 estadios durante el torneo.",
     },
     {
-      title: "Paquetes de Hospitality oficial:",
-      body: "Las localidades con salón VIP y hospitalidad se contratan directamente en el portal oficial de hospitalidad de la FIFA.",
+      title: "Paquetes de entradas (Team Pass, Arena Pass) y Hospitality oficial:",
+      body: "La FIFA ofrece tres modalidades de paquetes — Team Pass (3 partidos de grupo de una selección, desde R$ 205 en Fase 1), Arena Pass (abonos por estadio con hasta 27% de ahorro) y paquetes VIP de Hospitality oficial FIFA — además de entradas individuales para los 64 partidos desde R$ 30 en la Preventa Visa del 14 al 21 de diciembre.",
     },
     {
       title: "Usa solo la Plataforma Oficial de Reventa FIFA:",
@@ -675,15 +675,15 @@ const ES: WwcTicketsCopy = {
     },
     {
       q: "¿Cómo conviene planificar los vuelos internos dentro de Brasil?",
-      a: "Todas las sedes tienen la misma hora (BRT, UTC-3), pero de Fortaleza a Porto Alegre hay 3.193 km (~4,5 horas de avión). Espera el calendario oficial del 11 de diciembre antes de comprar vuelos en GOL, LATAM o Azul y establece 1 o 2 ciudades base; por carretera solo Río ↔ São Paulo (~430 km, 6 h en bus o 1 h de vuelo) es recomendable.",
+      a: "Todas las sedes tienen la misma hora (BRT, UTC-3), pero de Fortaleza a Porto Alegre hay 3.193 km (~4,5 horas de avión). Revisa el calendario oficial de 64 partidos confirmado el 11 de diciembre antes de comprar vuelos en GOL, LATAM o Azul y establece 1 o 2 ciudades base; por carretera solo Río ↔ São Paulo (~430 km, 6 h en bus o 1 h de vuelo) es recomendable.",
     },
     {
       q: "¿Los turistas extranjeros necesitan CPF o Pix para pagar en Brasil?",
       a: "No. Pix requiere cuenta local y CPF, pero los visitantes extranjeros pagan en casi todas partes con tarjetas Visa o Mastercard sin contacto y Apple/Google Pay. Selecciona siempre el cobro en BRL en el datáfono y usa cajeros dentro de centros comerciales o aeropuertos.",
     },
     {
-      q: "¿En qué estadios jugará Brasil la fase de grupos y cuándo sale el calendario de 64 partidos?",
-      a: "Como cabeza de serie A1, Brasil ya tiene fijadas sus tres sedes de grupo: 24 de junio de 2027 en Maracaná (Río de Janeiro), 29 de junio en Arena Itaquera (São Paulo) y 4 de julio en Mané Garrincha (Brasilia). El calendario completo de los 64 partidos se publica justo después del Sorteo del 11 de diciembre en Río.",
+      q: "¿Qué paquetes de entradas existen y dónde jugará Brasil sus partidos del Grupo A?",
+      a: "La FIFA cuenta con tres formatos de paquetes — Team Pass por selección (desde R$ 205 en Fase 1), Arena Pass por estadio (hasta 27% de ahorro) y Hospitality oficial VIP — junto con entradas individuales para los 64 partidos confirmados desde el 14 de diciembre (R$ 30+). Tras el sorteo del 11 de diciembre, Brasil (A1) juega el 24 de junio ante Nueva Zelanda en Maracaná (Río), el 29 de junio ante Corea del Norte en Arena Itaquera (São Paulo) y el 4 de julio ante la Ruta 1 en Mané Garrincha (Brasilia).",
     },
   ],
 };
@@ -763,8 +763,8 @@ const FR: WwcTicketsCopy = {
       body: "Aucun billet ne sera vendu sur place dans les 8 arènes pendant la compétition.",
     },
     {
-      title: "Offres d'Hospitalité officielle :",
-      body: "Les loges et prestations VIP s'achètent directement via le portail officiel d'hospitalité de la FIFA.",
+      title: "Packs multi-matchs (Team Pass, Arena Pass) & Hospitalité officielle :",
+      body: "La FIFA propose trois formules de packs — Team Pass (3 matchs de poule d'une nation, dès 205 BRL en Phase 1), Arena Pass (pack stade jusqu'à -27 %) et offres VIP d'Hospitalité officielle FIFA — en complément des billets à l'unité pour les 64 matchs dès 30 BRL lors de la Prévente Visa (14–21 déc.).",
     },
     {
       title: "Plateforme Officielle de Revente FIFA uniquement :",
@@ -835,15 +835,15 @@ const FR: WwcTicketsCopy = {
     },
     {
       q: "Comment organiser ses vols intérieurs au Brésil pendant le tournoi ?",
-      a: "Les 8 villes utilisent le même fuseau horaire (BRT, UTC-3), mais 3 193 km (~4h30 de vol) séparent Fortaleza de Porto Alegre. Attendez le calendrier complet publié après le tirage du 11 décembre avant de réserver sur GOL, LATAM ou Azul, et choisissez 1 ou 2 villes de base. Seul le trajet Rio ↔ São Paulo (~430 km) se fait aisément en bus (6 h) ou navette aérienne (1 h).",
+      a: "Les 8 villes utilisent le même fuseau horaire (BRT, UTC-3), mais 3 193 km (~4h30 de vol) séparent Fortaleza de Porto Alegre. Appuyez-vous sur le calendrier officiel des 64 matchs fixé lors du tirage du 11 décembre pour réserver sur GOL, LATAM ou Azul, et choisissez 1 ou 2 villes de base. Seul le trajet Rio ↔ São Paulo (~430 km) se fait aisément en bus (6 h) ou navette aérienne (1 h).",
     },
     {
       q: "Les visiteurs étrangers ont-ils besoin d'un CPF ou de Pix pour payer au Brésil ?",
       a: "Non. Pix nécessite un compte brésilien et un CPF, mais les cartes Visa et Mastercard sans contact ainsi qu'Apple/Google Pay passent presque partout dans les 8 villes hôtes ; choisissez toujours le débit en BRL sur le terminal.",
     },
     {
-      q: "Dans quelles villes le Brésil joue-t-il ses matchs de poule et quand sort le calendrier des 64 matchs ?",
-      a: "Tête de série A1, le Brésil connaît déjà ses trois stades du Groupe A : 24 juin 2027 au Maracanã (Rio de Janeiro), 29 juin à l'Arena Itaquera (São Paulo) et 4 juillet au Mané Garrincha (Brasília). Le calendrier complet des 64 matchs est publié juste après le tirage du 11 décembre à Rio.",
+      q: "Quels packs de billets existent et dans quelles villes le Brésil joue-t-il en poule ?",
+      a: "La FIFA propose trois types de packs — Team Pass par sélection (dès 205 BRL en Phase 1), Arena Pass par stade (jusqu'à 27 % d'économie) et Hospitalité officielle VIP — ainsi que les billets individuels des 64 matchs dès le 14 décembre (30 BRL+). Depuis le tirage du 11 décembre, le Brésil (A1) affronte la Nouvelle-Zélande le 24 juin au Maracanã (Rio), la Corée du Nord le 29 juin à l'Arena Itaquera (São Paulo) et la Voie 1 le 4 juillet au Mané Garrincha (Brasília).",
     },
   ],
 };
@@ -923,8 +923,8 @@ const DE: WwcTicketsCopy = {
       body: "Während der gesamten WM gibt es an den 8 Stadien keinen Vor-Ort-Kassenverkauf.",
     },
     {
-      title: "Offizielle Hospitality-Pakete:",
-      body: "Lounge- und VIP-Kontingente werden direkt über das offizielle Hospitality-Portal der FIFA gebucht.",
+      title: "Mehrfach-Ticketpakete (Team Pass, Arena Pass) & Offizielle Hospitality:",
+      body: "Die drei offiziellen FIFA-Paketformate sind Team Pass (3 Gruppenspiele einer Nation, ab 205 BRL in Phase 1), Arena Pass (Stadionpakete mit bis zu 27 % Ersparnis) und offizielle FIFA-Hospitality-Pakete (VIP-Lounges über das FIFA-Hospitality-Portal), ergänzt durch alle 64 Einzeltickets ab 30 BRL im Visa-Vorverkauf (14.–21. Dez.).",
     },
     {
       title: "Nur die offizielle FIFA-Wiederverkaufsplattform nutzen:",
@@ -995,15 +995,15 @@ const DE: WwcTicketsCopy = {
     },
     {
       q: "Wie plant man Inlandsflüge zwischen den WM-Spielorten am besten?",
-      a: "Alle 8 Städte liegen in derselben Zeitzone (BRT, UTC-3), doch zwischen Fortaleza und Porto Alegre liegen 3.193 km (~4,5 Flugstunden). Buche nicht stornierbare Flüge bei GOL, LATAM oder Azul erst nach Veröffentlichung des 64-Spiele-Plans am 11. Dezember und wähle 1–2 feste Basisstädte. Über Land ist nur Rio ↔ São Paulo (~430 km, 6 Std. Bus oder 1 Std. Flug) sinnvoll.",
+      a: "Alle 8 Städte liegen in derselben Zeitzone (BRT, UTC-3), doch zwischen Fortaleza und Porto Alegre liegen 3.193 km (~4,5 Flugstunden). Nutze den am 11. Dezember bestätigten 64-Spiele-Plan für Buchungen bei GOL, LATAM oder Azul und wähle 1–2 feste Basisstädte. Über Land ist nur Rio ↔ São Paulo (~430 km, 6 Std. Bus oder 1 Std. Flug) sinnvoll.",
     },
     {
       q: "Brauchen ausländische Besucher eine CPF-Nummer oder Pix zum Bezahlen?",
       a: "Nein. Pix ist auf brasilianische Konten mit CPF beschränkt; internationale Fans zahlen problemlos kontaktlos per Visa, Mastercard, Apple Pay oder Google Pay. Am Terminal immer Abrechnung in BRL wählen und Bargeld nur in Einkaufszentren oder Flughäfen abheben.",
     },
     {
-      q: "Wo spielt Gastgeber Brasilien in der Vorrunde und wann erscheint der 64-Spiele-Plan?",
-      a: "Als Gruppenkopf A1 stehen Brasiliens drei Gruppenspielorte fest: 24. Juni 2027 im Maracanã (Rio de Janeiro), 29. Juni in der Arena Itaquera (São Paulo) und 4. Juli im Mané Garrincha (Brasília). Den kompletten Spielplan aller 64 Partien veröffentlicht die FIFA direkt nach der Auslosung am 11. Dezember in Rio.",
+      q: "Welche WM-2027-Ticketpakete gibt es und wo spielt Gastgeber Brasilien?",
+      a: "Die FIFA bietet drei Paketformate — Team Pass (ab 205 BRL in Phase 1), Arena Pass (Stadionbündel mit bis zu 27 % Rabatt) und offizielle FIFA-Hospitality-Pakete — sowie ab 14. Dezember Einzeltickets für alle 64 bestätigten Partien (ab 30 BRL). Nach der Auslosung vom 11. Dezember spielt Brasilien (A1) am 24. Juni im Maracanã (Rio) gegen Neuseeland, am 29. Juni in der Arena Itaquera (São Paulo) gegen Nordkorea und am 4. Juli im Mané Garrincha (Brasília) gegen Pfad 1.",
     },
   ],
 };
@@ -1083,8 +1083,8 @@ const AR: WwcTicketsCopy = {
       body: "لا تُباع أي تذاكر ورقية أو فورية عند الملاعب الثمانية طوال فترة البطولة.",
     },
     {
-      title: "باقات الضيافة الرسمية (Hospitality):",
-      body: "تُحجز أجنحة الضيافة والخدمات المميزة مباشرة عبر بوابة الضيافة الرسمية للفيفا.",
+      title: "باقات التذاكر المتعددة (Team Pass وArena Pass) والضيافة الرسمية:",
+      body: "تشمل باقات الفيفا الثلاث باقة المنتخب Team Pass (3 مباريات دور مجموعات، من 205 ريالات في المرحلة 1)، وباقة الملعب Arena Pass (خصم يصل إلى 27%)، وباقات الضيافة الرسمية VIP عبر بوابة الفيفا، إلى جانب التذاكر الفردية للـ64 مباراة من 30 ريالاً في بيع Visa (14–21 ديسمبر).",
     },
     {
       title: "استخدم منصة إعادة البيع الرسمية للفيفا فقط:",
@@ -1155,15 +1155,15 @@ const AR: WwcTicketsCopy = {
     },
     {
       q: "كيف أخطط للرحلات الجوية الداخلية بين المدن المستضيفة؟",
-      a: "تعمل المدن الثماني بتوقيت موحد (BRT، UTC-3)، لكن المسافة بين فورتاليزا وبورتو أليغري تصل إلى 3,193 كم (~4.5 ساعات طيران). انتظر جدول الـ64 مباراة عقب قرعة 11 ديسمبر قبل حجز طيران GOL أو LATAM أو Azul، واختر مدينة أو مدينتين كقاعدة.",
+      a: "تعمل المدن الثماني بتوقيت موحد (BRT، UTC-3)، لكن المسافة بين فورتاليزا وبورتو أليغري تصل إلى 3,193 كم (~4.5 ساعات طيران). اعتمد على جدول الـ64 مباراة المؤكد في قرعة 11 ديسمبر لحجز طيران GOL أو LATAM أو Azul، واختر مدينة أو مدينتين كقاعدة.",
     },
     {
       q: "هل يحتاج الزائر الأجنبي إلى رقم CPF أو نظام Pix للدفع في البرازيل؟",
       a: "لا، نظام Pix مخصص للحسابات البرازيلية المزودة برقم CPF. يمكن للزوار الدفع في كل مكان تقريباً ببطاقات Visa وMastercard اللاتلامسية مع اختيار الدفع بعملة BRL دائماً.",
     },
     {
-      q: "أين يلعب منتخب البرازيل مبارياته في دور المجموعات ومتى يصدر جدول الـ64 مباراة؟",
-      a: "بصفته المصنف A1، حُددت ملاعب البرازيل الثلاثة في المجموعة الأولى رسمياً: 24 يونيو 2027 في ملعب ماراكانا (ريو دي جانيرو)، و29 يونيو في أرينا إيتاكيرا (ساو باولو)، و4 يوليو في ماني غارينشا (برازيليا). ويُنشر الجدول الكامل للـ64 مباراة فور انتهاء قرعة 11 ديسمبر في ريو.",
+      q: "ما هي باقات تذاكر كأس العالم للسيدات 2027 وأين يلعب منتخب البرازيل؟",
+      a: "توفر الفيفا ثلاث باقات رسمية (Team Pass للمنتخب من 205 ريالات، وArena Pass للملعب بخصم حتى 27%، وباقات الضيافة الرسمية VIP)، إضافة إلى التذاكر الفردية لجميع المباريات الـ64 بدءاً من 14 ديسمبر (من 30 ريالاً). وعقب قرعة 11 ديسمبر، تواجه البرازيل (A1) نيوزيلندا يوم 24 يونيو في ماراكانا (ريو)، وكوريا الشمالية يوم 29 يونيو في أرينا إيتاكيرا (ساو باولو)، والفائز من المسار 1 يوم 4 يوليو في ماني غارينشا (برازيليا).",
     },
   ],
 };
@@ -1243,8 +1243,8 @@ const JA: WwcTicketsCopy = {
       body: "大会期間中、全8スタジアムに物理的な当日券売り場は設置されません。",
     },
     {
-      title: "公式ホスピタリティパッケージ:",
-      body: "ラウンジ付きVIP観戦枠はFIFA公式ホスピタリティ窓口から直接申し込めます。",
+      title: "複数試合チケットパッケージ（Team Pass・Arena Pass）＆公式ホスピタリティ:",
+      body: "FIFA公式パッケージはTeam Pass（1カ国のグループ3試合パック、フェーズ1で205レアル〜）、Arena Pass（会場別パック、最大27%割引）、およびFIFA公式ホスピタリティ（ラウンジ付きVIP観戦枠）の3種類で、12月14日〜21日のVisa先行販売では全64試合の単券が30レアル〜発売されます。",
     },
     {
       title: "非公式転売サイトは厳禁（FIFA公式リセールのみ）:",
@@ -1315,15 +1315,15 @@ const JA: WwcTicketsCopy = {
     },
     {
       q: "ブラジル国内線の予約や都市間移動はどう計画すべきですか？",
-      a: "全8都市とも同じブラジリア時間（UTC-3）ですが、南北端のフォルタレザ〜ポルトアレグレ間は3,193km（飛行機で約4時間半）離れています。12月11日の抽選会直後に発表される全64試合スケジュールを確認してからGOL・LATAM・Azulの国内線を手配し、拠点を1〜2都市に絞るのが鉄則です。",
+      a: "全8都市とも同じブラジリア時間（UTC-3）ですが、南北端のフォルタレザ〜ポルトアレグレ間は3,193km（飛行機で約4時間半）離れています。12月11日の抽選会で確定した全64試合スケジュールに合わせてGOL・LATAM・Azulの国内線を手配し、拠点を1〜2都市に絞るのが鉄則です。",
     },
     {
       q: "外国人旅行者もブラジルのCPF番号やPixが必要ですか？",
       a: "不要です。Pixは現地口座とCPFを持つ居住者向けですが、海外からの観戦客はVisa・Mastercardのタッチ決済（Apple Pay／Google Pay対応）でほぼすべて決済可能です。端末では必ずBRL建てを選択してください。",
     },
     {
-      q: "開催国ブラジルのグループ戦会場と全64試合の日程はいつ分かりますか？",
-      a: "グループA第1シード（A1）のブラジル代表はすでに3会場が確定しています（6月24日リオ・マラカナン、6月29日サンパウロ・アレーナ・イタケラ、7月4日ブラジリア・マネ・ガヒンシャ）。なでしこジャパンを含む全32チームの64試合日程は2026年12月11日のリオ抽選会直後に公開されます。",
+      q: "2027女子W杯のチケットパッケージの種類と開催国ブラジルの対戦日程は？",
+      a: "FIFA公式パッケージにはTeam Pass（代表3試合パック、205レアル〜）、Arena Pass（会場別パック、最大27%割引）、公式ホスピタリティVIP枠の3種があり、12月14日からは全64試合の単券（30レアル〜）が発売されます。12月11日の抽選会により、A1ブラジルは6月24日にリオ・マラカナンでニュージーランド、6月29日にサンパウロ・アレーナ・イタケーラで北朝鮮、7月4日にブラジリア・マネ・ガヒンシャでパス1勝者と対戦します。",
     },
   ],
 };
