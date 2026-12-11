@@ -121,12 +121,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "2027 Kadınlar Dünya Kupası Brezilya: Rehber",
       description:
-        "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): turnuva tarihleri, 32 takımlı format, kesinleşen 29/32 takım ve 8 ev sahibi şehir rehberi.",
+        "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık resmi A–H grupları, 24 Haz Brezilya–Yeni Zelanda açılışı, 8 stadyum ve bilet rehberi.",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027 Kadınlar Dünya Kupası Kurası: Resmi Torbalar",
       description:
-        "7 Aralık FIFA sıralamasıyla kesinleşen 1–4. Torbalar (Brezilya A1, İspanya, İngiltere, Kanada) ve 11 Aralık TSİ 19:30 Rio Kurası simülatörü (FIFA+ canlı).",
+        "11 Aralık Rio Kurası sonuçları: Resmi A–H grupları kesinleşti (Brezilya–Yeni Zelanda açılışı, İspanya C, İngiltere B, ABD–İsveç H Grubu) ve eleme simülatörü.",
     },
     "/womens-world-cup-2027/teams": {
       title: "2027 Kadınlar Dünya Kupası Katılan Takımlar 29/32",
@@ -148,12 +148,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Copa do Mundo Feminina 2027 Brasil: Guia e Datas",
       description:
-        "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): datas, formato de 32 seleções, 29/32 classificadas e 8 cidades-sede oficiais.",
+        "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): Grupos A–H oficiais, abertura Brasil x Nova Zelândia no Maracanã, 8 sedes e ingressos.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteio Copa Feminina 2027: Potes Oficiais 11 Dez",
       description:
-        "Potes 1–4 confirmados pelo Ranking FIFA de 7 dez (Brasil A1, Espanha, Inglaterra, Canadá) para o Sorteio de 11 dez às 13h30 BRT no Rio + simulador ao vivo.",
+        "Resultado oficial do Sorteio de 11 dez no MAM Rio: Grupos A–H definidos (Brasil x Nova Zelândia na estreia, Espanha no C, EUA x Suécia no H) e simulador.",
     },
     "/womens-world-cup-2027/teams": {
       title: "Seleções Classificadas Copa Feminina 2027 (29/32)",
@@ -175,12 +175,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Mundial Femenino 2027 Brasil: Fechas y Guía",
       description:
-        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): fechas, formato de 32 equipos, 29/32 selecciones clasificadas y 8 ciudades sede.",
+        "Copa Mundial Femenina de la FIFA 2027 en Brasil (24 jun–25 jul 2027): Grupos A–H oficiales, debut Brasil vs Nueva Zelanda, 8 ciudades sede y entradas.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
       description:
-        "Bombos 1–4 confirmados con el Ranking FIFA del 7 dic (Brasil A1, España, Inglaterra, Canadá) para el Sorteo del 11 dic en Río (13:30 BRT) + simulador.",
+        "Resultado oficial del Sorteo del 11 dic en Río: Grupos A–H confirmados (Brasil vs Nueva Zelanda, España con Argentina, Colombia con Inglaterra, EE. UU. vs Suecia).",
     },
     "/womens-world-cup-2027/teams": {
       title: "Selecciones Clasificadas Mundial Femenino 2027",
@@ -202,12 +202,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Coupe du Monde Féminine 2027 Brésil : Guide",
       description:
-        "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : dates, format à 32 équipes, 29/32 nations qualifiées et les 8 villes hôtes.",
+        "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : Groupes A–H officiels, ouverture Brésil–Nouvelle-Zélande, 8 villes hôtes et billets.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Tirage Mondial Féminin 2027 : Chapeaux Officiels",
       description:
-        "Chapeaux 1–4 confirmés au classement FIFA du 7 déc. (Brésil A1, Espagne, Angleterre, Canada) pour le tirage du 11 déc. à 17h30 CET à Rio + simulateur.",
+        "Résultat officiel du tirage du 11 déc. à Rio : Groupes A–H confirmés (France en F avec Islande, Cameroun et Jamaïque ; Brésil–Nouvelle-Zélande en ouverture).",
     },
     "/womens-world-cup-2027/teams": {
       title: "Équipes Qualifiées Mondial Féminin 2027 (29/32)",
@@ -229,12 +229,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "Frauen-WM 2027 Brasilien: Termine, Guide & Format",
       description:
-        "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): Termine, 32-Teams-Format, 29/32 qualifizierte Teams und alle 8 Spielorte.",
+        "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): offizielle Gruppen A–H, Eröffnung Brasilien–Neuseeland, 8 Stadien und Ticket-Infos.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Frauen-WM 2027 Auslosung: Offizielle Lostöpfe",
       description:
-        "Bestätigte Lostöpfe 1–4 nach FIFA-Rangliste vom 7. Dez. (Brasilien A1, Spanien, England, Deutschland, Kanada) für die Auslosung am 11. Dez. (17:30 MEZ) + Simulator.",
+        "Offizielles Ergebnis der Auslosung vom 11. Dez. in Rio: Gruppen A–H bestätigt (Deutschland in E mit Norwegen & Südkorea, USA–Schweden in H) + K.-o.-Simulator.",
     },
     "/womens-world-cup-2027/teams": {
       title: "Qualifizierte Teams Frauen-WM 2027 (29/32 Fix)",
@@ -256,12 +256,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "كأس العالم للسيدات 2027 البرازيل: الدليل والمواعيد",
       description:
-        "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): المواعيد، نظام الـ32 منتخباً، 29 منتخباً متأهلاً والمدن والملاعب الثمانية الرسمية.",
+        "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): المجموعات الرسمية A–H، افتتاح البرازيل ونيوزيلندا، الملاعب الثمانية ودليل التذاكر.",
     },
     "/womens-world-cup-2027/draw": {
       title: "قرعة كأس العالم للسيدات 2027: الأوعية الرسمية",
       description:
-        "الأوعية الرسمية 1–4 المعتمدة بتصنيف الفيفا 7 ديسمبر (البرازيل A1، إسبانيا، إنجلترا، كندا) لقرعة ريو في 11 ديسمبر (مباشر على FIFA+) مع محاكي القرعة.",
+        "نتائج قرعة ريو الرسمية في 11 ديسمبر: اعتماد المجموعات A–H كاملة (المغرب مع إنجلترا في B، الجزائر مع اليابان في G، البرازيل ونيوزيلندا في A) ومحاكي الإقصائيات.",
     },
     "/womens-world-cup-2027/teams": {
       title: "منتخبات كأس العالم للسيدات 2027 المتأهلة (29/32)",
@@ -283,12 +283,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027": {
       title: "2027女子ワールドカップ ブラジル大会ガイド・日程",
       description:
-        "2027年FIFA女子ワールドカップ ブラジル大会（2027年6月24日〜7月25日）：大会日程、32チーム制フォーマット、確定29/32カ国、公式8開催都市ガイド。",
+        "2027年FIFA女子ワールドカップ ブラジル大会（6月24日〜7月25日）：公式グループA〜H決定、開幕戦ブラジルvsニュージーランド、日本はG組、公式8会場ガイド。",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027女子W杯 抽選会：12月11日・公式ポット確定",
       description:
-        "12月7日FIFAランキングで公式ポット1〜4確定（ブラジルA1・スペイン・イングランド・日本・カナダがポット1）。12月11日リオ抽選会シミュレーター＆視聴方法。",
+        "12月11日リオ抽選会の公式結果：全グループA〜H確定（なでしこジャパンはG組でメキシコ・オランダ・アルジェリアと同組、開幕戦ブラジル対NZ）＋決勝T予測。",
     },
     "/womens-world-cup-2027/teams": {
       title: "2027女子W杯 出場決定国一覧（29/32確定）",
@@ -311,128 +311,128 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
 export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
   tr: [
     {
-      q: "2027 FIFA Kadınlar Dünya Kupası ne zaman oynanacak?",
-      a: "24 Haziran – 25 Temmuz 2027 tarihleri arasında Brezilya'da düzenlenecek. Açılış maçı (Brezilya) ve Final Rio'daki Estádio do Maracanã'da oynanacak.",
+      q: "2027 FIFA Kadınlar Dünya Kupası ne zaman ve açılış maçı kimler arasında?",
+      a: "24 Haziran – 25 Temmuz 2027 tarihleri arasında Brezilya'da düzenlenecek. 24 Haziran 2027'deki resmi açılış maçında ev sahibi Brezilya ile Yeni Zelanda Rio'daki Estádio do Maracanã'da karşılaşacak; Final de 25 Temmuz'da Maracanã'da oynanacak.",
     },
     {
-      q: "11 Aralık 2026 Final Kurası saat kaçta ve nasıl izlenir?",
-      a: "11 Aralık 2026 Cuma günü Rio saatine göre 13:30 BRT (Türkiye saati 19:30 TSİ / Londra 16:30 GMT / New York 11:30 ET) başlayacak ve FIFA+ üzerinden dünya çapında ücretsiz canlı yayınlanacak.",
+      q: "11 Aralık 2026 Final Kurası'nda A–H grupları nasıl oluştu?",
+      a: "MAM Rio'da çekilen kuraya göre A: Brezilya, Yeni Zelanda, Kuzey Kore, Yol 1 (Avusturya/El Salvador); B: İngiltere, Fas, Kolombiya, Danimarka; C: İspanya, Avustralya, Malavi, Arjantin; D: Kanada, Çin, İtalya, Yol 2 (Venezuela/G. Afrika); E: Almanya, Yol 3 (Haiti/Gana), Güney Kore, Norveç; F: Fransa, İzlanda, Kamerun, Jamaika; G: Japonya, Meksika, Hollanda, Cezayir; H: ABD, Filipinler, İrlanda, İsveç.",
     },
     {
       q: "2027 formatı 2026 Erkekler Dünya Kupası'ndan nasıl ayrılıyor?",
       a: "Brezilya 2027 klasik 32 takımlı (8 grup × 4 takım, 64 maç) formatı koruyor; her gruptan ilk 2 takım doğrudan Son 16'ya çıkıyor, Son 32 ve en iyi üçüncüler tablosu yok.",
     },
     {
-      q: "2027 Kadınlar Dünya Kupası'nın resmi maskotu kimdir?",
-      a: "Resmi maskot, Brezilya'nın Atlantik Ormanı'na özgü renkli bir ara papağanı olan Zanara'dır. 6 Aralık 2026'da Marta tarafından São Paulo'daki CCXP'de tanıtıldı ve 11 Aralık Rio Kurası'nda sahnede olacak.",
+      q: "2027 Kadınlar Dünya Kupası'nın resmi maskotu kimdir ve biletler ne zaman satışta?",
+      a: "Resmi maskot, 6 Aralık 2026'da Marta tarafından tanıtılan Atlantik Ormanı ara papağanı Zanara'dır. 64 maçın tamamını kapsayan Özel Visa Ön Satışı 14 Aralık (10:00 BRT) – 21 Aralık (06:00 BRT) tarihleri arasında FIFA.com/tickets üzerinde 30 BRL (~5 $) başlangıç fiyatıyla açılıyor.",
     },
   ],
   pt: [
     {
-      q: "Quando será a Copa do Mundo Feminina da FIFA 2027?",
-      a: "De 24 de junho a 25 de julho de 2027 no Brasil, com abertura (Brasil) e Final no Estádio do Maracanã, no Rio de Janeiro.",
+      q: "Quando será a Copa do Mundo Feminina 2027 e qual é o jogo de abertura?",
+      a: "De 24 de junho a 25 de julho de 2027 no Brasil. O jogo oficial de abertura será Brasil x Nova Zelândia em 24 de junho no Maracanã (Rio); depois o Brasil enfrenta Coreia do Norte em São Paulo (29 jun) e a vencedora da Chave 1 em Brasília (4 jul).",
     },
     {
-      q: "Que horas é o Sorteio Final de 11 de dezembro e onde assistir?",
-      a: "Sexta-feira, 11 de dezembro de 2026 às 13h30 (horário de Brasília / BRT), no MAM Rio, com transmissão gratuita ao vivo na FIFA+.",
+      q: "Como ficaram os Grupos A–H após o Sorteio Final de 11 de dezembro?",
+      a: "Definidos no MAM Rio: Grupo A: Brasil, Nova Zelândia, Coreia do Norte e Chave 1 (Áustria/El Salvador); Grupo B: Inglaterra, Marrocos, Colômbia e Dinamarca; Grupo C: Espanha, Austrália, Malawi e Argentina; Grupo D: Canadá, China, Itália e Chave 2 (Venezuela/África do Sul); Grupo E: Alemanha, Chave 3 (Haiti/Gana), Coreia do Sul e Noruega; Grupo F: França, Islândia, Camarões e Jamaica; Grupo G: Japão, México, Países Baixos e Argélia; Grupo H: EUA, Filipinas, Irlanda e Suécia.",
     },
     {
       q: "Qual é a diferença do formato de 2027 para a Copa masculina de 2026?",
       a: "O Brasil 2027 mantém 32 seleções em 8 grupos de 4 (64 jogos). As duas melhores de cada grupo avançam direto às oitavas de final, sem fase de 32 nem melhores terceiros.",
     },
     {
-      q: "Qual é o nome da mascote oficial da Copa do Mundo Feminina 2027?",
-      a: "A mascote oficial é Zanara, uma arara colorida nativa da Mata Atlântica, revelada em 6 de dezembro de 2026 por Marta na CCXP em São Paulo e presença confirmada no Sorteio de 11 de dezembro no Rio.",
+      q: "Quem é a mascote oficial e quando abre a venda de ingressos pós-sorteio?",
+      a: "A mascote oficial é Zanara, arara da Mata Atlântica revelada por Marta em 6 dez 2026. A Pré-venda Exclusiva Visa para todos os 64 jogos abre de 14 dez (10h BRT) a 21 dez (06h BRT) em FIFA.com/tickets a partir de R$ 30 (R$ 15 meia-entrada).",
     },
   ],
   es: [
     {
-      q: "¿Cuándo se juega el Mundial Femenino 2027 en Brasil?",
-      a: "Del 24 de junio al 25 de julio de 2027 en 8 sedes de Brasil, con partido inaugural y Final en el estadio Maracaná de Río de Janeiro.",
+      q: "¿Cuándo se juega el Mundial Femenino 2027 y cuál es el partido inaugural?",
+      a: "Del 24 de junio al 25 de julio de 2027 en 8 sedes de Brasil. El partido inaugural oficial es Brasil vs. Nueva Zelanda el jueves 24 de junio de 2027 en el Estadio Maracaná de Río de Janeiro.",
     },
     {
-      q: "¿A qué hora es el Sorteo Final del 11 de diciembre y dónde verlo?",
-      a: "El viernes 11 de diciembre de 2026 a las 13:30 BRT (11:30 ET / 17:30 CET), en directo y gratis en todo el mundo por FIFA+.",
+      q: "¿Cómo quedaron los Grupos A–H en el Sorteo Final del 11 de diciembre?",
+      a: "Sorteados en el MAM Río: Grupo A: Brasil, Nueva Zelanda, Corea del Norte, Ruta 1 (Austria/El Salvador); Grupo B: Inglaterra, Marruecos, Colombia, Dinamarca; Grupo C: España, Australia, Malaui, Argentina; Grupo D: Canadá, China, Italia, Ruta 2 (Venezuela/Sudáfrica); Grupo E: Alemania, Ruta 3 (Haití/Ghana), Corea del Sur, Noruega; Grupo F: Francia, Islandia, Camerún, Jamaica; Grupo G: Japón, México, Países Bajos, Argelia; Grupo H: EE. UU., Filipinas, Irlanda, Suecia.",
     },
     {
       q: "¿En qué se diferencia el formato 2027 del Mundial masculino 2026?",
       a: "Brasil 2027 mantiene el formato clásico de 32 selecciones (8 grupos de 4, 64 partidos): las dos primeras de cada grupo pasan directo a octavos, sin mejores terceros.",
     },
     {
-      q: "¿Quién es la mascota oficial del Mundial Femenino 2027?",
-      a: "La mascota oficial es Zanara, una guacamaya de la Mata Atlántica de Brasil, presentada el 6 de diciembre de 2026 por Marta en la CCXP de São Paulo y presente en el Sorteo del 11 de diciembre.",
+      q: "¿Quién es la mascota oficial y cuándo reabre la venta de entradas?",
+      a: "La mascota oficial es Zanara, una guacamaya de la Mata Atlántica presentada por Marta el 6 de diciembre. La Preventa Exclusiva Visa para los 64 partidos va del 14 dic (10:00 BRT) al 21 dic (06:00 BRT) en FIFA.com/tickets desde R$ 30 (~US$ 5).",
     },
   ],
   fr: [
     {
-      q: "Quand a lieu la Coupe du Monde Féminine 2027 au Brésil ?",
-      a: "Du 24 juin au 25 juillet 2027 dans 8 stades brésiliens, avec le match d'ouverture et la finale au Maracanã de Rio de Janeiro.",
+      q: "Quand a lieu la Coupe du Monde Féminine 2027 et quel est le match d'ouverture ?",
+      a: "Du 24 juin au 25 juillet 2027 dans 8 stades brésiliens. Le match d'ouverture opposera le Brésil à la Nouvelle-Zélande le 24 juin 2027 au Maracanã de Rio de Janeiro.",
     },
     {
-      q: "À quelle heure et où regarder le tirage au sort du 11 décembre ?",
-      a: "Vendredi 11 décembre 2026 à 13h30 BRT (17h30 CET / 16h30 GMT), diffusé gratuitement en direct dans le monde entier sur FIFA+.",
+      q: "Quelle est la composition officielle des Groupes A–H (tirage du 11 décembre) ?",
+      a: "Groupe A : Brésil, Nouvelle-Zélande, Corée du Nord, Voie 1 (Autriche/Salvador) ; Groupe B : Angleterre, Maroc, Colombie, Danemark ; Groupe C : Espagne, Australie, Malawi, Argentine ; Groupe D : Canada, Chine, Italie, Voie 2 (Venezuela/Afrique du Sud) ; Groupe E : Allemagne, Voie 3 (Haïti/Ghana), Corée du Sud, Norvège ; Groupe F : France, Islande, Cameroun, Jamaïque ; Groupe G : Japon, Mexique, Pays-Bas, Algérie ; Groupe H : États-Unis, Philippines, Irlande, Suède.",
     },
     {
       q: "En quoi le format 2027 diffère-t-il du Mondial masculin 2026 ?",
       a: "Brésil 2027 conserve 32 équipes (8 groupes de 4, 64 matchs) : les deux premières de chaque groupe accèdent directement aux huitièmes de finale.",
     },
     {
-      q: "Qui est la mascotte officielle de la Coupe du Monde Féminine 2027 ?",
-      a: "La mascotte officielle s'appelle Zanara, un ara de la forêt atlantique brésilienne, dévoilée le 6 décembre 2026 par Marta à la CCXP de São Paulo et invitée du tirage du 11 décembre à Rio.",
+      q: "Qui est la mascotte officielle et quand rouvre la billetterie ?",
+      a: "La mascotte officielle est Zanara, un ara de la forêt atlantique dévoilé par Marta le 6 décembre. La prévente exclusive Visa pour les 64 matchs se tient du 14 déc. (10h00 BRT) au 21 déc. (06h00 BRT) sur FIFA.com/tickets dès 30 BRL (~5 $).",
     },
   ],
   de: [
     {
-      q: "Wann findet die FIFA Frauen-WM 2027 in Brasilien statt?",
-      a: "Vom 24. Juni bis 25. Juli 2027 in 8 brasilianischen Stadien; Eröffnungsspiel und Finale steigen im Maracanã in Rio de Janeiro.",
+      q: "Wann findet die FIFA Frauen-WM 2027 statt und wie lautet das Eröffnungsspiel?",
+      a: "Vom 24. Juni bis 25. Juli 2027 in 8 brasilianischen Stadien. Gastgeber Brasilien eröffnet das Turnier am 24. Juni 2027 im Maracanã in Rio de Janeiro gegen Neuseeland.",
     },
     {
-      q: "Wann startet die Auslosung am 11. Dezember und wo läuft sie live?",
-      a: "Am Freitag, 11. Dezember 2026 um 17:30 MEZ (13:30 BRT in Rio), weltweit kostenlos im Livestream auf FIFA+.",
+      q: "Wie lauten die offiziellen Gruppen A–H nach der Auslosung vom 11. Dezember?",
+      a: "Gruppe A: Brasilien, Neuseeland, Nordkorea, Pfad 1 (Österreich/El Salvador); Gruppe B: England, Marokko, Kolumbien, Dänemark; Gruppe C: Spanien, Australien, Malawi, Argentinien; Gruppe D: Kanada, China, Italien, Pfad 2 (Venezuela/Südafrika); Gruppe E: Deutschland, Pfad 3 (Haiti/Ghana), Südkorea, Norwegen; Gruppe F: Frankreich, Island, Kamerun, Jamaika; Gruppe G: Japan, Mexiko, Niederlande, Algerien; Gruppe H: USA, Philippinen, Irland, Schweden.",
     },
     {
       q: "Wie unterscheidet sich das WM-Format 2027 von der Männer-WM 2026?",
       a: "Brasilien 2027 bleibt beim 32-Team-Format (8 Vierergruppen, 64 Spiele): Nur die Top 2 jeder Gruppe erreichen direkt das Achtelfinale.",
     },
     {
-      q: "Wie heißt das offizielle Maskottchen der Frauen-WM 2027?",
-      a: "Das offizielle Maskottchen heißt Zanara — ein Ara aus Brasiliens Atlantischem Regenwald, am 6. Dezember 2026 von Marta auf der CCXP in São Paulo vorgestellt und am 11. Dezember bei der Auslosung in Rio dabei.",
+      q: "Wie heißt das offizielle Maskottchen und wann startet der nächste Ticketverkauf?",
+      a: "Das Maskottchen heißt Zanara (Ara aus dem Atlantischen Regenwald, am 6. Dez. von Marta vorgestellt). Der exklusive Visa-Vorverkauf für alle 64 Spiele läuft vom 14. Dez. (10:00 BRT) bis 21. Dez. (06:00 BRT) auf FIFA.com/tickets ab 30 BRL (~5 $).",
     },
   ],
   ar: [
     {
-      q: "متى تُقام بطولة كأس العالم للسيدات 2027 في البرازيل؟",
-      a: "تُقام من 24 يونيو إلى 25 يوليو 2027 عبر 8 ملاعب برازيلية، مع الافتتاح والنهائي على ملعب ماراكانا في ريو دي جانيرو.",
+      q: "متى تُقام كأس العالم للسيدات 2027 وما هي المباراة الافتتاحية؟",
+      a: "تُقام من 24 يونيو إلى 25 يوليو 2027 عبر 8 ملاعب برازيلية، وتجمع المباراة الافتتاحية الرسمية البرازيل ونيوزيلندا يوم 24 يونيو 2027 على ملعب ماراكانا في ريو دي جانيرو.",
     },
     {
-      q: "متى موعد قرعة 11 ديسمبر وكيف يمكن مشاهدتها؟",
-      a: "يوم الجمعة 11 ديسمبر 2026 الساعة 13:30 بتوقيت برازيليا (19:30 بتوقيت مكة / 16:30 غرينتش)، وتُبث مجاناً ومباشرة عبر \u2066FIFA+\u2069.",
+      q: "ما هي نتائج قرعة المجموعات الرسمية A–H في 11 ديسمبر؟",
+      a: "المجموعة A: البرازيل، نيوزيلندا، كوريا الشمالية، مسار الملحق 1 (النمسا/السلفادور)؛ B: إنجلترا، المغرب، كولومبيا، الدنمارك؛ C: إسبانيا، أستراليا، مالاوي، الأرجنتين؛ D: كندا، الصين، إيطاليا، مسار 2 (فنزويلا/جنوب أفريقيا)؛ E: ألمانيا، مسار 3 (هايتي/غانا)، كوريا الجنوبية، النرويج؛ F: فرنسا، آيسلندا، الكاميرون، جامايكا؛ G: اليابان، المكسيك، هولندا، الجزائر؛ H: أمريكا، الفلبين، أيرلندا، السويد.",
     },
     {
       q: "كيف يختلف نظام 2027 عن كأس العالم 2026 للرجال؟",
       a: "تحتفظ البرازيل 2027 بنظام 32 منتخباً في 8 مجموعات (64 مباراة)، ويتأهل الأول والثاني مباشرة إلى دور الـ16 دون حسابات أفضل ثوالث.",
     },
     {
-      q: "ما اسم التميمة الرسمية لكأس العالم للسيدات 2027؟",
-      a: "التميمة الرسمية هي زانارا (Zanara)، ببغاء مكاو ملون من غابات البرازيل الأطلسية، كشفت عنها مارتا في 6 ديسمبر 2026 بساو باولو وتشارك في حفل قرعة 11 ديسمبر في ريو.",
+      q: "ما اسم التميمة الرسمية ومتى تُفتح المرحلة التالية من التذاكر؟",
+      a: "التميمة الرسمية هي زانارا (Zanara)، ببغاء مكاو من الغابات الأطلسية كشفت عنها مارتا في 6 ديسمبر. ويمتد البيع المسبق لحاملي Visa لجميع الـ64 مباراة من 14 ديسمبر (10:00 BRT) إلى 21 ديسمبر عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
     },
   ],
   ja: [
     {
-      q: "2027年FIFA女子ワールドカップはいつ開催されますか？",
-      a: "2027年6月24日から7月25日までブラジル8会場で開催され、開幕戦と決勝はリオのマラカナンで行われます。",
+      q: "2027年FIFA女子ワールドカップの開催期間と開幕戦の対戦カードは？",
+      a: "2027年6月24日から7月25日までブラジル8会場で開催され、6月24日の開幕戦（リオ・マラカナン）は開催国ブラジル対ニュージーランドに決定しました。",
     },
     {
-      q: "12月11日の組み合わせ抽選会は何時から視聴できますか？",
-      a: "現地12月11日(金) 13:30 BRT（日本時間12月12日 1:30 JST）開始。FIFA+で世界中に無料ライブ配信されます。",
+      q: "12月11日の抽選会で確定した公式グループA〜Hの組み合わせは？",
+      a: "A組：ブラジル、ニュージーランド、北朝鮮、POパス1（オーストリア/エルサルバドル）。B組：イングランド、モロッコ、コロンビア、デンマーク。C組：スペイン、オーストラリア、マラウイ、アルゼンチン。D組：カナダ、中国、イタリア、POパス2（ベネズエラ/南アフリカ）。E組：ドイツ、POパス3（ハイチ/ガーナ）、韓国、ノルウェー。F組：フランス、アイスランド、カメルーン、ジャマイカ。G組：日本、メキシコ、オランダ、アルジェリア。H組：アメリカ、フィリピン、アイルランド、スウェーデン。",
     },
     {
       q: "2027年大会の形式は2026年男子W杯とどう違いますか？",
       a: "ブラジル2027は32チーム制（4チーム×8組・全64試合）を維持し、各組上位2チームが直接ラウンド16へ進みます。",
     },
     {
-      q: "2027年FIFA女子ワールドカップの公式マスコットは？",
-      a: "ブラジルの大西洋岸森林に生息するコンゴウインコをモチーフにした「ザナラ（Zanara）」です。2026年12月6日にサンパウロCCXPでマルタによってお披露目され、12月11日のリオ抽選会にも登場します。",
+      q: "公式マスコットと次回チケット販売（Visa先行販売）の日程は？",
+      a: "公式マスコットは大西洋岸森林のコンゴウインコ「ザナラ（Zanara）」です。全64試合対象のVisa先行販売は12月14日10:00 BRT〜12月21日06:00 BRTにFIFA.com/ticketsで実施（30レアル／約5ドル〜）。",
     },
   ],
 };
@@ -440,100 +440,128 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
 export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
   tr: [
     {
-      q: "2027 Kadınlar Dünya Kupası Kurası saat kaçta başlıyor?",
-      a: "11 Aralık 2026 Cuma günü 13:30 BRT (19:30 TSİ / 16:30 GMT / 11:30 ET) saatinde MAM Rio'da başlıyor ve FIFA+'ta ücretsiz yayınlanıyor.",
+      q: "2027 Kadınlar Dünya Kupası resmi A–H grupları nasıl eşleşti?",
+      a: "11 Aralık 2026 MAM Rio kurası: A Grubu: Brezilya, Yeni Zelanda, Kuzey Kore, Play-Off Yol 1 (Avusturya/El Salvador). B Grubu: İngiltere, Fas, Kolombiya, Danimarka. C Grubu: İspanya, Avustralya, Malavi, Arjantin. D Grubu: Kanada, Çin, İtalya, Yol 2 (Venezuela/G. Afrika). E Grubu: Almanya, Yol 3 (Haiti/Gana), Güney Kore, Norveç. F Grubu: Fransa, İzlanda, Kamerun, Jamaika. G Grubu: Japonya, Meksika, Hollanda, Cezayir. H Grubu: ABD, Filipinler, İrlanda, İsveç.",
+    },
+    {
+      q: "Açılış maçı ve öne çıkan grup karşılaşmaları hangileri?",
+      a: "Ev sahibi Brezilya, 24 Haziran 2027'de Rio Maracanã'da Yeni Zelanda ile açılış maçına çıkacak; ardından 29 Haziran'da São Paulo'da Kuzey Kore ve 4 Temmuz'da Brasília'da Yol 1 galibiyle karşılaşacak. H Grubu'ndaki İsveç – ABD karşılaşması ise 8 Temmuz 2027'de Porto Alegre Beira-Rio'da oynanacak.",
     },
     {
       q: "Aynı konfederasyondan iki takım aynı gruba düşebilir mi?",
-      a: "Avrupa (UEFA) hariç hayır. UEFA'nın 11–12 takımı olduğu için bir grupta en fazla iki Avrupa takımı yer alabilir; diğer kıtalardan en fazla bir takım bulunur.",
+      a: "Avrupa (UEFA) hariç hayır. UEFA dışındaki konfederasyonlardan her grupta en fazla bir takım yer alır; UEFA'dan ise B, E, F ve H gruplarında olduğu gibi en fazla iki takım aynı grupta bulunabilir.",
     },
     {
-      q: "7 Aralık FIFA sıralamasına göre 4 resmi torba nasıl oluştu?",
-      a: "7 Aralık 2026 FIFA Kadınlar Sıralamasıyla 1. Torba: Brezilya (A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), Kanada (#8). Hollanda (#9) ve İsveç (#10) 2. Torbada; 3 kıtalararası play-off galibi 4. Torbada yer alır.",
+      q: "7 Aralık FIFA sıralamasına göre 4 resmi torba nasıldı ve biletler ne zaman açılıyor?",
+      a: "1. Torba: Brezilya (A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), Kanada (#8). Hollanda (#9) ve İsveç (#10) 2. Torbada, 3 kıtalararası play-off yolu ise 4. Torbada yer aldı. 64 maçın tamamı için Özel Visa Ön Satışı 14–21 Aralık 2026'da FIFA.com/tickets üzerinde 30 BRL (~5 $) fiyatla açık.",
     },
   ],
   pt: [
     {
-      q: "Qual é o horário do Sorteio Final de 11 de dezembro?",
-      a: "Sexta-feira, 11 de dezembro de 2026 às 13h30 BRT no MAM Rio, com transmissão gratuita ao vivo pela FIFA+.",
+      q: "Quais são os grupos oficiais (Grupos A–H) da Copa Feminina 2027?",
+      a: "Sorteados em 11 dez 2026 no MAM Rio: Grupo A: Brasil, Nova Zelândia, Coreia do Norte e Chave 1 (Áustria/El Salvador). Grupo B: Inglaterra, Marrocos, Colômbia e Dinamarca. Grupo C: Espanha, Austrália, Malawi e Argentina. Grupo D: Canadá, China, Itália e Chave 2 (Venezuela/África do Sul). Grupo E: Alemanha, Chave 3 (Haiti/Gana), Coreia do Sul e Noruega. Grupo F: França, Islândia, Camarões e Jamaica. Grupo G: Japão, México, Países Baixos e Argélia. Grupo H: EUA, Filipinas, Irlanda e Suécia.",
+    },
+    {
+      q: "Onde e contra quem o Brasil joga na fase de grupos?",
+      a: "O Brasil (A1) estreia contra a Nova Zelândia (A2) em 24 de junho de 2027 no Maracanã (Rio de Janeiro), enfrenta a Coreia do Norte (A3) em 29 de junho na Arena Itaquera (São Paulo) e fecha o Grupo A em 4 de julho no Mané Garrincha (Brasília) contra a vencedora de Áustria x El Salvador (A4).",
     },
     {
       q: "Duas seleções da mesma confederação podem cair no mesmo grupo?",
-      a: "Não, exceto a Europa (UEFA), que pode ter até duas seleções por grupo devido às suas 11–12 vagas.",
+      a: "Não, exceto a Europa (UEFA), que pode ter até duas seleções por grupo (como ocorreu nos Grupos B, E, F e H).",
     },
     {
-      q: "Quais seleções estão nos 4 potes oficiais (Ranking de 7 dez)?",
-      a: "Definidos pelo Ranking Feminino da FIFA de 7 de dezembro de 2026: o Pote 1 reúne Brasil (A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8). Países Baixos (#9) e Suécia (#10) lideram o Pote 2, e as 3 vagas da repescagem ficam no Pote 4.",
+      q: "Quais seleções estavam nos 4 potes oficiais e quando abre a Pré-venda Visa?",
+      a: "Pelo Ranking FIFA de 7 dez 2026, o Pote 1 reuniu Brasil (A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8), com Países Baixos e Suécia no Pote 2. A Pré-venda Exclusiva Visa para todos os 64 jogos ocorre de 14 dez (10h BRT) a 21 dez (06h BRT) em FIFA.com/tickets a partir de R$ 30 (meia R$ 15).",
     },
   ],
   es: [
     {
-      q: "¿Cuándo y a qué hora es el Sorteo Final de Brasil 2027?",
-      a: "El viernes 11 de diciembre de 2026 a las 13:30 BRT (11:30 ET / 17:30 CET) en el MAM Río, en directo gratis en FIFA+.",
+      q: "¿Cuáles son los grupos oficiales (Grupos A–H) del Mundial Femenino 2027?",
+      a: "Sorteados el 11 dic 2026 en el MAM Río: Grupo A: Brasil, Nueva Zelanda, Corea del Norte, Ruta 1 (Austria/El Salvador). Grupo B: Inglaterra, Marruecos, Colombia, Dinamarca. Grupo C: España, Australia, Malaui, Argentina. Grupo D: Canadá, China, Italia, Ruta 2 (Venezuela/Sudáfrica). Grupo E: Alemania, Ruta 3 (Haití/Ghana), Corea del Sur, Noruega. Grupo F: Francia, Islandia, Camerún, Jamaica. Grupo G: Japón, México, Países Bajos, Argelia. Grupo H: EE. UU., Filipinas, Irlanda, Suecia.",
+    },
+    {
+      q: "¿Cuál es el partido inaugural y los duelos destacados confirmados?",
+      a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 en el Maracaná de Río, luego enfrenta a Corea del Norte en São Paulo (29 jun) y a la Ruta 1 en Brasilia (4 jul). En el Grupo H, Suecia y Estados Unidos jugarán el 8 de julio de 2027 en Porto Alegre.",
     },
     {
       q: "¿Pueden coincidir dos selecciones de la misma confederación?",
-      a: "No, salvo Europa (UEFA), que puede tener hasta dos equipos en un mismo grupo.",
+      a: "No, salvo Europa (UEFA), que tiene hasta dos equipos en los Grupos B, E, F y H.",
     },
     {
-      q: "¿Qué selecciones integran los 4 bombos oficiales (Ranking 7 dic)?",
-      a: "Fijados por el Ranking FIFA del 7 de diciembre de 2026: el Bombo 1 incluye a Brasil (A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8). Países Bajos (#9) y Suecia (#10) encabezan el Bombo 2, y los 3 cupos del repechaje van al Bombo 4.",
+      q: "¿Cómo fueron los 4 bombos oficiales y cuándo abre la Preventa Visa?",
+      a: "Con el Ranking FIFA del 7 dic 2026: Bombo 1 con Brasil (A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8). La Preventa Exclusiva Visa para los 64 partidos va del 14 dic (10:00 BRT) al 21 dic (06:00 BRT) en FIFA.com/tickets desde R$ 30 (~US$ 5).",
     },
   ],
   fr: [
     {
-      q: "Quelle est l'heure du tirage au sort du 11 décembre ?",
-      a: "Vendredi 11 décembre 2026 à 13h30 BRT (17h30 CET / 16h30 GMT) au MAM Rio, diffusé en direct gratuit sur FIFA+.",
+      q: "Quels sont les groupes officiels (Groupes A–H) de la Coupe du Monde Féminine 2027 ?",
+      a: "Tirés le 11 déc. 2026 au MAM Rio : Groupe A : Brésil, Nouvelle-Zélande, Corée du Nord, Voie 1 (Autriche/Salvador). Groupe B : Angleterre, Maroc, Colombie, Danemark. Groupe C : Espagne, Australie, Malawi, Argentine. Groupe D : Canada, Chine, Italie, Voie 2 (Venezuela/Afrique du Sud). Groupe E : Allemagne, Voie 3 (Haïti/Ghana), Corée du Sud, Norvège. Groupe F : France, Islande, Cameroun, Jamaïque. Groupe G : Japon, Mexique, Pays-Bas, Algérie. Groupe H : États-Unis, Philippines, Irlande, Suède.",
+    },
+    {
+      q: "Quelle est l'affiche du match d'ouverture et des chocs confirmés ?",
+      a: "Le Brésil affrontera la Nouvelle-Zélande en match d'ouverture le jeudi 24 juin 2027 au Maracanã de Rio, avant la Corée du Nord à São Paulo (29 juin) et la Voie 1 à Brasília (4 juil.). Dans le Groupe H, Suède – États-Unis se jouera le 8 juillet 2027 à Porto Alegre.",
     },
     {
       q: "Deux équipes d'une même confédération peuvent-elles se rencontrer en poules ?",
-      a: "Non, sauf pour l'Europe (UEFA) qui peut compter jusqu'à deux sélections dans un même groupe.",
+      a: "Non, sauf pour l'Europe (UEFA) qui compte deux sélections dans les Groupes B, E, F et H.",
     },
     {
-      q: "Quelle est la composition officielle des 4 chapeaux (7 déc.) ?",
-      a: "Établis au classement FIFA du 7 décembre 2026 : le Chapeau 1 réunit Brésil (A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8). Pays-Bas (#9) et Suède (#10) sont dans le Chapeau 2, et les 3 barrages mondiaux dans le Chapeau 4.",
+      q: "Quelle était la composition des 4 chapeaux et quand ouvre la prévente Visa ?",
+      a: "Fixés au classement FIFA du 7 déc. 2026 : Chapeau 1 avec Brésil (A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8). La prévente Visa pour les 64 matchs a lieu du 14 au 21 décembre sur FIFA.com/tickets dès 30 BRL (~5 $).",
     },
   ],
   de: [
     {
-      q: "Wann genau findet die Auslosung am 11. Dezember statt?",
-      a: "Am Freitag, 11. Dezember 2026 um 17:30 MEZ (13:30 BRT) im MAM Rio, live und kostenlos auf FIFA+.",
+      q: "Wie lauten die offiziellen Gruppen A–H der Frauen-WM 2027?",
+      a: "Gelost am 11. Dez. 2026 im MAM Rio: Gruppe A: Brasilien, Neuseeland, Nordkorea, Pfad 1 (Österreich/El Salvador). Gruppe B: England, Marokko, Kolumbien, Dänemark. Gruppe C: Spanien, Australien, Malawi, Argentinien. Gruppe D: Kanada, China, Italien, Pfad 2 (Venezuela/Südafrika). Gruppe E: Deutschland, Pfad 3 (Haiti/Ghana), Südkorea, Norwegen. Gruppe F: Frankreich, Island, Kamerun, Jamaika. Gruppe G: Japan, Mexiko, Niederlande, Algerien. Gruppe H: USA, Philippinen, Irland, Schweden.",
+    },
+    {
+      q: "Wer bestreitet das Eröffnungsspiel und welche Topspiele stehen fest?",
+      a: "Gastgeber Brasilien eröffnet das Turnier am 24. Juni 2027 im Maracanã gegen Neuseeland, spielt am 29. Juni in São Paulo gegen Nordkorea und am 4. Juli in Brasília gegen Pfad 1. In Gruppe H treffen Schweden und die USA am 8. Juli 2027 in Porto Alegre aufeinander.",
     },
     {
       q: "Dürfen zwei Teams desselben Kontinents in eine Gruppe?",
-      a: "Nein, außer Europa (UEFA): Durch 11–12 europäische Starter dürfen maximal zwei UEFA-Teams in einer Gruppe landen.",
+      a: "Nein, außer Europa (UEFA): Maximal zwei UEFA-Teams teilen sich eine Gruppe (Gruppen B, E, F und H).",
     },
     {
-      q: "Welche Teams stehen in den 4 offiziellen Lostöpfen (7. Dez.)?",
-      a: "Laut FIFA-Weltrangliste vom 7. Dezember 2026: Topf 1 bilden Brasilien (A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8). Niederlande (#9) und Schweden (#10) führen Topf 2 an; die 3 Playoff-Plätze landen in Topf 4.",
+      q: "Wie sahen die 4 offiziellen Lostöpfe aus und wann startet der Visa-Vorverkauf?",
+      a: "Nach FIFA-Weltrangliste vom 7. Dez. 2026 bildeten Brasilien (A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8) Topf 1. Der Visa-Vorverkauf für alle 64 Spiele läuft vom 14.–21. Dezember auf FIFA.com/tickets ab 30 BRL (~5 $).",
     },
   ],
   ar: [
     {
-      q: "متى تبدأ قرعة 11 ديسمبر 2026؟",
-      a: "الجمعة 11 ديسمبر 2026 الساعة 13:30 بتوقيت برازيليا (19:30 مكة / 16:30 غرينتش) في ريو دي جانيرو، ومباشر على \u2066FIFA+\u2069.",
+      q: "ما هي المجموعات الرسمية (A–H) لكأس العالم للسيدات 2027؟",
+      a: "نتائج قرعة 11 ديسمبر 2026 في ريو: المجموعة A: البرازيل، نيوزيلندا، كوريا الشمالية، مسار 1 (النمسا/السلفادور). المجموعة B: إنجلترا، المغرب، كولومبيا، الدنمارك. المجموعة C: إسبانيا، أستراليا، مالاوي، الأرجنتين. المجموعة D: كندا، الصين، إيطاليا، مسار 2 (فنزويلا/جنوب أفريقيا). المجموعة E: ألمانيا، مسار 3 (هايتي/غانا)، كوريا الجنوبية، النرويج. المجموعة F: فرنسا، آيسلندا، الكاميرون، جامايكا. المجموعة G: اليابان، المكسيك، هولندا، الجزائر. المجموعة H: الولايات المتحدة، الفلبين، أيرلندا، السويد.",
+    },
+    {
+      q: "من يلعب في مباراة الافتتاح وأبرز المواجهات المؤكدة؟",
+      a: "تواجه البرازيل منتخب نيوزيلندا في المباراة الافتتاحية يوم 24 يونيو 2027 على ملعب ماراكانا في ريو، ثم كوريا الشمالية في ساو باولو (29 يونيو) والفائز من المسار 1 في برازيليا (4 يوليو). وفي المجموعة H تلتقي السويد والولايات المتحدة يوم 8 يوليو 2027 في بورتو أليغري.",
     },
     {
       q: "هل يمكن وقوع منتخبين من نفس القارة في مجموعة واحدة؟",
-      a: "لا، باستثناء أوروبا (UEFA) التي يُسمح بوجود منتخبين منها كحد أقصى في المجموعة الواحدة.",
+      a: "لا، باستثناء أوروبا (UEFA) بحد أقصى منتخبين في المجموعة الواحدة كما حدث في المجموعات B وE وF وH.",
     },
     {
-      q: "ما هي المنتخبات في الأوعية الأربعة الرسمية (تصنيف 7 ديسمبر)؟",
-      a: "وفق تصنيف الفيفا الصادر في 7 ديسمبر 2026: يضم الوعاء الأول البرازيل (A1) وإسبانيا (#1) وإنجلترا (#2) وألمانيا (#3) وأمريكا (#4) واليابان (#5) وفرنسا (#6) وكندا (#8)، وتتصدر هولندا (#9) والسويد (#10) الوعاء الثاني، وتُدرج مقاعد الملحق الثلاثة في الوعاء الرابع.",
+      q: "كيف توزعت الأوعية الأربعة ومتى يبدأ بيع التذاكر التالي؟",
+      a: "وفق تصنيف الفيفا في 7 ديسمبر 2026 ضم الوعاء الأول البرازيل (A1) وإسبانيا وإنجلترا وألمانيا وأمريكا واليابان وفرنسا وكندا. وينطلق البيع المسبق لحاملي Visa لجميع الـ64 مباراة من 14 إلى 21 ديسمبر عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
     },
   ],
   ja: [
     {
-      q: "12月11日の組み合わせ抽選会は何時開始ですか？",
-      a: "現地12月11日(金) 13:30 BRT（日本時間12月12日 1:30 JST）にMAM Rioで開始し、FIFA+で無料配信されます。",
+      q: "2027年女子ワールドカップの公式グループ（A〜H組）の組み合わせは？",
+      a: "12月11日MAM Rio抽選結果：A組：ブラジル、ニュージーランド、北朝鮮、POパス1（オーストリア/エルサルバドル）。B組：イングランド、モロッコ、コロンビア、デンマーク。C組：スペイン、オーストラリア、マラウイ、アルゼンチン。D組：カナダ、中国、イタリア、POパス2（ベネズエラ/南アフリカ）。E組：ドイツ、POパス3（ハイチ/ガーナ）、韓国、ノルウェー。F組：フランス、アイスランド、カメルーン、ジャマイカ。G組：日本、メキシコ、オランダ、アルジェリア。H組：アメリカ、フィリピン、アイルランド、スウェーデン。",
+    },
+    {
+      q: "開幕戦および注目カードの開催日・会場は？",
+      a: "開幕戦は2027年6月24日にリオのマラカナンで開催国ブラジル対ニュージーランドが行われ、続いてブラジルは6月29日にサンパウロで北朝鮮、7月4日にブラジリアでパス1勝者と対戦します。H組のスウェーデン対アメリカは7月8日にポルト・アレグレで開催されます。",
     },
     {
       q: "同じ大陸連盟の国が同じグループに入ることはありますか？",
-      a: "欧州（UEFA・最大2カ国）を除き、同じ大陸連盟の国は同じグループに入りません。",
+      a: "欧州（UEFA・最大2カ国、B・E・F・H組）を除き、同じ大陸連盟の国は同じグループに入りません。",
     },
     {
-      q: "12月7日ランキング確定後の公式ポット分けは？",
-      a: "2026年12月7日発表のFIFA女子ランキングで確定：ポット1はブラジル（A1）・スペイン（1位）・イングランド（2位）・ドイツ（3位）・アメリカ（4位）・日本（5位）・フランス（6位）・カナダ（8位）、ポット2にオランダ（9位）とスウェーデン（10位）、ポット4に大陸間PO勝者3枠が入ります。",
+      q: "公式ポット分けと12月14日からのチケット先行販売は？",
+      a: "12月7日FIFAランキングによりポット1はブラジル、スペイン、イングランド、ドイツ、アメリカ、日本、フランス、カナダ。全64試合対象のVisa先行販売は12月14日10:00 BRT〜12月21日06:00 BRTにFIFA.com/ticketsで実施（30レアル〜）。",
     },
   ],
 };

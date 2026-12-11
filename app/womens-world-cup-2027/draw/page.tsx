@@ -10,22 +10,22 @@ const URL = `${BASE}/womens-world-cup-2027/draw`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Draw: Official Pots & Time",
   description:
-    "Official Pots 1–4 set by Dec 7 FIFA Ranking for the Dec 11 Rio Draw (1:30 PM BRT / 11:30 AM ET / 4:30 PM GMT). Interactive simulator, FIFA+ stream & rules.",
+    "Official Dec 11 MAM Rio Draw results: Groups A–H confirmed (Brazil vs New Zealand Jun 24 opener, Spain in C, England in B, USA vs Sweden in H) + knockout simulator.",
   keywords: [
     "2027 Women's World Cup draw",
-    "when is the women's world cup 2027 draw",
+    "2027 Women's World Cup groups",
+    "Women's World Cup 2027 draw results",
     "Women's World Cup 2027 official pots",
     "2027 Women's World Cup draw simulator",
-    "Women's World Cup 2027 draw date time",
-    "MAM Rio draw",
-    "how to watch Women's World Cup draw FIFA+",
+    "Brazil vs New Zealand June 24 2027",
+    "USA Sweden Women's World Cup Group H",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/draw", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
-    title: "2027 Women's World Cup Draw — Official Pots, Dec 11 Time & Simulator",
+    title: "2027 Women's World Cup Draw — Official Groups A–H, Pots & Knockout Simulator",
     description:
-      "Friday, December 11, 2026 at MAM Rio. Official Dec 7 FIFA Ranking Pots 1–4 (Brazil A1, Spain, England, Germany, USA, Japan, France, Canada), FIFA+ stream & simulator.",
+      "Official Dec 11 MAM Rio Final Draw results: complete Groups A–H (Brazil vs New Zealand opener, Spain, England, Germany, France, Japan, Canada, USA vs Sweden) & bracket simulator.",
     url: URL,
     type: "website",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2027 Women's World Cup Draw: Official Pots & Time",
     description:
-      "Official Pots 1–4 confirmed from the Dec 7 FIFA Ranking. Simulate the Dec 11 MAM Rio Draw, check global start times, and watch live on FIFA+.",
+      "Official Groups A–H confirmed in Rio on Dec 11: Brazil open vs New Zealand (Jun 24), USA meet Sweden in Group H (Jul 8), Spain lead Group C. Run the knockout simulator.",
   },
 };
 
@@ -46,20 +46,24 @@ const breadcrumbs = [
 
 const DRAW_FAQS = [
   {
-    q: "What date and time is the 2027 FIFA Women's World Cup Final Draw?",
-    a: "The Final Draw begins on Friday, December 11, 2026 at 1:30 PM Brasília Time (BRT / UTC-3), which is 11:30 AM ET, 10:30 AM CT, 8:30 AM PT, 4:30 PM GMT in the UK, and 5:30 PM CET in Central Europe.",
+    q: "What are the official 2027 FIFA Women's World Cup groups (Groups A–H)?",
+    a: "Drawn on December 11, 2026 at MAM Rio: Group A: Brazil, New Zealand, North Korea, Play-Off Path 1 (Austria/El Salvador). Group B: England, Morocco, Colombia, Denmark. Group C: Spain, Australia, Malawi, Argentina. Group D: Canada, China PR, Italy, Play-Off Path 2 (Venezuela/South Africa). Group E: Germany, Play-Off Path 3 (Haiti/Ghana), South Korea, Norway. Group F: France, Iceland, Cameroon, Jamaica. Group G: Japan, Mexico, Netherlands, Algeria. Group H: United States, Philippines, Republic of Ireland, Sweden.",
   },
   {
-    q: "How can I watch the 2027 Women's World Cup Draw live?",
-    a: "FIFA streams the Final Draw live worldwide on FIFA+ (web and app), alongside FIFA's official regional broadcast partners in the US, UK, Europe, Brazil, and Asia-Pacific.",
+    q: "Who plays in the 2027 Women's World Cup opening match and key group fixtures?",
+    a: "Hosts Brazil (A1) face New Zealand (A2) in the official opening match on Thursday, June 24, 2027 at Estádio do Maracanã in Rio de Janeiro, before playing North Korea on June 29 in São Paulo and Play-Off Path 1 on July 4 in Brasília. In Group H, the United States and Sweden meet for a record eighth Women's World Cup match on July 8, 2027 at Estádio Beira-Rio in Porto Alegre.",
   },
   {
-    q: "Can two teams from the same confederation be drawn into the same group?",
-    a: "No, except for Europe (UEFA). FIFA separates confederations so no group contains two teams from the same region, while UEFA's 11–12 qualified teams mean up to two European nations can share a group.",
+    q: "When did the 2027 Women's World Cup Final Draw take place and where can I watch the replay?",
+    a: "The Final Draw took place on Friday, December 11, 2026 at 1:30 PM BRT (11:30 AM ET / 4:30 PM GMT) at the Museum of Modern Art (MAM Rio) in Rio de Janeiro, hosted by Julie Ertz and Dame Sarai Bareman. Replays and highlights are available free worldwide on FIFA+, with US broadcast coverage on Netflix and Australian coverage on Network 10 and Paramount+.",
   },
   {
-    q: "Which teams are in the four official seeding pots (Dec 7 FIFA Ranking)?",
-    a: "Set by the December 7, 2026 FIFA/Coca-Cola Women's World Ranking: Pot 1 holds host Brazil (#7, Group A Position A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8). Pot 2 features Netherlands (#9), Sweden (#10), Denmark, North Korea, Norway, Italy, Australia, and Iceland. Pot 3 contains Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica. Pot 4 holds Philippines, Cameroon, Morocco, Algeria, Malawi, plus 3 placeholders for the Feb 23 – Mar 6, 2027 global play-off winners.",
+    q: "Can two teams from the same confederation be in the same group?",
+    a: "No, except for Europe (UEFA). FIFA separates confederations so no group holds more than one team from AFC, CAF, CONCACAF, CONMEBOL, or OFC, while UEFA can place up to two European nations in a single group (as in Groups B, E, F, and H).",
+  },
+  {
+    q: "Which teams were in the four official seeding pots and when do ticket sales reopen?",
+    a: "Seeded by the December 7, 2026 FIFA Women's World Ranking: Pot 1 held Brazil (#7, A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8); Pot 2 held Netherlands, Sweden, Denmark, North Korea, Norway, Italy, Australia, and Iceland; Pot 3 held Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica; Pot 4 held Philippines, Cameroon, Morocco, Algeria, Malawi, plus the 3 Feb 23 – Mar 6, 2027 global play-off paths. The Exclusive Visa Presale across all 64 matches runs December 14 (10:00 BRT) to December 21 (06:00 BRT) on FIFA.com/tickets starting at BRL 30 (~$5 USD).",
   },
 ];
 
@@ -67,9 +71,9 @@ export default function Wwc2027DrawPage() {
   const webPageLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "2027 FIFA Women's World Cup Final Draw — Official Pots & Simulator",
+    name: "2027 FIFA Women's World Cup Final Draw — Official Groups A–H & Knockout Simulator",
     description:
-      "Official Final Draw guide, seeding pots 1–4, confederation rules, FIFA+ broadcast schedule, and interactive simulator for the 2027 FIFA Women's World Cup in Brazil.",
+      "Official December 11, 2026 MAM Rio Final Draw results (Groups A–H), seeding pots 1–4, confederation rules, Brazil vs. New Zealand opening match details, and interactive knockout simulator.",
     url: URL,
     inLanguage: "en",
     primaryImageOfPage: {
