@@ -12,14 +12,14 @@ const URL = `${BASE}/womens-world-cup-2027/groups`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Groups & Match Schedule",
   description:
-    "Official 2027 FIFA Women's World Cup Groups A–H and 64-match schedule in Brazil (Jun 24–Jul 25, 2027): all 48 group fixtures, USWNT & Brazil dates, and knockout bracket.",
+    "Official 2027 FIFA Women's World Cup Groups A–H, 64-match schedule in Brazil (Jun 24–Jul 25), USWNT & Brazil dates, and interactive knockout bracket predictor.",
   keywords: [
     "2027 Women's World Cup groups",
     "2027 Women's World Cup match schedule",
+    "2027 Women's World Cup bracket predictor",
     "FIFA Women's World Cup 2027 fixtures Brazil",
     "USWNT 2027 World Cup group H schedule",
-    "Brazil 2027 Women's World Cup Groups A to H",
-    "2027 Women's World Cup knockout schedule",
+    "Brazil 2027 Women's World Cup path to the final",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/groups", "en"),
   openGraph: {

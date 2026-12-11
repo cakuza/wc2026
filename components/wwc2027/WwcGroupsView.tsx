@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
+import { WwcBracketPredictor } from "@/components/wwc2027/WwcBracketPredictor";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
+import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
 import {
   SIM_GROUP_LETTERS,
   getOfficialWwcDraw,
@@ -49,6 +51,7 @@ export function WwcGroupsView() {
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
   const gp = getWwcGroupsPageCopy(lang);
+  const bp = getBracketPredictorCopy(lang);
   const officialDraw = useMemo(() => getOfficialWwcDraw(), []);
 
   const [selectedGroup, setSelectedGroup] = useState<SimGroupLetter | "ALL">("ALL");
@@ -121,6 +124,20 @@ export function WwcGroupsView() {
           <p className="mt-3 max-w-[70ch] text-[15px] leading-[1.65] text-muted sm:text-base">
             {gp.lead}
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <a
+              href="#bracket-predictor"
+              className="rounded-md bg-accent px-3.5 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+            >
+              {bp.jumpCta}
+            </a>
+            <Link
+              href={wwcHref("/womens-world-cup-2027/tickets")}
+              className="rounded-md border border-lineStrong bg-surfaceRaised px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent"
+            >
+              {gp.ctaTickets}
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-4">
@@ -332,6 +349,9 @@ export function WwcGroupsView() {
       <p className="mt-4 rounded-lg border border-line bg-surfaceRaised/70 px-4 py-3 text-xs leading-relaxed text-muted">
         {gp.venueAllocationNote}
       </p>
+
+      {/* Interactive 16-Match Knockout Bracket & Champion Predictor */}
+      <WwcBracketPredictor />
 
       {/* Complete 16-Match Knockout Stage Schedule (Matches 49–64) */}
       <section aria-labelledby="wwc-ko-schedule-heading" className="mt-10">
