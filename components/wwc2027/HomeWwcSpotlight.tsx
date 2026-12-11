@@ -35,6 +35,7 @@ type DeskCopy = {
   officialGroupsHeading: string;
   officialGroupsSub: string;
   ticketsPresaleBadge: string;
+  fullScheduleLink: string;
   potCalcLink: string;
   drawGuideLink: string;
   mapTitle: string;
@@ -57,6 +58,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "Drawn Dec 11 at MAM Rio · Brazil vs New Zealand opens Jun 24 at Maracanã; Sweden vs USA set for Jul 8 in Porto Alegre",
     ticketsPresaleBadge: "Dec 14–21 Visa Presale →",
+    fullScheduleLink: "All 64 Matches & Group Dates →",
     potCalcLink: "All 29/32 Qualified Teams →",
     drawGuideLink: "Full Groups & Knockout Simulator →",
     mapTitle: "Brazil 8 Host Cities",
@@ -77,6 +79,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "11 Aralık MAM Rio kurası kesinleşti · Açılış: 24 Haz Brezilya – Yeni Zelanda (Maracanã); 8 Tem İsveç – ABD (Porto Alegre)",
     ticketsPresaleBadge: "14–21 Ara Visa Ön Satışı →",
+    fullScheduleLink: "64 Maçlık Tam Fikstür ve Tarihler →",
     potCalcLink: "Kesinleşen 29/32 Takım →",
     drawGuideLink: "Tüm Gruplar ve Eleme Simülatörü →",
     mapTitle: "Brezilya 8 Ev Sahibi Şehir",
@@ -97,6 +100,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "Sorteados el 11 dic en MAM Río · Inauguración: Brasil vs Nueva Zelanda (24 jun, Maracaná); Suecia vs EE. UU. (8 jul, Porto Alegre)",
     ticketsPresaleBadge: "Preventa Visa 14–21 Dic →",
+    fullScheduleLink: "Calendario de 64 Partidos y Grupos →",
     potCalcLink: "Las 29/32 Clasificadas →",
     drawGuideLink: "Grupos y Simulador Eliminatorio →",
     mapTitle: "8 Sedes en Brasil",
@@ -117,6 +121,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "Tirés le 11 déc. au MAM Rio · Ouverture : Brésil – Nouvelle-Zélande (24 juin, Maracanã) ; Suède – États-Unis (8 juil., Porto Alegre)",
     ticketsPresaleBadge: "Prévente Visa 14–21 Déc →",
+    fullScheduleLink: "Calendrier Complet des 64 Matchs →",
     potCalcLink: "Les 29/32 Qualifiées →",
     drawGuideLink: "Groupes & Simulateur Phase Finale →",
     mapTitle: "8 Villes Hôtes au Brésil",
@@ -137,6 +142,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "Am 11. Dez. im MAM Rio gelost · Eröffnung: Brasilien – Neuseeland (24. Juni, Maracanã); Schweden – USA (8. Juli, Porto Alegre)",
     ticketsPresaleBadge: "Visa-Vorverkauf 14.–21. Dez. →",
+    fullScheduleLink: "Alle 64 Spiele & Gruppentermine →",
     potCalcLink: "Alle 29/32 Qualifizierten →",
     drawGuideLink: "Gruppen & K.-o.-Simulator →",
     mapTitle: "8 Spielorte in Brasilien",
@@ -157,6 +163,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "Definidos em 11 dez no MAM Rio · Abertura: Brasil x Nova Zelândia (24 jun, Maracanã); Suécia x EUA (8 jul, Porto Alegre)",
     ticketsPresaleBadge: "Pré-venda Visa 14–21 Dez →",
+    fullScheduleLink: "Tabela Completa dos 64 Jogos →",
     potCalcLink: "Todas as 29/32 Classificadas →",
     drawGuideLink: "Grupos e Simulador Mata-Mata →",
     mapTitle: "8 Cidades-Sede no Brasil",
@@ -177,6 +184,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "سُحبت في 11 ديسمبر بمتحف MAM ريو · الافتتاح: البرازيل ضد نيوزيلندا (24 يونيو، ماراكانا)؛ السويد ضد أمريكا (8 يوليو، بورتو أليغري)",
     ticketsPresaleBadge: "بيع Visa المسبق 14–21 ديسمبر ←",
+    fullScheduleLink: "جدول المباريات الـ64 الكامل ←",
     potCalcLink: "جميع المنتخبات الـ29 المتأهلة ←",
     drawGuideLink: "المجموعات ومحاكي الأدوار الإقصائية ←",
     mapTitle: "8 مدن مستضيفة في البرازيل",
@@ -197,6 +205,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsSub:
       "12月11日MAMリオで決定 · 開幕戦ブラジルvsニュージーランド（6月24日マラカナン）、スウェーデンvsアメリカ（7月8日ポルト・アレグレ）",
     ticketsPresaleBadge: "12月14〜21日 Visa先行販売 →",
+    fullScheduleLink: "全64試合日程＆グループ表 →",
     potCalcLink: "確定29/32カ国一覧 →",
     drawGuideLink: "全グループ＆決勝Tシミュレーター →",
     mapTitle: "ブラジル 8開催都市マップ",
@@ -642,9 +651,12 @@ export function HomeWwcSpotlight() {
                   }`}
                 >
                   <div className="flex items-center justify-between border-b border-line pb-1.5">
-                    <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
+                    <Link
+                      href={`${wwcHref("/womens-world-cup-2027/groups")}#group-${grp.group.toLowerCase()}`}
+                      className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
+                    >
                       {ui.simGroupLabel(grp.group)}
-                    </span>
+                    </Link>
                     {isToughest ? (
                       <span className="font-heading text-[9px] font-extrabold uppercase tracking-wider text-accentText">
                         {ui.simToughestBadge}
@@ -702,17 +714,25 @@ export function HomeWwcSpotlight() {
           {/* Honest utility links bar beneath official Groups A–H */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surfaceRaised/70 px-4 py-2.5 sm:px-5">
             <Link
-              href={wwcHref("/womens-world-cup-2027/draw")}
+              href={wwcHref("/womens-world-cup-2027/groups")}
               className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
             >
-              {desk.drawGuideLink}
+              {desk.fullScheduleLink}
             </Link>
-            <Link
-              href={wwcHref("/womens-world-cup-2027/teams")}
-              className="font-heading text-xs font-bold uppercase tracking-wider text-muted hover:text-ink"
-            >
-              {desk.potCalcLink}
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Link
+                href={wwcHref("/womens-world-cup-2027/draw")}
+                className="font-heading text-xs font-bold uppercase tracking-wider text-ink hover:text-accentText hover:underline"
+              >
+                {desk.drawGuideLink}
+              </Link>
+              <Link
+                href={wwcHref("/womens-world-cup-2027/teams")}
+                className="font-heading text-xs font-bold uppercase tracking-wider text-muted hover:text-ink"
+              >
+                {desk.potCalcLink}
+              </Link>
+            </div>
           </div>
         </section>
 
