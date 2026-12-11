@@ -1,10 +1,10 @@
 /**
  * Verified official facts for the 2027 FIFA Women's World Cup (Brazil),
- * accurate as of December 7, 2026 (29 of 32 teams confirmed + official Dec 7 FIFA Ranking pots).
+ * accurate as of December 11, 2026 (Final Draw completed at MAM Rio: Groups A–H confirmed;
+ * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals).
  *
- * Data integrity rule: never invent unplayed group assignments, kickoff times,
- * or pending qualifiers. Pending slots explicitly carry their official
- * confirmation dates (Dec 7 pots / Dec 10 PO draw / Dec 11 Final Draw / Feb–Mar 2027).
+ * Data integrity rule: never invent unannounced match kickoff times or unconfirmed
+ * single-stadium assignments for Groups B–H. State verified FIFA announcements only.
  */
 
 export type WwcConfederation =
@@ -132,8 +132,8 @@ export const WWC2027_META = {
   openerTimeBrt: "17:00:00",
   openerUtcIso: "2027-06-24T20:00:00Z",
   drawVenue: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
-  registryUpdatedDate: "2026-12-10",
-  registryUpdatedDisplay: "December 10, 2026",
+  registryUpdatedDate: "2026-12-11",
+  registryUpdatedDisplay: "December 11, 2026",
 } as const;
 
 /**
@@ -395,7 +395,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Confirmed",
     details:
-      "Brazil qualify automatically as tournament hosts and are locked into Pot 1, Group A (Position A1) for the Maracanã opener.",
+      "Hosts Brazil (Group A, A1) open the tournament against New Zealand (A2) on June 24, 2027 at the Maracanã, then face North Korea (A3, Jun 29 in São Paulo) and Play-Off Path 1 winner Austria/El Salvador (A4, Jul 4 in Brasília).",
   },
   {
     id: "UEFA",
@@ -479,7 +479,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "scheduled",
     decisionDateLabel: "Feb 23 – Mar 6, 2027",
     details:
-      "Drawn Dec 10 in Rio for Feb 23 – Mar 6, 2027 single-match finals: Path 1 Austria vs. El Salvador · Path 2 Venezuela vs. South Africa · Path 3 Haiti vs. Ghana. The 3 winners claim the Pot 4 play-off spots.",
+      "Feb 23 – Mar 6, 2027 single-match finals placed into official groups on Dec 11: Path 1 (Austria vs. El Salvador) → Group A (A4) · Path 2 (Venezuela vs. South Africa) → Group D (D4) · Path 3 (Haiti vs. Ghana) → Group E (E2).",
     activeContenders: [
       "Austria",
       "El Salvador",
@@ -676,14 +676,14 @@ export const WWC2027_UEFA_PLAYOFF_TIES: WwcUefaPlayoffTie[] = [
  * Host Brazil occupy Position A1; Canada (#8) moved into Pot 1 ahead of Netherlands (#9) and Sweden (#10).
  */
 export const WWC2027_PROJECTED_POT1: WwcProjectedPotEntry[] = [
-  { team: "Brazil", code: "br", status: "Host · Locked A1", note: "FIFA #7 · Automatic Pot 1 top seed in Group A (A1)" },
-  { team: "Spain", code: "es", status: "Qualified", note: "FIFA #1 · Defending champions · Top-ranked nation" },
-  { team: "England", code: "gb-eng", status: "Qualified", note: "FIFA #2 · Rose 2 spots on Dec 7 · Beat Ukraine 7–0 agg" },
-  { team: "Germany", code: "de", status: "Qualified", note: "FIFA #3 · 2× champions · UEFA League A winner" },
-  { team: "United States", code: "us", status: "Qualified", note: "FIFA #4 · 4× champions · Qualified via CONCACAF" },
-  { team: "Japan", code: "jp", status: "Qualified", note: "FIFA #5 · 2011 champions · Top-ranked Asian side" },
-  { team: "France", code: "fr", status: "Qualified", note: "FIFA #6 · UEFA League A group winner" },
-  { team: "Canada", code: "ca", status: "Qualified", note: "FIFA #8 · CONCACAF W champions · Moved into Pot 1" },
+  { team: "Brazil", code: "br", status: "Host · Locked A1", note: "FIFA #7 · Drawn Group A (A1) · Opens vs New Zealand (Jun 24)" },
+  { team: "Spain", code: "es", status: "Qualified", note: "FIFA #1 · Defending champions · Drawn Group C (C1)" },
+  { team: "England", code: "gb-eng", status: "Qualified", note: "FIFA #2 · Drawn Group B (B1) with Denmark, Colombia & Morocco" },
+  { team: "Germany", code: "de", status: "Qualified", note: "FIFA #3 · 2× champions · Drawn Group E (E1) with Norway & South Korea" },
+  { team: "United States", code: "us", status: "Qualified", note: "FIFA #4 · 4× champions · Drawn Group H (H1) with Sweden & Ireland" },
+  { team: "Japan", code: "jp", status: "Qualified", note: "FIFA #5 · 2011 champions · Drawn Group G (G1) with Netherlands & Mexico" },
+  { team: "France", code: "fr", status: "Qualified", note: "FIFA #6 · Drawn Group F (F1) with Iceland, Cameroon & Jamaica" },
+  { team: "Canada", code: "ca", status: "Qualified", note: "FIFA #8 · CONCACAF W champions · Drawn Group D (D1) with Italy & China" },
 ];
 
 export const WWC2027_STADIUMS: WwcStadium[] = [
@@ -697,11 +697,11 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -22.9122,
     lon: -43.2302,
     capacity: 78838,
-    keyMatches: "Opening Match (Jun 24), Quarter-final, Semi-final & Final (Jul 25)",
+    keyMatches: "Opening Match: Brazil vs. New Zealand (Jun 24), Quarter-final, Semi-final & Final (Jul 25)",
     streetAddress: "Av. Pres. Castelo Branco, Portão 3 — Maracanã",
     postalCode: "20271-130",
     description:
-      "Brazil's largest tournament stadium hosts Brazil's June 24 opening match in Group A, one semi-final, and the July 25 Final.",
+      "Brazil's largest tournament stadium hosts the June 24 Group A opening match (Brazil vs. New Zealand), a quarter-final, one semi-final, and the July 25 Final.",
     womensFootballNote:
       "Hosted the 2016 Olympic Women's Football gold-medal final and Brazil's semi-final in front of more than 70,000 spectators.",
     image: "/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg",
@@ -724,7 +724,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -23.5453,
     lon: -46.4743,
     capacity: 49205,
-    keyMatches: "Group stage, Quarter-final, Semi-final & Third-place Match",
+    keyMatches: "Brazil vs. North Korea (Jun 29), Quarter-final, Semi-final & Third-place Match",
     streetAddress: "Av. Miguel Ignácio Curi, 111 — Artur Alvim",
     postalCode: "08295-005",
     description:
@@ -751,7 +751,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -15.7835,
     lon: -47.8992,
     capacity: 72788,
-    keyMatches: "Group stage & Round of 16",
+    keyMatches: "Path 1 Winner vs. Brazil (Jul 4), Group stage & Round of 16",
     streetAddress: "SRPN — Asa Norte",
     postalCode: "70070-701",
     description:
@@ -832,7 +832,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -30.0655,
     lon: -51.2361,
     capacity: 50842,
-    keyMatches: "Group stage & Round of 16",
+    keyMatches: "Sweden vs. USA (Jul 8), Group stage & Round of 16",
     streetAddress: "Av. Padre Cacique, 891 — Praia de Belas",
     postalCode: "90810-240",
     description:
@@ -859,7 +859,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -8.0406,
     lon: -35.0082,
     capacity: 44300,
-    keyMatches: "Group stage & Round of 16",
+    keyMatches: "Path 1 Winner vs. New Zealand (Jun 29), Group stage & Round of 16",
     streetAddress: "Av. Deus é Fiel, 1 — Penedo, São Lourenço da Mata",
     postalCode: "54710-010",
     description:
@@ -886,7 +886,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -12.9788,
     lon: -38.5044,
     capacity: 47915,
-    keyMatches: "Group stage & Round of 16",
+    keyMatches: "North Korea vs. Path 1 (Jun 25) & New Zealand vs. North Korea (Jul 4), Group stage & Round of 16",
     streetAddress: "Ladeira da Fonte das Pedras — Nazaré",
     postalCode: "40050-565",
     description:
@@ -941,11 +941,22 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     id: "final-draw",
     dateIso: "2026-12-11",
     timeBrt: "13:30:00",
-    displayDate: "Dec 11, 2026 · 1:30 PM BRT (11:30 AM ET / 4:30 PM GMT)",
-    title: "2027 Women's World Cup Final Group Stage Draw",
+    displayDate: "December 11, 2026 · Completed",
+    title: "Final Group Stage Draw Completed (Groups A–H Confirmed)",
     location: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
     summary:
-      "Places all 32 teams (29 confirmed + 3 global play-off spots in Pot 4) into Groups A–H live on FIFA+. FIFA publishes the full 64-match schedule right after.",
+      "Drawn Dec 11 at MAM Rio: hosts Brazil open against New Zealand on June 24 at the Maracanã (Group A with North Korea & Path 1), while defending champions Spain lead Group C alongside Australia, Malawi, and Argentina, and USA meet Sweden, Republic of Ireland, and Philippines in Group H.",
+    status: "completed",
+  },
+  {
+    id: "visa-presale",
+    dateIso: "2026-12-14",
+    timeBrt: "10:00:00",
+    displayDate: "December 14–21, 2026",
+    title: "Exclusive Visa Presale Opens (All 64 Matches, from BRL 30)",
+    location: "FIFA.com/tickets",
+    summary:
+      "Visa cardholders can purchase tickets across all 64 matches from Dec 14 (10:00 BRT) to Dec 21 (06:00 BRT), starting at BRL 30 (~$5 USD; BRL 15 Brazilian meia-entrada), following 596,521 tickets sold in Phase 1.",
     status: "upcoming",
   },
   {
@@ -955,17 +966,17 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "Global Play-Off Finals (Final 3 Spots)",
     location: "Host venues announced by FIFA",
     summary:
-      "Knockout play-off matches decide the final 3 spots, completing the 32-team field for Brazil.",
+      "Single-match finals decide the final 3 spots: Path 1 (Austria vs. El Salvador → Group A, A4), Path 2 (Venezuela vs. South Africa → Group D, D4), and Path 3 (Haiti vs. Ghana → Group E, E2).",
     status: "upcoming",
   },
   {
     id: "opening-match",
     dateIso: "2027-06-24",
     displayDate: "June 24, 2027",
-    title: "Opening Match at Estádio do Maracanã",
+    title: "Opening Match: Brazil vs. New Zealand at Maracanã",
     location: "Rio de Janeiro, Brazil",
     summary:
-      "Host nation Brazil kick off South America's first FIFA Women's World Cup in Rio de Janeiro.",
+      "Host nation Brazil (A1) kick off South America's first FIFA Women's World Cup against New Zealand (A2) at Estádio do Maracanã.",
     status: "upcoming",
   },
   {

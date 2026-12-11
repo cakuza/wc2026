@@ -1,18 +1,18 @@
 /**
- * Pre-Draw FIFA-Rule-Compliant Simulator + Elo Odds + Knockout Engine
- * for the 2027 FIFA Women's World Cup (Brazil).
+ * Official Dec 11, 2026 MAM Rio Final Draw Registry + FIFA-Rule What-If Simulator
+ * + Elo Advancement Odds + Knockout Engine for the 2027 FIFA Women's World Cup (Brazil).
  *
  * Truthfulness contract:
- * - Based on the 29 teams officially confirmed as of December 7, 2026 (including all 11
- *   direct European qualifiers after the Dec 5 play-offs) plus 3 Inter-Confederation
- *   Play-Off placeholders in Pot 4.
+ * - Default official draw (`getOfficialWwcDraw()`) reflects the exact Groups A–H and
+ *   positions A1..H4 drawn at MAM Rio, Rio de Janeiro on December 11, 2026 (29 confirmed
+ *   nations + 3 Inter-Confederation Play-Off paths in Pot 4).
  * - Pots 1–4 and FIFA ranks reflect the official December 7, 2026 FIFA/Coca-Cola Women's
- *   World Ranking ahead of the December 11, 2026 Final Draw at MAM Rio.
- * - Enforces FIFA rules strictly:
+ *   World Ranking used for the Final Draw.
+ * - Alternate what-if simulations enforce FIFA rules strictly:
  *     1. Host Brazil fixed in Group A (Position A1).
  *     2. Max 1 team per non-UEFA confederation (AFC, CAF, CONCACAF, CONMEBOL, OFC) per group.
  *     3. Max 2 UEFA teams per group.
- *     4. Max 1 Inter-Confederation Play-Off placeholder per group.
+ *     4. Max 1 Inter-Confederation Play-Off placeholder per group (respecting dual-confederation blocks).
  */
 
 export type SimConfederation =
@@ -52,6 +52,7 @@ export interface SimulatedGroup {
 
 export interface DrawSimulationResult {
   seed: number;
+  isOfficial?: boolean;
   groups: SimulatedGroup[];
   toughestGroup: SimGroupLetter;
   toughestPower: number;
@@ -293,6 +294,91 @@ function assignPotBacktrack(
     usedGroupMask[gIdx] = false;
   }
   return false;
+}
+
+export const OFFICIAL_DRAW_SEED = 20261211;
+
+/**
+ * Exact Groups A–H and drawn slot positions (1..4) from the Official 2027 FIFA Women's
+ * World Cup Final Draw at MAM Rio, Rio de Janeiro on December 11, 2026.
+ */
+export const OFFICIAL_WWC2027_GROUP_KEYS: Record<
+  SimGroupLetter,
+  readonly [string, string, string, string]
+> = {
+  A: ["brazil", "new-zealand", "north-korea", "po-path-1"],
+  B: ["england", "morocco", "colombia", "denmark"],
+  C: ["spain", "australia", "malawi", "argentina"],
+  D: ["canada", "china", "italy", "po-path-2"],
+  E: ["germany", "po-path-3", "south-korea", "norway"],
+  F: ["france", "iceland", "cameroon", "jamaica"],
+  G: ["japan", "mexico", "netherlands", "algeria"],
+  H: ["united-states", "philippines", "ireland", "sweden"],
+};
+
+let cachedOfficialDraw: DrawSimulationResult | null = null;
+
+/**
+ * Returns the verified Official December 11, 2026 FIFA Women's World Cup Final Draw
+ * with analytical Elo Top-2 advancement probabilities and Top-3 group power ratings.
+ */
+export function getOfficialWwcDraw(): DrawSimulationResult {
+  if (cachedOfficialDraw) return cachedOfficialDraw;
+
+  const byKey = new Map(WWC2027_SIM_TEAMS.map((t) => [t.key, t]));
+  const groups: SimulatedGroup[] = SIM_GROUP_LETTERS.map((letter) => {
+    const gTeams = OFFICIAL_WWC2027_GROUP_KEYS[letter].map((key) => {
+      const found = byKey.get(key);
+      if (!found) {
+        throw new Error(`Official WWC 2027 draw references unknown team key: ${key}`);
+      }
+      return found;
+    });
+    const avgRank =
+      Math.round((gTeams.reduce((sum, t) => sum + t.rank, 0) / gTeams.length) * 10) / 10;
+    const groupPower = computeGroupPower(gTeams);
+    const advancementOdds = computeGroupAdvancementOdds(gTeams);
+    return { group: letter, teams: gTeams, avgRank, groupPower, advancementOdds };
+  });
+
+  let toughest = groups[0];
+  for (const g of groups) {
+    if (g.groupPower > toughest.groupPower) toughest = g;
+  }
+
+  cachedOfficialDraw = {
+    seed: OFFICIAL_DRAW_SEED,
+    isOfficial: true,
+    groups,
+    toughestGroup: toughest.group,
+    toughestPower: toughest.groupPower,
+  };
+  return cachedOfficialDraw;
+}
+
+export interface TeamOfficialGroupInfo {
+  group: SimGroupLetter;
+  slot: string;
+  position: 1 | 2 | 3 | 4;
+  team: SimTeam;
+  opponents: SimTeam[];
+}
+
+export function getTeamOfficialGroup(teamKey: string): TeamOfficialGroupInfo | null {
+  const official = getOfficialWwcDraw();
+  for (const g of official.groups) {
+    const idx = g.teams.findIndex((t) => t.key === teamKey);
+    if (idx !== -1) {
+      return {
+        group: g.group,
+        slot: `${g.group}${idx + 1}`,
+        position: (idx + 1) as 1 | 2 | 3 | 4,
+        team: g.teams[idx],
+        opponents: g.teams.filter((t) => t.key !== teamKey),
+      };
+    }
+  }
+  return null;
 }
 
 export function generateDrawSeed(): number {

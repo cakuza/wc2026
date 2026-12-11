@@ -14,7 +14,7 @@ import {
   WWC2027_QUALIFIED_TEAMS,
   WWC2027_UEFA_PLAYOFF_TIES,
 } from "@/lib/wwc2027/data";
-import { WWC2027_SIM_TEAMS } from "@/lib/wwc2027/drawSimulator";
+import { WWC2027_SIM_TEAMS, getTeamOfficialGroup } from "@/lib/wwc2027/drawSimulator";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
 import {
@@ -169,11 +169,12 @@ export function WwcTeamsView() {
           {[...WWC2027_QUALIFIED_TEAMS]
             .map((team) => {
               const sim = WWC2027_SIM_TEAMS.find((s) => s.key === team.key);
+              const official = getTeamOfficialGroup(team.key);
               const localizedName = wwcCountryName(team.key, lang, team.name);
               const potNum = sim?.pot ?? 4;
               const potLabel =
                 wwc.drawPots[potNum - 1]?.pot.split(" (")[0].split("（")[0] ?? `Pot ${potNum}`;
-              return { team, localizedName, potLabel, rank: sim?.rank };
+              return { team, localizedName, potLabel, rank: sim?.rank, officialSlot: official?.slot };
             })
             .sort((a, b) => a.localizedName.localeCompare(b.localizedName, lang))
             .map((entry, idx) => (
@@ -191,6 +192,12 @@ export function WwcTeamsView() {
                   </span>
                 </span>
                 <span className="shrink-0 rounded bg-surface px-1.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-muted tabular-nums">
+                  {entry.officialSlot ? (
+                    <>
+                      <span className="font-extrabold text-accentText">{entry.officialSlot}</span>
+                      {" · "}
+                    </>
+                  ) : null}
                   {entry.potLabel}
                   {entry.rank ? ` · #${entry.rank}` : ""}
                 </span>
@@ -232,6 +239,10 @@ export function WwcTeamsView() {
                   <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                     {confTeams.map((team) => {
                       const localizedNote = getLocalizedTeamNote(team.note, lang);
+                      const official = getTeamOfficialGroup(team.key);
+                      const groupBadge = official
+                        ? `${wwc.drawGroupLabel(official.group)} · ${official.slot}`
+                        : null;
                       return (
                         <div
                           key={team.key}
@@ -242,7 +253,14 @@ export function WwcTeamsView() {
                             <p className="truncate font-heading text-sm font-extrabold uppercase text-ink">
                               {wwcCountryName(team.key, lang, team.name)}
                             </p>
-                            {localizedNote ? (
+                            {groupBadge ? (
+                              <p className="truncate text-[11px] text-accentText">
+                                <span className="font-heading font-bold uppercase">{groupBadge}</span>
+                                {localizedNote ? (
+                                  <span className="text-muted"> · {localizedNote}</span>
+                                ) : null}
+                              </p>
+                            ) : localizedNote ? (
                               <p className="truncate text-[11px] text-accentText">{localizedNote}</p>
                             ) : (
                               <p className="text-[11px] text-faint">{wwc.tagQualified}</p>
