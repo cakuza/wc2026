@@ -6,9 +6,13 @@
  */
 import { strict as assert } from "node:assert";
 import {
+  OFFICIAL_DRAW_SEED,
+  OFFICIAL_WWC2027_GROUP_KEYS,
   SIM_GROUP_LETTERS,
   WWC2027_SIM_TEAMS,
   computeGroupPower,
+  getOfficialWwcDraw,
+  getTeamOfficialGroup,
   simulateKnockoutFromDraw,
   simulateWwcDraw,
 } from "../lib/wwc2027/drawSimulator";
@@ -55,7 +59,61 @@ function main() {
     `Top-3 weighted Elo must rank England+Sweden+Ireland+Malawi (${pBrutal}) tougher than France+Australia+NZ+Philippines (${pSoft})`,
   );
 
-  // 3. Deterministic reproducibility (including seed preservation)
+  // 3b. Official December 11, 2026 MAM Rio Final Draw regression guard (all 32 slots A1..H4)
+  const official = getOfficialWwcDraw();
+  assert.equal(official.isOfficial, true, "Official draw carries isOfficial === true");
+  assert.equal(official.seed, OFFICIAL_DRAW_SEED, "Official draw carries seed 20261211");
+  assert.equal(official.groups.length, 8, "Official draw has 8 groups A–H");
+  const officialPlaced = new Set<string>();
+  for (let gIdx = 0; gIdx < 8; gIdx++) {
+    const grp = official.groups[gIdx];
+    const letter = SIM_GROUP_LETTERS[gIdx];
+    assert.equal(grp.group, letter, `Official group ${letter} letter matches`);
+    assert.deepEqual(
+      grp.teams.map((t) => t.key),
+      [...OFFICIAL_WWC2027_GROUP_KEYS[letter]],
+      `Official Group ${letter} exact drawn position order matches MAM Rio ceremony`,
+    );
+    assert.equal(grp.teams[0].pot, 1, `Official Group ${letter} position 1 is a Pot 1 seed`);
+    const potSet = new Set(grp.teams.map((t) => t.pot));
+    assert.equal(potSet.size, 4, `Official Group ${letter} contains 1 team from each Pot 1–4`);
+    const oddsSum = Object.values(grp.advancementOdds).reduce((s, v) => s + v, 0);
+    assert.equal(oddsSum, 200, `Official Group ${letter} advancement odds sum to 200%`);
+
+    const confCounts = new Map<string, number>();
+    for (const t of grp.teams) {
+      officialPlaced.add(t.key);
+      for (const c of t.blockedConfeds ?? [t.confed]) {
+        confCounts.set(c, (confCounts.get(c) ?? 0) + 1);
+      }
+    }
+    for (const [confed, count] of confCounts.entries()) {
+      if (confed === "UEFA") {
+        assert(count <= 2, `Official Group ${letter} UEFA count (${count}) <= 2`);
+      } else {
+        assert(count <= 1, `Official Group ${letter} ${confed} count (${count}) <= 1`);
+      }
+    }
+  }
+  assert.equal(officialPlaced.size, 32, "Official Dec 11 Final Draw places all 32 entries uniquely");
+  const brazilInfo = getTeamOfficialGroup("brazil");
+  assert(brazilInfo && brazilInfo.group === "A" && brazilInfo.slot === "A1", "Brazil locked at A1");
+  assert.deepEqual(
+    brazilInfo.opponents.map((t) => t.key),
+    ["new-zealand", "north-korea", "po-path-1"],
+    "Brazil Group A opponents match official draw (New Zealand, North Korea, Path 1)",
+  );
+  const usaInfo = getTeamOfficialGroup("united-states");
+  assert(usaInfo && usaInfo.group === "H" && usaInfo.slot === "H1", "USA drawn at H1");
+  assert.deepEqual(
+    usaInfo.opponents.map((t) => t.key),
+    ["philippines", "ireland", "sweden"],
+    "USA Group H opponents match official draw (Philippines, Ireland, Sweden)",
+  );
+  const officialKo = simulateKnockoutFromDraw(official);
+  assert.equal(officialKo.r16.length, 8, "Official draw feeds 8-match Knockout Round of 16 cleanly");
+
+  // 4. Deterministic reproducibility (including seed preservation)
   const runA = simulateWwcDraw(20271211);
   const runB = simulateWwcDraw(20271211);
   assert.equal(runA.seed, 20271211, "Returned seed matches requested seed");
@@ -113,6 +171,7 @@ function main() {
     }
   }
 
+  console.log(`  PASS  Official Dec 11 MAM Rio Final Draw verified (32/32 slots A1..H4, Toughest Group: Group ${official.toughestGroup} at ${official.toughestPower} Elo).`);
   console.log(`  PASS  Dec 7 Official FIFA Pots & Toughest Group Elo guard verified (England+Sweden+Ireland+Malawi ${pBrutal} > France+Australia+NZ+Philippines ${pSoft}).`);
   console.log("  PASS  All 32 teams, 4 pots, 200/200 FIFA-rule draws, 1,600/1,600 odds sums (200%), and 50/50 Knockout simulations verified.\n");
 }

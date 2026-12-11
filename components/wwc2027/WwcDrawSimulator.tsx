@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import {
+  OFFICIAL_DRAW_SEED,
   SIM_GROUP_LETTERS,
   generateDrawSeed,
+  getOfficialWwcDraw,
   simulateKnockoutFromDraw,
   simulateWwcDraw,
   type DrawSimulationResult,
@@ -35,8 +37,10 @@ export function WwcDrawSimulator() {
   const ui = getWwcInteractiveCopy(lang);
   const boardRef = useRef<HTMLDivElement | null>(null);
 
-  const [simResult, setSimResult] = useState<DrawSimulationResult | null>(null);
-  const [revealedPots, setRevealedPots] = useState<number>(0); // 0..4
+  const [simResult, setSimResult] = useState<DrawSimulationResult | null>(() =>
+    getOfficialWwcDraw(),
+  );
+  const [revealedPots, setRevealedPots] = useState<number>(4); // 0..4
   const [highlightKey, setHighlightKey] = useState<string>("brazil");
   const [simCount, setSimCount] = useState<number>(0);
   const [copiedText, setCopiedText] = useState<boolean>(false);
@@ -44,7 +48,7 @@ export function WwcDrawSimulator() {
   const [knockout, setKnockout] = useState<KnockoutSimulationResult | null>(null);
   const [koRunIdx, setKoRunIdx] = useState<number>(0);
 
-  // Restore reproducible draw from ?seed=XXXXXX URL query on mount
+  // Restore reproducible what-if draw from ?seed=XXXXXX URL query on mount
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -52,9 +56,15 @@ export function WwcDrawSimulator() {
       if (raw && /^\d{1,9}$/.test(raw)) {
         const parsed = Number(raw);
         if (Number.isFinite(parsed) && parsed > 0) {
-          setSimResult(simulateWwcDraw(parsed));
-          setRevealedPots(4);
-          setSimCount(1);
+          if (parsed === OFFICIAL_DRAW_SEED) {
+            setSimResult(getOfficialWwcDraw());
+            setRevealedPots(4);
+            setSimCount(0);
+          } else {
+            setSimResult(simulateWwcDraw(parsed));
+            setRevealedPots(4);
+            setSimCount(1);
+          }
         }
       }
     } catch {
@@ -94,14 +104,17 @@ export function WwcDrawSimulator() {
     const lines = simResult.groups.map(
       (g) =>
         `${ui.simGroupLabel(g.group)}: ${g.teams
-          .map((t) => `${formatTeamName(t)} (#${t.rank})`)
+          .map((t, idx) => `${g.group}${idx + 1} ${formatTeamName(t)} (#${t.rank})`)
           .join(", ")}`,
     );
-    const shareUrl = `https://www.worldcupmatchday.com${drawPath}?seed=${simResult.seed}`;
+    const shareUrl = simResult.isOfficial
+      ? `https://www.worldcupmatchday.com${drawPath}`
+      : `https://www.worldcupmatchday.com${drawPath}?seed=${simResult.seed}`;
+    const heading = simResult.isOfficial
+      ? "2027 FIFA Women's World Cup Brazil — Official Final Draw (Dec 11, 2026)"
+      : `2027 FIFA Women's World Cup Brazil Draw (Seed ${simResult.seed})`;
     try {
-      await navigator.clipboard.writeText(
-        `2027 FIFA Women's World Cup Brazil Draw (Seed ${simResult.seed})\n${lines.join("\n")}\n${shareUrl}`,
-      );
+      await navigator.clipboard.writeText(`${heading}\n${lines.join("\n")}\n${shareUrl}`);
       setCopiedText(true);
       setTimeout(() => setCopiedText(false), 2000);
     } catch {
@@ -111,8 +124,10 @@ export function WwcDrawSimulator() {
 
   const handleCopyLink = async () => {
     if (!simResult || revealedPots < 4) return;
-    const shareUrl = `https://www.worldcupmatchday.com${drawPath}?seed=${simResult.seed}`;
-    syncSeedUrl(simResult.seed);
+    const shareUrl = simResult.isOfficial
+      ? `https://www.worldcupmatchday.com${drawPath}`
+      : `https://www.worldcupmatchday.com${drawPath}?seed=${simResult.seed}`;
+    syncSeedUrl(simResult.isOfficial ? null : simResult.seed);
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
@@ -142,11 +157,23 @@ export function WwcDrawSimulator() {
       // Header
       ctx.fillStyle = "#34d399";
       ctx.font = "700 15px system-ui, -apple-system, sans-serif";
-      ctx.fillText("2027 FIFA WOMEN'S WORLD CUP BRAZIL · INTERACTIVE DRAW SIMULATION", 40, 44);
+      ctx.fillText(
+        simResult.isOfficial
+          ? "2027 FIFA WOMEN'S WORLD CUP BRAZIL · OFFICIAL DEC 11 FINAL DRAW"
+          : "2027 FIFA WOMEN'S WORLD CUP BRAZIL · INTERACTIVE DRAW SIMULATION",
+        40,
+        44,
+      );
 
       ctx.fillStyle = "#f8fafc";
       ctx.font = "900 32px system-ui, -apple-system, sans-serif";
-      ctx.fillText(`GROUPS A–H  ·  SEED #${simResult.seed}`, 40, 82);
+      ctx.fillText(
+        simResult.isOfficial
+          ? "OFFICIAL GROUPS A–H  ·  MAM RIO"
+          : `GROUPS A–H  ·  SEED #${simResult.seed}`,
+        40,
+        82,
+      );
 
       ctx.fillStyle = "#f87171";
       ctx.font = "700 15px system-ui, -apple-system, sans-serif";
@@ -197,7 +224,7 @@ export function WwcDrawSimulator() {
           const odds = g.advancementOdds[team.key] ?? 0;
           ctx.fillStyle = "#64748b";
           ctx.font = "700 12px system-ui, -apple-system, sans-serif";
-          ctx.fillText(`P${team.pot}`, x + 14, ty);
+          ctx.fillText(simResult.isOfficial ? `${g.group}${tIdx + 1}` : `P${team.pot}`, x + 14, ty);
 
           ctx.fillStyle = "#f1f5f9";
           ctx.font = "700 15px system-ui, -apple-system, sans-serif";
@@ -218,7 +245,9 @@ export function WwcDrawSimulator() {
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 14px system-ui, -apple-system, sans-serif";
       ctx.fillText(
-        `worldcupmatchday.com${drawPath}?seed=${simResult.seed}`,
+        simResult.isOfficial
+          ? `worldcupmatchday.com${drawPath}`
+          : `worldcupmatchday.com${drawPath}?seed=${simResult.seed}`,
         40,
         646,
       );
@@ -226,7 +255,9 @@ export function WwcDrawSimulator() {
       ctx.fillText("FIFA Confederation Rules Verified · 29 Confirmed Teams + 3 Play-Off Spots", 710, 646);
 
       const link = document.createElement("a");
-      link.download = `wwc2027-draw-seed-${simResult.seed}.png`;
+      link.download = simResult.isOfficial
+        ? "wwc2027-official-groups-a-h.png"
+        : `wwc2027-draw-seed-${simResult.seed}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
     } catch {
@@ -267,8 +298,9 @@ export function WwcDrawSimulator() {
   };
 
   const handleReset = () => {
-    setSimResult(null);
-    setRevealedPots(0);
+    setSimResult(getOfficialWwcDraw());
+    setRevealedPots(4);
+    setSimCount(0);
     setKnockout(null);
     syncSeedUrl(null);
   };
@@ -402,7 +434,7 @@ export function WwcDrawSimulator() {
                 </button>
               </>
             ) : null}
-            {simResult ? (
+            {simResult && (!simResult.isOfficial || revealedPots < 4 || knockout !== null) ? (
               <button
                 type="button"
                 data-testid="wwc-sim-reset-btn"
@@ -536,6 +568,10 @@ export function WwcDrawSimulator() {
                       >
                         <div className="flex items-center justify-between gap-1.5">
                           <div className="flex min-w-0 items-center gap-1.5">
+                            <span className="inline-flex h-4 w-5 shrink-0 items-center justify-center rounded bg-surfaceSubtle font-heading text-[9px] font-bold text-faint tabular-nums">
+                              {letter}
+                              {slotIdx + 1}
+                            </span>
                             {team.code ? (
                               <Flag code={team.code} width={16} height={11} />
                             ) : (
