@@ -4,6 +4,7 @@ import {
   getOfficialWwcDraw,
   type SimGroupLetter,
   type SimTeam,
+  type SimulatedGroup,
 } from "@/lib/wwc2027/drawSimulator";
 import {
   WWC2027_KNOCKOUT_FIXTURES,
@@ -12,13 +13,166 @@ import {
 
 export type GroupTopTwoIndices = readonly [0 | 1 | 2 | 3, 0 | 1 | 2 | 3];
 export type GroupPicksMap = Record<SimGroupLetter, GroupTopTwoIndices>;
-/** "0" = home wins, "1" = away wins, "a" = auto (higher FIFA ranking / lower rank number wins) */
-export type MatchChoice = "0" | "1" | "a";
-export type KnockoutChoicesMap = Record<number, MatchChoice>;
+export type PlayoffPathId = "po-path-1" | "po-path-2" | "po-path-3";
+export type PlayoffChoicesMap = Record<PlayoffPathId, 0 | 1>;
+/** Team key chosen by user for each knockout match (49..64), or null when using FIFA rank auto-preview */
+export type KnockoutWinnerKeysMap = Record<number, string | null>;
+
+export interface PlayoffContenderOption {
+  key: string;
+  code: string;
+  rank: number;
+  confed: SimTeam["confed"];
+  names: Record<Lang, string>;
+}
+
+export interface PlayoffPathSpec {
+  id: PlayoffPathId;
+  pathNumber: 1 | 2 | 3;
+  targetGroup: SimGroupLetter;
+  targetSlotLabel: string;
+  options: readonly [PlayoffContenderOption, PlayoffContenderOption];
+}
+
+export const PLAYOFF_PATHS: readonly PlayoffPathSpec[] = [
+  {
+    id: "po-path-1",
+    pathNumber: 1,
+    targetGroup: "A",
+    targetSlotLabel: "A4",
+    options: [
+      {
+        key: "austria",
+        code: "at",
+        rank: 23,
+        confed: "UEFA",
+        names: {
+          en: "Austria",
+          tr: "Avusturya",
+          pt: "Áustria",
+          es: "Austria",
+          fr: "Autriche",
+          de: "Österreich",
+          ar: "النمسا",
+          ja: "オーストリア",
+        },
+      },
+      {
+        key: "el-salvador",
+        code: "sv",
+        rank: 77,
+        confed: "CONCACAF",
+        names: {
+          en: "El Salvador",
+          tr: "El Salvador",
+          pt: "El Salvador",
+          es: "El Salvador",
+          fr: "Salvador",
+          de: "El Salvador",
+          ar: "السلفادور",
+          ja: "エルサルバドル",
+        },
+      },
+    ],
+  },
+  {
+    id: "po-path-2",
+    pathNumber: 2,
+    targetGroup: "D",
+    targetSlotLabel: "D4",
+    options: [
+      {
+        key: "venezuela",
+        code: "ve",
+        rank: 42,
+        confed: "CONMEBOL",
+        names: {
+          en: "Venezuela",
+          tr: "Venezuela",
+          pt: "Venezuela",
+          es: "Venezuela",
+          fr: "Venezuela",
+          de: "Venezuela",
+          ar: "فنزويلا",
+          ja: "ベネズエラ",
+        },
+      },
+      {
+        key: "south-africa",
+        code: "za",
+        rank: 49,
+        confed: "CAF",
+        names: {
+          en: "South Africa",
+          tr: "Güney Afrika",
+          pt: "África do Sul",
+          es: "Sudáfrica",
+          fr: "Afrique du Sud",
+          de: "Südafrika",
+          ar: "جنوب أفريقيا",
+          ja: "南アフリカ",
+        },
+      },
+    ],
+  },
+  {
+    id: "po-path-3",
+    pathNumber: 3,
+    targetGroup: "E",
+    targetSlotLabel: "E2",
+    options: [
+      {
+        key: "haiti",
+        code: "ht",
+        rank: 45,
+        confed: "CONCACAF",
+        names: {
+          en: "Haiti",
+          tr: "Haiti",
+          pt: "Haiti",
+          es: "Haití",
+          fr: "Haïti",
+          de: "Haiti",
+          ar: "هايتي",
+          ja: "ハイチ",
+        },
+      },
+      {
+        key: "ghana",
+        code: "gh",
+        rank: 55,
+        confed: "CAF",
+        names: {
+          en: "Ghana",
+          tr: "Gana",
+          pt: "Gana",
+          es: "Ghana",
+          fr: "Ghana",
+          de: "Ghana",
+          ar: "غانا",
+          ja: "ガーナ",
+        },
+      },
+    ],
+  },
+] as const;
+
+const PLAYOFF_OPTION_BY_KEY = new Map<string, PlayoffContenderOption>();
+for (const p of PLAYOFF_PATHS) {
+  for (const opt of p.options) {
+    PLAYOFF_OPTION_BY_KEY.set(opt.key, opt);
+  }
+}
+
+export function getPlayoffTeamLocalizedName(key: string, lang: Lang): string | null {
+  const opt = PLAYOFF_OPTION_BY_KEY.get(key);
+  return opt ? opt.names[lang] ?? opt.names.en : null;
+}
 
 export interface BracketPredictorState {
+  playoffChoices: PlayoffChoicesMap;
   groupPicks: GroupPicksMap;
-  koChoices: KnockoutChoicesMap;
+  koWinnerKeys: KnockoutWinnerKeysMap;
 }
 
 export interface ResolvedPredictorMatch {
@@ -31,7 +185,17 @@ export interface ResolvedPredictorMatch {
   isUserOverride: boolean;
 }
 
+export interface ResolvedGroupWithTeams {
+  group: SimGroupLetter;
+  teams: SimTeam[];
+  firstIdx: 0 | 1 | 2 | 3;
+  secondIdx: 0 | 1 | 2 | 3;
+  firstTeam: SimTeam;
+  secondTeam: SimTeam;
+}
+
 export interface ResolvedBracketTree {
+  resolvedGroups: ResolvedGroupWithTeams[];
   matchesByNumber: Record<number, ResolvedPredictorMatch>;
   leftR16: ResolvedPredictorMatch[]; // 49, 50, 53, 54
   rightR16: ResolvedPredictorMatch[]; // 51, 52, 55, 56
@@ -44,6 +208,7 @@ export interface ResolvedBracketTree {
   champion: SimTeam;
   runnerUp: SimTeam;
   bronze: SimTeam;
+  userPickCount: number;
 }
 
 const VALID_IDX = [0, 1, 2, 3] as const;
@@ -52,62 +217,143 @@ function isSlotIdx(n: number): n is 0 | 1 | 2 | 3 {
   return n === 0 || n === 1 || n === 2 || n === 3;
 }
 
+function isPlayoffPathId(key: string): key is PlayoffPathId {
+  return key === "po-path-1" || key === "po-path-2" || key === "po-path-3";
+}
+
+export function resolvePlayoffTeam(
+  team: SimTeam,
+  playoffChoices: PlayoffChoicesMap,
+): SimTeam {
+  if (!isPlayoffPathId(team.key)) return team;
+  const spec = PLAYOFF_PATHS.find((p) => p.id === team.key)!;
+  const side = playoffChoices[spec.id] ?? 0;
+  const picked = spec.options[side];
+  return {
+    key: picked.key,
+    name: picked.names.en,
+    code: picked.code,
+    confed: picked.confed,
+    pot: 4,
+    rank: picked.rank,
+  };
+}
+
+export function resolveGroupTeamsList(
+  grp: SimulatedGroup,
+  playoffChoices: PlayoffChoicesMap,
+): SimTeam[] {
+  return grp.teams.map((t) => resolvePlayoffTeam(t, playoffChoices));
+}
+
 /**
- * Default Group A–H 1st & 2nd picks ordered by official Dec 7 FIFA Ranking / Elo advancement odds.
+ * Default state ordered by official Dec 7 FIFA Ranking / Elo advancement odds,
+ * with higher-ranked play-off finalists pre-selected and zero locked knockout overrides.
  */
 export function buildDefaultBracketState(): BracketPredictorState {
   const official = getOfficialWwcDraw();
+  const playoffChoices: PlayoffChoicesMap = {
+    "po-path-1": 0, // Austria (#23)
+    "po-path-2": 0, // Venezuela (#42)
+    "po-path-3": 0, // Haiti (#45)
+  };
   const groupPicks = {} as GroupPicksMap;
 
   for (const grp of official.groups) {
-    const ranked = grp.teams
+    const teams = resolveGroupTeamsList(grp, playoffChoices);
+    const ranked = teams
       .map((team, idx) => ({
         idx: idx as 0 | 1 | 2 | 3,
-        odds: grp.advancementOdds[team.key] ?? 0,
+        odds: grp.advancementOdds[grp.teams[idx].key] ?? 0,
         rank: team.rank,
       }))
       .sort((a, b) => b.odds - a.odds || a.rank - b.rank);
     groupPicks[grp.group] = [ranked[0].idx, ranked[1].idx];
   }
 
-  const koChoices: KnockoutChoicesMap = {};
+  const koWinnerKeys: KnockoutWinnerKeysMap = {};
   for (const km of WWC2027_KNOCKOUT_FIXTURES) {
-    koChoices[km.matchNumber] = "a";
+    koWinnerKeys[km.matchNumber] = null;
   }
 
-  return { groupPicks, koChoices };
+  return { playoffChoices, groupPicks, koWinnerKeys };
 }
 
 /**
- * Promote or assign a team slot (0..3) into a group's [1st, 2nd] selection:
- * - If already 1st -> swap 1st and 2nd
- * - If currently 2nd -> promote to 1st (previous 1st becomes 2nd)
- * - Otherwise -> set as 2nd (preserving current 1st); a second click promotes it to 1st!
+ * Direct, 1-click group rank assignment (`targetPos = 1` or `2`):
+ * - Setting `1st` on an unselected team puts it directly into `1st` and preserves `2nd`.
+ * - Setting `2nd` on an unselected team puts it directly into `2nd` and preserves `1st`.
+ * - Setting `1st` on current `2nd` (or `2nd` on current `1st`) swaps `1st` and `2nd`.
+ */
+export function setGroupSlotRank(
+  current: GroupTopTwoIndices,
+  clickedSlot: 0 | 1 | 2 | 3,
+  targetPos: 1 | 2,
+): GroupTopTwoIndices {
+  const [first, second] = current;
+  if (targetPos === 1) {
+    if (clickedSlot === first) return current;
+    if (clickedSlot === second) return [second, first];
+    return [clickedSlot, second];
+  }
+  if (clickedSlot === second) return current;
+  if (clickedSlot === first) return [second, first];
+  return [first, clickedSlot];
+}
+
+/**
+ * Backward-compatible row-tap helper.
  */
 export function toggleGroupSlotPick(
   current: GroupTopTwoIndices,
   clickedSlot: 0 | 1 | 2 | 3,
+  preferredPos: 1 | 2 = 2,
 ): GroupTopTwoIndices {
   const [first, second] = current;
-  if (clickedSlot === first) {
+  if (clickedSlot === first || clickedSlot === second) {
     return [second, first];
   }
-  if (clickedSlot === second) {
-    return [second, first];
+  return setGroupSlotRank(current, clickedSlot, preferredPos);
+}
+
+/**
+ * Prunes any manual knockout winner key whose team is no longer an active participant
+ * in that match after an upstream group, play-off, or earlier-round edit.
+ */
+export function pruneStaleKnockoutPicks(
+  state: BracketPredictorState,
+): BracketPredictorState {
+  const tree = resolveBracketTree(state);
+  const cleaned: KnockoutWinnerKeysMap = {};
+  for (const km of WWC2027_KNOCKOUT_FIXTURES) {
+    const m = tree.matchesByNumber[km.matchNumber];
+    cleaned[km.matchNumber] = m.isUserOverride ? m.winner.key : null;
   }
-  return [first, clickedSlot];
+  return { ...state, koWinnerKeys: cleaned };
 }
 
 export function resolveBracketTree(state: BracketPredictorState): ResolvedBracketTree {
   const official = getOfficialWwcDraw();
-  const groupMap = new Map(official.groups.map((g) => [g.group, g]));
+  const resolvedGroups: ResolvedGroupWithTeams[] = official.groups.map((grp) => {
+    const teams = resolveGroupTeamsList(grp, state.playoffChoices);
+    const [firstIdx, secondIdx] = state.groupPicks[grp.group];
+    return {
+      group: grp.group,
+      teams,
+      firstIdx,
+      secondIdx,
+      firstTeam: teams[firstIdx],
+      secondTeam: teams[secondIdx],
+    };
+  });
+
+  const groupMap = new Map(resolvedGroups.map((g) => [g.group, g]));
 
   const resolveGroupCode = (code: string): SimTeam => {
     const pos = code[0]; // "1" | "2"
     const letter = code[1] as SimGroupLetter;
     const grp = groupMap.get(letter)!;
-    const [firstIdx, secondIdx] = state.groupPicks[letter];
-    return pos === "1" ? grp.teams[firstIdx] : grp.teams[secondIdx];
+    return pos === "1" ? grp.firstTeam : grp.secondTeam;
   };
 
   const matchesByNumber: Record<number, ResolvedPredictorMatch> = {};
@@ -124,18 +370,29 @@ export function resolveBracketTree(state: BracketPredictorState): ResolvedBracke
     return resolveGroupCode(code);
   };
 
+  let userPickCount = 0;
+
   for (const spec of WWC2027_KNOCKOUT_FIXTURES) {
     const home = resolveCode(spec.homeCode);
     const away = resolveCode(spec.awayCode);
-    const rawChoice = state.koChoices[spec.matchNumber] ?? "a";
+    const pickedKey = state.koWinnerKeys[spec.matchNumber] ?? null;
+
     let winnerSide: 0 | 1;
-    if (rawChoice === "0") {
+    let isUserOverride = false;
+    if (pickedKey === home.key) {
       winnerSide = 0;
-    } else if (rawChoice === "1") {
+      isUserOverride = true;
+    } else if (pickedKey === away.key) {
       winnerSide = 1;
+      isUserOverride = true;
     } else {
       winnerSide = home.rank <= away.rank ? 0 : 1;
     }
+
+    if (isUserOverride) {
+      userPickCount += 1;
+    }
+
     const winner = winnerSide === 0 ? home : away;
     const loser = winnerSide === 0 ? away : home;
     matchesByNumber[spec.matchNumber] = {
@@ -145,11 +402,12 @@ export function resolveBracketTree(state: BracketPredictorState): ResolvedBracke
       winnerSide,
       winner,
       loser,
-      isUserOverride: rawChoice !== "a",
+      isUserOverride,
     };
   }
 
   return {
+    resolvedGroups,
     matchesByNumber,
     leftR16: [49, 50, 53, 54].map((n) => matchesByNumber[n]),
     rightR16: [51, 52, 55, 56].map((n) => matchesByNumber[n]),
@@ -162,23 +420,50 @@ export function resolveBracketTree(state: BracketPredictorState): ResolvedBracke
     champion: matchesByNumber[64].winner,
     runnerUp: matchesByNumber[64].loser,
     bronze: matchesByNumber[63].winner,
+    userPickCount,
   };
 }
 
+/**
+ * Compact URL format: `<3 playoff bits>-<16 group digits>-<16 ko chars>` (e.g. `000-0103...-aaaa...`).
+ * Also accepts legacy V1 `<16 group digits>-<16 ko chars>` URLs seamlessly.
+ */
 export function serializeBracketState(state: BracketPredictorState): string {
+  const tree = resolveBracketTree(state);
+  const poPart = PLAYOFF_PATHS.map((p) => String(state.playoffChoices[p.id] ?? 0)).join("");
   const gpPart = SIM_GROUP_LETTERS.map((g) => {
     const [f, s] = state.groupPicks[g];
     return `${f}${s}`;
   }).join("");
-  const koPart = WWC2027_KNOCKOUT_FIXTURES.map(
-    (km) => state.koChoices[km.matchNumber] ?? "a",
-  ).join("");
-  return `${gpPart}-${koPart}`;
+  const koPart = WWC2027_KNOCKOUT_FIXTURES.map((km) => {
+    const m = tree.matchesByNumber[km.matchNumber];
+    if (!m.isUserOverride) return "a";
+    return m.winnerSide === 0 ? "0" : "1";
+  }).join("");
+  return `${poPart}-${gpPart}-${koPart}`;
 }
 
 export function deserializeBracketState(raw: string | null): BracketPredictorState | null {
-  if (!raw || !/^[0-3]{16}-[01a]{16}$/.test(raw)) return null;
-  const [gpPart, koPart] = raw.split("-");
+  if (!raw) return null;
+
+  let poPart = "000";
+  let gpPart = "";
+  let koPart = "";
+
+  if (/^[01]{3}-[0-3]{16}-[01a]{16}$/.test(raw)) {
+    [poPart, gpPart, koPart] = raw.split("-");
+  } else if (/^[0-3]{16}-[01a]{16}$/.test(raw)) {
+    [gpPart, koPart] = raw.split("-");
+  } else {
+    return null;
+  }
+
+  const playoffChoices: PlayoffChoicesMap = {
+    "po-path-1": poPart[0] === "1" ? 1 : 0,
+    "po-path-2": poPart[1] === "1" ? 1 : 0,
+    "po-path-3": poPart[2] === "1" ? 1 : 0,
+  };
+
   const groupPicks = {} as GroupPicksMap;
   for (let i = 0; i < SIM_GROUP_LETTERS.length; i++) {
     const f = Number(gpPart[i * 2]);
@@ -188,12 +473,46 @@ export function deserializeBracketState(raw: string | null): BracketPredictorSta
     }
     groupPicks[SIM_GROUP_LETTERS[i]] = [f, s];
   }
-  const koChoices: KnockoutChoicesMap = {};
-  WWC2027_KNOCKOUT_FIXTURES.forEach((km, idx) => {
-    const ch = koPart[idx] as MatchChoice;
-    koChoices[km.matchNumber] = ch === "0" || ch === "1" ? ch : "a";
-  });
-  return { groupPicks, koChoices };
+
+  // Reconstruct exact winning team keys round-by-round so team tracking works after URL load
+  const state: BracketPredictorState = {
+    playoffChoices,
+    groupPicks,
+    koWinnerKeys: {},
+  };
+
+  for (let idx = 0; idx < WWC2027_KNOCKOUT_FIXTURES.length; idx++) {
+    const km = WWC2027_KNOCKOUT_FIXTURES[idx];
+    const ch = koPart[idx];
+    if (ch === "0" || ch === "1") {
+      const partial = resolveBracketTree(state);
+      const m = partial.matchesByNumber[km.matchNumber];
+      state.koWinnerKeys[km.matchNumber] = ch === "0" ? m.home.key : m.away.key;
+    } else {
+      state.koWinnerKeys[km.matchNumber] = null;
+    }
+  }
+
+  return state;
+}
+
+export function isBracketModified(state: BracketPredictorState): boolean {
+  const def = buildDefaultBracketState();
+  for (const p of PLAYOFF_PATHS) {
+    if (state.playoffChoices[p.id] !== def.playoffChoices[p.id]) return true;
+  }
+  for (const g of SIM_GROUP_LETTERS) {
+    if (
+      state.groupPicks[g][0] !== def.groupPicks[g][0] ||
+      state.groupPicks[g][1] !== def.groupPicks[g][1]
+    ) {
+      return true;
+    }
+  }
+  for (const km of WWC2027_KNOCKOUT_FIXTURES) {
+    if (state.koWinnerKeys[km.matchNumber]) return true;
+  }
+  return false;
 }
 
 export interface BracketPredictorCopy {
@@ -201,29 +520,50 @@ export interface BracketPredictorCopy {
   eyebrow: string;
   heading: string;
   lead: string;
+  // Play-off sub-bar (explains why 3 teams are decided Feb 23 – Mar 6, 2027)
+  playoffTitle: string;
+  playoffHint: string;
+  playoffWindowBadge: string;
+  playoffBerthLabel: (group: string) => string;
+  // Step 1 (Visible by default!)
   step1Title: string;
   step1Hint: string;
   toggleStep1Show: string;
   toggleStep1Hide: string;
   badge1st: string;
   badge2nd: string;
+  // Step 2 (Knockout bracket)
   step2Title: string;
   step2Hint: string;
+  progressStatus: (picked: number, total: number) => string;
+  filterAllRounds: string;
+  filterFinalsShort: string;
   leftPathHeading: string;
   rightPathHeading: string;
   finalsHeading: string;
   colR16: string;
   colQf: string;
   colSf: string;
-  championLabel: string;
+  colFinal: string;
+  colThirdPlace: string;
+  pngThirdShort: string;
+  tagUserPick: string;
+  tagAutoRank: string;
+  // Champion Podium & Share Bar
+  championLabelUser: string;
+  championLabelAuto: string;
   runnerUpLabel: string;
   thirdPlaceLabel: string;
   btnReset: string;
   btnCopyLink: string;
   btnCopiedLink: string;
-  btnCopyText: string;
-  btnCopiedText: string;
   btnDownloadPng: string;
+  btnDownloadingPng: string;
+  bottomSharePrompt: string;
+  // 100% localized Canvas PNG poster strings
+  pngEyebrow: string;
+  pngChampionPrefix: string;
+  pngFooterRight: string;
 }
 
 const COPY: Record<Lang, BracketPredictorCopy> = {
@@ -232,240 +572,368 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "Interactive Path-to-Final Tool · Official Matches 49–64",
     heading: "2027 Knockout Bracket & Champion Predictor",
     lead:
-      "Pick 1st and 2nd place in Groups A–H and tap your winners across all 16 official knockout fixtures from the Round of 16 (July 10) to the Maracanã Final (July 25, 2027).",
-    step1Title: "Step 1 · Customize Group A–H Winners (1st) & Runners-Up (2nd)",
-    step1Hint: "Tap any country to place it in Top 2; tap 2nd to promote it to 1st.",
-    toggleStep1Show: "Edit Group A–H Top-2 Picks",
-    toggleStep1Hide: "Hide Group Top-2 Picker",
+      "Customize Group A–H top-2 finishers (plus the 3 February 2027 play-off winners) in one tap, then click your winners through the July 25 Maracanã Final and download your poster card.",
+    playoffTitle: "Final 3 Berths · Inter-Confederation Play-Off Winners (Feb 23 – Mar 6, 2027)",
+    playoffHint: "29 of 32 teams are confirmed; pick who wins each inter-confederation play-off final to fill the remaining spot in Groups A, D & E:",
+    playoffWindowBadge: "Feb 23 – Mar 6, 2027",
+    playoffBerthLabel: (g) => `Group ${g} · Final Spot`,
+    step1Title: "Step 1 · Pick 1st & 2nd Place in Groups A–H",
+    step1Hint: "Click [1st] or [2nd] next to any country to set your group winner and runner-up — the bracket below updates live.",
+    toggleStep1Show: "Show Step 1: Groups & Play-Offs ▼",
+    toggleStep1Hide: "Collapse Step 1 ▲",
     badge1st: "1st",
     badge2nd: "2nd",
     step2Title: "Step 2 · Tap Match Winners Through the Maracanã Final",
-    step2Hint: "Pre-filled by official Dec 7 FIFA Ranking; tap any team card to flip the winner.",
-    leftPathHeading: "Left Bracket Half → Semi-Final 1 (Jul 20 · São Paulo)",
-    rightPathHeading: "Right Bracket Half → Semi-Final 2 (Jul 21 · Rio Maracanã)",
-    finalsHeading: "Finals Weekend · Jul 24 São Paulo & Jul 25 Maracanã Final",
+    step2Hint: "Starts with FIFA Ranking favorites — tap any country to lock in your pick (✓).",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} knockout picks (FIFA Rank)` : `${p}/${t} matches picked`),
+    filterAllRounds: "All Rounds (16)",
+    filterFinalsShort: "SF & Final",
+    leftPathHeading: "Left Bracket Tree → Semi-Final 1 (Jul 20 · São Paulo)",
+    rightPathHeading: "Right Bracket Tree → Semi-Final 2 (Jul 21 · Rio de Janeiro)",
+    finalsHeading: "Championship Weekend · Jul 24 São Paulo & Jul 25 Rio de Janeiro",
     colR16: "Round of 16",
     colQf: "Quarter-Finals",
     colSf: "Semi-Final",
-    championLabel: "Predicted 2027 Champion",
+    colFinal: "World Cup Final",
+    colThirdPlace: "3rd-Place Match",
+    pngThirdShort: "3RD PLACE",
+    tagUserPick: "Your Pick",
+    tagAutoRank: "FIFA Fav",
+    championLabelUser: "Your 2027 Champion Pick",
+    championLabelAuto: "Projected Champion (FIFA Rank)",
     runnerUpLabel: "Finalist",
     thirdPlaceLabel: "3rd Place",
-    btnReset: "Reset to FIFA Rank Favorites",
-    btnCopyLink: "Copy Shareable Bracket Link",
-    btnCopiedLink: "Bracket Link Copied ✓",
-    btnCopyText: "Copy Bracket Summary",
-    btnCopiedText: "Summary Copied ✓",
-    btnDownloadPng: "Download Bracket PNG Card",
+    btnReset: "Reset to FIFA Favorites",
+    btnCopyLink: "Copy Share Link",
+    btnCopiedLink: "Link Copied ✓",
+    btnDownloadPng: "Download Bracket Poster (PNG)",
+    btnDownloadingPng: "Generating Poster…",
+    bottomSharePrompt: "Share or save your 2027 Brazil bracket:",
+    pngEyebrow: "2027 FIFA WOMEN'S WORLD CUP BRAZIL · KNOCKOUT BRACKET PREDICTION",
+    pngChampionPrefix: "2027 CHAMPION",
+    pngFooterRight: "Official Brazil 2027 Knockout Bracket (Matches 49–64)",
   },
   tr: {
-    jumpCta: "İnteraktif Eleme Ağacı Tahmincisi ↓",
+    jumpCta: "İnteraktif Eleme Ağacı Simülatörü ↓",
     eyebrow: "İnteraktif Şampiyonluk Yolu Aracı · Resmi 49–64. Maçlar",
-    heading: "2027 Eleme Ağacı ve Şampiyonluk Tahmincisi",
+    heading: "2027 Eleme Ağacı ve Şampiyonluk Tahmin Aracı",
     lead:
-      "A–H gruplarında ilk 2 sırayı seçin; Son 16 Turu'ndan (10 Temmuz) Rio Maracanã Finali'ne (25 Temmuz 2027) kadar 16 resmi eleme maçının kazananlarını tıklayarak kendi şampiyonluk yolunuzu oluşturun.",
-    step1Title: "1. Adım · A–H Gruplarında 1. ve 2. Takımları Özelleştir",
-    step1Hint: "Herhangi bir ülkeye tıklayarak İlk 2'ye alın; 2. sıradakine tıklayarak 1. sıraya yükseltin.",
-    toggleStep1Show: "Grup 1. ve 2. Seçimlerini Düzenle",
-    toggleStep1Hide: "Grup Seçiciyi Gizle",
+      "A–H gruplarında 1. ve 2. sırayı (ve Şubat 2027 kıtalararası play-off finallerinden gelecek son 3 takımı) tek tıkla seçin; Son 16'dan 25 Temmuz Maracanã Finali'ne kadar kazananlara tıklayıp renkli tahmin posterinizi indirin.",
+    playoffTitle: "Son 3 Kontenjan · Kıtalararası Play-Off Kazananlarını Seçin (23 Şub – 6 Mar 2027)",
+    playoffHint: "32 takımın 29'u kesinleşti; henüz oynanmayan 3 kıtalararası play-off finalinde sizce kim kazanıp A, D ve E gruplarındaki son koltuğu alır?",
+    playoffWindowBadge: "23 Şub – 6 Mar 2027",
+    playoffBerthLabel: (g) => `${g} Grubu · Son Bilet`,
+    step1Title: "1. Adım · A–H Gruplarında 1. ve 2. Takımları Seçin",
+    step1Hint: "Ülkelerin yanındaki yeşil [1.] ve mavi [2.] düğmelerine tıklayarak gruptan çıkacak ilk iki takımı belirleyin — alttaki ağaç anında güncellenir.",
+    toggleStep1Show: "1. Adım: Gruplar ve Play-Off'u Göster ▼",
+    toggleStep1Hide: "1. Adımı Küçült ▲",
     badge1st: "1.",
     badge2nd: "2.",
-    step2Title: "2. Adım · Maracanã Finali'ne Kadar Kazananları Seç",
-    step2Hint: "7 Aralık FIFA Sıralaması favorileriyle başlar; tur atlatmak istediğiniz takıma tıklayın.",
-    leftPathHeading: "Sol Eleme Yolu → 1. Yarı Final (20 Tem · São Paulo)",
-    rightPathHeading: "Sağ Eleme Yolu → 2. Yarı Final (21 Tem · Rio Maracanã)",
-    finalsHeading: "Final Hafta Sonu · 24 Tem São Paulo & 25 Tem Maracanã Finali",
-    colR16: "Son 16 Turu",
+    step2Title: "2. Adım · Maracanã Finali'ne Kadar Kazananlara Tıklayın",
+    step2Hint: "Başlangıçta FIFA Sıralaması favorileri görünür — tur atlatmak istediğiniz ülkeye tıklayarak kendi seçiminizi (✓) kilitleyin.",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} eleme seçimi (FIFA Sıralaması)` : `${p}/${t} eleme maçı seçildi`),
+    filterAllRounds: "Tüm Turlar (16)",
+    filterFinalsShort: "Yarı Final & Final",
+    leftPathHeading: "Sol Eleme Ağacı → 1. Yarı Final (20 Tem · São Paulo)",
+    rightPathHeading: "Sağ Eleme Ağacı → 2. Yarı Final (21 Tem · Rio de Janeiro)",
+    finalsHeading: "Final Hafta Sonu · 24 Tem São Paulo & 25 Tem Rio de Janeiro",
+    colR16: "Son 16",
     colQf: "Çeyrek Final",
     colSf: "Yarı Final",
-    championLabel: "2027 Şampiyon Tahmininiz",
+    colFinal: "Dünya Kupası Finali",
+    colThirdPlace: "Üçüncülük Maçı",
+    pngThirdShort: "3.'LÜK MAÇI",
+    tagUserPick: "Seçiminiz",
+    tagAutoRank: "Favori",
+    championLabelUser: "Sizin 2027 Şampiyon Tahmininiz",
+    championLabelAuto: "Öngörülen Şampiyon (FIFA Sıralaması)",
     runnerUpLabel: "Finalist",
     thirdPlaceLabel: "Üçüncü",
-    btnReset: "FIFA Sıralaması Favorilerine Sıfırla",
+    btnReset: "Sıfırla (FIFA Favorileri)",
     btnCopyLink: "Tahmin Linkini Kopyala",
-    btnCopiedLink: "Tahmin Linki Kopyalandı ✓",
-    btnCopyText: "Özeti Kopyala",
-    btnCopiedText: "Özet Kopyalandı ✓",
-    btnDownloadPng: "Eleme Ağacı PNG Kartı İndir",
+    btnCopiedLink: "Link Kopyalandı ✓",
+    btnDownloadPng: "Tahmin Görselini İndir (PNG)",
+    btnDownloadingPng: "Görsel Hazırlanıyor…",
+    bottomSharePrompt: "2027 Brezilya eleme ağacı tahmininizi kaydedin veya paylaşın:",
+    pngEyebrow: "2027 FIFA KADINLAR DÜNYA KUPASI BREZİLYA · ELEME AĞACI TAHMİNİ",
+    pngChampionPrefix: "2027 ŞAMPİYONU",
+    pngFooterRight: "Brezilya 2027 Resmi Eleme Ağacı (49–64. Maçlar)",
   },
   pt: {
     jumpCta: "Simulador do Chaveamento ↓",
     eyebrow: "Simulador Interativo do Mata-Mata · Jogos Oficiais 49 a 64",
     heading: "Simulador do Chaveamento da Copa Feminina 2027",
     lead:
-      "Escolha 1º e 2º colocados nos Grupos A–H e clique nas vencedoras dos 16 confrontos oficiais do mata-mata, das Oitavas (10 jul) até a Final no Maracanã (25 jul 2027).",
-    step1Title: "Passo 1 · Escolha 1º e 2º de Cada Grupo (A–H)",
-    step1Hint: "Toque em uma seleção para colocá-la no G-2; toque na 2ª para promovê-la a 1ª do grupo.",
-    toggleStep1Show: "Editar 1º e 2º dos Grupos A–H",
-    toggleStep1Hide: "Ocultar Seleção de Grupos",
+      "Escolha com um clique o 1º e o 2º de cada grupo (e as 3 vagas da repescagem de fev–mar 2027), toque nas vencedoras até a Final no Maracanã e baixe o pôster colorido do seu chaveamento.",
+    playoffTitle: "Últimas 3 Vagas · Escolha as Vencedoras da Repescagem (23 fev – 6 mar 2027)",
+    playoffHint: "29 de 32 seleções já estão garantidas; escolha quem vence cada final única da repescagem para completar os Grupos A, D e E:",
+    playoffWindowBadge: "23 fev – 6 mar 2027",
+    playoffBerthLabel: (g) => `Grupo ${g} · Vaga Final`,
+    step1Title: "Passo 1 · Escolha 1º e 2º Colocados nos Grupos A–H",
+    step1Hint: "Clique em [1º] ou [2º] ao lado de qualquer seleção para definir quem avança em cada grupo.",
+    toggleStep1Show: "Mostrar Passo 1: Grupos e Repescagem ▼",
+    toggleStep1Hide: "Recolher Passo 1 ▲",
     badge1st: "1º",
     badge2nd: "2º",
-    step2Title: "Passo 2 · Clique nos Vencedores até a Final no Maracanã",
-    step2Hint: "Preenchido pelo Ranking FIFA de 7 dez; clique em qualquer seleção para avançar de fase.",
+    step2Title: "Passo 2 · Toque nas Vencedoras até a Final no Maracanã",
+    step2Hint: "Inicia com as favoritas do Ranking FIFA — clique em qualquer seleção para confirmar seu palpite (✓).",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} palpites (Ranking FIFA)` : `${p}/${t} jogos escolhidos`),
+    filterAllRounds: "Todas as Fases (16)",
+    filterFinalsShort: "Semis e Final",
     leftPathHeading: "Chave Esquerda → Semifinal 1 (20 jul · São Paulo)",
-    rightPathHeading: "Chave Direita → Semifinal 2 (21 jul · Rio Maracanã)",
-    finalsHeading: "Finais · 24 jul São Paulo (3º Lugar) e 25 jul Final no Maracanã",
-    colR16: "Oitavas de Final",
-    colQf: "Quartas de Final",
+    rightPathHeading: "Chave Direita → Semifinal 2 (21 jul · Rio de Janeiro)",
+    finalsHeading: "Finais · 24 jul São Paulo e 25 jul Rio de Janeiro",
+    colR16: "Oitavas",
+    colQf: "Quartas",
     colSf: "Semifinal",
-    championLabel: "Sua Campeã de 2027",
+    colFinal: "Final da Copa",
+    colThirdPlace: "Disputa de 3º",
+    pngThirdShort: "3º LUGAR",
+    tagUserPick: "Seu Palpite",
+    tagAutoRank: "Favorita",
+    championLabelUser: "Sua Campeã de 2027",
+    championLabelAuto: "Campeã Projetada (Ranking FIFA)",
     runnerUpLabel: "Vice-campeã",
     thirdPlaceLabel: "3º Lugar",
-    btnReset: "Restaurar Favoritas do Ranking FIFA",
+    btnReset: "Restaurar Favoritas FIFA",
     btnCopyLink: "Copiar Link do Chaveamento",
     btnCopiedLink: "Link Copiado ✓",
-    btnCopyText: "Copiar Resumo",
-    btnCopiedText: "Resumo Copiado ✓",
-    btnDownloadPng: "Baixar Imagem PNG do Chaveamento",
+    btnDownloadPng: "Baixar Pôster do Chaveamento (PNG)",
+    btnDownloadingPng: "Gerando Imagem…",
+    bottomSharePrompt: "Salve ou compartilhe seu chaveamento Brasil 2027:",
+    pngEyebrow: "COPA DO MUNDO FEMININA FIFA 2027 BRASIL · SIMULADOR DO CHAVEAMENTO",
+    pngChampionPrefix: "CAMPEÃ 2027",
+    pngFooterRight: "Chaveamento Oficial Brasil 2027 (Jogos 49 a 64)",
   },
   es: {
     jumpCta: "Simulador de Llaves Eliminatorias ↓",
     eyebrow: "Simulador Interactivo de Eliminatorias · Partidos 49 al 64",
     heading: "Simulador de Llaves y Campeón Mundial Femenino / Femenil 2027",
     lead:
-      "Elige 1.º y 2.º lugar de los Grupos A–H y pulsa las ganadoras de los 16 cruces oficiales desde Octavos de Final (10 jul) hasta la Final en el Maracaná (25 jul 2027).",
-    step1Title: "Paso 1 · Personaliza 1.º y 2.º de los Grupos A–H",
-    step1Hint: "Toca una selección para meterla al Top 2; toca la 2.ª para subirla al 1.º puesto.",
-    toggleStep1Show: "Editar 1.º y 2.º de los Grupos A–H",
-    toggleStep1Hide: "Ocultar Selector de Grupos",
+      "Elige con un toque el 1.º y 2.º puesto de los Grupos A–H (y las 3 ganadoras del repechaje de feb–mar 2027), pulsa tus ganadoras hasta la Final en el Maracaná y descarga tu póster.",
+    playoffTitle: "Últimas 3 Plazas · Elige Ganadoras del Repechaje (23 feb – 6 mar 2027)",
+    playoffHint: "29 de 32 selecciones están confirmadas; elige quién gana cada final del repechaje para completar los Grupos A, D y E:",
+    playoffWindowBadge: "23 feb – 6 mar 2027",
+    playoffBerthLabel: (g) => `Grupo ${g} · Último Cupo`,
+    step1Title: "Paso 1 · Elige 1.º y 2.º Lugar de los Grupos A–H",
+    step1Hint: "Pulsa [1.º] o [2.º] junto a cualquier país para definir las dos clasificadas del grupo.",
+    toggleStep1Show: "Mostrar Paso 1: Grupos y Repechaje ▼",
+    toggleStep1Hide: "Ocultar Paso 1 ▲",
     badge1st: "1.º",
     badge2nd: "2.º",
     step2Title: "Paso 2 · Elige Ganadoras hasta la Final en el Maracaná",
-    step2Hint: "Prellenado según el Ranking FIFA del 7 dic; toca cualquier selección para cambiar la ganadora.",
+    step2Hint: "Comienza con las favoritas del Ranking FIFA — toca cualquier selección para fijar tu pronóstico (✓).",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} llaves (Ranking FIFA)` : `${p}/${t} partidos elegidos`),
+    filterAllRounds: "Todas las Rondas (16)",
+    filterFinalsShort: "Semis y Final",
     leftPathHeading: "Cuadro Izquierdo → Semifinal 1 (20 jul · São Paulo)",
-    rightPathHeading: "Cuadro Derecho → Semifinal 2 (21 jul · Río Maracaná)",
-    finalsHeading: "Fin de Semana Final · 24 jul São Paulo y 25 jul Final Maracaná",
-    colR16: "Octavos de Final",
-    colQf: "Cuartos de Final",
+    rightPathHeading: "Cuadro Derecho → Semifinal 2 (21 jul · Río de Janeiro)",
+    finalsHeading: "Fin de Semana Final · 24 jul São Paulo y 25 jul Río de Janeiro",
+    colR16: "Octavos",
+    colQf: "Cuartos",
     colSf: "Semifinal",
-    championLabel: "Campeona Predicha 2027",
-    runnerUpLabel: "Subcampeona",
+    colFinal: "Gran Final",
+    colThirdPlace: "Tercer Puesto",
+    pngThirdShort: "3.ER PUESTO",
+    tagUserPick: "Tu Elección",
+    tagAutoRank: "Favorita",
+    championLabelUser: "Tu Campeona Predicha 2027",
+    championLabelAuto: "Campeona Proyectada (Ranking FIFA)",
+    runnerUpLabel: "Finalista",
     thirdPlaceLabel: "3.er Puesto",
-    btnReset: "Restaurar Favoritas Ranking FIFA",
+    btnReset: "Restaurar Favoritas FIFA",
     btnCopyLink: "Copiar Enlace de Llaves",
     btnCopiedLink: "Enlace Copiado ✓",
-    btnCopyText: "Copiar Resumen",
-    btnCopiedText: "Resumen Copiado ✓",
-    btnDownloadPng: "Descargar Tarjeta PNG de Llaves",
+    btnDownloadPng: "Descargar Póster de Llaves (PNG)",
+    btnDownloadingPng: "Generando Póster…",
+    bottomSharePrompt: "Guarda o comparte tu pronóstico de Brasil 2027:",
+    pngEyebrow: "COPA MUNDIAL FEMENINA FIFA 2027 BRASIL · PRONÓSTICO DE LLAVES",
+    pngChampionPrefix: "CAMPEONA 2027",
+    pngFooterRight: "Cuadro Oficial Brasil 2027 (Partidos 49 al 64)",
   },
   fr: {
     jumpCta: "Simulateur du Tableau Final ↓",
     eyebrow: "Simulateur Interactif Phase Finale · Matchs Officiels 49 à 64",
     heading: "Simulateur du Tableau Final Coupe du Monde Féminine 2027",
     lead:
-      "Choisissez les 1res et 2es des Groupes A–H puis cliquez sur les vainqueurs des 16 matchs à élimination directe, des Huitièmes (10 juil.) à la Finale au Maracanã (25 juil. 2027).",
-    step1Title: "Étape 1 · Choisir 1re et 2e des Groupes A–H",
-    step1Hint: "Cliquez sur une nation pour la placer dans le Top 2 ; cliquez sur la 2e pour la passer 1re.",
-    toggleStep1Show: "Modifier le Top 2 des Groupes A–H",
-    toggleStep1Hide: "Masquer la Sélection des Poules",
+      "Choisissez en un clic les 1res et 2es des Groupes A–H (et les 3 barragistes de fév–mars 2027), cliquez sur vos vainqueurs jusqu'à la Finale au Maracanã et téléchargez votre affiche PNG.",
+    playoffTitle: "3 Derniers Billets · Choisissez les Vainqueurs des Barrages (23 fév – 6 mars 2027)",
+    playoffHint: "29 nations sur 32 sont connues ; choisissez les gagnantes des 3 finales de barrages pour compléter les Groupes A, D et E :",
+    playoffWindowBadge: "23 fév – 6 mars 2027",
+    playoffBerthLabel: (g) => `Groupe ${g} · Dernier Billet`,
+    step1Title: "Étape 1 · Choisissez 1re et 2e des Groupes A–H",
+    step1Hint: "Cliquez sur [1re] ou [2e] face à une nation pour définir les deux qualifiées du groupe.",
+    toggleStep1Show: "Afficher Étape 1 : Groupes & Barrages ▼",
+    toggleStep1Hide: "Réduire l'Étape 1 ▲",
     badge1st: "1re",
     badge2nd: "2e",
     step2Title: "Étape 2 · Cliquez sur les Vainqueurs jusqu'à la Finale",
-    step2Hint: "Pré-rempli selon le classement FIFA du 7 déc. ; cliquez sur une équipe pour la qualifier.",
-    leftPathHeading: "Moitié Gauche → Demi-finale 1 (20 juil. · São Paulo)",
-    rightPathHeading: "Moitié Droite → Demi-finale 2 (21 juil. · Rio Maracanã)",
-    finalsHeading: "Week-end Final · 24 juil. São Paulo & 25 juil. Finale Maracanã",
+    step2Hint: "Pré-rempli selon le classement FIFA — cliquez sur une nation pour valider votre pronostic (✓).",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} choix (Classement FIFA)` : `${p}/${t} matchs choisis`),
+    filterAllRounds: "Tous les Tours (16)",
+    filterFinalsShort: "Demies & Finale",
+    leftPathHeading: "Tableau Gauche → Demi-finale 1 (20 juil. · São Paulo)",
+    rightPathHeading: "Tableau Droit → Demi-finale 2 (21 juil. · Rio de Janeiro)",
+    finalsHeading: "Week-end Final · 24 juil. São Paulo & 25 juil. Rio de Janeiro",
     colR16: "Huitièmes",
     colQf: "Quarts",
     colSf: "Demi-finale",
-    championLabel: "Championne Prédite 2027",
+    colFinal: "Finale",
+    colThirdPlace: "Match 3e Place",
+    pngThirdShort: "3E PLACE",
+    tagUserPick: "Votre Choix",
+    tagAutoRank: "Favori",
+    championLabelUser: "Votre Championne 2027",
+    championLabelAuto: "Championne Projetée (FIFA)",
     runnerUpLabel: "Finaliste",
     thirdPlaceLabel: "3e Place",
     btnReset: "Réinitialiser (Favoris FIFA)",
-    btnCopyLink: "Copier le Lien du Tableau",
+    btnCopyLink: "Copier le Lien",
     btnCopiedLink: "Lien Copié ✓",
-    btnCopyText: "Copier le Résumé",
-    btnCopiedText: "Résumé Copié ✓",
-    btnDownloadPng: "Télécharger Carte PNG du Tableau",
+    btnDownloadPng: "Télécharger l'Affiche (PNG)",
+    btnDownloadingPng: "Création de l'image…",
+    bottomSharePrompt: "Enregistrez ou partagez votre tableau Brésil 2027 :",
+    pngEyebrow: "COUPE DU MONDE FÉMININE FIFA 2027 BRÉSIL · TABLEAU FINAL",
+    pngChampionPrefix: "CHAMPIONNE 2027",
+    pngFooterRight: "Tableau Officiel Brésil 2027 (Matchs 49 à 64)",
   },
   de: {
     jumpCta: "Interaktiver Turnierbaum-Rechner ↓",
     eyebrow: "Interaktiver K.-o.-Turnierbaum · Offizielle Spiele 49 bis 64",
     heading: "Frauen-WM 2027 K.-o.-Turnierbaum & Weltmeister-Rechner",
     lead:
-      "Wähle Platz 1 und 2 der Gruppen A–H und tippe alle 16 K.-o.-Duelle vom Achtelfinale (10. Juli) bis zum Finale im Maracanã (25. Juli 2027) durch.",
-    step1Title: "Schritt 1 · Gruppensieger (1.) & Zweite (2.) der Gruppen A–H wählen",
-    step1Hint: "Tippe auf ein Team für die Top 2; tippe auf Platz 2, um es auf Platz 1 zu setzen.",
-    toggleStep1Show: "Top 2 der Gruppen A–H anpassen",
-    toggleStep1Hide: "Gruppen-Auswahl ausblenden",
+      "Wähle mit einem Klick Platz 1 und 2 der Gruppen A–H (plus die 3 Playoff-Sieger im Feb/März 2027), tippe alle K.-o.-Spiele bis zum Maracanã-Finale durch und lade dein Turnierbaum-Poster herunter.",
+    playoffTitle: "Letzte 3 WM-Tickets · Wähle die Playoff-Sieger (23. Feb – 6. März 2027)",
+    playoffHint: "29 von 32 Teams stehen fest; tippe die Sieger der drei Playoff-Endspiele für die Gruppen A, D und E:",
+    playoffWindowBadge: "23. Feb – 6. März 2027",
+    playoffBerthLabel: (g) => `Gruppe ${g} · Letzter Platz`,
+    step1Title: "Schritt 1 · Platz 1 & 2 in den Gruppen A–H wählen",
+    step1Hint: "Klicke auf [1.] oder [2.] neben einem Team, um Gruppensieger und Zweiten festzulegen.",
+    toggleStep1Show: "Schritt 1: Gruppen & Playoffs anzeigen ▼",
+    toggleStep1Hide: "Schritt 1 einklappen ▲",
     badge1st: "1.",
     badge2nd: "2.",
     step2Title: "Schritt 2 · Sieger bis zum Maracanã-Finale antippen",
-    step2Hint: "Vorausgefüllt nach FIFA-Weltrangliste (7. Dez.); tippe auf ein Team, um es weiterzuschicken.",
+    step2Hint: "Startet mit den FIFA-Weltranglisten-Favoriten — klicke auf ein Team, um deinen Tipp (✓) festzulegen.",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} Tipps (FIFA-Rang)` : `${p}/${t} Spiele getippt`),
+    filterAllRounds: "Alle Runden (16)",
+    filterFinalsShort: "Halbfinale & Finale",
     leftPathHeading: "Linke Baumhälfte → Halbfinale 1 (20. Juli · São Paulo)",
-    rightPathHeading: "Rechte Baumhälfte → Halbfinale 2 (21. Juli · Rio Maracanã)",
-    finalsHeading: "Final-Wochenende · 24. Juli São Paulo & 25. Juli Finale Maracanã",
+    rightPathHeading: "Rechte Baumhälfte → Halbfinale 2 (21. Juli · Rio de Janeiro)",
+    finalsHeading: "Final-Wochenende · 24. Juli São Paulo & 25. Juli Rio de Janeiro",
     colR16: "Achtelfinale",
     colQf: "Viertelfinale",
     colSf: "Halbfinale",
-    championLabel: "Dein WM-Sieger 2027",
+    colFinal: "WM-Finale",
+    colThirdPlace: "Spiel um Platz 3",
+    pngThirdShort: "PLATZ 3",
+    tagUserPick: "Dein Tipp",
+    tagAutoRank: "Favorit",
+    championLabelUser: "Dein WM-Champion 2027",
+    championLabelAuto: "Prognose-Champion (FIFA-Rang)",
     runnerUpLabel: "Finalist",
     thirdPlaceLabel: "3. Platz",
     btnReset: "Auf FIFA-Favoriten zurücksetzen",
     btnCopyLink: "Turnierbaum-Link kopieren",
     btnCopiedLink: "Link kopiert ✓",
-    btnCopyText: "Übersicht kopieren",
-    btnCopiedText: "Kopiert ✓",
-    btnDownloadPng: "Turnierbaum als PNG speichern",
+    btnDownloadPng: "Turnierbaum-Poster laden (PNG)",
+    btnDownloadingPng: "Poster wird erstellt…",
+    bottomSharePrompt: "Speichere oder teile deinen Brasilien-2027-Turnierbaum:",
+    pngEyebrow: "FIFA FRAUEN-WM 2027 BRASILIEN · K.-O.-TURNIERBAUM-PROGNOSE",
+    pngChampionPrefix: "WELTMEISTER 2027",
+    pngFooterRight: "Offizieller WM-Turnierbaum 2027 (Spiele 49–64)",
   },
   ar: {
     jumpCta: "محاكي شجرة الإقصائيات ↓",
     eyebrow: "أداة توقع الطريق إلى النهائي · المباريات الرسمية 49 إلى 64",
     heading: "محاكي الأدوار الإقصائية وبطل كأس العالم للسيدات 2027",
     lead:
-      "اختر المركزين الأول والثاني في المجموعات A–H واضغط على الفائزين في جميع المباريات الإقصائية الـ16 من دور الـ16 (10 يوليو) حتى نهائي ماراكانا (25 يوليو 2027).",
-    step1Title: "الخطوة 1 · تحديد المتصدر والوصيف في المجموعات A–H",
-    step1Hint: "اضغط على أي منتخب لوضعه ضمن أول مركزين، واضغط على الثاني لرفعه إلى الصدارة.",
-    toggleStep1Show: "تعديل أول وثاني المجموعات A–H",
-    toggleStep1Hide: "إخفاء اختيار المجموعات",
+      "اختر بضغطة واحدة أول وثاني المجموعات A–H (والفائزين الـ3 في ملحق فبراير–مارس 2027)، ثم اضغط على الفائزين حتى نهائي ماراكانا وحمّل بطاقة الشجرة الملونة.",
+    playoffTitle: "المقاعد الـ3 الأخيرة · اختر الفائزين في ملحق 23 فبراير – 6 مارس 2027",
+    playoffHint: "تأكد تأهل 29 من 32 منتخباً؛ اختر الفائز في كل نهائي ملحق لإكمال المجموعات A وD وE:",
+    playoffWindowBadge: "23 فبراير – 6 مارس 2027",
+    playoffBerthLabel: (g) => `المجموعة ${g} · المقعد الأخير`,
+    step1Title: "الخطوة 1 · اختر المركزين الأول والثاني في المجموعات A–H",
+    step1Hint: "اضغط على [1] أو [2] بجانب أي منتخب لتحديد متصدر ووصيف كل مجموعة فوراً.",
+    toggleStep1Show: "إظهار الخطوة 1: المجموعات والملحق ▼",
+    toggleStep1Hide: "طي الخطوة 1 ▲",
     badge1st: "1",
     badge2nd: "2",
     step2Title: "الخطوة 2 · اختر الفائزين حتى نهائي ماراكانا",
-    step2Hint: "مملوء مسبقاً وفق تصنيف الفيفا في 7 ديسمبر؛ اضغط على أي منتخب لتأهيله للدور التالي.",
+    step2Hint: "يبدأ بمرشحي تصنيف الفيفا — اضغط على أي منتخب لتثبيت توقعك الشخصي (✓).",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} إقصائيات (تصنيف الفيفا)` : `تم اختيار ${p} من ${t} مباراة`),
+    filterAllRounds: "كل الأدوار (16)",
+    filterFinalsShort: "نصف النهائي والنهائي",
     leftPathHeading: "المسار الأيسر ← نصف النهائي 1 (20 يوليو · ساو باولو)",
-    rightPathHeading: "المسار الأيمن ← نصف النهائي 2 (21 يوليو · ريو ماراكانا)",
-    finalsHeading: "عطلة النهائي · 24 يوليو ساو باولو و25 يوليو نهائي ماراكانا",
+    rightPathHeading: "المسار الأيمن ← نصف النهائي 2 (21 يوليو · ريو دي جانيرو)",
+    finalsHeading: "عطلة النهائي · 24 يوليو ساو باولو و25 يوليو ريو دي جانيرو",
     colR16: "دور الـ16",
     colQf: "ربع النهائي",
     colSf: "نصف النهائي",
-    championLabel: "بطل 2027 المتوقع",
+    colFinal: "النهائي",
+    colThirdPlace: "المركز الثالث",
+    pngThirdShort: "المركز 3",
+    tagUserPick: "اختيارك",
+    tagAutoRank: "مرشح",
+    championLabelUser: "بطل 2027 حسب توقعك",
+    championLabelAuto: "البطل المتوقع (تصنيف الفيفا)",
     runnerUpLabel: "الوصيف",
     thirdPlaceLabel: "المركز الثالث",
-    btnReset: "إعادة الضبط لمفضلي تصنيف الفيفا",
-    btnCopyLink: "نسخ رابط التوقعات",
+    btnReset: "إعادة ضبط مفضلي الفيفا",
+    btnCopyLink: "نسخ رابط التوقع",
     btnCopiedLink: "تم نسخ الرابط ✓",
-    btnCopyText: "نسخ الملخص",
-    btnCopiedText: "تم نسخ الملخص ✓",
-    btnDownloadPng: "تحميل بطاقة الشجرة PNG",
+    btnDownloadPng: "تحميل بطاقة الشجرة (PNG)",
+    btnDownloadingPng: "جارٍ تجهيز الصورة…",
+    bottomSharePrompt: "احفظ أو شارك شجرة توقعاتك للبرازيل 2027:",
+    pngEyebrow: "كأس العالم للسيدات 2027 البرازيل · توقعات شجرة الإقصائيات",
+    pngChampionPrefix: "بطل 2027",
+    pngFooterRight: "شجرة الإقصائيات الرسمية للبرازيل 2027 (المباريات 49–64)",
   },
   ja: {
     jumpCta: "決勝トーナメント予想シミュレーター ↓",
     eyebrow: "決勝トーナメント勝ち上がり予想ツール · 公式第49〜64試合",
     heading: "2027女子W杯 決勝トーナメント表＆優勝予想シミュレーター",
     lead:
-      "グループA〜Hの1位・2位通過チームを選び、ラウンド16（7月10日）からマラカナン決勝（7月25日）まで全16試合の勝者をタップして優勝国を予想できます。",
-    step1Title: "ステップ1 · グループA〜Hの1位・2位通過国をカスタマイズ",
-    step1Hint: "国名をタップして上位2枠に選択（2位の国をタップすると1位に昇格）。",
-    toggleStep1Show: "グループA〜Hの1位・2位を変更",
-    toggleStep1Hide: "グループ選択を閉じる",
+      "グループA〜Hの1位・2位（および2027年2〜3月の大陸間PO残り3枠）をワンタップで選び、マラカナン決勝までの勝者を予想して国旗入りトーナメント画像を保存できます。",
+    playoffTitle: "残り3枠の予想 · 大陸間プレーオフ勝者を選択（2027年2月23日〜3月6日）",
+    playoffHint: "32枠中29カ国が確定済み。残り3つの一発勝負プレーオフ勝者をタップしてA・D・E組を完成させましょう：",
+    playoffWindowBadge: "2027/2/23〜3/6",
+    playoffBerthLabel: (g) => `グループ${g} · 大陸間PO枠`,
+    step1Title: "ステップ1 · グループA〜Hの1位・2位を選択",
+    step1Hint: "各国の横にある [1位] または [2位] をタップすると突破チームが確定し、下のトーナメント表が即時更新されます。",
+    toggleStep1Show: "ステップ1：グループ＆PO選択を表示 ▼",
+    toggleStep1Hide: "ステップ1を折りたたむ ▲",
     badge1st: "1位",
     badge2nd: "2位",
     step2Title: "ステップ2 · マラカナン決勝までの勝者をタップ",
-    step2Hint: "12月7日FIFAランキング上位で初期設定済み。各カードの国名をタップすると勝者を切り替えられます。",
+    step2Hint: "初期状態はFIFAランキング上位が選択されています — 国名をタップして自分の予想（✓）を確定してください。",
+    progressStatus: (p, t) => (p === 0 ? `0/${t} 試合予想（FIFAランク）` : `${p}/${t} 試合を予想済み`),
+    filterAllRounds: "全ラウンド (16)",
+    filterFinalsShort: "準決勝＆決勝",
     leftPathHeading: "左ブロック → 準決勝1（7/20 · サンパウロ）",
-    rightPathHeading: "右ブロック → 準決勝2（7/21 · リオ・マラカナン）",
-    finalsHeading: "ファイナル週末 · 7/24 3位決定戦＆7/25 マラカナン決勝",
+    rightPathHeading: "右ブロック → 準決勝2（7/21 · リオデジャネイロ）",
+    finalsHeading: "ファイナル週末 · 7/24 サンパウロ＆7/25 リオデジャネイロ",
     colR16: "ラウンド16",
     colQf: "準々決勝",
     colSf: "準決勝",
-    championLabel: "2027年 予想優勝国",
+    colFinal: "決勝",
+    colThirdPlace: "3位決定戦",
+    pngThirdShort: "3位決定戦",
+    tagUserPick: "予想済",
+    tagAutoRank: "ランク上位",
+    championLabelUser: "あなたの2027年優勝予想",
+    championLabelAuto: "FIFAランク基準の優勝予測",
     runnerUpLabel: "準優勝",
     thirdPlaceLabel: "3位",
     btnReset: "FIFAランク順に戻す",
-    btnCopyLink: "予想トーナメントURLをコピー",
-    btnCopiedLink: "URLをコピーしました ✓",
-    btnCopyText: "予想結果をテキストコピー",
-    btnCopiedText: "コピーしました ✓",
-    btnDownloadPng: "トーナメント表PNG画像を保存",
+    btnCopyLink: "予想リンクをコピー",
+    btnCopiedLink: "リンクをコピーしました ✓",
+    btnDownloadPng: "トーナメント画像を保存 (PNG)",
+    btnDownloadingPng: "画像を生成中…",
+    bottomSharePrompt: "ブラジル2027の優勝予想トーナメントを保存・シェア：",
+    pngEyebrow: "2027 FIFA 女子ワールドカップ ブラジル · 決勝トーナメント優勝予想",
+    pngChampionPrefix: "2027 優勝予想",
+    pngFooterRight: "ブラジル2027 公式決勝トーナメント（第49〜64試合）",
   },
 };
 
