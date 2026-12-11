@@ -411,7 +411,7 @@ const EN: WwcCopy = {
     },
     {
       q: "What pot and group are Australia's Matildas in for the 2027 Women's World Cup?",
-      a: "Seeded in Pot 2 at FIFA #15 (December 7, 2026 ranking), Australia's Matildas were drawn into Group C (slot C3) alongside defending champions Spain (C1), debutants Malawi (C2), and Argentina (C4).",
+      a: "Seeded in Pot 2 at FIFA #15 (December 7, 2026 ranking), Australia's Matildas were drawn into Group C (slot C2, opening against defending champions Spain C1), alongside debutants Malawi (C3) and Argentina (C4).",
     },
     {
       q: "How do the 2027 Women's World Cup play-offs decide the final 3 spots?",
