@@ -15,6 +15,7 @@ import {
   WWC2027_UEFA_PLAYOFF_TIES,
 } from "@/lib/wwc2027/data";
 import { WWC2027_SIM_TEAMS, getTeamOfficialGroup } from "@/lib/wwc2027/drawSimulator";
+import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
 import {
@@ -52,6 +53,7 @@ export function WwcTeamsView() {
   const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
+  const predictorCta = getBracketPredictorCopy(lang).jumpCta.replace("↓", lang === "ar" ? "←" : "→");
   const [expandedTieId, setExpandedTieId] = useState<string | null>("eng-ukr");
   const confirmed = WWC2027_QUALIFIED_TEAMS.length;
   const remaining = WWC2027_META.totalTeams - confirmed;
@@ -87,6 +89,20 @@ export function WwcTeamsView() {
           </Link>
           {wwc.teamsLeadAfterLink}
         </p>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <Link
+            href={`${wwcHref("/womens-world-cup-2027/groups")}#bracket-predictor`}
+            className="rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+          >
+            {predictorCta}
+          </Link>
+          <Link
+            href={wwcHref("/womens-world-cup-2027/groups")}
+            className="rounded-md border border-lineStrong bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
+          >
+            {wwc.spotCtaDraw}
+          </Link>
+        </div>
       </header>
 
       {/* Instant country status lookup */}
@@ -386,6 +402,27 @@ export function WwcTeamsView() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* FAQ — Collapsible native accordions matching FAQPage JSON-LD */}
+      <section aria-labelledby="wwc-teams-faq-heading" className="mt-9">
+        <h2
+          id="wwc-teams-faq-heading"
+          className="mb-4 font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
+        >
+          {wwc.teamsFaqHeading}
+        </h2>
+        <div className="divide-y divide-line rounded-lg border border-line bg-surface">
+          {wwc.teamsFaqs.map((f, idx) => (
+            <details key={f.q} open={idx === 0} className="group p-4 sm:p-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-sm font-extrabold uppercase tracking-wide text-ink sm:text-base">
+                <span>{f.q}</span>
+                <span className="shrink-0 text-accentText transition group-open:rotate-180" aria-hidden="true">▾</span>
+              </summary>
+              <p className="mt-2 text-sm leading-[1.65] text-muted">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

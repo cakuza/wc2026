@@ -206,6 +206,8 @@ export interface WwcCopy {
   teamsAzSub: string;
   teamsAzPlayoffNote: string;
   teamsCtaTickets: string;
+  teamsFaqHeading: string;
+  teamsFaqs: { q: string; a: string }[];
 
   // Stadiums page
   stadiumsEyebrow: string;
@@ -220,6 +222,8 @@ export interface WwcCopy {
   seatsLabel: string;
   stadiumsCtaDraw: string;
   stadiumsCtaTeams: (confirmed: number, total: number) => string;
+  stadiumsFaqHeading: string;
+  stadiumsFaqs: { q: string; a: string }[];
 }
 
 const EN: WwcCopy = {
@@ -291,14 +295,15 @@ const EN: WwcCopy = {
   hubRemainingLink: "See Dec 5 UEFA Results & Global Play-Offs →",
   hubSpotsRemaining: (n) => `${n} spot${n > 1 ? "s" : ""} remaining`,
   hubMascotEyebrow: "Official Tournament Mascot · Unveiled Dec 6, 2026",
-  hubMascotHeading: "Meet Zanara — Brazil 2027 Official Mascot",
+  hubMascotHeading: "Meet Zanara — Official Mascot of the 2027 Women's World Cup Brazil",
   hubMascotBody:
-    "Unveiled by Brazilian legend Marta at CCXP in São Paulo on December 6, 2026, Zanara is a colorful macaw native to Brazil's Atlantic Forest. Following her appearance at the December 11 MAM Rio Final Draw, ticket sales resume with the Dec 14–21 Exclusive Visa Presale.",
+    "Unveiled by six-time World Player of the Year Marta at CCXP in São Paulo on December 6, 2026, Zanara is a vibrant Atlantic Forest macaw (arara) wearing Brazil's gold-and-green colors to celebrate joy, biodiversity, and South America's first Women's World Cup. After welcoming all 32 slots at the December 11 MAM Rio Final Draw, Zanara leads into the December 14–21 Exclusive Visa Presale.",
   hubMascotCtaDraw: "Official Groups A–H →",
   hubMascotCtaTickets: "Tickets & Brazil Travel Guide →",
   hubMascotFacts: [
+    { label: "Official Name", value: "Zanara · Brazil 2027 Official Mascot" },
     { label: "Unveiled", value: "Dec 6, 2026 · CCXP São Paulo (by Marta)" },
-    { label: "Inspiration", value: "Macaw native to Brazil's Atlantic Forest" },
+    { label: "Species & Origin", value: "Macaw (arara) of Brazil's Atlantic Forest" },
     { label: "Next Milestone", value: "Dec 14–21, 2026 · Visa Presale (from BRL 30)" },
   ],
   hubFaqHeading: "Frequently Asked Questions",
@@ -394,6 +399,29 @@ const EN: WwcCopy = {
   teamsAzPlayoffNote:
     "Global Play-Off Finals (Feb 23 – Mar 6, 2027) placed on Dec 11: Path 1 Austria (#23) vs. El Salvador (#77) → Group A (A4) · Path 2 Venezuela (#42) vs. South Africa (#49) → Group D (D4) · Path 3 Haiti (#45) vs. Ghana (#55) → Group E (E2).",
   teamsCtaTickets: "Tickets & Brazil Travel Guide →",
+  teamsFaqHeading: "2027 Qualified Teams, Country List & Play-Offs FAQ",
+  teamsFaqs: [
+    {
+      q: "Which 29 countries are on the 2027 FIFA Women's World Cup qualified country list?",
+      a: "Following the December 11, 2026 Final Draw in Rio, 29 of 32 nations are confirmed across Groups A–H: host Brazil (A1); Spain, England, Germany, France, Denmark, Netherlands, Sweden, Italy, Norway, Iceland, and Republic of Ireland (UEFA); United States, Canada, Jamaica, and Mexico (CONCACAF); Japan, Australia, China PR, North Korea, South Korea, and Philippines (AFC); Algeria, Cameroon, Malawi, and Morocco (CAF); Argentina and Colombia (CONMEBOL); and New Zealand (OFC).",
+    },
+    {
+      q: "Which 2027 Women's World Cup groups are the USA (USWNT) and England (Lionesses) in?",
+      a: "Both qualified directly as Pot 1 seeds: four-time champions United States (USWNT, FIFA #4) headline Group H alongside Sweden, Republic of Ireland, and Philippines (facing Sweden on July 8 in Porto Alegre), while European champions England (FIFA #2) top Group B against Denmark, Colombia, and Morocco.",
+    },
+    {
+      q: "What pot and group are Australia's Matildas in for the 2027 Women's World Cup?",
+      a: "Seeded in Pot 2 at FIFA #15 (December 7, 2026 ranking), Australia's Matildas were drawn into Group C (slot C3) alongside defending champions Spain (C1), debutants Malawi (C2), and Argentina (C4).",
+    },
+    {
+      q: "How do the 2027 Women's World Cup play-offs decide the final 3 spots?",
+      a: "Three single-match Inter-Confederation Play-Off Finals (February 23 – March 6, 2027) fill the remaining berths already placed into groups on December 11: Path 1 Austria vs. El Salvador enters Group A (A4, facing Brazil on July 4 in Brasília), Path 2 Venezuela vs. South Africa enters Group D (D4), and Path 3 Haiti vs. Ghana enters Group E (E2).",
+    },
+    {
+      q: "Which nations are making their Women's World Cup debut in Brazil 2027?",
+      a: "Three confirmed qualifiers make their first-ever FIFA Women's World Cup appearance in 2027: Iceland (Group F), Algeria (Group G), and Malawi (Group C), while El Salvador can become a fourth debutant via Play-Off Path 1.",
+    },
+  ],
 
   stadiumsEyebrow: "2027 FIFA Women's World Cup · June 24 – July 25, 2027",
   stadiumsH1: "8 Official Brazil Host Stadiums",
@@ -408,6 +436,25 @@ const EN: WwcCopy = {
   seatsLabel: "seats",
   stadiumsCtaDraw: "Official Groups A–H",
   stadiumsCtaTeams: (c, t) => `Qualified Teams (${c}/${t})`,
+  stadiumsFaqHeading: "Brazil 2027 Stadiums, Host Cities & Weather FAQ",
+  stadiumsFaqs: [
+    {
+      q: "Which 8 stadiums and cities host the 2027 FIFA Women's World Cup in Brazil?",
+      a: "The eight official Brazil 2027 host venues are Estádio do Maracanã (Rio de Janeiro, 78,838), Estádio Nacional Mané Garrincha (Brasília, 72,788), Arena Castelão (Fortaleza, 63,903), Estádio Mineirão (Belo Horizonte, 61,927), Estádio Beira-Rio (Porto Alegre, 50,842), Arena Itaquera / Neo Química Arena (São Paulo, 49,205), Arena Fonte Nova (Salvador, 47,915), and Arena de Pernambuco (Recife, 44,300).",
+    },
+    {
+      q: "Where does host nation Brazil play its Group A matches in 2027?",
+      a: "Locked into Position A1, host nation Brazil plays its three group-stage matches on June 24, 2027 at Estádio do Maracanã in Rio de Janeiro (Opening Match), June 29 at Arena Itaquera in São Paulo, and July 4 at Estádio Nacional Mané Garrincha in Brasília.",
+    },
+    {
+      q: "Which stadiums host the 2027 Women's World Cup Semi-Finals, Third-Place Match, and Final?",
+      a: "Estádio do Maracanã in Rio de Janeiro hosts one Semi-Final and the July 25, 2027 Final, while Arena Itaquera (São Paulo Stadium) hosts the other Semi-Final and the Third-Place Bronze Final.",
+    },
+    {
+      q: "What is the June and July weather like across Brazil's 8 World Cup stadiums?",
+      a: "June–July is Brazilian winter: Fortaleza (24–31°C), Recife (22–29°C, coastal rainy season), and Salvador (22–28°C, coastal showers) stay tropical; Rio de Janeiro (20–26°C), Brasília (15–26°C, dry 1,120m altitude), Belo Horizonte (15–25°C), and São Paulo (14–23°C) are mild and dry; and Porto Alegre in the south is the coldest venue at 10–19°C.",
+    },
+  ],
 };
 
 const TR: WwcCopy = {
@@ -479,14 +526,15 @@ const TR: WwcCopy = {
   hubRemainingLink: "5 Aralık UEFA Sonuçları & Kıtalararası Play-Off →",
   hubSpotsRemaining: (n) => `${n} kontenjan kaldı`,
   hubMascotEyebrow: "Resmi Turnuva Maskotu · 6 Aralık 2026'da Tanıtıldı",
-  hubMascotHeading: "Zanara ile Tanışın — Brezilya 2027 Resmi Maskotu",
+  hubMascotHeading: "Zanara ile Tanışın — 2027 Kadınlar Dünya Kupası Brezilya Resmi Maskotu",
   hubMascotBody:
-    "6 Aralık 2026'da São Paulo'daki CCXP'de Brezilyalı efsane Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na özgü renkli bir ara papağanı. 11 Aralık MAM Rio kura töreninin ardından bilet satışları 14–21 Aralık Özel Visa Ön Satışı ile devam ediyor.",
+    "6 Aralık 2026'da São Paulo'daki CCXP etkinliğinde 6 kez Dünya Yılın Futbolcusu seçilen Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na (Mata Atlântica) özgü sarı-yeşil renkli neşeli bir ara papağanı (arara). 11 Aralık MAM Rio kura töreninde sahneye çıkan Zanara'nın ardından 14–21 Aralık Özel Visa Ön Satışı başlıyor.",
   hubMascotCtaDraw: "Resmi A–H Grupları →",
   hubMascotCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
   hubMascotFacts: [
+    { label: "Resmi Adı", value: "Zanara · Brezilya 2027 Resmi Maskotu" },
     { label: "Tanıtım", value: "6 Aralık 2026 · CCXP São Paulo (Marta)" },
-    { label: "İlham", value: "Brezilya Atlantik Ormanı ara papağanı" },
+    { label: "Tür ve Köken", value: "Brezilya Atlantik Ormanı ara papağanı (arara)" },
     { label: "Sıradaki Adım", value: "14–21 Aralık 2026 · Visa Ön Satışı (30 BRL'den)" },
   ],
   hubFaqHeading: "Sık Sorulan Sorular",
@@ -581,6 +629,25 @@ const TR: WwcCopy = {
   teamsAzPlayoffNote:
     "Kıtalararası Play-Off Finalleri (23 Şubat – 6 Mart 2027) grup yerleşimleri: Yol 1 Avusturya (#23) – El Salvador (#77) → A Grubu (A4) · Yol 2 Venezuela (#42) – Güney Afrika (#49) → D Grubu (D4) · Yol 3 Haiti (#45) – Gana (#55) → E Grubu (E2).",
   teamsCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
+  teamsFaqHeading: "2027 Katılan Takımlar, Ülke Listesi ve Play-Off SSS",
+  teamsFaqs: [
+    {
+      q: "2027 FIFA Kadınlar Dünya Kupası'na katılması kesinleşen 29 ülke hangileri?",
+      a: "11 Aralık 2026 Rio kurası sonrasında A–H gruplarına yerleşen 29 ülke: ev sahibi Brezilya (A1); Avrupa'dan İspanya, İngiltere, Almanya, Fransa, Danimarka, Hollanda, İsveç, İtalya, Norveç, İzlanda ve İrlanda; Kuzey/Orta Amerika'dan ABD, Kanada, Jamaika ve Meksika; Asya'dan Japonya, Avustralya, Çin, Kuzey Kore, Güney Kore ve Filipinler; Afrika'dan Cezayir, Kamerun, Malavi ve Fas; Güney Amerika'dan Arjantin ve Kolombiya; Okyanusya'dan Yeni Zelanda.",
+    },
+    {
+      q: "ABD, İngiltere ve Avustralya (Matildas) 2027 Dünya Kupası'nda hangi gruplarda?",
+      a: "ABD (1. Torba, FIFA #4) H Grubu'nda İsveç, İrlanda ve Filipinler ile; İngiltere (1. Torba, FIFA #2) B Grubu'nda Danimarka, Kolombiya ve Fas ile; 2. Torba'dan çekilen Avustralya (FIFA #15) ise C Grubu'nda son şampiyon İspanya, Arjantin ve Malavi ile eşleşti.",
+    },
+    {
+      q: "Son 3 kontenjanı belirleyecek Şubat–Mart 2027 play-off finalleri hangi gruplara gidiyor?",
+      a: "23 Şubat – 6 Mart 2027 tek maçlık kıtalararası play-off finallerinde Yol 1 Avusturya – El Salvador galibi A Grubu'na (A4, Brezilya'nın grubu), Yol 2 Venezuela – Güney Afrika galibi D Grubu'na (D4), Yol 3 Haiti – Gana galibi ise E Grubu'na (E2) yerleşecek.",
+    },
+    {
+      q: "Brezilya 2027'de ilk kez Kadınlar Dünya Kupası oynayacak ülkeler hangileri?",
+      a: "Doğrudan vize alan üç ülke turnuva tarihinde ilk kez sahne alacak: İzlanda (F Grubu), Cezayir (G Grubu) ve Malavi (C Grubu). El Salvador da Yol 1 finalini kazanırsa dördüncü yeni katılımcı olacak.",
+    },
+  ],
 
   stadiumsEyebrow: "2027 FIFA Kadınlar Dünya Kupası · 24 Haziran – 25 Temmuz 2027",
   stadiumsH1: "Brezilya'daki 8 Resmi Turnuva Stadyumu",
@@ -595,6 +662,25 @@ const TR: WwcCopy = {
   seatsLabel: "koltuk",
   stadiumsCtaDraw: "Resmi A–H Grupları",
   stadiumsCtaTeams: (c, t) => `Katılan Takımlar (${c}/${t})`,
+  stadiumsFaqHeading: "Brezilya 2027 Stadyumları, Ev Sahibi Şehirler ve İklim SSS",
+  stadiumsFaqs: [
+    {
+      q: "2027 Kadınlar Dünya Kupası'na Brezilya'da hangi 8 stadyum ve şehir ev sahipliği yapıyor?",
+      a: "Sekiz resmi stadyum şunlardır: Estádio do Maracanã (Rio de Janeiro, 78.838), Estádio Nacional Mané Garrincha (Brasília, 72.788), Arena Castelão (Fortaleza, 63.903), Estádio Mineirão (Belo Horizonte, 61.927), Estádio Beira-Rio (Porto Alegre, 50.842), Arena Itaquera (São Paulo, 49.205), Arena Fonte Nova (Salvador, 47.915) ve Arena de Pernambuco (Recife, 44.300).",
+    },
+    {
+      q: "Ev sahibi Brezilya A Grubu maçlarını hangi stadyumlarda oynayacak?",
+      a: "A1 konumundaki Brezilya grup maçlarını 24 Haziran 2027'de Rio Maracanã'da (Yeni Zelanda açılış maçı), 29 Haziran'da São Paulo Arena Itaquera'da (Kuzey Kore) ve 4 Temmuz'da Brasília Mané Garrincha'da (Yol 1 galibi) oynayacak.",
+    },
+    {
+      q: "Yarı finaller, üçüncülük maçı ve 25 Temmuz Finali hangi stadyumlarda?",
+      a: "Rio de Janeiro'daki Maracanã bir yarı finale ve 25 Temmuz 2027 Finali'ne; São Paulo'daki Arena Itaquera ise diğer yarı finale ve 24 Temmuz Üçüncülük Maçı'na ev sahipliği yapacak.",
+    },
+    {
+      q: "Haziran ve Temmuz aylarında 8 stadyumda hava durumu nasıl?",
+      a: "Haziran–Temmuz Brezilya kışıdır: Fortaleza (24–31°C), Recife (22–29°C, yağışlı kıyı sezonu) ve Salvador (22–28°C) sıcak; Rio (20–26°C), Brasília (15–26°C, 1.120 m kuru yayla), Belo Horizonte (15–25°C) ve São Paulo (14–23°C) ılıman ve kuru; güneydeki Porto Alegre ise 10–19°C ile en serin şehirdir.",
+    },
+  ],
 };
 
 const PT: WwcCopy = {
@@ -663,15 +749,16 @@ const PT: WwcCopy = {
   hubRemainingHeading: "3 Vagas Restantes",
   hubRemainingLink: "Ver Resultados UEFA (5 Dez) e Repescagem →",
   hubSpotsRemaining: (n) => `${n} vaga${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`,
-  hubMascotEyebrow: "Mascote Oficial · Revelada em 6 Dez 2026",
-  hubMascotHeading: "Conheça Zanara — Mascote Oficial do Brasil 2027",
+  hubMascotEyebrow: "Mascote Oficial da Copa Feminina 2027 · Revelada em 6 Dez 2026",
+  hubMascotHeading: "Zanara — Conheça a Mascote da Copa do Mundo Feminina 2027 no Brasil",
   hubMascotBody:
-    "Apresentada por Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é uma arara colorida nativa da Mata Atlântica brasileira. Após o Sorteio Final de 11 de dezembro no MAM Rio, a venda de ingressos retorna com a Pré-venda Exclusiva Visa (14 a 21 dez).",
+    "Apresentada pela rainha Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é a mascote oficial da Copa do Mundo Feminina da FIFA 2027: uma arara vibrante da Mata Atlântica brasileira em verde, amarelo e azul que simboliza alegria, biodiversidade e a primeira Copa Feminina na América do Sul. Após brilhar no Sorteio de 11 de dezembro no MAM Rio, a venda segue com a Pré-venda Exclusiva Visa (14 a 21 dez).",
   hubMascotCtaDraw: "Grupos Oficiais A–H →",
   hubMascotCtaTickets: "Guia de Ingressos e Viagem →",
   hubMascotFacts: [
+    { label: "Nome Oficial", value: "Zanara · Mascote da Copa Feminina 2027" },
     { label: "Revelação", value: "6 dez 2026 · CCXP São Paulo (por Marta)" },
-    { label: "Inspiração", value: "Arara nativa da Mata Atlântica brasileira" },
+    { label: "Espécie e Origem", value: "Arara nativa da Mata Atlântica brasileira" },
     { label: "Próxima Etapa", value: "14–21 dez 2026 · Pré-venda Visa (a partir de R$ 30)" },
   ],
   hubFaqHeading: "Perguntas Frequentes",
@@ -761,6 +848,25 @@ const PT: WwcCopy = {
   teamsAzPlayoffNote:
     "Repescagem mundial (23 fev – 6 mar 2027) posicionada em 11 dez: Chave 1 Áustria (#23) x El Salvador (#77) → Grupo A (A4) · Chave 2 Venezuela (#42) x África do Sul (#49) → Grupo D (D4) · Chave 3 Haiti (#45) x Gana (#55) → Grupo E (E2).",
   teamsCtaTickets: "Guia de Ingressos e Viagem →",
+  teamsFaqHeading: "Perguntas Frequentes: Seleções Classificadas e Repescagem 2027",
+  teamsFaqs: [
+    {
+      q: "Quais são as 29 seleções já classificadas para a Copa do Mundo Feminina 2027?",
+      a: "Após o sorteio de 11 de dezembro no MAM Rio, 29 de 32 países estão confirmados nos Grupos A–H: Brasil (anfitrião, A1); Espanha, Inglaterra, Alemanha, França, Dinamarca, Países Baixos, Suécia, Itália, Noruega, Islândia e Irlanda (UEFA); EUA, Canadá, Jamaica e México (CONCACAF); Japão, Austrália, China, Coreia do Norte, Coreia do Sul e Filipinas (AFC); Argélia, Camarões, Malawi e Marrocos (CAF); Argentina e Colômbia (CONMEBOL); e Nova Zelândia (OFC).",
+    },
+    {
+      q: "Em quais grupos ficaram Brasil, Estados Unidos, Inglaterra, Espanha e Austrália?",
+      a: "O Brasil lidera o Grupo A (Nova Zelândia, Coreia do Norte e Chave 1); a Inglaterra encabeça o Grupo B (Dinamarca, Colômbia e Marrocos); a Espanha lidera o Grupo C ao lado de Austrália (Matildas, Pote 2), Argentina e Malawi; e os EUA enfrentam Suécia, Irlanda e Filipinas no Grupo H.",
+    },
+    {
+      q: "Como funcionam as 3 vagas restantes da repescagem mundial em fevereiro de 2027?",
+      a: "Três finais em jogo único (23 fev – 6 mar 2027) definem as últimas classificadas já posicionadas nos grupos: Chave 1 Áustria x El Salvador entra no Grupo A (A4, contra o Brasil em 4 jul em Brasília), Chave 2 Venezuela x África do Sul no Grupo D (D4) e Chave 3 Haiti x Gana no Grupo E (E2).",
+    },
+    {
+      q: "Quais seleções estreiam na Copa do Mundo Feminina em 2027?",
+      a: "Três seleções já classificadas farão sua estreia histórica em 2027: Islândia (Grupo F), Argélia (Grupo G) e Malawi (Grupo C), com El Salvador ainda podendo estrear pela Chave 1.",
+    },
+  ],
   stadiumsEyebrow: "Copa do Mundo Feminina 2027 · 24 jun – 25 jul 2027",
   stadiumsH1: "8 Estádios Oficiais no Brasil",
   stadiumsLead: (cap) =>
@@ -774,6 +880,25 @@ const PT: WwcCopy = {
   seatsLabel: "lugares",
   stadiumsCtaDraw: "Grupos Oficiais A–H",
   stadiumsCtaTeams: (c, t) => `Seleções (${c}/${t})`,
+  stadiumsFaqHeading: "Perguntas Frequentes: Estádios, Cidades-Sede e Clima",
+  stadiumsFaqs: [
+    {
+      q: "Quais são os 8 estádios e cidades-sede da Copa do Mundo Feminina 2027?",
+      a: "As oito sedes oficiais são Maracanã (Rio de Janeiro, 78.838), Mané Garrincha (Brasília, 72.788), Arena Castelão (Fortaleza, 63.903), Mineirão (Belo Horizonte, 61.927), Beira-Rio (Porto Alegre, 50.842), Arena Itaquera / Neo Química Arena (São Paulo, 49.205), Arena Fonte Nova (Salvador, 47.915) e Arena de Pernambuco (Recife, 44.300).",
+    },
+    {
+      q: "Onde a Seleção Brasileira joga na fase de grupos em 2027?",
+      a: "Posicionado em A1, o Brasil joga em 24 de junho no Maracanã no Rio (Abertura contra a Nova Zelândia), em 29 de junho na Arena Itaquera em São Paulo (Coreia do Norte) e em 4 de julho no Mané Garrincha em Brasília (vencedora da Chave 1).",
+    },
+    {
+      q: "Quais estádios recebem as Semifinais, a Disputa de 3º Lugar e a Final?",
+      a: "O Maracanã no Rio de Janeiro recebe uma Semifinal e a grande Final em 25 de julho de 2027, enquanto a Arena Itaquera em São Paulo sedia a outra Semifinal e a Disputa de 3º Lugar em 24 de julho.",
+    },
+    {
+      q: "Como é o clima em junho e julho nas 8 cidades-sede do Brasil?",
+      a: "Junho e julho são inverno no Brasil: Fortaleza (24–31°C), Recife (22–29°C, época chuvosa) e Salvador (22–28°C) têm calor tropical; Rio (20–26°C), Brasília (15–26°C, ar seco a 1.120 m), Belo Horizonte (15–25°C) e São Paulo (14–23°C) têm tempo ameno e seco; e Porto Alegre é a sede mais fria (10–19°C).",
+    },
+  ],
 };
 
 const ES: WwcCopy = {
@@ -843,14 +968,15 @@ const ES: WwcCopy = {
   hubRemainingLink: "Ver Resultados UEFA (5 Dic) y Repechaje →",
   hubSpotsRemaining: (n) => `${n} plaza${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`,
   hubMascotEyebrow: "Mascota Oficial · Presentada el 6 Dic 2026",
-  hubMascotHeading: "Conoce a Zanara — Mascota Oficial de Brasil 2027",
+  hubMascotHeading: "Conoce a Zanara — Mascota Oficial del Mundial Femenino Brasil 2027",
   hubMascotBody:
-    "Presentada por Marta el 6 de diciembre de 2026 en la CCXP de São Paulo, Zanara es una guacamaya de la Mata Atlántica brasileña. Tras participar en el Sorteo Final del 11 de diciembre en Río, la venta de boletos continúa con la Preventa Visa (14 al 21 dic).",
+    "Presentada por la leyenda brasileña Marta el 6 de diciembre de 2026 en la CCXP de São Paulo, Zanara es una colorida guacamaya (arara) de la Mata Atlántica de Brasil que celebra la biodiversidad y el primer Mundial Femenino (Mundial Femenil 2027) en Sudamérica. Tras brillar en el sorteo del 11 de diciembre en el MAM Río, la venta continúa con la Preventa Visa (14 al 21 dic).",
   hubMascotCtaDraw: "Grupos Oficiales A–H →",
   hubMascotCtaTickets: "Guía de Entradas y Viaje →",
   hubMascotFacts: [
+    { label: "Nombre Oficial", value: "Zanara · Mascota Oficial de Brasil 2027" },
     { label: "Presentación", value: "6 dic 2026 · CCXP São Paulo (por Marta)" },
-    { label: "Inspiración", value: "Guacamaya de la Mata Atlántica de Brasil" },
+    { label: "Especie y Origen", value: "Guacamaya (arara) de la Mata Atlántica de Brasil" },
     { label: "Próximo Hito", value: "14–21 dic 2026 · Preventa Visa (desde R$ 30)" },
   ],
   hubFaqHeading: "Preguntas Frecuentes",
@@ -938,6 +1064,25 @@ const ES: WwcCopy = {
   teamsAzPlayoffNote:
     "Repechaje mundial (23 feb – 6 mar 2027) ubicado el 11 dic: Ruta 1 Austria (#23) vs. El Salvador (#77) → Grupo A (A4) · Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) → Grupo D (D4) · Ruta 3 Haití (#45) vs. Ghana (#55) → Grupo E (E2).",
   teamsCtaTickets: "Guía de Entradas y Viaje →",
+  teamsFaqHeading: "Preguntas Frecuentes: Selecciones Clasificadas y Repechaje 2027",
+  teamsFaqs: [
+    {
+      q: "¿Cuáles son los 29 países clasificados al Mundial Femenino (Mundial Femenil) 2027?",
+      a: "Tras el sorteo del 11 de diciembre en Río, 29 de 32 selecciones están confirmadas en los Grupos A–H: Brasil (anfitriona, A1); España, Inglaterra, Alemania, Francia, Dinamarca, Países Bajos, Suecia, Italia, Noruega, Islandia e Irlanda (UEFA); EE. UU., Canadá, Jamaica y México (CONCACAF); Japón, Australia, China, Corea del Norte, Corea del Sur y Filipinas (AFC); Argelia, Camerún, Malaui y Marruecos (CAF); Argentina y Colombia (CONMEBOL); y Nueva Zelanda (OFC).",
+    },
+    {
+      q: "¿En qué grupos quedaron España, México, Colombia, Argentina, EE. UU. e Inglaterra?",
+      a: "España lidera el Grupo C junto a Australia, Argentina y Malaui; México comparte el Grupo G con Japón, Países Bajos y Argelia; Colombia juega en el Grupo B frente a Inglaterra, Dinamarca y Marruecos; y EE. UU. encabeza el Grupo H ante Suecia, Irlanda y Filipinas.",
+    },
+    {
+      q: "¿Cómo se deciden las últimas 3 plazas en el repechaje de febrero y marzo de 2027?",
+      a: "Tres finales a partido único (23 feb – 6 mar 2027) completan los cupos ya ubicados en el sorteo: Ruta 1 Austria vs. El Salvador va al Grupo A (A4, ante Brasil el 4 jul en Brasilia), Ruta 2 Venezuela vs. Sudáfrica al Grupo D (D4) y Ruta 3 Haití vs. Ghana al Grupo E (E2).",
+    },
+    {
+      q: "¿Qué selecciones debutan en la Copa Mundial Femenina en Brasil 2027?",
+      a: "Tres selecciones clasificadas debutarán en un Mundial Femenino en 2027: Islandia (Grupo F), Argelia (Grupo G) y Malaui (Grupo C), mientras que El Salvador busca su debut en la Ruta 1 del repechaje.",
+    },
+  ],
   stadiumsEyebrow: "Copa Mundial Femenina 2027 · 24 jun – 25 jul 2027",
   stadiumsH1: "8 Estadios Oficiales en Brasil",
   stadiumsLead: (cap) =>
@@ -951,6 +1096,25 @@ const ES: WwcCopy = {
   seatsLabel: "asientos",
   stadiumsCtaDraw: "Grupos Oficiales A–H",
   stadiumsCtaTeams: (c, t) => `Selecciones (${c}/${t})`,
+  stadiumsFaqHeading: "Preguntas Frecuentes: Estadios, Sedes y Clima en Brasil",
+  stadiumsFaqs: [
+    {
+      q: "¿Cuáles son los 8 estadios y ciudades sede del Mundial Femenino 2027 en Brasil?",
+      a: "Las ocho sedes oficiales son Estadio Maracaná (Río de Janeiro, 78.838), Mané Garrincha (Brasilia, 72.788), Arena Castelão (Fortaleza, 63.903), Mineirão (Belo Horizonte, 61.927), Beira-Rio (Porto Alegre, 50.842), Arena Itaquera (São Paulo, 49.205), Arena Fonte Nova (Salvador, 47.915) y Arena de Pernambuco (Recife, 44.300).",
+    },
+    {
+      q: "¿Dónde juega Brasil sus partidos del Grupo A en 2027?",
+      a: "Ubicada en A1, la anfitriona Brasil juega el 24 de junio en el Maracaná de Río (inauguración ante Nueva Zelanda), el 29 de junio en Arena Itaquera de São Paulo (Corea del Norte) y el 4 de julio en el Mané Garrincha de Brasilia (ganadora de la Ruta 1).",
+    },
+    {
+      q: "¿Qué estadios albergan las Semifinales, el Tercer Puesto y la Final?",
+      a: "El Maracaná de Río de Janeiro alberga una Semifinal y la Final del 25 de julio de 2027, mientras que Arena Itaquera en São Paulo recibe la otra Semifinal y el partido por el Tercer Puesto el 24 de julio.",
+    },
+    {
+      q: "¿Cómo es el clima de junio y julio en los 8 estadios de Brasil?",
+      a: "Junio y julio son invierno austral: Fortaleza (24–31°C), Recife (22–29°C, lluvias costeras) y Salvador (22–28°C) son cálidas; Río (20–26°C), Brasilia (15–26°C, seca a 1.120 m), Belo Horizonte (15–25°C) y São Paulo (14–23°C) son templadas y secas; y Porto Alegre es la sede más fría (10–19°C).",
+    },
+  ],
 };
 
 const FR: WwcCopy = {
@@ -1019,14 +1183,15 @@ const FR: WwcCopy = {
   hubRemainingLink: "Résultats UEFA (5 Déc) & Barrages Mondiaux →",
   hubSpotsRemaining: (n) => `${n} place${n > 1 ? "s" : ""} restante${n > 1 ? "s" : ""}`,
   hubMascotEyebrow: "Mascotte Officielle · Dévoilée le 6 Déc. 2026",
-  hubMascotHeading: "Découvrez Zanara — Mascotte Officielle de Brésil 2027",
+  hubMascotHeading: "Découvrez Zanara — Mascotte Officielle de la Coupe du Monde Féminine 2027",
   hubMascotBody:
-    "Dévoilée par Marta le 6 décembre 2026 à la CCXP de São Paulo, Zanara est un ara coloré de la forêt atlantique brésilienne. Après le tirage du 11 décembre au MAM Rio, la billetterie reprend avec la prévente Visa (14 au 21 déc.).",
+    "Dévoilée par la légende brésilienne Marta le 6 décembre 2026 à la CCXP de São Paulo, Zanara est un ara flamboyant (arara) de la forêt atlantique brésilienne incarnant la biodiversité et la première Coupe du Monde Féminine en Amérique du Sud. Après le tirage du 11 décembre au MAM Rio, la billetterie reprend avec la prévente Visa (14 au 21 déc.).",
   hubMascotCtaDraw: "Groupes Officiels A–H →",
   hubMascotCtaTickets: "Billets & Guide Voyage Brésil →",
   hubMascotFacts: [
+    { label: "Nom Officiel", value: "Zanara · Mascotte Officielle de Brésil 2027" },
     { label: "Révélation", value: "6 déc. 2026 · CCXP São Paulo (par Marta)" },
-    { label: "Inspiration", value: "Ara de la forêt atlantique brésilienne" },
+    { label: "Espèce & Origine", value: "Ara (arara) de la forêt atlantique brésilienne" },
     { label: "Prochaine Étape", value: "14–21 déc. 2026 · Prévente Visa (dès 30 BRL)" },
   ],
   hubFaqHeading: "Questions Fréquentes",
@@ -1114,6 +1279,25 @@ const FR: WwcCopy = {
   teamsAzPlayoffNote:
     "Barrages mondiaux (23 fév – 6 mars 2027) placés le 11 déc. : Voie 1 Autriche (#23) – Salvador (#77) → Groupe A (A4) · Voie 2 Venezuela (#42) – Afrique du Sud (#49) → Groupe D (D4) · Voie 3 Haïti (#45) – Ghana (#55) → Groupe E (E2).",
   teamsCtaTickets: "Billets & Guide Voyage →",
+  teamsFaqHeading: "FAQ Équipes Qualifiées, Liste des Pays & Barrages 2027",
+  teamsFaqs: [
+    {
+      q: "Quels sont les 29 pays qualifiés pour la Coupe du Monde Féminine 2027 ?",
+      a: "Après le tirage du 11 décembre à Rio, 29 nations sur 32 sont confirmées dans les Groupes A–H : Brésil (hôte, A1) ; Espagne, Angleterre, Allemagne, France, Danemark, Pays-Bas, Suède, Italie, Norvège, Islande et Irlande (UEFA) ; États-Unis, Canada, Jamaïque et Mexique (CONCACAF) ; Japon, Australie, Chine, Corée du Nord, Corée du Sud et Philippines (AFC) ; Algérie, Cameroun, Malawi et Maroc (CAF) ; Argentine et Colombie (CONMEBOL) ; et Nouvelle-Zélande (OFC).",
+    },
+    {
+      q: "Dans quels groupes figurent la France, l'Angleterre, l'Espagne et les États-Unis ?",
+      a: "La France est tête de série du Groupe F avec l'Islande, le Cameroun et la Jamaïque ; l'Angleterre mène le Groupe B (Danemark, Colombie, Maroc) ; l'Espagne domine le Groupe C (Australie, Argentine, Malawi) ; et les États-Unis affrontent la Suède, l'Irlande et les Philippines dans le Groupe H.",
+    },
+    {
+      q: "Comment sont attribuées les 3 dernières places lors des barrages de février–mars 2027 ?",
+      a: "Trois finales à match unique (23 fév – 6 mars 2027) complètent les groupes déjà tirés : Voie 1 Autriche – Salvador rejoint le Groupe A (A4, face au Brésil le 4 juil. à Brasília), Voie 2 Venezuela – Afrique du Sud le Groupe D (D4) et Voie 3 Haïti – Ghana le Groupe E (E2).",
+    },
+    {
+      q: "Quelles nations disputent leur toute première Coupe du Monde Féminine en 2027 ?",
+      a: "Trois équipes qualifiées feront leurs débuts en 2027 : l'Islande (Groupe F), l'Algérie (Groupe G) et le Malawi (Groupe C), tandis que le Salvador reste en lice via la Voie 1.",
+    },
+  ],
   stadiumsEyebrow: "Coupe du Monde Féminine 2027 · 24 juin – 25 juil 2027",
   stadiumsH1: "8 Stades Officiels au Brésil",
   stadiumsLead: (cap) =>
@@ -1127,6 +1311,25 @@ const FR: WwcCopy = {
   seatsLabel: "places",
   stadiumsCtaDraw: "Groupes Officiels A–H",
   stadiumsCtaTeams: (c, t) => `Équipes (${c}/${t})`,
+  stadiumsFaqHeading: "FAQ Stades Brésil 2027, Villes Hôtes & Climat",
+  stadiumsFaqs: [
+    {
+      q: "Quels sont les 8 stades et villes hôtes de la Coupe du Monde Féminine 2027 au Brésil ?",
+      a: "Les huit enceintes officielles sont le Maracanã (Rio de Janeiro, 78 838), le Mané Garrincha (Brasília, 72 788), l'Arena Castelão (Fortaleza, 63 903), le Mineirão (Belo Horizonte, 61 927), le Beira-Rio (Porto Alegre, 50 842), l'Arena Itaquera (São Paulo, 49 205), l'Arena Fonte Nova (Salvador, 47 915) et l'Arena de Pernambuco (Recife, 44 300).",
+    },
+    {
+      q: "Où le Brésil joue-t-il ses matchs du Groupe A en 2027 ?",
+      a: "Placé en A1, le Brésil dispute ses trois matchs de poule le 24 juin au Maracanã de Rio (ouverture face à la Nouvelle-Zélande), le 29 juin à l'Arena Itaquera de São Paulo (Corée du Nord) et le 4 juillet au Mané Garrincha de Brasília (vainqueur Voie 1).",
+    },
+    {
+      q: "Quels stades accueillent les demi-finales, le match pour la 3e place et la Finale ?",
+      a: "Le Maracanã de Rio accueille une demi-finale et la Finale du 25 juillet 2027, tandis que l'Arena Itaquera de São Paulo reçoit l'autre demi-finale et le match pour la 3e place le 24 juillet.",
+    },
+    {
+      q: "Quelle météo prévoir en juin et juillet dans les 8 villes hôtes ?",
+      a: "Juin–juillet correspond à l'hiver austral : Fortaleza (24–31 °C), Recife (22–29 °C, pluies côtières) et Salvador (22–28 °C) restent chaudes ; Rio (20–26 °C), Brasília (15–26 °C, air sec à 1 120 m), Belo Horizonte (15–25 °C) et São Paulo (14–23 °C) sont doux et secs ; Porto Alegre au sud descend à 10–19 °C.",
+    },
+  ],
 };
 
 const DE: WwcCopy = {
@@ -1195,14 +1398,15 @@ const DE: WwcCopy = {
   hubRemainingLink: "UEFA-Ergebnisse (5. Dez) & Globale Playoffs →",
   hubSpotsRemaining: (n) => `${n} ${n === 1 ? "Platz" : "Plätze"} offen`,
   hubMascotEyebrow: "Offizielles Maskottchen · Vorgestellt am 6. Dez. 2026",
-  hubMascotHeading: "Zanara — Das offizielle Maskottchen für Brasilien 2027",
+  hubMascotHeading: "Zanara — Offizielles Maskottchen der Frauen-WM 2027 in Brasilien",
   hubMascotBody:
-    "Am 6. Dezember 2026 von Marta auf der CCXP in São Paulo vorgestellt: Zanara ist ein farbenfroher Ara aus Brasiliens Atlantischem Regenwald. Nach der Auslosung am 11. Dezember im MAM Rio startet vom 14.–21. Dezember der exklusive Visa-Vorverkauf.",
+    "Am 6. Dezember 2026 von Weltfußballerin Marta auf der CCXP in São Paulo enthüllt: Zanara ist ein farbenfroher Ara (Arara) aus Brasiliens Atlantischem Regenwald in Grün und Gold. Nach der Gruppenauslosung am 11. Dezember im MAM Rio folgt vom 14.–21. Dezember der exklusive Visa-Vorverkauf.",
   hubMascotCtaDraw: "Offizielle Gruppen A–H →",
   hubMascotCtaTickets: "Tickets & Brasilien-Guide →",
   hubMascotFacts: [
+    { label: "Offizieller Name", value: "Zanara · Offizielles WM-Maskottchen 2027" },
     { label: "Vorstellung", value: "6. Dez. 2026 · CCXP São Paulo (durch Marta)" },
-    { label: "Vorbild", value: "Ara aus Brasiliens Atlantischem Regenwald" },
+    { label: "Art & Herkunft", value: "Ara (Arara) aus Brasiliens Atlantischem Regenwald" },
     { label: "Nächste Phase", value: "14.–21. Dez. 2026 · Visa-Vorverkauf (ab 30 BRL)" },
   ],
   hubFaqHeading: "Häufige Fragen",
@@ -1290,6 +1494,25 @@ const DE: WwcCopy = {
   teamsAzPlayoffNote:
     "Globale Playoffs (23. Feb – 6. März 2027) am 11. Dez. zugelost: Pfad 1 Österreich (#23) – El Salvador (#77) → Gruppe A (A4) · Pfad 2 Venezuela (#42) – Südafrika (#49) → Gruppe D (D4) · Pfad 3 Haiti (#45) – Ghana (#55) → Gruppe E (E2).",
   teamsCtaTickets: "Tickets & Brasilien-Guide →",
+  teamsFaqHeading: "FAQ: Qualifizierte Teams, Länderliste & WM-Playoffs 2027",
+  teamsFaqs: [
+    {
+      q: "Welche 29 Länder stehen auf der Teilnehmerliste der Frauen-WM 2027?",
+      a: "Nach der Auslosung am 11. Dezember in Rio stehen 29 von 32 Nationen in den Gruppen A–H fest: Gastgeber Brasilien (A1); Spanien, England, Deutschland, Frankreich, Dänemark, Niederlande, Schweden, Italien, Norwegen, Island und Irland (UEFA); USA, Kanada, Jamaika und Mexiko (CONCACAF); Japan, Australien, China, Nordkorea, Südkorea und Philippinen (AFC); Algerien, Kamerun, Malawi und Marokko (CAF); Argentinien und Kolumbien (CONMEBOL); sowie Neuseeland (OFC).",
+    },
+    {
+      q: "In welchen Gruppen spielen Deutschland, Österreich, England, Spanien und die USA?",
+      a: "Deutschland führt Gruppe E gegen Norwegen, Südkorea und Playoff-Pfad 3 an; Österreich trifft bei einem Sieg in Pfad 1 (gegen El Salvador) in Gruppe A auf Gastgeber Brasilien; England steht in Gruppe B, Spanien mit Australien in Gruppe C und die USA mit Schweden in Gruppe H.",
+    },
+    {
+      q: "Wie werden die letzten 3 WM-Plätze in den Playoffs im Februar/März 2027 vergeben?",
+      a: "Drei Einzel-Endspiele (23. Feb – 6. März 2027) füllen die bereits zugelosten Plätze: Pfad 1 Österreich – El Salvador geht in Gruppe A (A4), Pfad 2 Venezuela – Südafrika in Gruppe D (D4) und Pfad 3 Haiti – Ghana in Gruppe E (E2).",
+    },
+    {
+      q: "Welche Nationen feiern 2027 in Brasilien ihr Frauen-WM-Debüt?",
+      a: "Drei direkt qualifizierte Teams sind erstmals bei einer Frauen-WM dabei: Island (Gruppe F), Algerien (Gruppe G) und Malawi (Gruppe C); El Salvador kann über Pfad 1 als vierter Debütant folgen.",
+    },
+  ],
   stadiumsEyebrow: "FIFA Frauen-WM 2027 · 24. Jun – 25. Jul 2027",
   stadiumsH1: "8 Offizielle WM-Stadien in Brasilien",
   stadiumsLead: (cap) =>
@@ -1303,6 +1526,25 @@ const DE: WwcCopy = {
   seatsLabel: "Plätze",
   stadiumsCtaDraw: "Offizielle Gruppen A–H",
   stadiumsCtaTeams: (c, t) => `Qualifizierte Teams (${c}/${t})`,
+  stadiumsFaqHeading: "FAQ: WM-Stadien, Spielorte & Klima in Brasilien 2027",
+  stadiumsFaqs: [
+    {
+      q: "Welche 8 Stadien und Städte richten die Frauen-WM 2027 in Brasilien aus?",
+      a: "Die acht offiziellen Arenen sind das Maracanã (Rio de Janeiro, 78.838), Mané Garrincha (Brasília, 72.788), Arena Castelão (Fortaleza, 63.903), Mineirão (Belo Horizonte, 61.927), Beira-Rio (Porto Alegre, 50.842), Arena Itaquera (São Paulo, 49.205), Arena Fonte Nova (Salvador, 47.915) und Arena de Pernambuco (Recife, 44.300).",
+    },
+    {
+      q: "Wo bestreitet Gastgeber Brasilien seine Vorrundenspiele in Gruppe A?",
+      a: "Gesetzt auf A1 spielt Brasilien am 24. Juni im Maracanã in Rio (Eröffnung gegen Neuseeland), am 29. Juni in der Arena Itaquera in São Paulo (Nordkorea) und am 4. Juli im Mané Garrincha in Brasília (Sieger Pfad 1).",
+    },
+    {
+      q: "In welchen Stadien finden Halbfinale, Spiel um Platz 3 und das Finale statt?",
+      a: "Das Maracanã in Rio de Janeiro ist Schauplatz eines Halbfinales und des WM-Finales am 25. Juli 2027; die Arena Itaquera in São Paulo richtet das andere Halbfinale und das Spiel um Platz 3 am 24. Juli aus.",
+    },
+    {
+      q: "Wie ist das Wetter im Juni und Juli an den 8 WM-Standorten?",
+      a: "Juni und Juli sind brasilianischer Winter: Fortaleza (24–31 °C), Recife (22–29 °C, Regenzeit) und Salvador (22–28 °C) bleiben tropisch; Rio (20–26 °C), Brasília (15–26 °C, trocken auf 1.120 m), Belo Horizonte (15–25 °C) und São Paulo (14–23 °C) sind mild und trocken; Porto Alegre im Süden ist mit 10–19 °C der kühlste Spielort.",
+    },
+  ],
 };
 
 const AR: WwcCopy = {
@@ -1372,14 +1614,15 @@ const AR: WwcCopy = {
   hubRemainingLink: "نتائج ملحق أوروبا (5 ديسمبر) والملحق العالمي ←",
   hubSpotsRemaining: (n) => `${n} مقاعد متبقية`,
   hubMascotEyebrow: "التميمة الرسمية · كُشف عنها في 6 ديسمبر 2026",
-  hubMascotHeading: "تعرّف على زانارا (Zanara) — تميمة البرازيل 2027",
+  hubMascotHeading: "تعرّف على زانارا (Zanara) — التميمة الرسمية لكأس العالم للسيدات 2027",
   hubMascotBody:
-    "كشفت الأسطورة البرازيلية مارتا في 6 ديسمبر 2026 بساو باولو عن التميمة الرسمية زانارا، ببغاء مكاو ملون من غابات البرازيل الأطلسية. وبعد حفل قرعة 11 ديسمبر في ريو، ينطلق البيع المسبق لحاملي Visa من 14 إلى 21 ديسمبر.",
+    "كشفت الأسطورة البرازيلية مارتا في 6 ديسمبر 2026 بمعرض CCXP في ساو باولو عن التميمة الرسمية زانارا (Zanara)، وهي ببغاء مكاو (أرارا) ملون من غابات البرازيل الأطلسية يجسد البهجة والتنوع البيولوجي وأول مونديال للسيدات في أمريكا الجنوبية. وبعد حفل قرعة 11 ديسمبر في ريو، ينطلق البيع المسبق لحاملي Visa من 14 إلى 21 ديسمبر.",
   hubMascotCtaDraw: "المجموعات الرسمية A–H ←",
   hubMascotCtaTickets: "دليل التذاكر والسفر للبرازيل ←",
   hubMascotFacts: [
-    { label: "الكشف الرسمي", value: "6 ديسمبر 2026 · ساو باولو (بمشاركة مارتا)" },
-    { label: "الإلهام", value: "ببغاء مكاو من غابات البرازيل الأطلسية" },
+    { label: "الاسم الرسمي", value: "زانارا (Zanara) · تميمة البرازيل 2027" },
+    { label: "الكشف الرسمي", value: "6 ديسمبر 2026 · CCXP ساو باولو (بمشاركة مارتا)" },
+    { label: "الفصيلة والموطن", value: "ببغاء مكاو (أرارا) من الغابة الأطلسية البرازيلية" },
     { label: "المرحلة التالية", value: "14–21 ديسمبر 2026 · بيع Visa المسبق (من 30 ريالاً)" },
   ],
   hubFaqHeading: "الأسئلة الشائعة",
@@ -1467,6 +1710,25 @@ const AR: WwcCopy = {
   teamsAzPlayoffNote:
     "توزيع الملحق العالمي (23 فبراير – 6 مارس 2027) في قرعة 11 ديسمبر: المسار 1 النمسا (#23) ضد السلفادور (#77) ← المجموعة A (A4) · المسار 2 فنزويلا (#42) ضد جنوب أفريقيا (#49) ← المجموعة D (D4) · المسار 3 هايتي (#45) ضد غانا (#55) ← المجموعة E (E2).",
   teamsCtaTickets: "دليل التذاكر والسفر ←",
+  teamsFaqHeading: "الأسئلة الشائعة: المنتخبات المتأهلة والملحق العالمي 2027",
+  teamsFaqs: [
+    {
+      q: "ما هي المنتخبات الـ29 المتأهلة رسمياً إلى كأس العالم للسيدات 2027؟",
+      a: "عقب قرعة 11 ديسمبر في ريو، تأكدت مشاركة 29 منتخباً في المجموعات A–H: البرازيل المستضيفة (A1)؛ إسبانيا، إنجلترا، ألمانيا، فرنسا، الدنمارك، هولندا، السويد، إيطاليا، النرويج، آيسلندا وأيرلندا (أوروبا)؛ أمريكا، كندا، جامايكا والمكسيك (كونكاكاف)؛ اليابان، أستراليا، الصين، كوريا الشمالية، كوريا الجنوبية والفلبين (آسيا)؛ الجزائر، الكاميرون، مالاوي والمغرب (أفريقيا)؛ الأرجنتين وكولومبيا (أمريكا الجنوبية)؛ ونيوزيلندا (أوقيانوسيا).",
+    },
+    {
+      q: "في أي مجموعات وقع المغرب والجزائر وإنجلترا وإسبانيا والولايات المتحدة؟",
+      a: "جاء المغرب في المجموعة B مع إنجلترا والدنمارك وكولومبيا؛ والجزائر في المجموعة G مع اليابان وهولندا والمكسيك؛ وتتصدر إسبانيا المجموعة C مع أستراليا والأرجنتين ومالاوي؛ بينما تقود الولايات المتحدة المجموعة H مع السويد وأيرلندا والفلبين.",
+    },
+    {
+      q: "كيف تُحسم المقاعد الثلاثة المتبقية في ملحق فبراير ومارس 2027؟",
+      a: "تُقام ثلاث مباريات نهائية فاصلة (23 فبراير – 6 مارس 2027) لتحديد المتأهلين إلى المجموعات المرسومة سلفاً: المسار 1 النمسا ضد السلفادور إلى المجموعة A (A4)، والمسار 2 فنزويلا ضد جنوب أفريقيا إلى المجموعة D (D4)، والمسار 3 هايتي ضد غانا إلى المجموعة E (E2).",
+    },
+    {
+      q: "ما المنتخبات التي تشارك لأول مرة في تاريخها بكأس العالم للسيدات 2027؟",
+      a: "تُسجل ثلاثة منتخبات ظهورها التاريخي الأول في 2027: الجزائر (المجموعة G) وآيسلندا (المجموعة F) ومالاوي (المجموعة C)، مع فرصة للسلفادور عبر المسار الأول للملحق.",
+    },
+  ],
   stadiumsEyebrow: "كأس العالم للسيدات 2027 · 24 يونيو – 25 يوليو 2027",
   stadiumsH1: "8 ملاعب رسمية في البرازيل",
   stadiumsLead: (cap) =>
@@ -1480,6 +1742,25 @@ const AR: WwcCopy = {
   seatsLabel: "مقعد",
   stadiumsCtaDraw: "المجموعات الرسمية A–H",
   stadiumsCtaTeams: (c, t) => `المنتخبات (${c}/${t})`,
+  stadiumsFaqHeading: "الأسئلة الشائعة: ملاعب البرازيل 2027 والمدن والطقس",
+  stadiumsFaqs: [
+    {
+      q: "ما هي الملاعب والمدن الثماني المستضيفة لكأس العالم للسيدات 2027؟",
+      a: "الملاعب الثمانية المعتمدة هي: ماراكانا (ريو دي جانيرو، 78,838)، ماني غارينشا (برازيليا، 72,788)، أرينا كاستيلاو (فورتاليزا، 63,903)، مينيراو (بيلو هوريزونتي، 61,927)، بيرا-ريو (بورتو أليغري، 50,842)، أرينا إيتاكيرا (ساو باولو، 49,205)، أرينا فونتي نوفا (سلفادور، 47,915) وأرينا دي بيرنامبوكو (ريسيفي، 44,300).",
+    },
+    {
+      q: "أين تخوض البرازيل المستضيفة مبارياتها الثلاث في المجموعة الأولى؟",
+      a: "تخوض البرازيل (A1) مباراة الافتتاح يوم 24 يونيو 2027 في ملعب ماراكانا بريو ضد نيوزيلندا، والثانية يوم 29 يونيو في أرينا إيتاكيرا بساو باولو ضد كوريا الشمالية، والثالثة يوم 4 يوليو في ماني غارينشا ببرازيليا ضد الفائز من المسار 1.",
+    },
+    {
+      q: "أي ملعبين يستضيفان نصف النهائي ومباراة المركز الثالث والنهائي؟",
+      a: "يستضيف ملعب ماراكانا في ريو دي جانيرو إحدى مباراتي نصف النهائي والمباراة النهائية يوم 25 يوليو 2027، بينما تستضيف أرينا إيتاكيرا في ساو باولو نصف النهائي الآخر ومباراة المركز الثالث يوم 24 يوليو.",
+    },
+    {
+      q: "كيف يبدو الطقس خلال يونيو ويوليو في الملاعب الثمانية؟",
+      a: "يونيو ويوليو هما شتاء البرازيل: فورتاليزا (24–31°م) وريسيفي (22–29°م، موسم ممطر) وسلفادور (22–28°م) دافئة؛ وريو (20–26°م) وبرازيليا (15–26°م، جافة على ارتفاع 1,120 م) وبيلو هوريزونتي (15–25°م) وساو باولو (14–23°م) معتدلة وجافة؛ وتعد بورتو أليغري جنوباً الأبرد عند 10–19°م.",
+    },
+  ],
 };
 
 const JA: WwcCopy = {
@@ -1548,14 +1829,15 @@ const JA: WwcCopy = {
   hubRemainingLink: "12/5 欧州PO結果＆大陸間PO →",
   hubSpotsRemaining: (n) => `残り ${n} 枠`,
   hubMascotEyebrow: "大会公式マスコット · 2026年12月6日発表",
-  hubMascotHeading: "公式マスコット「ザナラ（Zanara）」誕生",
+  hubMascotHeading: "公式マスコット「ザナラ（Zanara）」— 2027女子W杯ブラジル大会",
   hubMascotBody:
-    "2026年12月6日にサンパウロCCXPでマルタによってお披露目されたザナラ（Zanara）は、ブラジル大西洋岸森林の鮮やかなコンゴウインコ。12月11日リオ抽選会を経て、12月14日〜21日にVisa先行販売が実施されます。",
+    "2026年12月6日にサンパウロCCXPで女王マルタによってお披露目された公式マスコット「ザナラ（Zanara）」は、ブラジル大西洋岸森林（マタ・アトランティカ）の鮮やかなコンゴウインコ（アララ）。南米初の女子W杯と豊かな生物多様性を象徴し、12月11日リオ抽選会を経て12月14日〜21日のVisa先行販売へと大会を盛り上げます。",
   hubMascotCtaDraw: "公式グループA–H →",
   hubMascotCtaTickets: "チケット＆ブラジル旅行ガイド →",
   hubMascotFacts: [
+    { label: "公式名称", value: "ザナラ（Zanara） · 2027ブラジル大会公式マスコット" },
     { label: "発表日", value: "2026年12月6日 · サンパウロCCXP（マルタ登壇）" },
-    { label: "モチーフ", value: "ブラジル大西洋岸森林のコンゴウインコ" },
+    { label: "モチーフ・由来", value: "ブラジル大西洋岸森林のコンゴウインコ（arara）" },
     { label: "次のステップ", value: "2026年12月14〜21日 · Visa先行販売（30レアル〜）" },
   ],
   hubFaqHeading: "よくある質問",
@@ -1643,6 +1925,25 @@ const JA: WwcCopy = {
   teamsAzPlayoffNote:
     "大陸間PO最終ラウンド（2027年2月23日〜3月6日）配置先：パス1 オーストリア（23位）vs エルサルバドル（77位）→ A組（A4）・パス2 ベネズエラ（42位）vs 南アフリカ（49位）→ D組（D4）・パス3 ハイチ（45位）vs ガーナ（55位）→ E組（E2）。",
   teamsCtaTickets: "チケット＆ブラジル旅行ガイド →",
+  teamsFaqHeading: "2027年 出場決定国リスト＆大陸間プレーオフ FAQ",
+  teamsFaqs: [
+    {
+      q: "2027 FIFA女子ワールドカップの出場決定29カ国はどこですか？",
+      a: "12月11日のリオ抽選会時点でグループA〜Hに入った確定29カ国は、開催国ブラジル（A1）、欧州のスペイン・イングランド・ドイツ・フランス・デンマーク・オランダ・スウェーデン・イタリア・ノルウェー・アイスランド・アイルランド、北中米のアメリカ・カナダ・ジャマイカ・メキシコ、アジアの日本・オーストラリア・中国・北朝鮮・韓国・フィリピン、アフリカのアルジェリア・カメルーン・マラウイ・モロッコ、南米のアルゼンチン・コロンビア、オセアニアのニュージーランドです。",
+    },
+    {
+      q: "なでしこジャパン（日本）、アメリカ、イングランド、オーストラリアは何組ですか？",
+      a: "ポット1の日本はグループG（メキシコ・オランダ・アルジェリア）、アメリカはグループH（スウェーデン・アイルランド・フィリピン）、イングランドはグループB（デンマーク・コロンビア・モロッコ）、ポット2のオーストラリアはグループC（スペイン・マラウイ・アルゼンチン）に入りました。",
+    },
+    {
+      q: "残り3枠を決める2027年2〜3月の大陸間プレーオフはどこに配置されますか？",
+      a: "一発勝負の決勝3カード（2027年2月23日〜3月6日）はすでに組が確定しており、パス1 オーストリア対エルサルバドル勝者はA組（A4）、パス2 ベネズエラ対南アフリカ勝者はD組（D4）、パス3 ハイチ対ガーナ勝者はE組（E2）に入ります。",
+    },
+    {
+      q: "2027年ブラジル大会で女子W杯に初出場する国はどこですか？",
+      a: "確定国ではアイスランド（F組）、アルジェリア（G組）、マラウイ（C組）の3カ国が初出場を果たし、パス1のエルサルバドルも勝てば初出場となります。",
+    },
+  ],
   stadiumsEyebrow: "2027 FIFA 女子ワールドカップ · 2027年6月24日 – 7月25日",
   stadiumsH1: "ブラジル公式8スタジアム",
   stadiumsLead: (cap) =>
@@ -1656,6 +1957,25 @@ const JA: WwcCopy = {
   seatsLabel: "席",
   stadiumsCtaDraw: "公式グループA–H",
   stadiumsCtaTeams: (c, t) => `出場国 (${c}/${t})`,
+  stadiumsFaqHeading: "ブラジル2027 開催スタジアム・都市・気候 FAQ",
+  stadiumsFaqs: [
+    {
+      q: "2027年女子ワールドカップを開催するブラジルの8スタジアムと都市は？",
+      a: "公式8会場はマラカナン（リオデジャネイロ、78,838席）、マネ・ガヒンシャ（ブラジリア、72,788席）、アレーナ・カステロン（フォルタレザ、63,903席）、ミネイロン（ベロオリゾンテ、61,927席）、ベイラ＝リオ（ポルトアレグレ、50,842席）、アレーナ・イタケーラ（サンパウロ、49,205席）、アレーナ・フォンチ・ノヴァ（サルバドール、47,915席）、アレーナ・ペルナンブーコ（レシフェ、44,300席）です。",
+    },
+    {
+      q: "開催国ブラジル代表はグループAの3試合をどのスタジアムで戦いますか？",
+      a: "A1固定のブラジルは6月24日にリオのマラカナン（開幕戦ニュージーランド戦）、6月29日にサンパウロのアレーナ・イタケーラ（北朝鮮戦）、7月4日にブラジリアのマネ・ガヒンシャ（パス1勝者戦）でプレーします。",
+    },
+    {
+      q: "準決勝・3位決定戦・決勝はどのスタジアムで開催されますか？",
+      a: "リオのマラカナンが準決勝1試合と7月25日の決勝を開催し、サンパウロのアレーナ・イタケーラがもう1つの準決勝と7月24日の3位決定戦を開催します。",
+    },
+    {
+      q: "6月〜7月のブラジル8会場の気候・気温はどうなっていますか？",
+      a: "6〜7月は南半球の冬にあたり、フォルタレザ（24〜31°C）、雨季のレシフェ（22〜29°C）・サルバドール（22〜28°C）は温暖、リオ（20〜26°C）・高地ブラジリア（15〜26°C、乾燥）・ベロオリゾンテ（15〜25°C）・サンパウロ（14〜23°C）は穏やかな乾季、最南端ポルトアレグレは10〜19°Cと最も冷え込みます。",
+    },
+  ],
 };
 
 const DICT: Record<Lang, WwcCopy> = { en: EN, tr: TR, pt: PT, es: ES, fr: FR, de: DE, ar: AR, ja: JA };
