@@ -93,6 +93,15 @@ function PrimaryIcon({ href }: { href: string }) {
           <path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
         </svg>
       );
+    case "/womens-world-cup-2027/groups":
+      return (
+        <svg {...common} xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      );
     case "/womens-world-cup-2027/draw":
       return (
         <svg {...common} xmlns="http://www.w3.org/2000/svg">
@@ -415,6 +424,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   // Pure 2027 edition links — preserve localized prefix when browsing /[lang]/womens-world-cup-2027*.
   const wwcDesktopLinks = [
     { basePath: "/womens-world-cup-2027" as const, label: wwc.subOverview },
+    { basePath: "/womens-world-cup-2027/groups" as const, label: wwc.subGroups },
     { basePath: "/womens-world-cup-2027/draw" as const, label: wwc.subDraw },
     { basePath: "/womens-world-cup-2027/teams" as const, label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
     { basePath: "/womens-world-cup-2027/stadiums" as const, label: wwc.subStadiums },
@@ -494,7 +504,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                       key={l.href}
                       href={l.href}
                       aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap rounded px-2.5 py-2 font-heading text-sm font-bold uppercase tracking-wide transition ${
+                      className={`whitespace-nowrap rounded px-2 py-2 font-heading text-[13px] font-bold uppercase tracking-wide transition xl:px-2.5 xl:text-sm ${
                         active
                           ? "bg-accent text-onAccent"
                           : "text-muted hover:bg-hover hover:text-ink"

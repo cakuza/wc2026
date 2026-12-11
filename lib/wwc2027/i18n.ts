@@ -60,6 +60,7 @@ export interface WwcCopy {
   // Navigation & subnav
   navLabel: string;
   subOverview: string;
+  subGroups: string;
   subDraw: string;
   subTeams: (confirmed: number, total: number) => string;
   subStadiums: string;
@@ -224,6 +225,7 @@ export interface WwcCopy {
 const EN: WwcCopy = {
   navLabel: "2027 Brazil",
   subOverview: "Overview",
+  subGroups: "Groups & Schedule",
   subDraw: "Dec 11 Draw",
   subTeams: (c, t) => `Teams (${c}/${t})`,
   subStadiums: "8 Stadiums",
@@ -411,6 +413,7 @@ const EN: WwcCopy = {
 const TR: WwcCopy = {
   navLabel: "2027 Brezilya",
   subOverview: "Genel Bakış",
+  subGroups: "Gruplar & Fikstür",
   subDraw: "11 Aralık Kurası",
   subTeams: (c, t) => `Takımlar (${c}/${t})`,
   subStadiums: "8 Stadyum",
@@ -598,6 +601,7 @@ const PT: WwcCopy = {
   ...EN,
   navLabel: "Brasil 2027",
   subOverview: "Visão Geral",
+  subGroups: "Grupos e Tabela",
   subDraw: "Sorteio 11 Dez",
   subTeams: (c, t) => `Seleções (${c}/${t})`,
   subStadiums: "8 Estádios",
@@ -776,6 +780,7 @@ const ES: WwcCopy = {
   ...EN,
   navLabel: "Brasil 2027",
   subOverview: "Resumen",
+  subGroups: "Grupos y Partidos",
   subDraw: "Sorteo 11 Dic",
   subTeams: (c, t) => `Selecciones (${c}/${t})`,
   subStadiums: "8 Estadios",
@@ -796,7 +801,7 @@ const ES: WwcCopy = {
   spotMeta: "Brasil · 24 junio – 25 julio 2027",
   spotTitle: "Copa Mundial Femenina de la FIFA 2027 Brasil",
   spotDesc: (c, t) =>
-    `El Sorteo Final del 11 de diciembre en el MAM Río definió los Grupos A–H oficiales: Brasil abre ante Nueva Zelanda el 24 de junio en el Maracaná, España lidera el Grupo C con Argentina, Colombia se mide a Inglaterra en el B y EE. UU. choca con Suecia en el H (8 jul, Porto Alegre). Hay ${c} de ${t} selecciones confirmadas y 3 cupos en el repechaje de feb–mar 2027.`,
+    `El Sorteo Final del 11 de diciembre en el MAM Río definió los Grupos A–H del Mundial Femenino 2027 (Mundial Femenil Brasil 2027): Brasil abre ante Nueva Zelanda el 24 de junio en el Maracaná, México juega en el Grupo G (Japón, Países Bajos y Argelia), España y Argentina comparten el C, Colombia choca con Inglaterra en el B y EE. UU. con Suecia en el H. Hay ${c} de ${t} selecciones confirmadas.`,
   spotProgressLabel: "Selecciones Clasificadas",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Selecciones (${pct}%)`,
   spotCtaHub: "Guía Brasil 2027",
@@ -809,7 +814,7 @@ const ES: WwcCopy = {
   hubEyebrow: "10ª Copa Mundial Femenina FIFA · Brasil · 24 jun – 25 jul 2027",
   hubH1: "Copa Mundial Femenina de la FIFA 2027 Brasil",
   hubLead: (c) =>
-    `El primer Mundial Femenino en Sudamérica reúne a 32 selecciones y 64 partidos en 8 estadios de Brasil, abriendo el 24 de junio con Brasil vs. Nueva Zelanda y cerrando el 25 de julio en el Maracaná. Explora los Grupos A–H oficiales del sorteo del 11 de diciembre, las ${c} clasificadas, la Preventa Visa (14–21 dic) y las 8 sedes.`,
+    `El primer Mundial Femenino (Mundial Femenil 2027) en Sudamérica reúne a 32 selecciones y 64 partidos en 8 estadios de Brasil, abriendo el 24 de junio con Brasil vs. Nueva Zelanda y cerrando el 25 de julio en el Maracaná. Explora los Grupos A–H y el calendario completo tras el sorteo del 11 de diciembre, las ${c} clasificadas, la Preventa Visa (14–21 dic) y las 8 sedes.`,
   statTeams: "Selecciones",
   statTeamsSub: "Confirmadas hasta hoy",
   statFormat: "Grupos y Formato",
@@ -952,6 +957,7 @@ const FR: WwcCopy = {
   ...EN,
   navLabel: "Brésil 2027",
   subOverview: "Aperçu",
+  subGroups: "Groupes & Matchs",
   subDraw: "Tirage 11 Déc",
   subTeams: (c, t) => `Équipes (${c}/${t})`,
   subStadiums: "8 Stades",
@@ -1127,6 +1133,7 @@ const DE: WwcCopy = {
   ...EN,
   navLabel: "Brasilien 2027",
   subOverview: "Übersicht",
+  subGroups: "Gruppen & Spiele",
   subDraw: "Auslosung 11. Dez",
   subTeams: (c, t) => `Teams (${c}/${t})`,
   subStadiums: "8 Stadien",
@@ -1302,6 +1309,7 @@ const AR: WwcCopy = {
   ...EN,
   navLabel: "البرازيل 2027",
   subOverview: "نظرة عامة",
+  subGroups: "المجموعات والجدول",
   subDraw: "قرعة 11 ديسمبر",
   subTeams: (c, t) => `المنتخبات (${c}/${t})`,
   subStadiums: "8 ملاعب",
@@ -1478,6 +1486,7 @@ const JA: WwcCopy = {
   ...EN,
   navLabel: "2027 ブラジル",
   subOverview: "概要",
+  subGroups: "グループ＆日程",
   subDraw: "12/11 抽選会",
   subTeams: (c, t) => `出場国 (${c}/${t})`,
   subStadiums: "8スタジアム",
