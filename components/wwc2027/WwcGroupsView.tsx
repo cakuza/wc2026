@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
+import { useTimezone } from "@/components/TimezoneProvider";
+import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
 import { WwcBracketPredictor } from "@/components/wwc2027/WwcBracketPredictor";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
@@ -16,11 +18,14 @@ import {
   type SimTeam,
 } from "@/lib/wwc2027/drawSimulator";
 import {
+  BRAZIL_HOST_TIMEZONE,
   WWC2027_GROUP_FIXTURES,
   WWC2027_KNOCKOUT_FIXTURES,
   formatScheduleDate,
+  formatViewerLocalKickoff,
   getWwcGroupsPageCopy,
   localizeBrazilCity,
+  toBrazilKickoffIso,
 } from "@/lib/wwc2027/groupsScheduleData";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
@@ -56,6 +61,29 @@ export function WwcGroupsView() {
 
   const [selectedGroup, setSelectedGroup] = useState<SimGroupLetter | "ALL">("ALL");
   const [teamQuery, setTeamQuery] = useState<string>("");
+  const { timeZone, setTimeZone } = useTimezone();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const tzOptions = useMemo(() => {
+    const list: { value: string; label: string }[] = [
+      { value: BRAZIL_HOST_TIMEZONE, label: gp.tzBrazilOption },
+    ];
+    if (
+      mounted &&
+      timeZone &&
+      timeZone !== BRAZIL_HOST_TIMEZONE &&
+      !COMMON_TIMEZONES.includes(timeZone)
+    ) {
+      list.push({ value: timeZone, label: formatTimeZoneLabel(timeZone) });
+    }
+    for (const tz of COMMON_TIMEZONES) {
+      list.push({ value: tz, label: formatTimeZoneLabel(tz) });
+    }
+    return list;
+  }, [gp.tzBrazilOption, mounted, timeZone]);
 
   const formatTeam = (team: SimTeam) => {
     if (team.isPlaceholder) {
@@ -219,6 +247,27 @@ export function WwcGroupsView() {
             )}
           </div>
         </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3 text-xs">
+          <label
+            htmlFor="wwc-groups-tz-select"
+            className="font-heading text-[11px] font-extrabold uppercase tracking-wider text-muted"
+          >
+            {gp.tzSelectLabel}
+          </label>
+          <select
+            id="wwc-groups-tz-select"
+            value={mounted ? timeZone : BRAZIL_HOST_TIMEZONE}
+            onChange={(e) => setTimeZone(e.target.value)}
+            className="rounded-md border border-lineStrong bg-surfaceRaised px-2.5 py-1.5 text-xs font-semibold text-ink focus:border-accent focus:outline-none"
+          >
+            {tzOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </section>
 
       {/* All 8 Official Groups A–H + All 48 Group Stage Matchups */}
@@ -298,6 +347,10 @@ export function WwcGroupsView() {
                     const home = grp.teams[fx.homeSlot];
                     const away = grp.teams[fx.awaySlot];
                     const dateStr = formatScheduleDate(fx.dateIso, fx.dateEndIso, lang);
+                    const isoKickoff = toBrazilKickoffIso(fx.dateIso, fx.kickoffBrt);
+                    const localKickoff = mounted
+                      ? formatViewerLocalKickoff(fx.dateIso, fx.kickoffBrt, timeZone, lang)
+                      : null;
                     const venueStr = fx.lockedVenueCity
                       ? `${fx.lockedStadium ? `${fx.lockedStadium}, ` : ""}${localizeBrazilCity(fx.lockedVenueCity, lang)}`
                       : fx.candidateCities
@@ -310,9 +363,24 @@ export function WwcGroupsView() {
                         className="flex flex-col justify-between gap-1 rounded-md border border-line/80 bg-surface px-3 py-2 sm:flex-row sm:items-center sm:gap-2"
                       >
                         <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
-                          <span className="shrink-0 rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase text-accentText tabular-nums">
-                            {dateStr}
+                          <span className="shrink-0 rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-[10px] font-extrabold text-faint tabular-nums">
+                            #{fx.matchNumber}
                           </span>
+                          <time
+                            dateTime={isoKickoff}
+                            className="shrink-0 rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase text-accentText tabular-nums"
+                          >
+                            {dateStr} · {fx.kickoffBrt} BRT
+                          </time>
+                          {localKickoff ? (
+                            <span
+                              dir="ltr"
+                              title={timeZone}
+                              className="shrink-0 rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-heading text-[10px] font-bold text-emerald-400 tabular-nums"
+                            >
+                              {localKickoff}
+                            </span>
+                          ) : null}
                           <span className="inline-flex items-center gap-1 whitespace-nowrap font-heading font-extrabold uppercase text-ink">
                             {home.code ? <Flag code={home.code} width={15} height={10} /> : null}
                             <span>{formatTeam(home)}</span>
@@ -395,6 +463,10 @@ export function WwcGroupsView() {
             <tbody>
               {WWC2027_KNOCKOUT_FIXTURES.map((km) => {
                 const isFinal = km.round === "final";
+                const koIso = toBrazilKickoffIso(km.dateIso, km.kickoffBrt);
+                const koLocal = mounted
+                  ? formatViewerLocalKickoff(km.dateIso, km.kickoffBrt, timeZone, lang)
+                  : null;
                 return (
                   <tr
                     key={km.matchNumber}
@@ -416,7 +488,18 @@ export function WwcGroupsView() {
                       {gp.roundLabels[km.round]}
                     </td>
                     <td className="px-4 py-2.5 font-heading text-xs font-bold text-ink tabular-nums">
-                      {formatScheduleDate(km.dateIso, undefined, lang)}
+                      <time dateTime={koIso}>
+                        {formatScheduleDate(km.dateIso, undefined, lang)} · {km.kickoffBrt} BRT
+                      </time>
+                      {koLocal ? (
+                        <span
+                          dir="ltr"
+                          title={timeZone}
+                          className="ms-1.5 inline-block rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10.5px] font-bold text-emerald-400 tabular-nums"
+                        >
+                          {koLocal}
+                        </span>
+                      ) : null}
                     </td>
                     <td className="px-4 py-2.5 font-heading text-xs font-extrabold uppercase text-accentText">
                       <span dir="ltr" className="inline-block">
