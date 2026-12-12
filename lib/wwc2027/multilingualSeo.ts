@@ -486,7 +486,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "Açılış maçı ve öne çıkan grup karşılaşmaları hangileri?",
-      a: "Ev sahibi Brezilya, 24 Haziran 2027'de Rio Maracanã'da Yeni Zelanda ile açılış maçına çıkacak; ardından 29 Haziran'da São Paulo'da Kuzey Kore ve 4 Temmuz'da Brasília'da Yol 1 galibiyle karşılaşacak. H Grubu'ndaki İsveç – ABD karşılaşması ise 8 Temmuz 2027'de Porto Alegre Beira-Rio'da oynanacak.",
+      a: "Ev sahibi Brezilya, 24 Haziran 2027'de (16:00 BRT) Rio Maracanã'da Yeni Zelanda ile açılış maçına çıkacak; ardından 29 Haziran'da São Paulo'da Kuzey Kore ve 4 Temmuz'da Brasília'da Yol 1 galibiyle karşılaşacak. H Grubu'ndaki İsveç – ABD karşılaşması ise 8 Temmuz 2027'de Brasília Mané Garrincha'da oynanacak.",
     },
     {
       q: "Aynı konfederasyondan iki takım aynı gruba düşebilir mi?",
@@ -522,7 +522,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "¿Cuál es el partido inaugural y cuándo juega México en el Mundial Femenil 2027?",
-      a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 en el Maracaná de Río. En el Grupo G del Mundial Femenil 2027, México (G2) juega ante Japón (28 jun), Argelia (3 jul) y Países Bajos (8 jul), mientras Suecia y EE. UU. cierran el Grupo H el 8 de julio en Porto Alegre.",
+      a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 (16:00 BRT) en el Maracaná de Río. En el Grupo G del Mundial Femenil 2027, México (G2) juega ante Japón (28 jun, Belo Horizonte), Argelia (3 jul, Recife) y Países Bajos (8 jul, Fortaleza), mientras Suecia y EE. UU. cierran el Grupo H el 8 de julio en Brasilia.",
     },
     {
       q: "¿Pueden coincidir dos selecciones de la misma confederación?",
@@ -540,7 +540,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "Quelle est l'affiche du match d'ouverture et des chocs confirmés ?",
-      a: "Le Brésil affrontera la Nouvelle-Zélande en match d'ouverture le jeudi 24 juin 2027 au Maracanã de Rio, avant la Corée du Nord à São Paulo (29 juin) et la Voie 1 à Brasília (4 juil.). Dans le Groupe H, Suède – États-Unis se jouera le 8 juillet 2027 à Porto Alegre.",
+      a: "Le Brésil affrontera la Nouvelle-Zélande en match d'ouverture le jeudi 24 juin 2027 (16h00 BRT) au Maracanã de Rio, avant la Corée du Nord à São Paulo (29 juin) et la Voie 1 à Brasília (4 juil.). Dans le Groupe H, Suède – États-Unis se jouera le 8 juillet 2027 à Brasília (Mané Garrincha).",
     },
     {
       q: "Deux équipes d'une même confédération peuvent-elles se rencontrer en poules ?",
@@ -558,7 +558,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "Wer bestreitet das Eröffnungsspiel und welche Topspiele stehen fest?",
-      a: "Gastgeber Brasilien eröffnet das Turnier am 24. Juni 2027 im Maracanã gegen Neuseeland, spielt am 29. Juni in São Paulo gegen Nordkorea und am 4. Juli in Brasília gegen Pfad 1. In Gruppe H treffen Schweden und die USA am 8. Juli 2027 in Porto Alegre aufeinander.",
+      a: "Gastgeber Brasilien eröffnet das Turnier am 24. Juni 2027 (16:00 BRT) im Maracanã gegen Neuseeland, spielt am 29. Juni in São Paulo gegen Nordkorea und am 4. Juli in Brasília gegen Pfad 1. In Gruppe H treffen Schweden und die USA am 8. Juli 2027 in Brasília (Mané Garrincha) aufeinander.",
     },
     {
       q: "Dürfen zwei Teams desselben Kontinents in eine Gruppe?",
@@ -576,7 +576,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "من يلعب في مباراة الافتتاح وأبرز المواجهات المؤكدة؟",
-      a: "تواجه البرازيل منتخب نيوزيلندا في المباراة الافتتاحية يوم 24 يونيو 2027 على ملعب ماراكانا في ريو، ثم كوريا الشمالية في ساو باولو (29 يونيو) والفائز من المسار 1 في برازيليا (4 يوليو). وفي المجموعة H تلتقي السويد والولايات المتحدة يوم 8 يوليو 2027 في بورتو أليغري.",
+      a: "تواجه البرازيل منتخب نيوزيلندا في المباراة الافتتاحية يوم 24 يونيو 2027 (16:00 بتوقيت البرازيل) على ملعب ماراكانا في ريو، ثم كوريا الشمالية في ساو باولو (29 يونيو) والفائز من المسار 1 في برازيليا (4 يوليو). وفي المجموعة H تلتقي السويد والولايات المتحدة يوم 8 يوليو 2027 في برازيليا (ملعب ماني غارينشا).",
     },
     {
       q: "هل يمكن وقوع منتخبين من نفس القارة في مجموعة واحدة؟",
@@ -594,7 +594,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "開幕戦および注目カードの開催日・会場は？",
-      a: "開幕戦は2027年6月24日にリオのマラカナンで開催国ブラジル対ニュージーランドが行われ、続いてブラジルは6月29日にサンパウロで北朝鮮、7月4日にブラジリアでパス1勝者と対戦します。H組のスウェーデン対アメリカは7月8日にポルト・アレグレで開催されます。",
+      a: "開幕戦は2027年6月24日（16:00 BRT）にリオのマラカナンで開催国ブラジル対ニュージーランドが行われ、続いてブラジルは6月29日にサンパウロで北朝鮮、7月4日にブラジリアでパス1勝者と対戦します。H組のスウェーデン対アメリカは7月8日にブラジリア（マネ・ガリンシャ）で開催されます。",
     },
     {
       q: "同じ大陸連盟の国が同じグループに入ることはありますか？",

@@ -252,7 +252,7 @@ const EN: WwcCopy = {
   spotMeta: "Brazil · June 24 – July 25, 2027",
   spotTitle: "2027 FIFA Women's World Cup Brazil",
   spotDesc: (c, t) =>
-    `The December 11, 2026 Final Draw at MAM Rio is complete: all 8 official Groups A–H are set. Hosts Brazil open against New Zealand on June 24, 2027 at the Maracanã, defending champions Spain top Group C, England headline Group B, and USA meet Sweden in Group H (July 8, Porto Alegre). ${c} of ${t} teams are confirmed, with 3 Feb–Mar 2027 play-off finals completing the field.`,
+    `The December 11, 2026 Final Draw at MAM Rio is complete: all 8 official Groups A–H are set. Hosts Brazil open against New Zealand on June 24, 2027 at the Maracanã, defending champions Spain top Group C, England headline Group B, and USA meet Sweden in Group H (July 8, Brasília). ${c} of ${t} teams are confirmed, with 3 Feb–Mar 2027 play-off finals completing the field.`,
   spotProgressLabel: "Qualified Field",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Teams (${pct}%)`,
   spotCtaHub: "2027 Brazil Hub",
@@ -297,7 +297,7 @@ const EN: WwcCopy = {
   hubMascotEyebrow: "Official Tournament Mascot · Unveiled Dec 6, 2026",
   hubMascotHeading: "Meet Zanara — Official Mascot of the 2027 Women's World Cup Brazil",
   hubMascotBody:
-    "Unveiled by six-time World Player of the Year Marta at CCXP in São Paulo on December 6, 2026, Zanara is a vibrant Atlantic Forest macaw (arara) wearing Brazil's gold-and-green colors to celebrate joy, biodiversity, and South America's first Women's World Cup. After welcoming all 32 slots at the December 11 MAM Rio Final Draw, Zanara leads into the December 14–21 Exclusive Visa Presale.",
+    "Unveiled by six-time World Player of the Year Marta at CCXP in São Paulo on December 6, 2026, Zanara is a vibrant red-and-green Atlantic Forest macaw (arara) celebrating joy, biodiversity, and South America's first Women's World Cup. After welcoming all 32 slots at the December 11 MAM Rio Final Draw, Zanara leads into the December 14–21 Exclusive Visa Presale.",
   hubMascotCtaDraw: "Official Groups A–H →",
   hubMascotCtaTickets: "Tickets & Brazil Travel Guide →",
   hubMascotFacts: [
@@ -319,7 +319,7 @@ const EN: WwcCopy = {
   drawEyebrow: "2027 FIFA Women's World Cup · MAM Rio Official Results",
   drawH1: "Official Final Draw Results: Groups A–H",
   drawLead:
-    "All 32 slots for Brazil 2027 were drawn into Groups A–H on Friday, December 11, 2026 at the Museum of Modern Art (MAM Rio) in Rio de Janeiro. Hosts Brazil open against New Zealand on June 24, 2027 at the Maracanã, Spain lead Group C, England headline Group B, and the United States face Sweden in Group H on July 8 in Porto Alegre.",
+    "All 32 slots for Brazil 2027 were drawn into Groups A–H on Friday, December 11, 2026 at the Museum of Modern Art (MAM Rio) in Rio de Janeiro. Hosts Brazil open against New Zealand on June 24, 2027 (16:00 BRT) at the Maracanã, Spain lead Group C, England headline Group B, and the United States face Sweden in Group H on July 8 in Brasília.",
   drawCdLabel: "Final Draw Status (Dec 11, 2026)",
   drawCdExpired: "Completed · Official Groups A–H Confirmed",
   drawWatchHeading: "Ceremony Replay & Broadcast Details",
@@ -353,7 +353,7 @@ const EN: WwcCopy = {
   drawProjectedLead: "Set by FIFA's December 7, 2026 Women's World Ranking: Canada (#8) moved into Pot 1 ahead of Netherlands (#9) and Sweden (#10), while England climbed to #2.",
   drawBoardHeading: "Official Groups A–H Confirmed",
   drawBoardLead:
-    "All 32 slots (A1–H4) above reflect the official December 11 MAM Rio draw, including Group A's June 24 Brazil vs. New Zealand opener at the Maracanã and Group H's July 8 Sweden vs. USA clash in Porto Alegre.",
+    "All 32 slots (A1–H4) above reflect the official December 11 MAM Rio draw, including Group A's June 24 Brazil vs. New Zealand opener at the Maracanã and Group H's July 8 Sweden vs. USA clash in Brasília.",
   drawGroupLabel: (g) => `Group ${g}`,
   drawSlotPending: "Play-Off Path",
   drawPlayoffHeading: "Global Play-Off Paths Placed Into Groups A, D & E",
@@ -407,7 +407,7 @@ const EN: WwcCopy = {
     },
     {
       q: "Which 2027 Women's World Cup groups are the USA (USWNT) and England (Lionesses) in?",
-      a: "Both qualified directly as Pot 1 seeds: four-time champions United States (USWNT, FIFA #4) headline Group H alongside Sweden, Republic of Ireland, and Philippines (facing Sweden on July 8 in Porto Alegre), while European champions England (FIFA #2) top Group B against Denmark, Colombia, and Morocco.",
+      a: "Both qualified directly as Pot 1 seeds: four-time champions United States (USWNT, FIFA #4) headline Group H alongside Sweden, Republic of Ireland, and Philippines (facing Sweden on July 8 in Brasília), while European champions England (FIFA #2) top Group B against Denmark, Colombia, and Morocco.",
     },
     {
       q: "What pot and group are Australia's Matildas in for the 2027 Women's World Cup?",
@@ -419,14 +419,14 @@ const EN: WwcCopy = {
     },
     {
       q: "Which nations are making their Women's World Cup debut in Brazil 2027?",
-      a: "Three confirmed qualifiers make their first-ever FIFA Women's World Cup appearance in 2027: Iceland (Group F), Algeria (Group G), and Malawi (Group C), while El Salvador can become a fourth debutant via Play-Off Path 1.",
+      a: "Three confirmed qualifiers make their first-ever FIFA Women's World Cup appearance in 2027: Iceland (Group F), Algeria (Group G), and Malawi (Group C). A fourth debutant is guaranteed via Play-Off Path 1 (Austria vs. El Salvador — neither has played at a Women's World Cup before), and Venezuela can become a fifth via Path 2.",
     },
   ],
 
   stadiumsEyebrow: "2027 FIFA Women's World Cup · June 24 – July 25, 2027",
   stadiumsH1: "8 Official Brazil Host Stadiums",
   stadiumsLead: (cap) =>
-    `Brazil's 8 host stadiums hold ${cap} combined seats across four regions (Northeast, Central-West, Southeast, and South), led by Estádio do Maracanã in Rio de Janeiro (Brazil vs. New Zealand Jun 24 Opener & Jul 25 Final), Arena Itaquera in São Paulo (Brazil vs. North Korea Jun 29, Semi-final & Third-place Match), Mané Garrincha in Brasília (Path 1 vs. Brazil Jul 4), and Beira-Rio in Porto Alegre (Sweden vs. USA Jul 8).`,
+    `Brazil's 8 host stadiums hold ${cap} combined seats across four regions (Northeast, Central-West, Southeast, and South), led by Estádio do Maracanã in Rio de Janeiro (Brazil vs. New Zealand Jun 24 Opener & Jul 25 Final), Arena Itaquera in São Paulo (Brazil vs. North Korea Jun 29, Semi-final & Third-place Match), Mané Garrincha in Brasília (Path 1 vs. Brazil Jul 4 & Sweden vs. USA Jul 8), and Beira-Rio in Porto Alegre (USA vs. Philippines Jun 28 & Round of 16).`,
   stadiumsTableCaption: "Brazil 2027 Host Stadium Directory",
   colStadium: "Stadium",
   colCity: "Host City",
@@ -483,7 +483,7 @@ const TR: WwcCopy = {
   spotMeta: "Brezilya · 24 Haziran – 25 Temmuz 2027",
   spotTitle: "2027 FIFA Kadınlar Dünya Kupası Brezilya",
   spotDesc: (c, t) =>
-    `11 Aralık 2026 MAM Rio Final Kurası tamamlandı ve resmi A–H grupları kesinleşti: Ev sahibi Brezilya 24 Haziran 2027'de Maracanã'da Yeni Zelanda ile açılışı yapıyor; son şampiyon İspanya C, İngiltere B, ABD ve İsveç ise H Grubu'nda (8 Temmuz, Porto Alegre). ${c}/${t} takım kesinleşti; son 3 bilet Şubat–Mart 2027 play-off finallerinde belli olacak.`,
+    `11 Aralık 2026 MAM Rio Final Kurası tamamlandı ve resmi A–H grupları kesinleşti: Ev sahibi Brezilya 24 Haziran 2027'de Maracanã'da Yeni Zelanda ile açılışı yapıyor; son şampiyon İspanya C, İngiltere B, ABD ve İsveç ise H Grubu'nda (8 Temmuz, Brasília). ${c}/${t} takım kesinleşti; son 3 bilet Şubat–Mart 2027 play-off finallerinde belli olacak.`,
   spotProgressLabel: "Kesinleşen Takımlar",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Takım (%${pct})`,
   spotCtaHub: "2027 Brezilya Rehberi",
@@ -528,7 +528,7 @@ const TR: WwcCopy = {
   hubMascotEyebrow: "Resmi Turnuva Maskotu · 6 Aralık 2026'da Tanıtıldı",
   hubMascotHeading: "Zanara ile Tanışın — 2027 Kadınlar Dünya Kupası Brezilya Resmi Maskotu",
   hubMascotBody:
-    "6 Aralık 2026'da São Paulo'daki CCXP etkinliğinde 6 kez Dünya Yılın Futbolcusu seçilen Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na (Mata Atlântica) özgü sarı-yeşil renkli neşeli bir ara papağanı (arara). 11 Aralık MAM Rio kura töreninde sahneye çıkan Zanara'nın ardından 14–21 Aralık Özel Visa Ön Satışı başlıyor.",
+    "6 Aralık 2026'da São Paulo'daki CCXP etkinliğinde 6 kez Dünya Yılın Futbolcusu seçilen Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na (Mata Atlântica) özgü canlı kırmızı-yeşil tüylü neşeli bir ara papağanı (arara). 11 Aralık MAM Rio kura töreninde sahneye çıkan Zanara'nın ardından 14–21 Aralık Özel Visa Ön Satışı başlıyor.",
   hubMascotCtaDraw: "Resmi A–H Grupları →",
   hubMascotCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
   hubMascotFacts: [
@@ -550,7 +550,7 @@ const TR: WwcCopy = {
   drawEyebrow: "2027 FIFA Kadınlar Dünya Kupası · MAM Rio Resmi Sonuçları",
   drawH1: "Resmi Kura Sonuçları: A–H Grupları (11 Aralık 2026)",
   drawLead:
-    "Brezilya 2027'de yer alacak 32 takımın grup dağılımı 11 Aralık 2026 Cuma günü Rio de Janeiro'daki Modern Sanat Müzesi'nde (MAM Rio) kesinleşti. Ev sahibi Brezilya 24 Haziran 2027'de Maracanã'da Yeni Zelanda ile açılışı yaparken son şampiyon İspanya C, İngiltere B, ABD ve İsveç ise H Grubu'nda (8 Temmuz, Porto Alegre) eşleşti.",
+    "Brezilya 2027'de yer alacak 32 takımın grup dağılımı 11 Aralık 2026 Cuma günü Rio de Janeiro'daki Modern Sanat Müzesi'nde (MAM Rio) kesinleşti. Ev sahibi Brezilya 24 Haziran 2027'de (16:00 BRT) Maracanã'da Yeni Zelanda ile açılışı yaparken son şampiyon İspanya C, İngiltere B, ABD ve İsveç ise H Grubu'nda (8 Temmuz, Brasília) eşleşti.",
   drawCdLabel: "Final Kurası Durumu (11 Aralık 2026)",
   drawCdExpired: "Tamamlandı · Resmi A–H Grupları Kesinleşti",
   drawWatchHeading: "Tören Tekrarı ve Yayın Bilgileri",
@@ -583,7 +583,7 @@ const TR: WwcCopy = {
   drawProjectedLead: "7 Aralık 2026 FIFA sıralamasıyla 1. Torba netleşti: Kanada (#8) 1. Torbaya yükselirken Hollanda (#9) ve İsveç (#10) 2. Torbada kaldı; İngiltere 2. sıraya çıktı.",
   drawBoardHeading: "Resmi A–H Grupları Kesinleşti",
   drawBoardLead:
-    "Yukarıdaki 32 sıra (A1–H4), 24 Haziran Brezilya – Yeni Zelanda Maracanã açılışı ve 8 Temmuz İsveç – ABD Porto Alegre maçı dahil 11 Aralık MAM Rio resmi kura sonuçlarını yansıtır.",
+    "Yukarıdaki 32 sıra (A1–H4), 24 Haziran Brezilya – Yeni Zelanda Maracanã açılışı ve 8 Temmuz İsveç – ABD Brasília maçı dahil 11 Aralık MAM Rio resmi kura sonuçlarını yansıtır.",
   drawGroupLabel: (g) => `${g} Grubu`,
   drawSlotPending: "Play-Off Yolu",
   drawPlayoffHeading: "Kıtalararası Play-Off Yollarının Grupları Belli Oldu (A, D ve E)",
@@ -645,14 +645,14 @@ const TR: WwcCopy = {
     },
     {
       q: "Brezilya 2027'de ilk kez Kadınlar Dünya Kupası oynayacak ülkeler hangileri?",
-      a: "Doğrudan vize alan üç ülke turnuva tarihinde ilk kez sahne alacak: İzlanda (F Grubu), Cezayir (G Grubu) ve Malavi (C Grubu). El Salvador da Yol 1 finalini kazanırsa dördüncü yeni katılımcı olacak.",
+      a: "Doğrudan vize alan üç ülke turnuva tarihinde ilk kez sahne alacak: İzlanda (F Grubu), Cezayir (G Grubu) ve Malavi (C Grubu). Ayrıca Yol 1 finalindeki iki takımın da (Avusturya ve El Salvador) daha önce Kadınlar Dünya Kupası'na katılmamış olması dördüncü yeni katılımcıyı garantilerken, Yol 2'deki Venezuela da beşinci ilk katılımcı olma şansına sahip.",
     },
   ],
 
   stadiumsEyebrow: "2027 FIFA Kadınlar Dünya Kupası · 24 Haziran – 25 Temmuz 2027",
   stadiumsH1: "Brezilya'daki 8 Resmi Turnuva Stadyumu",
   stadiumsLead: (cap) =>
-    `Brezilya'nın 8 turnuva stadyumu toplam ${cap} koltuk kapasitesiyle dört bölgeye yayılıyor: Rio'daki Maracanã (24 Haz Brezilya – Yeni Zelanda Açılışı ve 25 Tem Finali), São Paulo Arena Itaquera (29 Haz Brezilya – Kuzey Kore ve Yarı Final), Brasília Mané Garrincha (4 Tem Yol 1 – Brezilya) ve Porto Alegre Beira-Rio (8 Tem İsveç – ABD) öne çıkıyor.`,
+    `Brezilya'nın 8 turnuva stadyumu toplam ${cap} koltuk kapasitesiyle dört bölgeye yayılıyor: Rio'daki Maracanã (24 Haz Brezilya – Yeni Zelanda Açılışı ve 25 Tem Finali), São Paulo Arena Itaquera (29 Haz Brezilya – Kuzey Kore ve Yarı Final), Brasília Mané Garrincha (4 Tem Yol 1 – Brezilya ve 8 Tem İsveç – ABD) ile Porto Alegre Beira-Rio (28 Haz ABD – Filipinler ve Son 16) öne çıkıyor.`,
   stadiumsTableCaption: "Brezilya 2027 Stadyum Rehberi",
   colStadium: "Stadyum",
   colCity: "Ev Sahibi Şehir",
@@ -708,7 +708,7 @@ const PT: WwcCopy = {
   spotMeta: "Brasil · 24 de junho – 25 de julho de 2027",
   spotTitle: "Copa do Mundo Feminina da FIFA 2027 Brasil",
   spotDesc: (c, t) =>
-    `O Sorteio Final de 11 de dezembro no MAM Rio definiu todos os Grupos A–H: o Brasil estreia contra a Nova Zelândia em 24 de junho no Maracanã, a Espanha lidera o Grupo C, a Inglaterra encabeça o B e EUA x Suécia se enfrentam no Grupo H (8 jul, Porto Alegre). ${c} de ${t} seleções já estão garantidas, restando 3 vagas na repescagem de fev–mar 2027.`,
+    `O Sorteio Final de 11 de dezembro no MAM Rio definiu todos os Grupos A–H: o Brasil estreia contra a Nova Zelândia em 24 de junho no Maracanã, a Espanha lidera o Grupo C, a Inglaterra encabeça o B e EUA x Suécia se enfrentam no Grupo H (8 jul, Brasília). ${c} de ${t} seleções já estão garantidas, restando 3 vagas na repescagem de fev–mar 2027.`,
   spotProgressLabel: "Seleções Garantidas",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Seleções (${pct}%)`,
   spotCtaHub: "Guia Brasil 2027",
@@ -752,7 +752,7 @@ const PT: WwcCopy = {
   hubMascotEyebrow: "Mascote Oficial da Copa Feminina 2027 · Revelada em 6 Dez 2026",
   hubMascotHeading: "Zanara — Conheça a Mascote da Copa do Mundo Feminina 2027 no Brasil",
   hubMascotBody:
-    "Apresentada pela rainha Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é a mascote oficial da Copa do Mundo Feminina da FIFA 2027: uma arara vibrante da Mata Atlântica brasileira em verde, amarelo e azul que simboliza alegria, biodiversidade e a primeira Copa Feminina na América do Sul. Após brilhar no Sorteio de 11 de dezembro no MAM Rio, a venda segue com a Pré-venda Exclusiva Visa (14 a 21 dez).",
+    "Apresentada pela rainha Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é a mascote oficial da Copa do Mundo Feminina da FIFA 2027: uma vibrante arara vermelha e verde da Mata Atlântica brasileira que simboliza alegria, biodiversidade e a primeira Copa Feminina na América do Sul. Após brilhar no Sorteio de 11 de dezembro no MAM Rio, a venda segue com a Pré-venda Exclusiva Visa (14 a 21 dez).",
   hubMascotCtaDraw: "Grupos Oficiais A–H →",
   hubMascotCtaTickets: "Guia de Ingressos e Viagem →",
   hubMascotFacts: [
@@ -772,7 +772,7 @@ const PT: WwcCopy = {
   drawEyebrow: "Copa do Mundo Feminina 2027 · Resultado Oficial MAM Rio",
   drawH1: "Resultado Oficial do Sorteio: Grupos A–H",
   drawLead:
-    "As 32 vagas do Brasil 2027 foram distribuídas nos Grupos A–H na sexta-feira, 11 de dezembro de 2026, no Museu de Arte Moderna (MAM Rio). O Brasil estreia contra a Nova Zelândia em 24 de junho no Maracanã, depois enfrenta a Coreia do Norte em São Paulo (29 jun) e a Chave 1 em Brasília (4 jul), enquanto EUA x Suécia duelam no Grupo H em 8 de julho em Porto Alegre.",
+    "As 32 vagas do Brasil 2027 foram distribuídas nos Grupos A–H na sexta-feira, 11 de dezembro de 2026, no Museu de Arte Moderna (MAM Rio). O Brasil estreia contra a Nova Zelândia em 24 de junho (16h00 BRT) no Maracanã, depois enfrenta a Coreia do Norte em São Paulo (29 jun) e a Chave 1 em Brasília (4 jul), enquanto EUA x Suécia duelam no Grupo H em 8 de julho em Brasília.",
   drawCdLabel: "Status do Sorteio Final (11 dez 2026)",
   drawCdExpired: "Concluído · Grupos Oficiais A–H Confirmados",
   drawWatchHeading: "Replay da Cerimônia e Transmissão",
@@ -804,7 +804,7 @@ const PT: WwcCopy = {
   drawProjectedLead: "Definido pelo Ranking FIFA de 7 de dezembro: o Canadá (#8) subiu ao Pote 1 à frente de Países Baixos (#9) e Suécia (#10), enquanto a Inglaterra chegou ao 2º lugar.",
   drawBoardHeading: "Grupos Oficiais A–H Confirmados",
   drawBoardLead:
-    "Todas as 32 posições (A1–H4) acima refletem o sorteio oficial de 11 de dezembro no MAM Rio, incluindo a abertura Brasil x Nova Zelândia no Maracanã (24 jun) e Suécia x EUA em Porto Alegre (8 jul).",
+    "Todas as 32 posições (A1–H4) acima refletem o sorteio oficial de 11 de dezembro no MAM Rio, incluindo a abertura Brasil x Nova Zelândia no Maracanã (24 jun) e Suécia x EUA em Brasília (8 jul).",
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Chave Repescagem",
   drawPlayoffHeading: "Chaves da Repescagem Mundial Sorteados nos Grupos A, D e E",
@@ -864,13 +864,13 @@ const PT: WwcCopy = {
     },
     {
       q: "Quais seleções estreiam na Copa do Mundo Feminina em 2027?",
-      a: "Três seleções já classificadas farão sua estreia histórica em 2027: Islândia (Grupo F), Argélia (Grupo G) e Malawi (Grupo C), com El Salvador ainda podendo estrear pela Chave 1.",
+      a: "Três seleções já classificadas farão sua estreia histórica em 2027: Islândia (Grupo F), Argélia (Grupo G) e Malawi (Grupo C). Uma quarta estreante já está garantida pela Chave 1 da repescagem (Áustria x El Salvador, ambas inéditas), e a Venezuela pode ser a quinta pela Chave 2.",
     },
   ],
   stadiumsEyebrow: "Copa do Mundo Feminina 2027 · 24 jun – 25 jul 2027",
   stadiumsH1: "8 Estádios Oficiais no Brasil",
   stadiumsLead: (cap) =>
-    `As 8 arenas brasileiras somam ${cap} lugares em quatro regiões do país, lideradas pelo Estádio do Maracanã no Rio (Abertura Brasil x Nova Zelândia em 24 jun e Final em 25 jul), Arena Itaquera em São Paulo (Brasil x Coreia do Norte em 29 jun e Semifinal), Mané Garrincha em Brasília (Chave 1 x Brasil em 4 jul) e Beira-Rio em Porto Alegre (Suécia x EUA em 8 jul).`,
+    `As 8 arenas brasileiras somam ${cap} lugares em quatro regiões do país, lideradas pelo Estádio do Maracanã no Rio (Abertura Brasil x Nova Zelândia em 24 jun e Final em 25 jul), Arena Itaquera em São Paulo (Brasil x Coreia do Norte em 29 jun e Semifinal), Mané Garrincha em Brasília (Chave 1 x Brasil em 4 jul e Suécia x EUA em 8 jul) e Beira-Rio em Porto Alegre (EUA x Filipinas em 28 jun e Oitavas).`,
   stadiumsTableCaption: "Diretório de Estádios Brasil 2027",
   colStadium: "Estádio",
   colCity: "Cidade-Sede",
@@ -990,7 +990,7 @@ const ES: WwcCopy = {
   drawEyebrow: "Copa Mundial Femenina 2027 · Resultados Oficiales MAM Río",
   drawH1: "Resultados Oficiales del Sorteo: Grupos A–H",
   drawLead:
-    "Las 32 plazas de Brasil 2027 quedaron repartidas en los Grupos A–H el viernes 11 de diciembre de 2026 en el MAM Río. Brasil inaugura el torneo frente a Nueva Zelanda el 24 de junio en el Maracaná, España encabeza el Grupo C junto a Argentina, Colombia choca con Inglaterra en el B y EE. UU. se enfrenta a Suecia en el H (8 jul, Porto Alegre).",
+    "Las 32 plazas de Brasil 2027 quedaron repartidas en los Grupos A–H el viernes 11 de diciembre de 2026 en el MAM Río. Brasil inaugura el torneo frente a Nueva Zelanda el 24 de junio (16:00 BRT) en el Maracaná, España encabeza el Grupo C junto a Argentina, Colombia choca con Inglaterra en el B y EE. UU. se enfrenta a Suecia en el H (8 jul, Brasilia).",
   drawCdLabel: "Estado del Sorteo Final (11 dic 2026)",
   drawCdExpired: "Completado · Grupos Oficiales A–H Confirmados",
   drawWatchHeading: "Repetición y Transmisión Oficial",
@@ -1021,7 +1021,7 @@ const ES: WwcCopy = {
   drawProjectedLead: "Fijado por el Ranking FIFA del 7 de diciembre: Canadá (#8) entra al Bombo 1 por delante de Países Bajos (#9) y Suecia (#10), mientras Inglaterra sube al #2.",
   drawBoardHeading: "Grupos Oficiales A–H Confirmados",
   drawBoardLead:
-    "Las 32 posiciones (A1–H4) reflejan el sorteo oficial del 11 de diciembre en el MAM Río, incluido el debut Brasil vs. Nueva Zelanda en el Maracaná (24 jun) y Suecia vs. EE. UU. en Porto Alegre (8 jul).",
+    "Las 32 posiciones (A1–H4) reflejan el sorteo oficial del 11 de diciembre en el MAM Río, incluido el debut Brasil vs. Nueva Zelanda en el Maracaná (24 jun) y Suecia vs. EE. UU. en Brasilia (8 jul).",
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Ruta Repechaje",
   drawPlayoffHeading: "Rutas del Repechaje Mundial Ubicadas en los Grupos A, D y E",
@@ -1080,13 +1080,13 @@ const ES: WwcCopy = {
     },
     {
       q: "¿Qué selecciones debutan en la Copa Mundial Femenina en Brasil 2027?",
-      a: "Tres selecciones clasificadas debutarán en un Mundial Femenino en 2027: Islandia (Grupo F), Argelia (Grupo G) y Malaui (Grupo C), mientras que El Salvador busca su debut en la Ruta 1 del repechaje.",
+      a: "Tres selecciones clasificadas debutarán en un Mundial Femenino en 2027: Islandia (Grupo F), Argelia (Grupo G) y Malaui (Grupo C). Además, la Ruta 1 del repechaje (Austria vs. El Salvador, ambas inéditas) garantiza una cuarta debutante, y Venezuela busca su estreno en la Ruta 2.",
     },
   ],
   stadiumsEyebrow: "Copa Mundial Femenina 2027 · 24 jun – 25 jul 2027",
   stadiumsH1: "8 Estadios Oficiales en Brasil",
   stadiumsLead: (cap) =>
-    `Los 8 estadios brasileños suman ${cap} asientos en cuatro regiones del país, encabezados por el Estadio Maracaná en Río (Inauguración Brasil vs. Nueva Zelanda el 24 jun y Final el 25 jul), Arena Itaquera en São Paulo (Brasil vs. Corea del Norte el 29 jun y Semifinal), Mané Garrincha en Brasilia (4 jul) y Beira-Rio en Porto Alegre (Suecia vs. EE. UU. el 8 jul).`,
+    `Los 8 estadios brasileños suman ${cap} asientos en cuatro regiones del país, encabezados por el Estadio Maracaná en Río (Inauguración Brasil vs. Nueva Zelanda el 24 jun y Final el 25 jul), Arena Itaquera en São Paulo (Brasil vs. Corea del Norte el 29 jun y Semifinal), Mané Garrincha en Brasilia (Brasil el 4 jul y Suecia vs. EE. UU. el 8 jul) y Beira-Rio en Porto Alegre (EE. UU. vs. Filipinas el 28 jun y Octavos).`,
   stadiumsTableCaption: "Directorio de Estadios Brasil 2027",
   colStadium: "Estadio",
   colCity: "Ciudad Sede",
@@ -1142,7 +1142,7 @@ const FR: WwcCopy = {
   spotMeta: "Brésil · 24 juin – 25 juillet 2027",
   spotTitle: "Coupe du Monde Féminine de la FIFA 2027 Brésil",
   spotDesc: (c, t) =>
-    `Le tirage au sort du 11 décembre au MAM Rio a fixé les Groupes A–H officiels : le Brésil ouvre face à la Nouvelle-Zélande le 24 juin au Maracanã, la France hérite du Groupe F (Islande, Cameroun, Jamaïque), l'Espagne mène le Groupe C et États-Unis – Suède s'affrontent dans le Groupe H (8 juil., Porto Alegre). ${c} équipes sur ${t} sont qualifiées avant les 3 barrages de fév–mars 2027.`,
+    `Le tirage au sort du 11 décembre au MAM Rio a fixé les Groupes A–H officiels : le Brésil ouvre face à la Nouvelle-Zélande le 24 juin au Maracanã, la France hérite du Groupe F (Islande, Cameroun, Jamaïque), l'Espagne mène le Groupe C et États-Unis – Suède s'affrontent dans le Groupe H (8 juil., Brasília). ${c} équipes sur ${t} sont qualifiées avant les 3 barrages de fév–mars 2027.`,
   spotProgressLabel: "Équipes Qualifiées",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Équipes (${pct}%)`,
   spotCtaHub: "Guide Brésil 2027",
@@ -1205,7 +1205,7 @@ const FR: WwcCopy = {
   drawEyebrow: "Coupe du Monde Féminine 2027 · Résultat Officiel MAM Rio",
   drawH1: "Résultat Officiel du Tirage : Groupes A–H",
   drawLead:
-    "Les 32 places de Brésil 2027 ont été réparties dans les Groupes A–H vendredi 11 décembre 2026 au MAM Rio. Le Brésil ouvrira face à la Nouvelle-Zélande le 24 juin au Maracanã, la France hérite du Groupe F (Islande, Cameroun, Jamaïque) et Suède – États-Unis aura lieu le 8 juillet à Porto Alegre.",
+    "Les 32 places de Brésil 2027 ont été réparties dans les Groupes A–H vendredi 11 décembre 2026 au MAM Rio. Le Brésil ouvrira face à la Nouvelle-Zélande le 24 juin (16h00 BRT) au Maracanã, la France hérite du Groupe F (Islande, Cameroun, Jamaïque) et Suède – États-Unis aura lieu le 8 juillet à Brasília.",
   drawCdLabel: "Statut du Tirage (11 déc. 2026)",
   drawCdExpired: "Terminé · Groupes Officiels A–H Confirmés",
   drawWatchHeading: "Replay et Diffusion Officielle",
@@ -1235,7 +1235,7 @@ const FR: WwcCopy = {
   drawProjectedBadge: "Confirmé · Classement FIFA 7 Déc.",
   drawProjectedLead: "Fixé par le classement FIFA du 7 décembre : le Canada (#8) intègre le Chapeau 1 devant les Pays-Bas (#9) et la Suède (#10), et l'Angleterre grimpe au 2e rang.",
   drawBoardHeading: "Groupes Officiels A–H Confirmés",
-  drawBoardLead: "Les 32 positions (A1–H4) reflètent le tirage officiel du 11 décembre au MAM Rio, dont le match d'ouverture Brésil – Nouvelle-Zélande au Maracanã (24 juin) et Suède – États-Unis à Porto Alegre (8 juil.).",
+  drawBoardLead: "Les 32 positions (A1–H4) reflètent le tirage officiel du 11 décembre au MAM Rio, dont le match d'ouverture Brésil – Nouvelle-Zélande au Maracanã (24 juin) et Suède – États-Unis à Brasília (8 juil.).",
   drawGroupLabel: (g) => `Groupe ${g}`,
   drawSlotPending: "Voie Barrage",
   drawPlayoffHeading: "Voies des Barrages Mondiaux Placées dans les Groupes A, D et E",
@@ -1295,7 +1295,7 @@ const FR: WwcCopy = {
     },
     {
       q: "Quelles nations disputent leur toute première Coupe du Monde Féminine en 2027 ?",
-      a: "Trois équipes qualifiées feront leurs débuts en 2027 : l'Islande (Groupe F), l'Algérie (Groupe G) et le Malawi (Groupe C), tandis que le Salvador reste en lice via la Voie 1.",
+      a: "Trois équipes qualifiées feront leurs débuts en 2027 : l'Islande (Groupe F), l'Algérie (Groupe G) et le Malawi (Groupe C). Un quatrième néophyte est garanti via la Voie 1 des barrages (Autriche – Salvador, deux nations inédites), et le Venezuela peut s'y ajouter via la Voie 2.",
     },
   ],
   stadiumsEyebrow: "Coupe du Monde Féminine 2027 · 24 juin – 25 juil 2027",
@@ -1357,7 +1357,7 @@ const DE: WwcCopy = {
   spotMeta: "Brasilien · 24. Juni – 25. Juli 2027",
   spotTitle: "FIFA Frauen-Weltmeisterschaft 2027 Brasilien",
   spotDesc: (c, t) =>
-    `Die Auslosung am 11. Dezember im MAM Rio hat alle Gruppen A–H festgelegt: Brasilien eröffnet am 24. Juni im Maracanã gegen Neuseeland, Deutschland trifft in Gruppe E auf Norwegen, Südkorea & Pfad 3, Spanien führt Gruppe C an und die USA spielen in Gruppe H gegen Schweden (8. Juli, Porto Alegre). ${c} von ${t} Teams stehen fest; 3 Plätze folgen in den Playoffs (Feb–März 2027).`,
+    `Die Auslosung am 11. Dezember im MAM Rio hat alle Gruppen A–H festgelegt: Brasilien eröffnet am 24. Juni im Maracanã gegen Neuseeland, Deutschland trifft in Gruppe E auf Norwegen, Südkorea & Pfad 3, Spanien führt Gruppe C an und die USA spielen in Gruppe H gegen Schweden (8. Juli, Brasília). ${c} von ${t} Teams stehen fest; 3 Plätze folgen in den Playoffs (Feb–März 2027).`,
   spotProgressLabel: "Qualifiziertes Teilnehmerfeld",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Teams (${pct}%)`,
   spotCtaHub: "Brasilien 2027 Hub",
@@ -1400,7 +1400,7 @@ const DE: WwcCopy = {
   hubMascotEyebrow: "Offizielles Maskottchen · Vorgestellt am 6. Dez. 2026",
   hubMascotHeading: "Zanara — Offizielles Maskottchen der Frauen-WM 2027 in Brasilien",
   hubMascotBody:
-    "Am 6. Dezember 2026 von Weltfußballerin Marta auf der CCXP in São Paulo enthüllt: Zanara ist ein farbenfroher Ara (Arara) aus Brasiliens Atlantischem Regenwald in Grün und Gold. Nach der Gruppenauslosung am 11. Dezember im MAM Rio folgt vom 14.–21. Dezember der exklusive Visa-Vorverkauf.",
+    "Am 6. Dezember 2026 von Weltfußballerin Marta auf der CCXP in São Paulo enthüllt: Zanara ist ein leuchtend rot-grüner Ara (Arara) aus Brasiliens Atlantischem Regenwald. Nach der Gruppenauslosung am 11. Dezember im MAM Rio folgt vom 14.–21. Dezember der exklusive Visa-Vorverkauf.",
   hubMascotCtaDraw: "Offizielle Gruppen A–H →",
   hubMascotCtaTickets: "Tickets & Brasilien-Guide →",
   hubMascotFacts: [
@@ -1420,7 +1420,7 @@ const DE: WwcCopy = {
   drawEyebrow: "FIFA Frauen-WM 2027 · Offizielles Ergebnis MAM Rio",
   drawH1: "Offizielles Auslosungsergebnis: Gruppen A–H",
   drawLead:
-    "Alle 32 Startplätze für Brasilien 2027 wurden am Freitag, 11. Dezember 2026 im MAM Rio in die Gruppen A–H gelost. Brasilien eröffnet am 24. Juni im Maracanã gegen Neuseeland, Deutschland spielt in Gruppe E gegen Norwegen, Südkorea & Pfad 3, und Schweden trifft am 8. Juli in Porto Alegre auf die USA.",
+    "Alle 32 Startplätze für Brasilien 2027 wurden am Freitag, 11. Dezember 2026 im MAM Rio in die Gruppen A–H gelost. Brasilien eröffnet am 24. Juni (16:00 BRT) im Maracanã gegen Neuseeland, Deutschland spielt in Gruppe E gegen Norwegen, Südkorea & Pfad 3, und Schweden trifft am 8. Juli in Brasília auf die USA.",
   drawCdLabel: "Status der Auslosung (11. Dez. 2026)",
   drawCdExpired: "Abgeschlossen · Offizielle Gruppen A–H bestätigt",
   drawWatchHeading: "Replay & Übertragungsdetails",
@@ -1450,7 +1450,7 @@ const DE: WwcCopy = {
   drawProjectedBadge: "Bestätigt · FIFA-Rangliste 7. Dez.",
   drawProjectedLead: "Laut FIFA-Weltrangliste vom 7. Dezember: Kanada (#8) rückt vor Niederlande (#9) und Schweden (#10) in Topf 1; England klettert auf Platz 2.",
   drawBoardHeading: "Offizielle Gruppen A–H bestätigt",
-  drawBoardLead: "Alle 32 Positionen (A1–H4) oben zeigen das offizielle Ergebnis vom 11. Dezember im MAM Rio, inkl. Eröffnung Brasilien – Neuseeland (24. Juni, Maracanã) und Schweden – USA (8. Juli, Porto Alegre).",
+  drawBoardLead: "Alle 32 Positionen (A1–H4) oben zeigen das offizielle Ergebnis vom 11. Dezember im MAM Rio, inkl. Eröffnung Brasilien – Neuseeland (24. Juni, Maracanã) und Schweden – USA (8. Juli, Brasília).",
   drawGroupLabel: (g) => `Gruppe ${g}`,
   drawSlotPending: "Playoff-Pfad",
   drawPlayoffHeading: "Globale Playoff-Pfade in die Gruppen A, D & E gelost",
@@ -1510,7 +1510,7 @@ const DE: WwcCopy = {
     },
     {
       q: "Welche Nationen feiern 2027 in Brasilien ihr Frauen-WM-Debüt?",
-      a: "Drei direkt qualifizierte Teams sind erstmals bei einer Frauen-WM dabei: Island (Gruppe F), Algerien (Gruppe G) und Malawi (Gruppe C); El Salvador kann über Pfad 1 als vierter Debütant folgen.",
+      a: "Drei direkt qualifizierte Teams sind erstmals bei einer Frauen-WM dabei: Island (Gruppe F), Algerien (Gruppe G) und Malawi (Gruppe C). Über Playoff-Pfad 1 (Österreich gegen El Salvador – beide noch ohne WM-Teilnahme) steht zudem ein vierter Debütant sicher fest, und Venezuela kann über Pfad 2 als fünfter folgen.",
     },
   ],
   stadiumsEyebrow: "FIFA Frauen-WM 2027 · 24. Jun – 25. Jul 2027",
@@ -1572,7 +1572,7 @@ const AR: WwcCopy = {
   spotMeta: "البرازيل · 24 يونيو – 25 يوليو 2027",
   spotTitle: "كأس العالم للسيدات 2027 في البرازيل",
   spotDesc: (c, t) =>
-    `اكتملت قرعة 11 ديسمبر 2026 في ريو دي جانيرو واعُتمدت المجموعات الرسمية A–H: تفتتح البرازيل البطولة أمام نيوزيلندا يوم 24 يونيو في ماراكانا، وجاء المغرب مع إنجلترا في B، والجزائر مع اليابان وهولندا في G، وأمريكا مع السويد في H (8 يوليو، بورتو أليغري). تأهل ${c} من ${t} منتخباً وتُحسم المقاعد الـ3 الأخيرة في ملحق فبراير–مارس 2027.`,
+    `اكتملت قرعة 11 ديسمبر 2026 في ريو دي جانيرو واعُتمدت المجموعات الرسمية A–H: تفتتح البرازيل البطولة أمام نيوزيلندا يوم 24 يونيو في ماراكانا، وجاء المغرب مع إنجلترا في B، والجزائر مع اليابان وهولندا في G، وأمريكا مع السويد في H (8 يوليو، برازيليا). تأهل ${c} من ${t} منتخباً وتُحسم المقاعد الـ3 الأخيرة في ملحق فبراير–مارس 2027.`,
   spotProgressLabel: "المنتخبات المتأهلة",
   spotProgressCount: (c, t, pct) => `${c} / ${t} منتخباً (${pct}%)`,
   spotCtaHub: "دليل البرازيل 2027",
@@ -1636,7 +1636,7 @@ const AR: WwcCopy = {
   drawEyebrow: "كأس العالم للسيدات 2027 · النتائج الرسمية MAM ريو",
   drawH1: "نتائج القرعة الرسمية: المجموعات A–H",
   drawLead:
-    "توزعت المنتخبات الـ32 في البرازيل 2027 على المجموعات الرسمية A–H يوم الجمعة 11 ديسمبر 2026 في متحف الفن الحديث (MAM Rio): تفتتح البرازيل البطولة ضد نيوزيلندا يوم 24 يونيو في ماراكانا، وجاء المغرب مع إنجلترا في B، والجزائر مع اليابان وهولندا في G، وتلتقي السويد وأمريكا يوم 8 يوليو في بورتو أليغري.",
+    "توزعت المنتخبات الـ32 في البرازيل 2027 على المجموعات الرسمية A–H يوم الجمعة 11 ديسمبر 2026 في متحف الفن الحديث (MAM Rio): تفتتح البرازيل البطولة ضد نيوزيلندا يوم 24 يونيو (16:00 بتوقيت البرازيل) في ماراكانا، وجاء المغرب مع إنجلترا في B، والجزائر مع اليابان وهولندا في G، وتلتقي السويد وأمريكا يوم 8 يوليو في برازيليا.",
   drawCdLabel: "حالة القرعة النهائية (11 ديسمبر 2026)",
   drawCdExpired: "مكتملة · اعتماد المجموعات الرسمية A–H",
   drawWatchHeading: "إعادة الحفل والقنوات الناقلة",
@@ -1666,7 +1666,7 @@ const AR: WwcCopy = {
   drawProjectedBadge: "معتمد · تصنيف الفيفا 7 ديسمبر",
   drawProjectedLead: "وفق تصنيف الفيفا الصادر في 7 ديسمبر 2026: صعدت كندا (#8) إلى الوعاء الأول أمام هولندا (#9) والسويد (#10)، وتقدمت إنجلترا للمركز الثاني عالمياً.",
   drawBoardHeading: "اعتماد المجموعات الرسمية A–H",
-  drawBoardLead: "تعكس جميع المراكز الـ32 (A1–H4) أعلاه نتائج قرعة 11 ديسمبر الرسمية في ريو، بما فيها افتتاح البرازيل ونيوزيلندا في ماراكانا (24 يونيو) وقمة السويد وأمريكا في بورتو أليغري (8 يوليو).",
+  drawBoardLead: "تعكس جميع المراكز الـ32 (A1–H4) أعلاه نتائج قرعة 11 ديسمبر الرسمية في ريو، بما فيها افتتاح البرازيل ونيوزيلندا في ماراكانا (24 يونيو) وقمة السويد وأمريكا في برازيليا (8 يوليو).",
   drawGroupLabel: (g) => `المجموعة ${g}`,
   drawSlotPending: "مسار الملحق",
   drawPlayoffHeading: "توزيع مسارات الملحق العالمي على المجموعات A وD وE",
@@ -1726,7 +1726,7 @@ const AR: WwcCopy = {
     },
     {
       q: "ما المنتخبات التي تشارك لأول مرة في تاريخها بكأس العالم للسيدات 2027؟",
-      a: "تُسجل ثلاثة منتخبات ظهورها التاريخي الأول في 2027: الجزائر (المجموعة G) وآيسلندا (المجموعة F) ومالاوي (المجموعة C)، مع فرصة للسلفادور عبر المسار الأول للملحق.",
+      a: "تُسجل ثلاثة منتخبات ظهورها التاريخي الأول في 2027: الجزائر (المجموعة G) وآيسلندا (المجموعة F) ومالاوي (المجموعة C)، كما يضمن المسار الأول للملحق (النمسا ضد السلفادور) وافداً جديداً رابعاً، مع فرصة لفنزويلا عبر المسار الثاني.",
     },
   ],
   stadiumsEyebrow: "كأس العالم للسيدات 2027 · 24 يونيو – 25 يوليو 2027",
@@ -1788,7 +1788,7 @@ const JA: WwcCopy = {
   spotMeta: "ブラジル · 2027年6月24日 – 7月25日",
   spotTitle: "2027 FIFA 女子ワールドカップ ブラジル",
   spotDesc: (c, t) =>
-    `2026年12月11日にリオのMAM Rioで公式グループA〜Hが決定：開幕戦は6月24日マラカナンでブラジル対ニュージーランド、日本（なでしこジャパン）はG組（メキシコ・オランダ・アルジェリア）、H組ではアメリカ対スウェーデン（7月8日ポルト・アレグレ）が実現。${t}枠中${c}カ国が確定し、残り3枠は2〜3月の大陸間POで決まります。`,
+    `2026年12月11日にリオのMAM Rioで公式グループA〜Hが決定：開幕戦は6月24日マラカナンでブラジル対ニュージーランド、日本（なでしこジャパン）はG組（メキシコ・オランダ・アルジェリア）、H組ではアメリカ対スウェーデン（7月8日ブラジリア）が実現。${t}枠中${c}カ国が確定し、残り3枠は2〜3月の大陸間POで決まります。`,
   spotProgressLabel: "出場決定状況",
   spotProgressCount: (c, t, pct) => `${c} / ${t} チーム (${pct}%)`,
   spotCtaHub: "2027 ブラジル特集",
@@ -1851,7 +1851,7 @@ const JA: WwcCopy = {
   drawEyebrow: "2027 FIFA 女子ワールドカップ · MAM Rio 公式抽選結果",
   drawH1: "グループステージ公式抽選結果：グループA〜H",
   drawLead:
-    "2026年12月11日(金)、リオの現代美術館（MAM Rio）で全32枠のグループA〜Hが確定しました。開催国ブラジルは6月24日にマラカナンでニュージーランドと開幕戦、なでしこジャパンはグループG（メキシコ・オランダ・アルジェリア）、グループHではスウェーデン対アメリカ（7月8日ポルト・アレグレ）が行われます。",
+    "2026年12月11日(金)、リオの現代美術館（MAM Rio）で全32枠のグループA〜Hが確定しました。開催国ブラジルは6月24日（16:00 BRT）にマラカナンでニュージーランドと開幕戦、なでしこジャパンはグループG（メキシコ・オランダ・アルジェリア）、グループHではスウェーデン対アメリカ（7月8日ブラジリア）が行われます。",
   drawCdLabel: "抽選会ステータス（2026年12月11日）",
   drawCdExpired: "完了 · 公式グループA–H確定",
   drawWatchHeading: "アーカイブ配信＆放送情報",
@@ -1881,7 +1881,7 @@ const JA: WwcCopy = {
   drawProjectedBadge: "確定 · 12月7日FIFAランキング",
   drawProjectedLead: "12月7日のFIFAランキングでポット1が確定：カナダ（8位）がオランダ（9位）・スウェーデン（10位）を上回りポット1入り、イングランドは2位へ浮上しました。",
   drawBoardHeading: "公式グループ A–H 確定",
-  drawBoardLead: "上記32枠（A1〜H4）は12月11日MAM Rio抽選会の公式結果（6/24マラカナン開幕戦ブラジル対NZ、7/8ポルト・アレグレのスウェーデン対アメリカ含む）を反映しています。",
+  drawBoardLead: "上記32枠（A1〜H4）は12月11日MAM Rio抽選会の公式結果（6/24マラカナン開幕戦ブラジル対NZ、7/8ブラジリアのスウェーデン対アメリカ含む）を反映しています。",
   drawGroupLabel: (g) => `グループ ${g}`,
   drawSlotPending: "大陸間PO枠",
   drawPlayoffHeading: "大陸間プレーオフ3枠はグループA・D・Eに配置",
@@ -1941,7 +1941,7 @@ const JA: WwcCopy = {
     },
     {
       q: "2027年ブラジル大会で女子W杯に初出場する国はどこですか？",
-      a: "確定国ではアイスランド（F組）、アルジェリア（G組）、マラウイ（C組）の3カ国が初出場を果たし、パス1のエルサルバドルも勝てば初出場となります。",
+      a: "確定国ではアイスランド（F組）、アルジェリア（G組）、マラウイ（C組）の3カ国が初出場を果たします。さらに大陸間POパス1（オーストリア対エルサルバドル・両国とも未出場）から4カ国目の初出場が確定しており、パス2のベネズエラも勝てば初出場となります。",
     },
   ],
   stadiumsEyebrow: "2027 FIFA 女子ワールドカップ · 2027年6月24日 – 7月25日",

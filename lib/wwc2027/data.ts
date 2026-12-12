@@ -129,16 +129,16 @@ export const WWC2027_META = {
   drawUtcIso: "2026-12-11T16:30:00Z",
   drawDisplayDate: "Friday, December 11, 2026",
   openerDateIso: "2027-06-24",
-  openerTimeBrt: "17:00:00",
-  openerUtcIso: "2027-06-24T20:00:00Z",
+  openerTimeBrt: "16:00:00",
+  openerUtcIso: "2027-06-24T19:00:00Z",
   drawVenue: "Museum of Modern Art (MAM Rio), Rio de Janeiro",
   registryUpdatedDate: "2026-12-11",
   registryUpdatedDisplay: "December 11, 2026",
 } as const;
 
 /**
- * 29 teams officially confirmed as of December 6, 2026 (only 3 slots remaining:
- * Inter-Confederation Play-Off Tournament in Feb–Mar 2027).
+ * 29 teams officially confirmed into Groups A–H following the December 11, 2026 Final Draw
+ * (only 3 slots remaining: Inter-Confederation Play-Off Tournament, Feb 23 – Mar 6, 2027).
  */
 export const WWC2027_QUALIFIED_TEAMS: WwcQualifiedTeam[] = [
   // Host (1)
@@ -751,7 +751,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -15.7835,
     lon: -47.8992,
     capacity: 72788,
-    keyMatches: "Path 1 Winner vs. Brazil (Jul 4), Group stage & Round of 16",
+    keyMatches: "Path 1 Winner vs. Brazil (Jul 4), Sweden vs. USA (Jul 8) & Round of 16",
     streetAddress: "SRPN — Asa Norte",
     postalCode: "70070-701",
     description:
@@ -832,7 +832,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -30.0655,
     lon: -51.2361,
     capacity: 50842,
-    keyMatches: "Sweden vs. USA (Jul 8), Group stage & Round of 16",
+    keyMatches: "USA vs. Philippines (Jun 28), France vs. Cameroon (Jul 3) & Round of 16",
     streetAddress: "Av. Padre Cacique, 891 — Praia de Belas",
     postalCode: "90810-240",
     description:
