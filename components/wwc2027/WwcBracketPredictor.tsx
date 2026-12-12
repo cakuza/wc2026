@@ -44,7 +44,7 @@ function loadFlagImage(code: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
-    const timer = window.setTimeout(() => resolve(null), 1800);
+    const timer = window.setTimeout(() => resolve(null), 2200);
     img.onload = () => {
       window.clearTimeout(timer);
       resolve(img);
@@ -53,7 +53,7 @@ function loadFlagImage(code: string): Promise<HTMLImageElement | null> {
       window.clearTimeout(timer);
       resolve(null);
     };
-    img.src = `https://flagcdn.com/w80/${code}.png`;
+    img.src = `https://flagcdn.com/w160/${code}.png`;
   });
 }
 
@@ -143,7 +143,8 @@ export function WwcBracketPredictor() {
   );
   const [showGroupPicker, setShowGroupPicker] = useState<boolean>(true);
   const [mobileActiveGroup, setMobileActiveGroup] = useState<SimGroupLetter>("A");
-  const [mobileRoundFilter, setMobileRoundFilter] = useState<MobileRoundFilter>("all");
+  const [lastUpdatedGroup, setLastUpdatedGroup] = useState<SimGroupLetter | null>(null);
+  const [mobileRoundFilter, setMobileRoundFilter] = useState<MobileRoundFilter>("r16");
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [downloadingPng, setDownloadingPng] = useState<boolean>(false);
   const hasHydratedUrlRef = useRef<boolean>(false);
@@ -161,6 +162,12 @@ export function WwcBracketPredictor() {
       hasHydratedUrlRef.current = true;
     }
   }, []);
+
+  useEffect(() => {
+    if (!lastUpdatedGroup) return;
+    const t = window.setTimeout(() => setLastUpdatedGroup(null), 2600);
+    return () => window.clearTimeout(t);
+  }, [lastUpdatedGroup]);
 
   const tree = useMemo(() => resolveBracketTree(state), [state]);
   const isModified = useMemo(() => isBracketModified(state), [state]);
@@ -195,7 +202,23 @@ export function WwcBracketPredictor() {
     return wwcCountryName(team.key, lang, team.name);
   };
 
-  const handlePickPlayoffWinner = (pathId: PlayoffPathId, optionIdx: 0 | 1) => {
+  const formatFeederSeed = (rawCode: string): string => {
+    if (rawCode.startsWith("W")) {
+      return bp.feederWinnerCode(Number(rawCode.slice(1)));
+    }
+    if (rawCode.startsWith("L")) {
+      return bp.feederLoserCode(Number(rawCode.slice(1)));
+    }
+    return rawCode;
+  };
+
+  const handlePickPlayoffWinner = (
+    pathId: PlayoffPathId,
+    optionIdx: 0 | 1,
+    targetGroup: SimGroupLetter,
+  ) => {
+    setMobileActiveGroup(targetGroup);
+    setLastUpdatedGroup(targetGroup);
     setState((prev) =>
       pruneStaleKnockoutPicks({
         ...prev,
@@ -212,6 +235,7 @@ export function WwcBracketPredictor() {
     slotIdx: 0 | 1 | 2 | 3,
     targetPos: 1 | 2,
   ) => {
+    setLastUpdatedGroup(groupLetter);
     setState((prev) =>
       pruneStaleKnockoutPicks({
         ...prev,
@@ -228,9 +252,7 @@ export function WwcBracketPredictor() {
     slotIdx: 0 | 1 | 2 | 3,
   ) => {
     const [firstIdx, secondIdx] = state.groupPicks[groupLetter];
-    // Never silently demote an already-1st team when tapping its name
     if (slotIdx === firstIdx) return;
-    // Tapping current 2nd promotes it to 1st; tapping unselected places it in 2nd
     if (slotIdx === secondIdx) {
       handleSetGroupPosition(groupLetter, slotIdx, 1);
       return;
@@ -239,18 +261,22 @@ export function WwcBracketPredictor() {
   };
 
   const handlePickMatchWinner = (matchNumber: number, teamKey: string) => {
-    setState((prev) =>
-      pruneStaleKnockoutPicks({
+    setState((prev) => {
+      const currentKey = prev.koWinnerKeys[matchNumber] ?? null;
+      // Per-match undo: tapping an already-locked custom pick reverts it to FIFA Rank auto
+      const nextKey = currentKey === teamKey ? null : teamKey;
+      return pruneStaleKnockoutPicks({
         ...prev,
         koWinnerKeys: {
           ...prev.koWinnerKeys,
-          [matchNumber]: teamKey,
+          [matchNumber]: nextKey,
         },
-      }),
-    );
+      });
+    });
   };
 
   const handleReset = () => {
+    setLastUpdatedGroup(null);
     setState(buildDefaultBracketState());
   };
 
@@ -285,40 +311,47 @@ export function WwcBracketPredictor() {
       );
       const flagMap = new Map<string, HTMLImageElement | null>(flagEntries);
 
+      // 2x HiDPI Retina Canvas (2400x1350 physical pixels on a 1200x675 logical layout grid)
+      const SCALE = 2;
+      const LOGICAL_W = 1200;
+      const LOGICAL_H = 675;
       const canvas = document.createElement("canvas");
-      canvas.width = 1200;
-      canvas.height = 675;
+      canvas.width = LOGICAL_W * SCALE;
+      canvas.height = LOGICAL_H * SCALE;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
+      ctx.scale(SCALE, SCALE);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
 
       // 1. Rich Stadium Night Gradient + Brazil Emerald & Gold Spotlights
-      const bgGrad = ctx.createLinearGradient(0, 0, 1200, 675);
-      bgGrad.addColorStop(0, "#061326");
-      bgGrad.addColorStop(0.5, "#0b223e");
-      bgGrad.addColorStop(1, "#061529");
+      const bgGrad = ctx.createLinearGradient(0, 0, LOGICAL_W, LOGICAL_H);
+      bgGrad.addColorStop(0, "#051122");
+      bgGrad.addColorStop(0.5, "#0a203b");
+      bgGrad.addColorStop(1, "#051428");
       ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, 1200, 675);
+      ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
-      const goldGlow = ctx.createRadialGradient(600, 355, 18, 600, 355, 390);
-      goldGlow.addColorStop(0, "rgba(251, 191, 36, 0.18)");
-      goldGlow.addColorStop(0.55, "rgba(16, 185, 129, 0.09)");
-      goldGlow.addColorStop(1, "rgba(6, 19, 38, 0)");
+      const goldGlow = ctx.createRadialGradient(600, 355, 18, 600, 355, 420);
+      goldGlow.addColorStop(0, "rgba(251, 191, 36, 0.22)");
+      goldGlow.addColorStop(0.55, "rgba(16, 185, 129, 0.11)");
+      goldGlow.addColorStop(1, "rgba(5, 17, 34, 0)");
       ctx.fillStyle = goldGlow;
-      ctx.fillRect(0, 0, 1200, 675);
+      ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.arc(600, 365, 175, 0, Math.PI * 2);
+      ctx.arc(600, 365, 178, 0, Math.PI * 2);
       ctx.stroke();
 
       // Top Brazil 2027 Tricolor Ribbon (Emerald -> Gold -> Crimson)
-      const topBar = ctx.createLinearGradient(0, 0, 1200, 0);
+      const topBar = ctx.createLinearGradient(0, 0, LOGICAL_W, 0);
       topBar.addColorStop(0, "#10b981");
       topBar.addColorStop(0.5, "#fbbf24");
       topBar.addColorStop(1, "#e8001c");
       ctx.fillStyle = topBar;
-      ctx.fillRect(0, 0, 1200, 6);
+      ctx.fillRect(0, 0, LOGICAL_W, 6);
 
       const drawFlagBadge = (
         team: SimTeam,
@@ -329,16 +362,16 @@ export function WwcBracketPredictor() {
         dimmed = false,
       ) => {
         ctx.save();
-        if (dimmed) ctx.globalAlpha = 0.76;
+        if (dimmed) ctx.globalAlpha = 0.78;
         const img = team.code ? flagMap.get(team.code) : null;
-        drawRoundedRect(ctx, fx, fy, fw, fh, 2.5);
+        drawRoundedRect(ctx, fx, fy, fw, fh, 3);
         if (img) {
           ctx.save();
           ctx.clip();
           ctx.drawImage(img, fx, fy, fw, fh);
           ctx.restore();
-          ctx.strokeStyle = "rgba(255,255,255,0.25)";
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = "rgba(255,255,255,0.28)";
+          ctx.lineWidth = 0.85;
           ctx.stroke();
         } else {
           ctx.fillStyle = "#1e3a5f";
@@ -352,89 +385,95 @@ export function WwcBracketPredictor() {
 
       // 2. Top Eyebrow (100% locale-aware uppercase)
       ctx.fillStyle = "#34d399";
-      ctx.font = "800 12px system-ui, -apple-system, sans-serif";
-      ctx.fillText(upper(bp.pngEyebrow), 24, 27);
+      ctx.font = "800 12.5px system-ui, -apple-system, sans-serif";
+      ctx.fillText(upper(bp.pngEyebrow), 18, 26);
 
-      // 3. Three Balanced Podium Cards: Champion (Gold), Finalist (Silver), 3rd Place (Bronze)
-      drawRoundedRect(ctx, 20, 36, 572, 66, 10);
-      const champGrad = ctx.createLinearGradient(20, 36, 592, 102);
-      champGrad.addColorStop(0, "rgba(245, 158, 11, 0.24)");
-      champGrad.addColorStop(1, "rgba(16, 185, 129, 0.15)");
+      // 3. Three Balanced Podium Cards: Champion (Gold Hero), Finalist (Silver), 3rd Place (Bronze)
+      drawRoundedRect(ctx, 16, 34, 582, 70, 10);
+      const champGrad = ctx.createLinearGradient(16, 34, 598, 104);
+      champGrad.addColorStop(0, "rgba(245, 158, 11, 0.28)");
+      champGrad.addColorStop(1, "rgba(16, 185, 129, 0.16)");
       ctx.fillStyle = champGrad;
       ctx.fill();
       ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
 
-      drawTrophyIcon(ctx, 48, 69, 1.15);
-      drawFlagBadge(tree.champion, 74, 54, 42, 29, false);
+      drawTrophyIcon(ctx, 45, 69, 1.22);
+      drawFlagBadge(tree.champion, 73, 53, 46, 31, false);
 
-      ctx.fillStyle = "#fde68a";
-      ctx.font = "800 10px system-ui, -apple-system, sans-serif";
-      ctx.fillText(upper(bp.pngChampionPrefix), 128, 56);
+      ctx.fillStyle = "#fde047";
+      ctx.font = "900 12.5px system-ui, -apple-system, sans-serif";
+      const champTitleLabel = isModified
+        ? bp.pngChampionPrefix
+        : bp.pngChampionPrefixAuto;
+      ctx.fillText(
+        fitCanvasText(ctx, upper(champTitleLabel), 455),
+        131,
+        55,
+      );
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "900 24px system-ui, -apple-system, sans-serif";
+      ctx.font = "900 28px system-ui, -apple-system, sans-serif";
       const champName = fitCanvasText(
         ctx,
         upper(formatTeam(tree.champion)),
-        448,
+        455,
       );
-      ctx.fillText(champName, 128, 84);
+      ctx.fillText(champName, 131, 88);
 
-      // Finalist Card (x=606..886, y=36..102)
-      drawRoundedRect(ctx, 606, 36, 280, 66, 10);
-      ctx.fillStyle = "rgba(30, 41, 59, 0.88)";
+      // Finalist Card (x=612..892, y=34..104)
+      drawRoundedRect(ctx, 612, 34, 280, 70, 10);
+      ctx.fillStyle = "rgba(30, 41, 59, 0.9)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.5)";
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.55)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      drawFlagBadge(tree.runnerUp, 622, 57, 30, 21, false);
+      drawFlagBadge(tree.runnerUp, 628, 57, 32, 22, false);
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = "800 10px system-ui, -apple-system, sans-serif";
-      ctx.fillText(upper(bp.runnerUpLabel), 662, 57);
+      ctx.font = "800 10.5px system-ui, -apple-system, sans-serif";
+      ctx.fillText(upper(bp.runnerUpLabel), 670, 56);
       ctx.fillStyle = "#ffffff";
-      ctx.font = "800 17px system-ui, -apple-system, sans-serif";
-      ctx.fillText(fitCanvasText(ctx, upper(formatTeam(tree.runnerUp)), 210), 662, 81);
+      ctx.font = "800 18px system-ui, -apple-system, sans-serif";
+      ctx.fillText(fitCanvasText(ctx, upper(formatTeam(tree.runnerUp)), 210), 670, 82);
 
-      // 3rd Place Card (x=900..1180, y=36..102)
-      drawRoundedRect(ctx, 900, 36, 280, 66, 10);
-      ctx.fillStyle = "rgba(30, 41, 59, 0.88)";
+      // 3rd Place Card (x=904..1184, y=34..104)
+      drawRoundedRect(ctx, 904, 34, 280, 70, 10);
+      ctx.fillStyle = "rgba(30, 41, 59, 0.9)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(217, 119, 6, 0.6)";
+      ctx.strokeStyle = "rgba(217, 119, 6, 0.65)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      drawFlagBadge(tree.bronze, 916, 57, 30, 21, false);
+      drawFlagBadge(tree.bronze, 920, 57, 32, 22, false);
       ctx.fillStyle = "#fbbf24";
-      ctx.font = "800 10px system-ui, -apple-system, sans-serif";
-      ctx.fillText(upper(bp.thirdPlaceLabel), 956, 57);
+      ctx.font = "800 10.5px system-ui, -apple-system, sans-serif";
+      ctx.fillText(upper(bp.thirdPlaceLabel), 962, 56);
       ctx.fillStyle = "#ffffff";
-      ctx.font = "800 17px system-ui, -apple-system, sans-serif";
-      ctx.fillText(fitCanvasText(ctx, upper(formatTeam(tree.bronze)), 210), 956, 81);
+      ctx.font = "800 18px system-ui, -apple-system, sans-serif";
+      ctx.fillText(fitCanvasText(ctx, upper(formatTeam(tree.bronze)), 210), 962, 82);
 
-      // 4. Symmetrical 7-Column Geometry
-      const colW = 148;
+      // 4. Enlarged Symmetrical 7-Column Geometry for Crisp Mobile Feed Readability
+      const colW = 152;
       const centerW = 188;
-      const xLR16 = 20;
-      const xLQF = 182;
+      const xLR16 = 16;
+      const xLQF = 180;
       const xLSF = 344;
       const xCenter = 506;
-      const xRSF = 708;
+      const xRSF = 706;
       const xRQF = 870;
       const xRR16 = 1032;
 
-      const cardH = 66;
-      const yR16 = [146, 262, 402, 518]; // centers: 179, 295, 435, 551
-      const yQF = [204, 460]; // centers: 237, 493
-      const ySF = 332; // center: 365
-      // Final box vertically centered on SF centerline (322 + 86/2 = 365 -> crisp horizontal gold beams!)
-      const finalH = 86;
-      const yFinal = 322;
-      const yThird = 468; // h=76 -> 468..544
+      const cardH = 74;
+      const yR16 = [148, 268, 412, 532]; // balanced vertical fill down to y=606 (zero empty bottom band!)
+      const yQF = [208, 472];
+      const ySF = 340;
+      const finalH = 94;
+      const yFinal = 330;
+      const yThird = 488; // h=82 -> 488..570
 
-      // Column Round Headers (y=128)
+      // Column Round Headers (y=132)
       const headers: { x: number; w: number; label: string; gold?: boolean }[] = [
         { x: xLR16, w: colW, label: bp.colR16 },
         { x: xLQF, w: colW, label: bp.colQf },
@@ -444,26 +483,35 @@ export function WwcBracketPredictor() {
         { x: xRQF, w: colW, label: bp.colQf },
         { x: xRR16, w: colW, label: bp.colR16 },
       ];
-      ctx.font = "800 10.5px system-ui, -apple-system, sans-serif";
+      ctx.font = "800 11px system-ui, -apple-system, sans-serif";
       headers.forEach((h) => {
         ctx.fillStyle = h.gold ? "#fbbf24" : "#38bdf8";
         const up = upper(h.label);
         const tw = ctx.measureText(up).width;
-        ctx.fillText(up, h.x + Math.max(0, (h.w - tw) / 2), 129);
+        ctx.fillText(up, h.x + Math.max(0, (h.w - tw) / 2), 132);
       });
 
-      // 5. Orthogonal Bracket Connector Lines
-      const drawFork = (
+      // Determine which matches lie on the Champion's exact winning path!
+      const champKey = tree.champion.key;
+      const isChampMatch = (m: ResolvedPredictorMatch) => m.winner.key === champKey;
+
+      // 5. Orthogonal Bracket Connector Lines + Bold Champion Golden Route Highlight!
+      const drawForkWithGoldHighlight = (
         xFrom: number,
         yTop: number,
         yBot: number,
         xTo: number,
         yTarget: number,
-        color: string,
+        topHasChamp: boolean,
+        botHasChamp: boolean,
       ) => {
         const xMid = (xFrom + xTo) / 2;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
+        const baseColor = "rgba(56, 189, 248, 0.34)";
+        const goldColor = "#fbbf24";
+
+        // Draw base slate-cyan fork first
+        ctx.strokeStyle = baseColor;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(xFrom, yTop);
         ctx.lineTo(xMid, yTop);
@@ -472,31 +520,98 @@ export function WwcBracketPredictor() {
         ctx.moveTo(xMid, yTarget);
         ctx.lineTo(xTo, yTarget);
         ctx.stroke();
+
+        // Overlay bold glowing gold path along the Champion's winning branch
+        if (topHasChamp || botHasChamp) {
+          const yChamp = topHasChamp ? yTop : yBot;
+          ctx.strokeStyle = goldColor;
+          ctx.lineWidth = 3.8;
+          ctx.beginPath();
+          ctx.moveTo(xFrom, yChamp);
+          ctx.lineTo(xMid, yChamp);
+          ctx.lineTo(xMid, yTarget);
+          ctx.lineTo(xTo, yTarget);
+          ctx.stroke();
+        }
       };
 
-      const lineEmerald = "rgba(52, 211, 153, 0.58)";
-      drawFork(xLR16 + colW, yR16[0] + cardH / 2, yR16[1] + cardH / 2, xLQF, yQF[0] + cardH / 2, lineEmerald);
-      drawFork(xLR16 + colW, yR16[2] + cardH / 2, yR16[3] + cardH / 2, xLQF, yQF[1] + cardH / 2, lineEmerald);
-      drawFork(xLQF + colW, yQF[0] + cardH / 2, yQF[1] + cardH / 2, xLSF, ySF + cardH / 2, lineEmerald);
+      drawForkWithGoldHighlight(
+        xLR16 + colW,
+        yR16[0] + cardH / 2,
+        yR16[1] + cardH / 2,
+        xLQF,
+        yQF[0] + cardH / 2,
+        isChampMatch(tree.leftR16[0]) && isChampMatch(tree.leftQf[0]),
+        isChampMatch(tree.leftR16[1]) && isChampMatch(tree.leftQf[0]),
+      );
+      drawForkWithGoldHighlight(
+        xLR16 + colW,
+        yR16[2] + cardH / 2,
+        yR16[3] + cardH / 2,
+        xLQF,
+        yQF[1] + cardH / 2,
+        isChampMatch(tree.leftR16[2]) && isChampMatch(tree.leftQf[1]),
+        isChampMatch(tree.leftR16[3]) && isChampMatch(tree.leftQf[1]),
+      );
+      drawForkWithGoldHighlight(
+        xLQF + colW,
+        yQF[0] + cardH / 2,
+        yQF[1] + cardH / 2,
+        xLSF,
+        ySF + cardH / 2,
+        isChampMatch(tree.leftQf[0]) && isChampMatch(tree.leftSf),
+        isChampMatch(tree.leftQf[1]) && isChampMatch(tree.leftSf),
+      );
 
-      drawFork(xRR16, yR16[0] + cardH / 2, yR16[1] + cardH / 2, xRQF + colW, yQF[0] + cardH / 2, lineEmerald);
-      drawFork(xRR16, yR16[2] + cardH / 2, yR16[3] + cardH / 2, xRQF + colW, yQF[1] + cardH / 2, lineEmerald);
-      drawFork(xRQF, yQF[0] + cardH / 2, yQF[1] + cardH / 2, xRSF + colW, ySF + cardH / 2, lineEmerald);
+      drawForkWithGoldHighlight(
+        xRR16,
+        yR16[0] + cardH / 2,
+        yR16[1] + cardH / 2,
+        xRQF + colW,
+        yQF[0] + cardH / 2,
+        isChampMatch(tree.rightR16[0]) && isChampMatch(tree.rightQf[0]),
+        isChampMatch(tree.rightR16[1]) && isChampMatch(tree.rightQf[0]),
+      );
+      drawForkWithGoldHighlight(
+        xRR16,
+        yR16[2] + cardH / 2,
+        yR16[3] + cardH / 2,
+        xRQF + colW,
+        yQF[1] + cardH / 2,
+        isChampMatch(tree.rightR16[2]) && isChampMatch(tree.rightQf[1]),
+        isChampMatch(tree.rightR16[3]) && isChampMatch(tree.rightQf[1]),
+      );
+      drawForkWithGoldHighlight(
+        xRQF,
+        yQF[0] + cardH / 2,
+        yQF[1] + cardH / 2,
+        xRSF + colW,
+        ySF + cardH / 2,
+        isChampMatch(tree.rightQf[0]) && isChampMatch(tree.rightSf),
+        isChampMatch(tree.rightQf[1]) && isChampMatch(tree.rightSf),
+      );
 
-      // Straight horizontal Gold beams from SF1 & SF2 directly into Center Final (#64) at y=365!
-      ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 2.5;
+      // SF -> Final beams (Bold Gold for Champion's side, subtle Cyan for Finalist's side)
+      const leftSfIsChamp = isChampMatch(tree.leftSf);
+      ctx.lineWidth = leftSfIsChamp ? 3.8 : 2;
+      ctx.strokeStyle = leftSfIsChamp ? "#fbbf24" : "rgba(56, 189, 248, 0.42)";
       ctx.beginPath();
       ctx.moveTo(xLSF + colW, ySF + cardH / 2);
       ctx.lineTo(xCenter, yFinal + finalH / 2);
+      ctx.stroke();
+
+      const rightSfIsChamp = isChampMatch(tree.rightSf);
+      ctx.lineWidth = rightSfIsChamp ? 3.8 : 2;
+      ctx.strokeStyle = rightSfIsChamp ? "#fbbf24" : "rgba(56, 189, 248, 0.42)";
+      ctx.beginPath();
       ctx.moveTo(xRSF, ySF + cardH / 2);
       ctx.lineTo(xCenter + centerW, yFinal + finalH / 2);
       ctx.stroke();
 
       // Trophy emblem above Center Final box
-      drawTrophyIcon(ctx, 600, 282, 1.4);
+      drawTrophyIcon(ctx, 600, 289, 1.45);
 
-      // 6. Match Card Renderer
+      // 6. Match Card Renderer (Larger legible text + gold accent on Champion's route)
       const drawMatchCard = (
         m: ResolvedPredictorMatch,
         x: number,
@@ -507,6 +622,7 @@ export function WwcBracketPredictor() {
       ) => {
         const isFinal = variant === "final";
         const isThird = variant === "third";
+        const onChampRoute = !isThird && isChampMatch(m);
 
         drawRoundedRect(ctx, x, y, w, h, 8);
         ctx.fillStyle = isFinal
@@ -519,56 +635,62 @@ export function WwcBracketPredictor() {
           ? "#fbbf24"
           : isThird
             ? "#d97706"
-            : "rgba(56, 189, 248, 0.25)";
-        ctx.lineWidth = isFinal ? 2.2 : isThird ? 1.5 : 1;
+            : onChampRoute
+              ? "rgba(251, 191, 36, 0.72)"
+              : "rgba(56, 189, 248, 0.28)";
+        ctx.lineWidth = isFinal ? 2.4 : onChampRoute || isThird ? 1.6 : 1;
         ctx.stroke();
 
-        const headerH = isFinal ? 22 : 18;
+        const headerH = isFinal ? 23 : 19;
         ctx.save();
         drawRoundedRect(ctx, x, y, w, h, 8);
         ctx.clip();
         ctx.fillStyle = isFinal
-          ? "rgba(251, 191, 36, 0.22)"
+          ? "rgba(251, 191, 36, 0.24)"
           : isThird
             ? "rgba(217, 119, 6, 0.18)"
-            : "rgba(30, 41, 59, 0.82)";
+            : onChampRoute
+              ? "rgba(245, 158, 11, 0.14)"
+              : "rgba(30, 41, 59, 0.85)";
         ctx.fillRect(x, y, w, headerH);
         ctx.restore();
 
         const locDate = formatScheduleDate(m.spec.dateIso, undefined, lang);
         const locCity = localizeBrazilCity(m.spec.city, lang);
-        ctx.fillStyle = isFinal ? "#fde68a" : isThird ? "#fcd34d" : "#94a3b8";
-        ctx.font = `700 ${isFinal ? "10px" : "9px"} system-ui, -apple-system, sans-serif`;
-        // Concise prefixes so full localized date & city ("Rio de Janeiro", "São Paulo") never truncate!
-        const metaPrefix = isFinal
-          ? `#${m.spec.matchNumber} · `
-          : isThird
-            ? `${upper(bp.pngThirdShort)} · `
-            : `#${m.spec.matchNumber} · `;
+        ctx.fillStyle = isFinal
+          ? "#fde68a"
+          : isThird || onChampRoute
+            ? "#fcd34d"
+            : "#cbd5e1";
+        ctx.font = `700 ${isFinal ? "10.5px" : "9.8px"} system-ui, -apple-system, sans-serif`;
+        const metaPrefix = isThird
+          ? `${upper(bp.pngThirdShort)} · `
+          : `#${m.spec.matchNumber} · `;
         const headerStr = fitCanvasText(
           ctx,
           `${metaPrefix}${locDate} · ${locCity}`,
-          w - 14,
+          w - 12,
         );
-        ctx.fillText(headerStr, x + 7, y + (isFinal ? 14.5 : 12.5));
+        ctx.fillText(headerStr, x + 7, y + (isFinal ? 15 : 13.5));
 
         const rowAreaH = h - headerH;
         const rowH = rowAreaH / 2;
 
         ([m.home, m.away] as const).forEach((tm, idx) => {
           const isWin = m.winnerSide === idx;
+          const isChampTeam = isWin && tm.key === champKey && !isThird;
           const ry = y + headerH + idx * rowH;
 
           if (isWin) {
             drawRoundedRect(ctx, x + 3, ry + 2, w - 6, rowH - 4, 5);
-            ctx.fillStyle = isFinal
-              ? "rgba(251, 191, 36, 0.24)"
-              : "rgba(16, 185, 129, 0.2)";
+            ctx.fillStyle = isFinal || isChampTeam
+              ? "rgba(251, 191, 36, 0.23)"
+              : "rgba(16, 185, 129, 0.21)";
             ctx.fill();
           }
 
-          const fw = isFinal ? 20 : 18;
-          const fh = isFinal ? 14 : 12.5;
+          const fw = isFinal ? 22 : 19;
+          const fh = isFinal ? 15 : 13;
           drawFlagBadge(
             tm,
             x + 7,
@@ -579,23 +701,25 @@ export function WwcBracketPredictor() {
           );
 
           ctx.fillStyle = isWin
-            ? isFinal
+            ? isFinal || isChampTeam
               ? "#fef08a"
               : "#ffffff"
-            : "#94a3b8";
-          ctx.font = `${isWin ? "800" : "600"} ${isFinal ? "13px" : "11.5px"} system-ui, -apple-system, sans-serif`;
+            : isFinal
+              ? "#e2e8f0"
+              : "#cbd5e1";
+          ctx.font = `${isWin ? "800" : "600"} ${isFinal ? "15px" : "13px"} system-ui, -apple-system, sans-serif`;
           const textX = x + 7 + fw + 6;
           const maxNameW = w - (fw + 30);
           ctx.fillText(
             fitCanvasText(ctx, formatTeam(tm), maxNameW),
             textX,
-            ry + rowH / 2 + 4,
+            ry + rowH / 2 + 4.5,
           );
 
           if (isWin) {
-            ctx.fillStyle = isFinal ? "#fbbf24" : "#34d399";
-            ctx.font = `900 ${isFinal ? "12px" : "11px"} system-ui, sans-serif`;
-            ctx.fillText("✓", x + w - 15, ry + rowH / 2 + 4);
+            ctx.fillStyle = isFinal || isChampTeam ? "#fbbf24" : "#34d399";
+            ctx.font = `900 ${isFinal ? "13px" : "11.5px"} system-ui, sans-serif`;
+            ctx.fillText("✓", x + w - 15, ry + rowH / 2 + 4.5);
           }
         });
       };
@@ -605,36 +729,51 @@ export function WwcBracketPredictor() {
       drawMatchCard(tree.leftSf, xLSF, ySF, colW, cardH);
 
       drawMatchCard(tree.finalMatch, xCenter, yFinal, centerW, finalH, "final");
-      drawMatchCard(tree.thirdPlace, xCenter, yThird, centerW, 76, "third");
+      drawMatchCard(tree.thirdPlace, xCenter, yThird, centerW, 80, "third");
 
       drawMatchCard(tree.rightSf, xRSF, ySF, colW, cardH);
       tree.rightQf.forEach((m, i) => drawMatchCard(m, xRQF, yQF[i], colW, cardH));
       tree.rightR16.forEach((m, i) => drawMatchCard(m, xRR16, yR16[i], colW, cardH));
 
-      // 7. Branded Localized Footer Bar
-      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-      ctx.fillRect(0, 634, 1200, 41);
-      ctx.strokeStyle = "rgba(52, 211, 153, 0.25)";
+      // 7. Branded Localized Footer Bar with Actionable Share CTA
+      ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
+      ctx.fillRect(0, 634, LOGICAL_W, 41);
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, 634);
-      ctx.lineTo(1200, 634);
+      ctx.lineTo(LOGICAL_W, 634);
       ctx.stroke();
 
       ctx.fillStyle = "#34d399";
-      ctx.font = "900 13px system-ui, -apple-system, sans-serif";
-      ctx.fillText("WorldCupMatchDay.com", 24, 659);
+      ctx.font = "900 13.5px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`worldcupmatchday.com${groupsPath}`, 20, 659);
 
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 12.5px system-ui, -apple-system, sans-serif";
       const rightText = bp.pngFooterRight;
       const rw = ctx.measureText(rightText).width;
-      ctx.fillText(rightText, 1176 - rw, 659);
+      ctx.fillText(rightText, LOGICAL_W - 20 - rw, 659);
 
-      const a = document.createElement("a");
-      a.download = `wwc2027-bracket-${tree.champion.key}.png`;
-      a.href = canvas.toDataURL("image/png");
-      a.click();
+      const fileName = `wwc2027-bracket-${tree.champion.key}.png`;
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((b) => resolve(b), "image/png"),
+      );
+      if (blob) {
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.download = fileName;
+        a.href = blobUrl;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+      } else {
+        const a = document.createElement("a");
+        a.download = fileName;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      }
     } catch {
       // Canvas unavailable
     } finally {
@@ -655,8 +794,11 @@ export function WwcBracketPredictor() {
           <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
             {ui.simGroupLabel(grp.group)}
           </p>
-          <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-faint tabular-nums">
-            1{grp.group}→#{r16First} · 2{grp.group}→#{r16Second}
+          <span
+            title={`1${grp.group} → #${r16First} · 2${grp.group} → #${r16Second}`}
+            className="font-heading text-[10px] font-bold uppercase tracking-wider text-faint"
+          >
+            {bp.groupTop2Legend}
           </span>
         </div>
 
@@ -665,43 +807,57 @@ export function WwcBracketPredictor() {
             const slot = idx as 0 | 1 | 2 | 3;
             const is1st = slot === grp.firstIdx;
             const is2nd = slot === grp.secondIdx;
+            const teamLabel = formatTeam(tm);
+            const isPlayoffPick = getPlayoffTeamLocalizedName(tm.key, lang) !== null;
             return (
               <div
                 key={`${grp.group}-${slot}-${tm.key}`}
                 className={`flex items-center justify-between gap-1.5 rounded-md border px-2 py-1.5 text-xs transition ${
                   is1st
-                    ? "border-emerald-500/80 bg-emerald-500/14 font-extrabold text-ink"
+                    ? "border-amber-400/80 bg-amber-500/14 font-extrabold text-ink"
                     : is2nd
-                      ? "border-sky-500/70 bg-sky-500/12 font-bold text-ink"
+                      ? "border-emerald-500/70 bg-emerald-500/12 font-bold text-ink"
                       : "border-transparent bg-surfaceRaised/60 text-muted hover:border-line hover:text-ink"
                 }`}
               >
                 <button
                   type="button"
+                  title={teamLabel}
                   onClick={() => handleGroupTeamNameTap(grp.group, slot)}
-                  className="flex min-w-0 flex-1 items-center gap-1.5 py-0.5 text-start"
+                  className="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-start"
                 >
                   {tm.code ? (
                     <Flag code={tm.code} width={18} height={12} className="shrink-0" />
                   ) : null}
-                  <span className="truncate font-heading text-xs font-extrabold uppercase">
-                    {formatTeam(tm)}
-                  </span>
-                  <span className="shrink-0 font-heading text-[10px] font-semibold text-faint tabular-nums">
-                    #{tm.rank}
+                  <span className="flex min-w-0 flex-col leading-tight">
+                    <span className="truncate font-heading text-xs font-extrabold uppercase">
+                      {teamLabel}
+                    </span>
+                    <span className="mt-0.5 flex items-center gap-1 font-heading text-[9.5px] font-semibold text-faint tabular-nums">
+                      <span>FIFA #{tm.rank}</span>
+                      {isPlayoffPick && (
+                        <span
+                          title={`${bp.playoffTitle} (${bp.playoffWindowBadge})`}
+                          className="rounded border border-amber-500/45 bg-amber-500/12 px-1 py-px font-extrabold uppercase leading-none tracking-wider text-amber-400"
+                        >
+                          {bp.tagPlayoffBadge}
+                        </span>
+                      )}
+                    </span>
                   </span>
                 </button>
 
-                {/* Explicit, thumb-friendly 1-Click [1.] (Emerald) and [2.] (Sky Blue) Rank Pills */}
+                {/* Intuitive Gold [1.] and Emerald [2.] Thumb-Friendly Rank Buttons */}
                 <div className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
                     aria-pressed={is1st}
+                    aria-label={`${teamLabel} · ${bp.badge1st}`}
                     onClick={() => handleSetGroupPosition(grp.group, slot, 1)}
-                    className={`min-w-[34px] rounded px-2 py-1 font-heading text-[10px] font-black uppercase transition sm:min-w-[29px] sm:px-1.5 sm:py-0.5 ${
+                    className={`min-h-[36px] min-w-[40px] rounded px-2.5 py-1.5 font-heading text-[11px] font-black uppercase transition sm:min-h-[28px] sm:min-w-[33px] sm:px-2 sm:py-1 sm:text-[10px] ${
                       is1st
-                        ? "bg-emerald-600 text-white shadow-xs"
-                        : "border border-lineStrong bg-surface text-muted hover:border-emerald-500 hover:text-ink"
+                        ? "bg-amber-500 text-slate-950 shadow-xs"
+                        : "border border-lineStrong bg-surface text-ink/80 hover:border-amber-400 hover:text-ink"
                     }`}
                   >
                     {bp.badge1st}
@@ -709,11 +865,12 @@ export function WwcBracketPredictor() {
                   <button
                     type="button"
                     aria-pressed={is2nd}
+                    aria-label={`${teamLabel} · ${bp.badge2nd}`}
                     onClick={() => handleSetGroupPosition(grp.group, slot, 2)}
-                    className={`min-w-[34px] rounded px-2 py-1 font-heading text-[10px] font-black uppercase transition sm:min-w-[29px] sm:px-1.5 sm:py-0.5 ${
+                    className={`min-h-[36px] min-w-[40px] rounded px-2.5 py-1.5 font-heading text-[11px] font-black uppercase transition sm:min-h-[28px] sm:min-w-[33px] sm:px-2 sm:py-1 sm:text-[10px] ${
                       is2nd
-                        ? "bg-sky-600 text-white shadow-xs"
-                        : "border border-lineStrong bg-surface text-muted hover:border-sky-500 hover:text-ink"
+                        ? "bg-emerald-600 text-white shadow-xs"
+                        : "border border-lineStrong bg-surface text-ink/80 hover:border-emerald-500 hover:text-ink"
                     }`}
                   >
                     {bp.badge2nd}
@@ -735,7 +892,6 @@ export function WwcBracketPredictor() {
     const isThird = variant === "third";
     const dateLabel = formatScheduleDate(m.spec.dateIso, undefined, lang);
     const cityLabel = localizeBrazilCity(m.spec.city, lang);
-    const showGroupSeed = m.spec.round === "r16";
 
     return (
       <div
@@ -751,7 +907,7 @@ export function WwcBracketPredictor() {
         }`}
       >
         <div
-          className={`flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-[10px] ${
+          className={`flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-[10.5px] ${
             isFinal
               ? "border-amber-400/30 bg-amber-500/15"
               : isThird
@@ -784,56 +940,63 @@ export function WwcBracketPredictor() {
             const side = sideIdx as 0 | 1;
             const isWinner = m.winnerSide === side;
             const isLockedUserPick = isWinner && m.isUserOverride;
-            const seedCode = side === 0 ? m.spec.homeCode : m.spec.awayCode;
+            const rawSeed = side === 0 ? m.spec.homeCode : m.spec.awayCode;
+            const seedLabel = formatFeederSeed(rawSeed);
+            const teamLabel = formatTeam(team);
+            const isPlayoffPick = getPlayoffTeamLocalizedName(team.key, lang) !== null;
 
             return (
               <button
                 key={`${m.spec.matchNumber}-${side}-${team.key}`}
                 type="button"
-                aria-pressed={isWinner}
+                title={teamLabel}
+                aria-pressed={isLockedUserPick}
                 onClick={() => handlePickMatchWinner(m.spec.matchNumber, team.key)}
-                className={`flex w-full items-center justify-between gap-2 px-2.5 py-2 text-start text-xs transition ${
+                className={`group flex min-h-[42px] w-full items-center justify-between gap-2 px-2.5 py-2 text-start text-xs transition sm:min-h-[38px] ${
                   isLockedUserPick
                     ? "bg-emerald-500/16 font-extrabold text-ink"
                     : isWinner
-                      ? "bg-surfaceRaised/85 font-bold text-ink"
+                      ? "bg-surfaceRaised/85 font-bold text-ink hover:bg-emerald-500/10"
                       : "text-muted hover:bg-hover hover:text-ink"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-1.5">
-                  {showGroupSeed && (
-                    <span
-                      dir="ltr"
-                      className="inline-flex w-6 shrink-0 items-center justify-center rounded bg-surfaceRaised px-1 py-0.5 font-heading text-[9px] font-extrabold text-faint tabular-nums"
-                    >
-                      {seedCode}
-                    </span>
-                  )}
+                  <span
+                    dir="ltr"
+                    className="inline-flex min-w-[26px] shrink-0 items-center justify-center rounded bg-surfaceRaised px-1 py-0.5 font-heading text-[9.5px] font-extrabold text-faint tabular-nums"
+                  >
+                    {seedLabel}
+                  </span>
                   {team.code ? (
                     <Flag code={team.code} width={18} height={12} className="shrink-0" />
                   ) : null}
                   <span className="truncate font-heading text-xs font-extrabold uppercase">
-                    {formatTeam(team)}
+                    {teamLabel}
                   </span>
+                  {isPlayoffPick && (
+                    <span
+                      title={`${bp.playoffTitle} (${bp.playoffWindowBadge})`}
+                      className="shrink-0 rounded border border-amber-500/45 bg-amber-500/12 px-1 py-0.5 font-heading text-[9px] font-extrabold uppercase leading-none tracking-wider text-amber-400"
+                    >
+                      {bp.tagPlayoffBadge}
+                    </span>
+                  )}
                   <span className="shrink-0 font-heading text-[10px] font-semibold text-faint tabular-nums">
                     #{team.rank}
                   </span>
                 </span>
 
                 {isLockedUserPick ? (
-                  <span className="shrink-0 rounded bg-emerald-600 px-1.5 py-0.5 font-heading text-[9px] font-black uppercase tracking-wider text-white">
+                  <span className="shrink-0 rounded bg-emerald-600 px-1.5 py-0.5 font-heading text-[9.5px] font-black uppercase tracking-wider text-white">
                     ✓ {bp.tagUserPick}
                   </span>
                 ) : isWinner ? (
-                  <span className="shrink-0 rounded border border-lineStrong bg-surface px-1.5 py-0.5 font-heading text-[9px] font-bold uppercase tracking-wider text-muted">
-                    {bp.tagAutoRank}
+                  <span className="shrink-0 font-heading text-[9.5px] font-bold uppercase tracking-wider text-emerald-400/90">
+                    ✓ {bp.tagAutoRank}
                   </span>
                 ) : (
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 font-heading text-xs font-bold text-faint/45"
-                  >
-                    ○
+                  <span className="shrink-0 rounded border border-lineStrong/80 bg-surfaceRaised px-1.5 py-0.5 font-heading text-[9.5px] font-bold uppercase tracking-wider text-muted transition group-hover:border-accent group-hover:text-ink">
+                    + {bp.tagTapToPick}
                   </span>
                 )}
               </button>
@@ -845,11 +1008,8 @@ export function WwcBracketPredictor() {
   };
 
   /**
-   * Desktop 4-Row Mathematically Exact Bracket Tree (md+):
-   * - Rows 1..4 hold the 4 R16 cards.
-   * - Fork 1 spans rows 1..2 (ticks at 25% & 75% -> 50%) into QF 1 (rows 1..2 self-center).
-   * - Fork 2 spans rows 3..4 (ticks at 25% & 75% -> 50%) into QF 2 (rows 3..4 self-center).
-   * - Big Fork spans rows 1..4 (ticks at 25% & 75% -> 50%) into SF (rows 1..4 self-center).
+   * Desktop 4-Row Mathematically Exact Bracket Tree (lg+ / 1024px+):
+   * Using lg+ ensures every column has ample horizontal room so country names never clip.
    */
   const renderDesktopHalfTree = (
     heading: string,
@@ -857,7 +1017,7 @@ export function WwcBracketPredictor() {
     qfList: ResolvedPredictorMatch[],
     sfMatch: ResolvedPredictorMatch,
   ) => (
-    <div className="hidden rounded-xl border border-line bg-canvas/40 p-4 md:block">
+    <div className="hidden rounded-xl border border-line bg-canvas/40 p-4 lg:block">
       <p className="mb-3 font-heading text-xs font-extrabold uppercase tracking-[0.15em] text-accentText">
         {heading}
       </p>
@@ -983,7 +1143,7 @@ export function WwcBracketPredictor() {
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={downloadingPng}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90 disabled:opacity-60 sm:w-auto sm:py-1.5"
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90 disabled:opacity-60 sm:min-h-[34px] sm:w-auto sm:py-1.5"
               >
                 <span aria-hidden="true">⬇</span>
                 <span>{downloadingPng ? bp.btnDownloadingPng : bp.btnDownloadPng}</span>
@@ -991,7 +1151,7 @@ export function WwcBracketPredictor() {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-lineStrong bg-surfaceRaised px-3 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent sm:w-auto sm:py-1.5"
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-md border border-lineStrong bg-surfaceRaised px-3 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent sm:min-h-[34px] sm:w-auto sm:py-1.5"
               >
                 <span aria-hidden="true">🔗</span>
                 <span>{copiedLink ? bp.btnCopiedLink : bp.btnCopyLink}</span>
@@ -1017,7 +1177,7 @@ export function WwcBracketPredictor() {
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-md border border-lineStrong bg-surfaceRaised px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-accentText transition hover:border-accent"
+              className="rounded-md border border-lineStrong bg-surfaceRaised px-2.5 py-1.5 font-heading text-[11px] font-bold uppercase tracking-wider text-accentText transition hover:border-accent"
             >
               ↺ {bp.btnReset}
             </button>
@@ -1026,7 +1186,7 @@ export function WwcBracketPredictor() {
             type="button"
             aria-expanded={showGroupPicker}
             onClick={() => setShowGroupPicker((v) => !v)}
-            className="rounded-md border border-line bg-surfaceRaised px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-muted transition hover:border-lineStrong hover:text-ink"
+            className="rounded-md border border-line bg-surfaceRaised px-2.5 py-1.5 font-heading text-[11px] font-bold uppercase tracking-wider text-muted transition hover:border-lineStrong hover:text-ink"
           >
             {showGroupPicker ? bp.toggleStep1Hide : bp.toggleStep1Show}
           </button>
@@ -1055,7 +1215,7 @@ export function WwcBracketPredictor() {
                     key={pathSpec.id}
                     className="rounded-md border border-line bg-surfaceRaised/70 p-2"
                   >
-                    <p className="mb-1.5 font-heading text-[10px] font-extrabold uppercase tracking-wider text-faint">
+                    <p className="mb-1.5 font-heading text-[10.5px] font-extrabold uppercase tracking-wider text-muted">
                       {bp.playoffBerthLabel(pathSpec.targetGroup)}
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1067,24 +1227,33 @@ export function WwcBracketPredictor() {
                             key={opt.key}
                             type="button"
                             aria-pressed={active}
-                            onClick={() => handlePickPlayoffWinner(pathSpec.id, optSide)}
-                            className={`flex items-center justify-between gap-1 rounded border px-2 py-1.5 text-start text-[11px] transition ${
+                            onClick={() =>
+                              handlePickPlayoffWinner(
+                                pathSpec.id,
+                                optSide,
+                                pathSpec.targetGroup,
+                              )
+                            }
+                            className={`flex min-h-[38px] items-center justify-between gap-1 rounded border px-2.5 py-1.5 text-start text-[11.5px] transition sm:min-h-[34px] ${
                               active
-                                ? "border-emerald-500 bg-emerald-500/15 font-extrabold text-ink"
-                                : "border-line bg-surface text-muted hover:border-lineStrong hover:text-ink"
+                                ? "border-emerald-500 bg-emerald-500/16 font-extrabold text-ink shadow-xs"
+                                : "border-lineStrong bg-surface font-semibold text-ink/85 hover:border-accent hover:bg-hover hover:text-ink"
                             }`}
                           >
-                            <span className="flex min-w-0 items-center gap-1">
-                              <Flag code={opt.code} width={15} height={10} className="shrink-0" />
+                            <span className="flex min-w-0 items-center gap-1.5">
+                              <Flag code={opt.code} width={16} height={11} className="shrink-0" />
                               <span className="truncate font-heading uppercase">
                                 {opt.names[lang] ?? opt.names.en}
                               </span>
                             </span>
-                            {active ? (
-                              <span className="shrink-0 font-heading text-[10px] font-black text-emerald-500">
-                                ✓
-                              </span>
-                            ) : null}
+                            <span
+                              aria-hidden="true"
+                              className={`shrink-0 font-heading text-[11px] font-black ${
+                                active ? "text-emerald-400" : "text-muted"
+                              }`}
+                            >
+                              {active ? "✓" : "○"}
+                            </span>
                           </button>
                         );
                       })}
@@ -1108,7 +1277,7 @@ export function WwcBracketPredictor() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setMobileActiveGroup(letter)}
-                    className={`flex flex-col items-center justify-center gap-0.5 rounded-md border py-1.5 font-heading text-xs font-black uppercase transition ${
+                    className={`flex min-h-[42px] flex-col items-center justify-center gap-0.5 rounded-md border py-1.5 font-heading text-xs font-black uppercase transition ${
                       isActive
                         ? "border-accent bg-accent text-onAccent"
                         : "border-line bg-surface text-ink"
@@ -1136,11 +1305,28 @@ export function WwcBracketPredictor() {
           <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
             {tree.resolvedGroups.map((grp) => renderGroupPickerCard(grp))}
           </div>
+
+          {/* Instant Step 1 -> Step 2 Live Confirmation Toast */}
+          {lastUpdatedGroup && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-3 flex items-center justify-between gap-2 rounded-md border border-emerald-500/45 bg-emerald-500/12 px-3 py-2 text-xs font-semibold text-emerald-300"
+            >
+              <span>{bp.step1FeedbackToast(lastUpdatedGroup)}</span>
+              <a
+                href="#wwc-step2-knockout"
+                className="shrink-0 font-heading text-[11px] font-extrabold uppercase tracking-wider underline"
+              >
+                ↓ {bp.colR16}
+              </a>
+            </div>
+          )}
         </div>
       )}
 
       {/* Step 2: Interactive 16-Match Knockout Tree */}
-      <div className="p-4 sm:p-6">
+      <div id="wwc-step2-knockout" className="scroll-mt-28 p-4 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-heading text-sm font-extrabold uppercase tracking-wider text-ink">
@@ -1170,8 +1356,8 @@ export function WwcBracketPredictor() {
           </div>
         </div>
 
-        {/* Mobile Round Quick-Filter Pills (< md) + Chronological Round Stack */}
-        <div className="mb-4 flex flex-wrap gap-1.5 md:hidden">
+        {/* Balanced 2x2 Mobile / Tablet Round Filter Pills (< lg) — zero orphan wrapping */}
+        <div className="mb-4 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap lg:hidden">
           {(
             [
               { id: "all", label: bp.filterAllRounds },
@@ -1185,10 +1371,10 @@ export function WwcBracketPredictor() {
               type="button"
               aria-pressed={mobileRoundFilter === tab.id}
               onClick={() => setMobileRoundFilter(tab.id)}
-              className={`rounded-md border px-2.5 py-1 font-heading text-[11px] font-extrabold uppercase tracking-wider transition ${
+              className={`min-h-[38px] rounded-md border px-3 py-1.5 font-heading text-[11.5px] font-extrabold uppercase tracking-wider transition ${
                 mobileRoundFilter === tab.id
                   ? "border-accent bg-accent text-onAccent"
-                  : "border-line bg-surfaceRaised text-muted"
+                  : "border-line bg-surfaceRaised text-muted hover:text-ink"
               }`}
             >
               {tab.label}
@@ -1197,7 +1383,7 @@ export function WwcBracketPredictor() {
         </div>
 
         <div className="space-y-6">
-          {/* Desktop Connected Trees (md+) */}
+          {/* Desktop Connected Trees (lg+ / 1024px+) */}
           {renderDesktopHalfTree(
             bp.leftPathHeading,
             tree.leftR16,
@@ -1211,16 +1397,25 @@ export function WwcBracketPredictor() {
             tree.rightSf,
           )}
 
-          {/* Mobile Chronological Round Stack (< md) — R16 (8) -> QF (4) -> SF (2) */}
-          <div className="space-y-5 md:hidden">
+          {/* Mobile & Tablet Chronological Round Stack (< lg) — R16 (8) -> QF (4) -> SF (2) */}
+          <div className="space-y-5 lg:hidden">
             {(mobileRoundFilter === "all" || mobileRoundFilter === "r16") && (
               <div className="rounded-xl border border-line bg-canvas/40 p-3.5">
                 <p className="mb-2.5 font-heading text-xs font-extrabold uppercase tracking-widest text-accentText">
                   {bp.colR16} (#49–#56)
                 </p>
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 sm:grid sm:grid-cols-2 sm:gap-3 sm:space-y-0">
                   {allR16Chronological.map((m) => renderMatchCard(m))}
                 </div>
+                {mobileRoundFilter === "r16" && (
+                  <button
+                    type="button"
+                    onClick={() => setMobileRoundFilter("qf")}
+                    className="mt-3.5 min-h-[40px] w-full rounded-md border border-accent/60 bg-accent/12 px-3 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-accentText transition hover:bg-accent/20"
+                  >
+                    {bp.nextRoundCta(bp.colQf)}
+                  </button>
+                )}
               </div>
             )}
 
@@ -1229,9 +1424,18 @@ export function WwcBracketPredictor() {
                 <p className="mb-2.5 font-heading text-xs font-extrabold uppercase tracking-widest text-accentText">
                   {bp.colQf} (#57–#60)
                 </p>
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 sm:grid sm:grid-cols-2 sm:gap-3 sm:space-y-0">
                   {allQfChronological.map((m) => renderMatchCard(m))}
                 </div>
+                {mobileRoundFilter === "qf" && (
+                  <button
+                    type="button"
+                    onClick={() => setMobileRoundFilter("finals")}
+                    className="mt-3.5 min-h-[40px] w-full rounded-md border border-accent/60 bg-accent/12 px-3 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-accentText transition hover:bg-accent/20"
+                  >
+                    {bp.nextRoundCta(bp.filterFinalsShort)}
+                  </button>
+                )}
               </div>
             )}
 
@@ -1240,61 +1444,65 @@ export function WwcBracketPredictor() {
                 <p className="mb-2.5 font-heading text-xs font-extrabold uppercase tracking-widest text-accentText">
                   {bp.colSf} (#61–#62)
                 </p>
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 sm:grid sm:grid-cols-2 sm:gap-3 sm:space-y-0">
                   {allSfChronological.map((m) => renderMatchCard(m))}
                 </div>
               </div>
             )}
           </div>
 
-          {/* Championship Weekend (#64 World Cup Final & #63 Third-Place Match) */}
-          {(mobileRoundFilter === "all" || mobileRoundFilter === "finals") && (
-            <div className="rounded-xl border border-amber-400/50 bg-surfaceRaised/70 p-4 sm:p-5">
-              <p className="mb-3 font-heading text-xs font-extrabold uppercase tracking-[0.15em] text-amber-400">
-                {bp.finalsHeading}
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>{renderMatchCard(tree.finalMatch, "final")}</div>
-                <div>{renderMatchCard(tree.thirdPlace, "third")}</div>
-              </div>
-
-              {/* Bottom Reward & Export Strip */}
-              <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                <div className="flex items-center gap-2 text-xs text-muted">
-                  {tree.champion.code ? (
-                    <Flag code={tree.champion.code} width={22} height={15} />
-                  ) : null}
-                  <span>
-                    {bp.bottomSharePrompt}{" "}
-                    <strong className="font-heading uppercase text-ink">
-                      {formatTeam(tree.champion)}
-                    </strong>
-                  </span>
-                </div>
-                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                  <button
-                    type="button"
-                    onClick={handleDownloadPng}
-                    disabled={downloadingPng}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-accent px-3.5 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
-                  >
-                    <span aria-hidden="true">⬇</span>
-                    <span>
-                      {downloadingPng ? bp.btnDownloadingPng : bp.btnDownloadPng}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCopyLink}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent sm:w-auto"
-                  >
-                    <span aria-hidden="true">🔗</span>
-                    <span>{copiedLink ? bp.btnCopiedLink : bp.btnCopyLink}</span>
-                  </button>
-                </div>
-              </div>
+          {/* Championship Weekend (#64 World Cup Final & #63 Third-Place Match) — always visible on desktop (lg+), or on mobile "all"/"finals" */}
+          <div
+            className={`rounded-xl border border-amber-400/50 bg-surfaceRaised/70 p-4 sm:p-5 ${
+              mobileRoundFilter === "all" || mobileRoundFilter === "finals"
+                ? "block"
+                : "hidden lg:block"
+            }`}
+          >
+            <p className="mb-3 font-heading text-xs font-extrabold uppercase tracking-[0.15em] text-amber-400">
+              {bp.finalsHeading}
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>{renderMatchCard(tree.finalMatch, "final")}</div>
+              <div>{renderMatchCard(tree.thirdPlace, "third")}</div>
             </div>
-          )}
+          </div>
+
+          {/* Always-Visible Bottom Champion Summary & Export Bar (never hidden by mobile round filters!) */}
+          <div className="flex flex-col gap-3 rounded-xl border border-lineStrong bg-surfaceRaised/80 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2 text-xs text-muted">
+              {tree.champion.code ? (
+                <Flag code={tree.champion.code} width={24} height={16} />
+              ) : null}
+              <span>
+                {bp.bottomSharePrompt}{" "}
+                <strong className="font-heading text-sm uppercase text-ink">
+                  {formatTeam(tree.champion)}
+                </strong>
+              </span>
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+              <button
+                type="button"
+                onClick={handleDownloadPng}
+                disabled={downloadingPng}
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-md bg-accent px-3.5 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90 disabled:opacity-60 sm:min-h-[36px] sm:w-auto"
+              >
+                <span aria-hidden="true">⬇</span>
+                <span>
+                  {downloadingPng ? bp.btnDownloadingPng : bp.btnDownloadPng}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-md border border-lineStrong bg-surface px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent sm:min-h-[36px] sm:w-auto"
+              >
+                <span aria-hidden="true">🔗</span>
+                <span>{copiedLink ? bp.btnCopiedLink : bp.btnCopyLink}</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

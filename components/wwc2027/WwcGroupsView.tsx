@@ -224,7 +224,6 @@ export function WwcGroupsView() {
       {/* All 8 Official Groups A–H + All 48 Group Stage Matchups */}
       <section aria-label={gp.fixturesHeading} className="mt-7 grid gap-5 lg:grid-cols-2">
         {visibleGroups.map((grp) => {
-          const isToughest = grp.group === officialDraw.toughestGroup;
           const groupFixtures = WWC2027_GROUP_FIXTURES.filter(
             (f) => f.group === grp.group,
           );
@@ -233,9 +232,7 @@ export function WwcGroupsView() {
             <article
               key={grp.group}
               id={`group-${grp.group.toLowerCase()}`}
-              className={`overflow-hidden rounded-xl border bg-surface ${
-                isToughest ? "border-lineStrong" : "border-line"
-              }`}
+              className="overflow-hidden rounded-xl border border-line bg-surface"
             >
               {/* Group Header */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surfaceRaised px-4 py-3 sm:px-5">
@@ -243,11 +240,6 @@ export function WwcGroupsView() {
                   <h2 className="font-heading text-lg font-black uppercase tracking-wide text-ink">
                     {ui.simGroupLabel(grp.group)}
                   </h2>
-                  {isToughest ? (
-                    <span className="rounded bg-accent/15 px-2 py-0.5 font-heading text-[10px] font-extrabold uppercase tracking-wider text-accentText">
-                      {ui.simToughestBadge} · {grp.groupPower} Elo
-                    </span>
-                  ) : null}
                 </div>
                 <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-faint">
                   {gp.colAdvOdds}
@@ -285,7 +277,7 @@ export function WwcGroupsView() {
 
                       <div className="flex shrink-0 items-center gap-2.5 text-xs tabular-nums">
                         <span className="hidden text-[11px] text-faint sm:inline">
-                          #{team.rank} · {potLabel}
+                          {team.isPlaceholder ? potLabel : `#${team.rank} · ${potLabel}`}
                         </span>
                         <span className="wwc-emerald-text min-w-[2.5rem] text-end font-heading font-extrabold">
                           {odds}%
@@ -317,18 +309,18 @@ export function WwcGroupsView() {
                         key={fx.id}
                         className="flex flex-col justify-between gap-1 rounded-md border border-line/80 bg-surface px-3 py-2 sm:flex-row sm:items-center sm:gap-2"
                       >
-                        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
                           <span className="shrink-0 rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase text-accentText tabular-nums">
                             {dateStr}
                           </span>
-                          <span className="inline-flex items-center gap-1 font-heading font-extrabold uppercase text-ink">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap font-heading font-extrabold uppercase text-ink">
                             {home.code ? <Flag code={home.code} width={15} height={10} /> : null}
                             <span>{formatTeam(home)}</span>
                           </span>
                           <span className="font-heading text-[10px] font-bold text-faint">
                             –
                           </span>
-                          <span className="inline-flex items-center gap-1 font-heading font-extrabold uppercase text-ink">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap font-heading font-extrabold uppercase text-ink">
                             {away.code ? <Flag code={away.code} width={15} height={10} /> : null}
                             <span>{formatTeam(away)}</span>
                           </span>
