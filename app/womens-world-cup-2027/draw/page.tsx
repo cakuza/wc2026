@@ -51,7 +51,7 @@ const DRAW_FAQS = [
   },
   {
     q: "Who plays in the 2027 Women's World Cup opening match and key group fixtures?",
-    a: "Hosts Brazil (A1) face New Zealand (A2) in the official opening match on Thursday, June 24, 2027 at Estádio do Maracanã in Rio de Janeiro, before playing North Korea on June 29 in São Paulo and Play-Off Path 1 on July 4 in Brasília. In Group H, the United States and Sweden meet for a record eighth Women's World Cup match on July 8, 2027 at Estádio Beira-Rio in Porto Alegre.",
+    a: "Hosts Brazil (A1) face New Zealand (A2) in the official opening match on Thursday, June 24, 2027 at 16:00 BRT at Estádio do Maracanã in Rio de Janeiro, before playing North Korea on June 29 in São Paulo and Play-Off Path 1 on July 4 in Brasília. In Group H, the United States and Sweden meet for a record eighth Women's World Cup match on July 8, 2027 at Estádio Nacional Mané Garrincha in Brasília.",
   },
   {
     q: "When did the 2027 Women's World Cup Final Draw take place and where can I watch the replay?",

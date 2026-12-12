@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "2027 Women's World Cup Brazil — Dates, Format, Teams & Host Cities",
     description:
-      "Complete guide to Brazil 2027 (Jun 24–Jul 25, 2027): 32-team format, 29 of 32 confirmed teams, 8 host stadiums, and Dec 11 Final Draw countdown.",
+      "Complete guide to Brazil 2027 (Jun 24–Jul 25, 2027): official Groups A–H from the Dec 11 Rio Draw, 64-match schedule, 29 of 32 confirmed teams & 8 host stadiums.",
     url: URL,
     type: "website",
   },
@@ -44,11 +44,11 @@ const breadcrumbs = [
 const FAQS = [
   {
     q: "When is the 2027 FIFA Women's World Cup?",
-    a: "The 2027 FIFA Women's World Cup runs from June 24 to July 25, 2027 in Brazil. Both host Brazil's opening match and the Final take place at Estádio do Maracanã in Rio de Janeiro.",
+    a: "The 2027 FIFA Women's World Cup runs from June 24 to July 25, 2027 in Brazil. Host nation Brazil open the tournament against New Zealand on Thursday, June 24 at 16:00 BRT at Estádio do Maracanã in Rio de Janeiro, which also stages the July 25 Final.",
   },
   {
-    q: "When is the 2027 Women's World Cup Final Draw and how can I watch?",
-    a: "The Final Draw takes place on Friday, December 11, 2026 at 1:30 PM Brasília Time (BRT / UTC-3), which is 11:30 AM ET, 10:30 AM CT, 8:30 AM PT, 4:30 PM GMT in the UK, and 5:30 PM CET in Central Europe. It streams live globally on FIFA+.",
+    q: "What were the results of the December 11, 2026 Women's World Cup Final Draw?",
+    a: "Drawn on Friday, December 11, 2026 at MAM Rio in Rio de Janeiro: Group A: Brazil, New Zealand, North Korea, Play-Off Path 1 (Austria/El Salvador). Group B: England, Morocco, Colombia, Denmark. Group C: Spain, Australia, Malawi, Argentina. Group D: Canada, China PR, Italy, Path 2 (Venezuela/South Africa). Group E: Germany, Path 3 (Haiti/Ghana), South Korea, Norway. Group F: France, Iceland, Cameroon, Jamaica. Group G: Japan, Mexico, Netherlands, Algeria. Group H: United States, Philippines, Republic of Ireland, Sweden.",
   },
   {
     q: "How does the 2027 format compare to the 2026 Men's World Cup?",
@@ -56,11 +56,11 @@ const FAQS = [
   },
   {
     q: "How many teams have qualified for Brazil 2027 so far?",
-    a: "29 of 32 teams are confirmed as of December 7, 2026 (with draw pots set by the Dec 7 FIFA Ranking): host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).",
+    a: "Following the December 11, 2026 Final Draw, 29 of 32 teams are confirmed across Groups A–H: host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots (A4, D4, and E2) are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria vs. El Salvador, Venezuela vs. South Africa, and Haiti vs. Ghana).",
   },
   {
     q: "Who is the official mascot of the 2027 FIFA Women's World Cup?",
-    a: "The official mascot is Zanara, a colorful macaw native to Brazil's Atlantic Forest. Unveiled by Marta on December 6, 2026 at CCXP in São Paulo, Zanara also appears at the December 11 Final Draw ceremony in Rio de Janeiro.",
+    a: "The official mascot is Zanara, a vibrant red-and-green macaw native to Brazil's Atlantic Forest. Unveiled by Marta on December 6, 2026 at CCXP in São Paulo, Zanara appeared onstage at the December 11 Final Draw ceremony in Rio de Janeiro ahead of the December 14–21 Exclusive Visa Presale.",
   },
 ];
 

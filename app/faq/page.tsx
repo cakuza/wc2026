@@ -15,11 +15,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "When is the 2027 FIFA Women's World Cup in Brazil?",
-    a: "The 2027 FIFA Women's World Cup runs from 24 June to 25 July 2027 across 8 Brazilian host stadiums, with the opening match and Final at Estádio do Maracanã in Rio de Janeiro. The Final Group Stage Draw takes place on Friday, 11 December 2026 at MAM Rio (live on FIFA+), featuring 32 teams and 64 matches.",
+    a: "The 2027 FIFA Women's World Cup runs from 24 June to 25 July 2027 across 8 Brazilian host stadiums, opening with Brazil vs. New Zealand on 24 June (16:00 BRT) and concluding with the Final on 25 July at Estádio do Maracanã in Rio de Janeiro. All 8 official Groups A–H (32 teams, 64 matches) were confirmed at the Final Draw on 11 December 2026 at MAM Rio.",
   },
   {
     q: "How many teams have qualified for the 2027 Women's World Cup?",
-    a: "As of 6 December 2026, 29 of the 32 teams are confirmed — including host Brazil, defending champions Spain, USA, Germany, Japan, France, and all 7 direct UEFA play-off winners from 5 December (England, Netherlands, Sweden, Italy, Norway, debutants Iceland, and Republic of Ireland). The final 3 spots are decided in the Feb–Mar 2027 Inter-Confederation Play-Offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).",
+    a: "Following the 11 December 2026 Final Draw, 29 of the 32 teams are confirmed across Groups A–H — including host Brazil, defending champions Spain, USA, England, Germany, Japan, France, Canada, and debutants Iceland, Algeria, and Malawi. The final 3 spots (A4, D4, and E2) are decided in the 23 February – 6 March 2027 Inter-Confederation Play-Offs (Austria vs. El Salvador, Venezuela vs. South Africa, and Haiti vs. Ghana).",
   },
   {
     q: "How many teams competed in the 2026 Men's World Cup?",
@@ -71,7 +71,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do I see match schedules in my local time?",
-    a: "Use the Schedule page and select your timezone, or browse regional timezone pages — including Turkey Time, UK Time, Eastern Time, India Time, Japan Time, Brazil Time and Australia Time. For the 2027 Women's World Cup Final Draw, the Draw Guide displays live local countdown and timezone conversions.",
+    a: "Use the Schedule page and select your timezone, or browse regional timezone pages — including Turkey Time, UK Time, Eastern Time, India Time, Japan Time, Brazil Time and Australia Time. For the 2027 Women's World Cup in Brazil, the Groups & Schedule and Draw hubs display Brasília Time (BRT, UTC-3) alongside automatic local timezone conversions.",
   },
   {
     q: "How many host nations have won the Men's World Cup on home soil?",
