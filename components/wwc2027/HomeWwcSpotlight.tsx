@@ -437,7 +437,7 @@ export function HomeWwcSpotlight() {
   const activeTz = timeZone || "UTC";
   const userDrawTime = nowMs
     ? formatDrawClock(WWC2027_META.openerUtcIso, activeTz, locale)
-    : "20:00 UTC";
+    : "19:00 UTC";
   const rioDrawTime = formatDrawClock(
     WWC2027_META.openerUtcIso,
     WWC2027_META.hostTimeZone,

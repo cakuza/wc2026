@@ -928,10 +928,12 @@ export function WwcBracketPredictor() {
               ? `🏆 ${bp.colFinal} · #${m.spec.matchNumber}`
               : isThird
                 ? `🥉 ${bp.colThirdPlace} · #${m.spec.matchNumber}`
-                : `#${m.spec.matchNumber} · ${dateLabel}`}
+                : `#${m.spec.matchNumber} · ${dateLabel} · ${m.spec.kickoffBrt} BRT`}
           </span>
           <span className="truncate text-faint">
-            {isFinal || isThird ? `${dateLabel} · ${cityLabel}` : cityLabel}
+            {isFinal || isThird
+              ? `${dateLabel} · ${m.spec.kickoffBrt} BRT · ${cityLabel}`
+              : cityLabel}
           </span>
         </div>
 

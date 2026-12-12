@@ -4,12 +4,14 @@ import type { SimGroupLetter } from "@/lib/wwc2027/drawSimulator";
 
 export interface GroupFixtureSpec {
   id: string;
+  matchNumber: number;
   group: SimGroupLetter;
   matchday: 1 | 2 | 3;
   homeSlot: 0 | 1 | 2 | 3;
   awaySlot: 0 | 1 | 2 | 3;
-  dateIso: string; // Primary start date YYYY-MM-DD
-  dateEndIso?: string; // Optional second day when FIFA splits a group matchday across 2 consecutive days
+  dateIso: string; // YYYY-MM-DD in Brazil host time (BRT, UTC-3)
+  kickoffBrt: string; // HH:MM in Brazil host time (BRT, UTC-3)
+  dateEndIso?: string;
   /** Exact stadium slug when locked to 1 stadium, or 2 candidate host city keys for that group matchday. */
   lockedVenueCity?: string;
   lockedStadium?: string;
@@ -20,6 +22,7 @@ export interface KnockoutFixtureSpec {
   matchNumber: number;
   round: "r16" | "qf" | "sf" | "third" | "final";
   dateIso: string;
+  kickoffBrt: string; // HH:MM in Brazil host time (BRT, UTC-3)
   homeCode: string;
   awayCode: string;
   stadium: string;
@@ -28,100 +31,100 @@ export interface KnockoutFixtureSpec {
 }
 
 /**
- * All 48 official Group Stage matchups (6 per group × 8 groups) with exact single
- * stadium and single date assignments verified against FIFA's official December 11, 2026
- * post-draw Brazil 2027 Match Schedule (`fifa.com/en/articles/match-schedule-results-fixtures-teams-stadiums`).
+ * All 48 official Group Stage matchups (6 per group × 8 groups) with exact match numbers (#1–#48),
+ * single stadium, single date, and official BRT (UTC-3) kickoff times verified against FIFA's
+ * official post-draw Brazil 2027 Match Schedule (`FWWC27_Match_Schedule_11_12_2026.pdf`).
  */
 export const WWC2027_GROUP_FIXTURES: readonly GroupFixtureSpec[] = [
   // Group A (Brazil, New Zealand, North Korea, Play-Off Path 1)
-  { id: "A-1", group: "A", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-24", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
-  { id: "A-2", group: "A", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-25", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
-  { id: "A-3", group: "A", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-06-29", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
-  { id: "A-4", group: "A", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-06-29", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
-  { id: "A-5", group: "A", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-04", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
-  { id: "A-6", group: "A", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-04", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "A-1", matchNumber: 1, group: "A", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-24", kickoffBrt: "16:00", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
+  { id: "A-2", matchNumber: 2, group: "A", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-25", kickoffBrt: "20:00", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "A-4", matchNumber: 17, group: "A", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-06-29", kickoffBrt: "13:00", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "A-3", matchNumber: 18, group: "A", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-06-29", kickoffBrt: "20:00", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
+  { id: "A-6", matchNumber: 33, group: "A", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-04", kickoffBrt: "19:00", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "A-5", matchNumber: 34, group: "A", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-04", kickoffBrt: "19:00", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
 
   // Group B (England, Morocco, Colombia, Denmark)
-  { id: "B-1", group: "B", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-25", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
-  { id: "B-2", group: "B", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-25", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
-  { id: "B-3", group: "B", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-06-30", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
-  { id: "B-4", group: "B", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-06-30", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
-  { id: "B-5", group: "B", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-05", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
-  { id: "B-6", group: "B", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-05", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "B-2", matchNumber: 3, group: "B", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-25", kickoffBrt: "13:00", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
+  { id: "B-1", matchNumber: 4, group: "B", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-25", kickoffBrt: "16:00", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
+  { id: "B-4", matchNumber: 20, group: "B", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-06-30", kickoffBrt: "15:00", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
+  { id: "B-3", matchNumber: 19, group: "B", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-06-30", kickoffBrt: "18:00", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
+  { id: "B-6", matchNumber: 35, group: "B", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-05", kickoffBrt: "16:00", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "B-5", matchNumber: 36, group: "B", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-05", kickoffBrt: "16:00", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
 
   // Group C (Spain, Australia, Malawi, Argentina)
-  { id: "C-1", group: "C", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-26", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
-  { id: "C-2", group: "C", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-26", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
-  { id: "C-4", group: "C", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-06-30", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
-  { id: "C-3", group: "C", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-01", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
-  { id: "C-5", group: "C", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-05", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
-  { id: "C-6", group: "C", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-05", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
+  { id: "C-1", matchNumber: 5, group: "C", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-26", kickoffBrt: "15:00", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
+  { id: "C-2", matchNumber: 6, group: "C", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-26", kickoffBrt: "18:00", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
+  { id: "C-4", matchNumber: 21, group: "C", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-06-30", kickoffBrt: "21:00", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
+  { id: "C-3", matchNumber: 22, group: "C", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-01", kickoffBrt: "14:00", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
+  { id: "C-5", matchNumber: 37, group: "C", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-05", kickoffBrt: "19:00", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
+  { id: "C-6", matchNumber: 38, group: "C", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-05", kickoffBrt: "19:00", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
 
   // Group D (Canada, China PR, Italy, Play-Off Path 2)
-  { id: "D-1", group: "D", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-26", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
-  { id: "D-2", group: "D", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-26", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
-  { id: "D-3", group: "D", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-01", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
-  { id: "D-4", group: "D", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-01", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
-  { id: "D-5", group: "D", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-06", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
-  { id: "D-6", group: "D", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-06", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
+  { id: "D-2", matchNumber: 7, group: "D", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-26", kickoffBrt: "12:30", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "D-1", matchNumber: 8, group: "D", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-26", kickoffBrt: "21:00", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
+  { id: "D-3", matchNumber: 24, group: "D", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-01", kickoffBrt: "17:00", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
+  { id: "D-4", matchNumber: 23, group: "D", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-01", kickoffBrt: "20:00", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "D-5", matchNumber: 39, group: "D", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-06", kickoffBrt: "20:00", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "D-6", matchNumber: 40, group: "D", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-06", kickoffBrt: "20:00", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
 
   // Group E (Germany, Play-Off Path 3, South Korea, Norway)
-  { id: "E-1", group: "E", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-27", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
-  { id: "E-2", group: "E", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-27", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
-  { id: "E-3", group: "E", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-02", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
-  { id: "E-4", group: "E", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-02", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
-  { id: "E-5", group: "E", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-07", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
-  { id: "E-6", group: "E", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-07", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "E-1", matchNumber: 9, group: "E", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-27", kickoffBrt: "12:30", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "E-2", matchNumber: 10, group: "E", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-27", kickoffBrt: "21:00", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
+  { id: "E-3", matchNumber: 25, group: "E", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-02", kickoffBrt: "16:00", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "E-4", matchNumber: 26, group: "E", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-02", kickoffBrt: "19:00", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "E-6", matchNumber: 41, group: "E", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-07", kickoffBrt: "14:00", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "E-5", matchNumber: 42, group: "E", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-07", kickoffBrt: "14:00", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
 
   // Group F (France, Iceland, Cameroon, Jamaica)
-  { id: "F-1", group: "F", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-27", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
-  { id: "F-2", group: "F", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-27", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
-  { id: "F-4", group: "F", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-02", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
-  { id: "F-3", group: "F", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-03", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
-  { id: "F-5", group: "F", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-07", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
-  { id: "F-6", group: "F", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-07", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "F-1", matchNumber: 11, group: "F", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-27", kickoffBrt: "15:30", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "F-2", matchNumber: 12, group: "F", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-27", kickoffBrt: "18:00", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
+  { id: "F-4", matchNumber: 27, group: "F", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-02", kickoffBrt: "13:00", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
+  { id: "F-3", matchNumber: 28, group: "F", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-03", kickoffBrt: "16:00", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
+  { id: "F-6", matchNumber: 43, group: "F", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-07", kickoffBrt: "17:00", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "F-5", matchNumber: 44, group: "F", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-07", kickoffBrt: "17:00", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
 
   // Group G (Japan, Mexico, Netherlands, Algeria)
-  { id: "G-1", group: "G", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-28", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
-  { id: "G-2", group: "G", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-28", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
-  { id: "G-3", group: "G", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-03", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
-  { id: "G-4", group: "G", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-03", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
-  { id: "G-5", group: "G", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-08", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
-  { id: "G-6", group: "G", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-08", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "G-2", matchNumber: 13, group: "G", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-28", kickoffBrt: "15:00", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "G-1", matchNumber: 14, group: "G", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-28", kickoffBrt: "18:00", lockedStadium: "Estádio Mineirão", lockedVenueCity: "Belo Horizonte" },
+  { id: "G-4", matchNumber: 29, group: "G", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-03", kickoffBrt: "13:00", lockedStadium: "Arena de Pernambuco", lockedVenueCity: "Recife" },
+  { id: "G-3", matchNumber: 30, group: "G", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-03", kickoffBrt: "20:00", lockedStadium: "Estádio do Maracanã", lockedVenueCity: "Rio de Janeiro" },
+  { id: "G-6", matchNumber: 45, group: "G", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-08", kickoffBrt: "16:00", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "G-5", matchNumber: 46, group: "G", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-08", kickoffBrt: "16:00", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
 
   // Group H (United States, Philippines, Republic of Ireland, Sweden)
-  { id: "H-1", group: "H", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-28", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
-  { id: "H-2", group: "H", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-29", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
-  { id: "H-3", group: "H", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-04", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
-  { id: "H-4", group: "H", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-04", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
-  { id: "H-5", group: "H", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-08", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
-  { id: "H-6", group: "H", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-08", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
+  { id: "H-1", matchNumber: 15, group: "H", matchday: 1, homeSlot: 0, awaySlot: 1, dateIso: "2027-06-28", kickoffBrt: "21:00", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
+  { id: "H-2", matchNumber: 16, group: "H", matchday: 1, homeSlot: 2, awaySlot: 3, dateIso: "2027-06-29", kickoffBrt: "16:00", lockedStadium: "Arena Fonte Nova", lockedVenueCity: "Salvador" },
+  { id: "H-4", matchNumber: 31, group: "H", matchday: 2, homeSlot: 3, awaySlot: 1, dateIso: "2027-07-04", kickoffBrt: "13:00", lockedStadium: "Arena Castelão", lockedVenueCity: "Fortaleza" },
+  { id: "H-3", matchNumber: 32, group: "H", matchday: 2, homeSlot: 0, awaySlot: 2, dateIso: "2027-07-04", kickoffBrt: "16:00", lockedStadium: "Arena Itaquera", lockedVenueCity: "São Paulo" },
+  { id: "H-5", matchNumber: 47, group: "H", matchday: 3, homeSlot: 3, awaySlot: 0, dateIso: "2027-07-08", kickoffBrt: "21:00", lockedStadium: "Estádio Nacional Mané Garrincha", lockedVenueCity: "Brasília" },
+  { id: "H-6", matchNumber: 48, group: "H", matchday: 3, homeSlot: 1, awaySlot: 2, dateIso: "2027-07-08", kickoffBrt: "21:00", lockedStadium: "Estádio Beira-Rio", lockedVenueCity: "Porto Alegre" },
 ];
 
 /**
  * All 16 official Knockout Stage matches (Matches 49–64, July 10–25, 2027)
- * verified directly against FIFA's official Brazil 2027 Match Schedule.
+ * verified directly against FIFA's official Brazil 2027 Match Schedule (`FWWC27_Match_Schedule_11_12_2026.pdf`).
  */
 export const WWC2027_KNOCKOUT_FIXTURES: readonly KnockoutFixtureSpec[] = [
-  { matchNumber: 49, round: "r16", dateIso: "2027-07-10", homeCode: "1A", awayCode: "2B", stadium: "Arena Castelão", city: "Fortaleza", stadiumSlug: "arena-castelao-fortaleza" },
-  { matchNumber: 50, round: "r16", dateIso: "2027-07-10", homeCode: "1C", awayCode: "2D", stadium: "Arena de Pernambuco", city: "Recife", stadiumSlug: "arena-de-pernambuco-recife" },
-  { matchNumber: 51, round: "r16", dateIso: "2027-07-11", homeCode: "1B", awayCode: "2A", stadium: "Estádio Mineirão", city: "Belo Horizonte", stadiumSlug: "mineirao-belo-horizonte" },
-  { matchNumber: 52, round: "r16", dateIso: "2027-07-11", homeCode: "1D", awayCode: "2C", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
-  { matchNumber: 53, round: "r16", dateIso: "2027-07-12", homeCode: "1E", awayCode: "2F", stadium: "Estádio Beira-Rio", city: "Porto Alegre", stadiumSlug: "beira-rio-porto-alegre" },
-  { matchNumber: 54, round: "r16", dateIso: "2027-07-12", homeCode: "1G", awayCode: "2H", stadium: "Arena Fonte Nova", city: "Salvador", stadiumSlug: "arena-fonte-nova-salvador" },
-  { matchNumber: 55, round: "r16", dateIso: "2027-07-13", homeCode: "1F", awayCode: "2E", stadium: "Arena Castelão", city: "Fortaleza", stadiumSlug: "arena-castelao-fortaleza" },
-  { matchNumber: 56, round: "r16", dateIso: "2027-07-13", homeCode: "1H", awayCode: "2G", stadium: "Estádio Nacional Mané Garrincha", city: "Brasília", stadiumSlug: "mane-garrincha-brasilia" },
+  { matchNumber: 49, round: "r16", dateIso: "2027-07-10", kickoffBrt: "20:00", homeCode: "1A", awayCode: "2B", stadium: "Arena Castelão", city: "Fortaleza", stadiumSlug: "arena-castelao-fortaleza" },
+  { matchNumber: 50, round: "r16", dateIso: "2027-07-10", kickoffBrt: "16:00", homeCode: "1C", awayCode: "2D", stadium: "Arena de Pernambuco", city: "Recife", stadiumSlug: "arena-de-pernambuco-recife" },
+  { matchNumber: 51, round: "r16", dateIso: "2027-07-11", kickoffBrt: "13:00", homeCode: "1B", awayCode: "2A", stadium: "Estádio Mineirão", city: "Belo Horizonte", stadiumSlug: "mineirao-belo-horizonte" },
+  { matchNumber: 52, round: "r16", dateIso: "2027-07-11", kickoffBrt: "17:00", homeCode: "1D", awayCode: "2C", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
+  { matchNumber: 53, round: "r16", dateIso: "2027-07-12", kickoffBrt: "16:00", homeCode: "1E", awayCode: "2F", stadium: "Estádio Beira-Rio", city: "Porto Alegre", stadiumSlug: "beira-rio-porto-alegre" },
+  { matchNumber: 54, round: "r16", dateIso: "2027-07-12", kickoffBrt: "20:00", homeCode: "1G", awayCode: "2H", stadium: "Arena Fonte Nova", city: "Salvador", stadiumSlug: "arena-fonte-nova-salvador" },
+  { matchNumber: 55, round: "r16", dateIso: "2027-07-13", kickoffBrt: "14:00", homeCode: "1F", awayCode: "2E", stadium: "Arena Castelão", city: "Fortaleza", stadiumSlug: "arena-castelao-fortaleza" },
+  { matchNumber: 56, round: "r16", dateIso: "2027-07-13", kickoffBrt: "18:00", homeCode: "1H", awayCode: "2G", stadium: "Estádio Nacional Mané Garrincha", city: "Brasília", stadiumSlug: "mane-garrincha-brasilia" },
 
-  { matchNumber: 57, round: "qf", dateIso: "2027-07-16", homeCode: "W49", awayCode: "W50", stadium: "Estádio Mineirão", city: "Belo Horizonte", stadiumSlug: "mineirao-belo-horizonte" },
-  { matchNumber: 58, round: "qf", dateIso: "2027-07-16", homeCode: "W53", awayCode: "W54", stadium: "Estádio do Maracanã", city: "Rio de Janeiro", stadiumSlug: "maracana-rio-de-janeiro" },
-  { matchNumber: 59, round: "qf", dateIso: "2027-07-17", homeCode: "W51", awayCode: "W52", stadium: "Arena Castelão", city: "Fortaleza", stadiumSlug: "arena-castelao-fortaleza" },
-  { matchNumber: 60, round: "qf", dateIso: "2027-07-17", homeCode: "W55", awayCode: "W56", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
+  { matchNumber: 57, round: "qf", dateIso: "2027-07-16", kickoffBrt: "20:00", homeCode: "W49", awayCode: "W50", stadium: "Estádio Mineirão", city: "Belo Horizonte", stadiumSlug: "mineirao-belo-horizonte" },
+  { matchNumber: 58, round: "qf", dateIso: "2027-07-16", kickoffBrt: "16:00", homeCode: "W53", awayCode: "W54", stadium: "Estádio do Maracanã", city: "Rio de Janeiro", stadiumSlug: "maracana-rio-de-janeiro" },
+  { matchNumber: 59, round: "qf", dateIso: "2027-07-17", kickoffBrt: "17:00", homeCode: "W51", awayCode: "W52", stadium: "Arena Castelão", city: "Fortaleza", stadiumSlug: "arena-castelao-fortaleza" },
+  { matchNumber: 60, round: "qf", dateIso: "2027-07-17", kickoffBrt: "13:00", homeCode: "W55", awayCode: "W56", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
 
-  { matchNumber: 61, round: "sf", dateIso: "2027-07-20", homeCode: "W57", awayCode: "W58", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
-  { matchNumber: 62, round: "sf", dateIso: "2027-07-21", homeCode: "W59", awayCode: "W60", stadium: "Estádio do Maracanã", city: "Rio de Janeiro", stadiumSlug: "maracana-rio-de-janeiro" },
+  { matchNumber: 61, round: "sf", dateIso: "2027-07-20", kickoffBrt: "16:00", homeCode: "W57", awayCode: "W58", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
+  { matchNumber: 62, round: "sf", dateIso: "2027-07-21", kickoffBrt: "16:00", homeCode: "W59", awayCode: "W60", stadium: "Estádio do Maracanã", city: "Rio de Janeiro", stadiumSlug: "maracana-rio-de-janeiro" },
 
-  { matchNumber: 63, round: "third", dateIso: "2027-07-24", homeCode: "L61", awayCode: "L62", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
-  { matchNumber: 64, round: "final", dateIso: "2027-07-25", homeCode: "W61", awayCode: "W62", stadium: "Estádio do Maracanã", city: "Rio de Janeiro", stadiumSlug: "maracana-rio-de-janeiro" },
+  { matchNumber: 63, round: "third", dateIso: "2027-07-24", kickoffBrt: "16:00", homeCode: "L61", awayCode: "L62", stadium: "Arena Itaquera", city: "São Paulo", stadiumSlug: "arena-itaquera-sao-paulo" },
+  { matchNumber: 64, round: "final", dateIso: "2027-07-25", kickoffBrt: "16:00", homeCode: "W61", awayCode: "W62", stadium: "Estádio do Maracanã", city: "Rio de Janeiro", stadiumSlug: "maracana-rio-de-janeiro" },
 ];
 
 export interface WwcGroupsPageCopy {
@@ -134,6 +137,8 @@ export interface WwcGroupsPageCopy {
   filterAllGroups: string;
   filterTeamPlaceholder: string;
   filterClear: string;
+  tzSelectLabel: string;
+  tzBrazilOption: string;
   colRankPot: string;
   colAdvOdds: string;
   fixturesHeading: string;
@@ -223,6 +228,69 @@ export function formatScheduleDate(dateIso: string, dateEndIso: string | undefin
   return `${fmtSingle(d1, mName1, m1)} – ${fmtSingle(d2, mName2, m2)}`;
 }
 
+export const BRAZIL_HOST_TIMEZONE = "America/Sao_Paulo";
+
+/** Canonical ISO-8601 timestamp in Brazil host timezone (permanent UTC-3 across all 8 host cities). */
+export function toBrazilKickoffIso(dateIso: string, kickoffBrt: string): string {
+  return `${dateIso}T${kickoffBrt}:00-03:00`;
+}
+
+/**
+ * Formats a Brazil-time kickoff (`dateIso` + `kickoffBrt` in UTC-3) into the viewer's
+ * selected IANA timezone. Returns `null` when `viewerTz` is unset or already `America/Sao_Paulo`.
+ * If the match crosses midnight into a different calendar date in `viewerTz`, prepends the
+ * localized viewer date so fans in Europe/Africa/Asia/Oceania never confuse the day.
+ */
+export function formatViewerLocalKickoff(
+  dateIso: string,
+  kickoffBrt: string,
+  viewerTz: string | null | undefined,
+  lang: Lang,
+): string | null {
+  if (!viewerTz || viewerTz === BRAZIL_HOST_TIMEZONE) return null;
+  try {
+    const instant = new Date(toBrazilKickoffIso(dateIso, kickoffBrt));
+    if (Number.isNaN(instant.getTime())) return null;
+
+    const dtfParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: viewerTz,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(instant);
+
+    const getPart = (type: Intl.DateTimeFormatPartTypes) =>
+      dtfParts.find((p) => p.type === type)?.value ?? "";
+    const yyyy = getPart("year");
+    const mm = getPart("month");
+    const dd = getPart("day");
+    const rawHh = getPart("hour");
+    const hh = rawHh === "24" ? "00" : rawHh;
+    const min = getPart("minute");
+    if (!yyyy || !mm || !dd || !hh || !min) return null;
+
+    const localDateIso = `${yyyy}-${mm}-${dd}`;
+    const tzShort =
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: viewerTz,
+        timeZoneName: "short",
+      })
+        .formatToParts(instant)
+        .find((p) => p.type === "timeZoneName")?.value ?? "";
+
+    const timeWithZone = tzShort ? `${hh}:${min} ${tzShort}` : `${hh}:${min}`;
+    if (localDateIso !== dateIso) {
+      return `${formatScheduleDate(localDateIso, undefined, lang)} · ${timeWithZone}`;
+    }
+    return timeWithZone;
+  } catch {
+    return null;
+  }
+}
+
 const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
   en: {
     crumbGroups: "Groups & Schedule",
@@ -240,19 +308,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "All 8 Groups",
     filterTeamPlaceholder: "Filter by country (e.g. USA, Brazil, Mexico, Spain)...",
     filterClear: "Reset",
+    tzSelectLabel: "Kickoff Timezone:",
+    tzBrazilOption: "Brazil Host Time (BRT, UTC-3)",
     colRankPot: "FIFA Rank · Pot",
     colAdvOdds: "Top-2 Prob.",
-    fixturesHeading: "Group Stage Matchups & Official Dates",
+    fixturesHeading: "Group Stage Matchups, Dates & Kickoff Times",
     matchdayLabel: (md) => `Matchday ${md}`,
     venueAllocationNote:
-      "All 48 Group Stage fixtures (June 24 – July 8, 2027) and all 16 Knockout ties (July 10 – July 25) have single official dates and stadiums confirmed on FIFA's December 11, 2026 post-draw match schedule (FIFA.com). Host Brazil kick off against New Zealand at 16:00 BRT on June 24 at Estádio do Maracanã; exact kickoff hours for Matches 2–64 are TBC by FIFA for global broadcast windows (all 8 host cities share BRT, UTC-3).",
+      "All 64 official match numbers (#1–#64), single stadiums, dates, and local kickoff times (BRT, UTC-3 across all 8 host cities) are confirmed per FIFA's official post-draw match schedule (FIFA.com, Dec 11, 2026). Both Matchday 3 fixtures in every group kick off simultaneously. Select your timezone above to view converted local kickoff times alongside BRT.",
     koSectionHeading: "Knockout Stage Schedule (Matches 49–64 · July 10–25, 2027)",
     koSectionLead:
       "Matching the 32-team 2023 Women's World Cup format (and unlike the expanded 48-team 2026 Men's World Cup), Brazil 2027 sends only the top two teams from each group directly into the Round of 16 — zero third-place cutoff math.",
     koTableCaption: "Official FIFA Brazil 2027 Knockout Stage Calendar (16 Matches)",
     koColMatch: "Match",
     koColRound: "Round",
-    koColDate: "Date (2027)",
+    koColDate: "Date & Time (BRT)",
     koColPairing: "Bracket Pairing",
     koColVenue: "Stadium & Host City",
     roundLabels: {
@@ -274,11 +344,11 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "When and where do hosts Brazil play in Group A?",
-        a: "Brazil (A1) play all three Group A matches in different host cities: Thursday, June 24 against New Zealand at Estádio do Maracanã in Rio de Janeiro (Opening Match); Tuesday, June 29 against North Korea at Arena Itaquera in São Paulo; and Sunday, July 4 against Play-Off Path 1 winner (Austria or El Salvador) at Estádio Nacional Mané Garrincha in Brasília.",
+        a: "Brazil (A1) play all three Group A matches in different host cities: Thursday, June 24 at 16:00 BRT against New Zealand at Estádio do Maracanã in Rio de Janeiro (Match #1); Tuesday, June 29 at 20:00 BRT against North Korea at Arena Itaquera in São Paulo (Match #18); and Sunday, July 4 at 19:00 BRT against Play-Off Path 1 winner (Austria or El Salvador) at Estádio Nacional Mané Garrincha in Brasília (Match #34).",
       },
       {
         q: "What is the USWNT Group H match schedule in Brazil 2027?",
-        a: "Drawn at H1, the United States open Matchday 1 against the Philippines on Monday, June 28, 2027 at Estádio Beira-Rio in Porto Alegre, face Republic of Ireland on Matchday 2 on Sunday, July 4 at Arena Itaquera in São Paulo, and close Group H against Sweden on Thursday, July 8, 2027 at Estádio Nacional Mané Garrincha in Brasília.",
+        a: "Drawn at H1, the United States open Matchday 1 against the Philippines on Monday, June 28, 2027 at 21:00 BRT (8:00 p.m. ET) at Estádio Beira-Rio in Porto Alegre, face Republic of Ireland on Matchday 2 on Sunday, July 4 at 16:00 BRT (3:00 p.m. ET) at Arena Itaquera in São Paulo, and close Group H against Sweden on Thursday, July 8, 2027 at 21:00 BRT (8:00 p.m. ET) at Estádio Nacional Mané Garrincha in Brasília.",
       },
       {
         q: "How many teams advance from each group in the 2027 Women's World Cup?",
@@ -286,7 +356,7 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "When and where are the 2027 Women's World Cup Semi-Finals and Final?",
-        a: "Semi-Final 1 (Match 61) takes place on Tuesday, July 20 at Arena Itaquera in São Paulo, and Semi-Final 2 (Match 62) is on Wednesday, July 21 at Estádio do Maracanã in Rio de Janeiro. São Paulo hosts the Third-Place Match on Saturday, July 24, and Rio's Maracanã stages the Final (Match 64) on Sunday, July 25, 2027.",
+        a: "Semi-Final 1 (Match #61) takes place on Tuesday, July 20 at 16:00 BRT at Arena Itaquera in São Paulo, and Semi-Final 2 (Match #62) is on Wednesday, July 21 at 16:00 BRT at Estádio do Maracanã in Rio de Janeiro. São Paulo hosts the Third-Place Match (Match #63) on Saturday, July 24 at 16:00 BRT, and Rio's Maracanã stages the Final (Match #64) on Sunday, July 25, 2027 at 16:00 BRT (3:00 p.m. ET).",
       },
       {
         q: "How can fans buy tickets for specific group or knockout matches?",
@@ -310,19 +380,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "Tüm 8 Grup",
     filterTeamPlaceholder: "Ülke ara (örn. Brezilya, ABD, İspanya, İngiltere)...",
     filterClear: "Sıfırla",
+    tzSelectLabel: "Saat Dilimi:",
+    tzBrazilOption: "Brezilya Ev Sahibi Saati (BRT, UTC-3)",
     colRankPot: "FIFA Sırası · Torba",
     colAdvOdds: "İlk 2 Şansı",
-    fixturesHeading: "Grup Maç Eşleşmeleri ve Resmi Tarihler",
+    fixturesHeading: "Grup Maç Eşleşmeleri, Tarihler ve Başlama Saatleri",
     matchdayLabel: (md) => `${md}. Maç Günü`,
     venueAllocationNote:
-      "48 grup maçının tamamı (24 Haziran – 8 Temmuz 2027) ve 16 eleme turu eşleşmesi (10 – 25 Temmuz), FIFA'nın 11 Aralık 2026'da yayımladığı resmi maç takviminde (FIFA.com) tekil stadyum ve kesin tarih bazında sabittir. Açılış maçı (Brezilya – Yeni Zelanda) 24 Haziran saat 16:00 BRT'de (22:00 TSİ) Maracanã'da başlar; 2–64. maçların kesin başlama saatleri FIFA yayın onayıyla eklenecektir (8 şehrin tamamı BRT / UTC-3 kullanır).",
+      "1'den 64'e kadar tüm resmi FIFA maç numaraları, tekil stadyumlar, tarihler ve başlama saatleri (8 ev sahibi şehrin tamamında BRT / UTC-3), FIFA'nın 11 Aralık 2026 tarihli resmi maç takvimine (FIFA.com) göre kesinleşmiştir. Her grupta 3. maç günü karşılaşmaları aynı anda başlar; kendi yerel saatinizi görmek için yukarıdan saat diliminizi seçebilirsiniz.",
     koSectionHeading: "Eleme Aşaması Fikstürü (49–64. Maçlar · 10–25 Temmuz 2027)",
     koSectionLead:
       "32 takımlı 2023 Kadınlar Dünya Kupası formatıyla birebir aynı şekilde (ve 48 takımlı 2026 Erkekler Dünya Kupası'ndan farklı olarak) Brezilya 2027'de her gruptan yalnızca ilk iki takım doğrudan Son 16 Turu'na yükselir; en iyi üçüncüler tablosu yoktur.",
     koTableCaption: "Resmi FIFA Brezilya 2027 Eleme Turları Takvimi (16 Maç)",
     koColMatch: "Maç",
     koColRound: "Tur",
-    koColDate: "Tarih (2027)",
+    koColDate: "Tarih ve Saat (BRT)",
     koColPairing: "Eşleşme Kodu",
     koColVenue: "Stadyum ve Şehir",
     roundLabels: {
@@ -344,7 +416,7 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Ev sahibi Brezilya'nın A Grubu maçları hangi tarihlerde ve hangi şehirlerde?",
-        a: "Brezilya (A1) ilk maçını 24 Haziran 2027'de Rio Maracanã'da Yeni Zelanda'ya karşı, ikinci maçını 29 Haziran'da São Paulo Arena Itaquera'da Kuzey Kore'ye karşı, üçüncü maçını ise 4 Temmuz'da Brasília Mané Garrincha'da Yol 1 galibine (Avusturya/El Salvador) karşı oynayacak.",
+        a: "Brezilya (A1) ilk maçını 24 Haziran 2027 saat 16:00 BRT'de (22:00 TSİ) Rio Maracanã'da Yeni Zelanda'ya karşı, ikinci maçını 29 Haziran saat 20:00 BRT'de São Paulo Arena Itaquera'da Kuzey Kore'ye karşı, üçüncü maçını ise 4 Temmuz saat 19:00 BRT'de Brasília Mané Garrincha'da Yol 1 galibine (Avusturya/El Salvador) karşı oynayacak.",
       },
       {
         q: "Grup maçları ne zaman bitiyor ve Son 16 Turu nasıl eşleşiyor?",
@@ -352,11 +424,11 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Yarı finaller ve Final hangi stadyumlarda oynanacak?",
-        a: "İlk yarı final 20 Temmuz'da São Paulo Arena Itaquera'da, ikinci yarı final 21 Temmuz'da Rio Maracanã'da oynanır. Üçüncülük maçı 24 Temmuz'da São Paulo'da, Dünya Kupası Finali (64. Maç) ise 25 Temmuz 2027 Pazar günü Rio Maracanã'dadır.",
+        a: "İlk yarı final 20 Temmuz'da São Paulo Arena Itaquera'da, ikinci yarı final 21 Temmuz'da Rio Maracanã'da, üçüncülük maçı 24 Temmuz'da São Paulo'da ve Dünya Kupası Finali (64. Maç) 25 Temmuz 2027 Pazar günü Rio Maracanã'da oynanacaktır; dördü de 16:00 BRT (22:00 TSİ) başlama saatine sahiptir.",
       },
       {
         q: "İsveç – ABD grup maçı ne zaman ve nerede?",
-        a: "Kadınlar Dünya Kupası tarihinin en çok oynanan eşleşmesi olan İsveç – ABD karşılaşması, H Grubu'nun 3. maç gününde 8 Temmuz 2027 Perşembe günü Brasília'daki Estádio Nacional Mané Garrincha'da oynanacak.",
+        a: "Kadınlar Dünya Kupası tarihinin en çok oynanan eşleşmesi olan İsveç – ABD karşılaşması, H Grubu'nun 3. maç gününde 8 Temmuz 2027 Perşembe saat 21:00 BRT'de (Türkiye saatiyle 9 Temmuz 03:00 TSİ) Brasília'daki Estádio Nacional Mané Garrincha'da oynanacak.",
       },
       {
         q: "Grup ve eleme maçları için biletler nereden alınır?",
@@ -380,19 +452,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "Todos os 8 Grupos",
     filterTeamPlaceholder: "Filtrar por seleção (ex.: Brasil, Espanha, EUA, Japão)...",
     filterClear: "Limpar",
+    tzSelectLabel: "Fuso Horário:",
+    tzBrazilOption: "Horário de Brasília (BRT, UTC-3)",
     colRankPot: "Ranking · Pote",
     colAdvOdds: "Chance Top 2",
-    fixturesHeading: "Confrontos da Fase de Grupos e Datas",
+    fixturesHeading: "Confrontos da Fase de Grupos, Datas e Horários",
     matchdayLabel: (md) => `${md}ª Rodada`,
     venueAllocationNote:
-      "Todos os 48 jogos da fase de grupos (24 de junho a 8 de julho de 2027) e os 16 confrontos do mata-mata (10 a 25 de julho) têm data única e estádio oficial confirmados na tabela pós-sorteio da FIFA (FIFA.com, 11 dez 2026). A abertura Brasil x Nova Zelândia começa às 16h00 BRT em 24 de junho no Maracanã; os horários exatos dos demais jogos serão confirmados pela FIFA.",
+      "Todos os 64 jogos oficiais (#1 a #64), estádios únicos, datas e horários de início (horário de Brasília, BRT / UTC-3 nas 8 cidades-sede) estão confirmados na tabela oficial da FIFA (FIFA.com, 11 dez 2026). Os dois jogos da 3ª rodada de cada grupo começam simultaneamente.",
     koSectionHeading: "Tabela do Mata-Mata (Jogos 49 a 64 · 10 a 25 de Julho de 2027)",
     koSectionLead:
       "As duas melhores seleções de cada grupo avançam diretamente às oitavas de final — sem fase de 32 avos nem classificação de terceiros colocados.",
     koTableCaption: "Calendário Oficial do Mata-Mata da Copa Feminina 2027 (16 Jogos)",
     koColMatch: "Jogo",
     koColRound: "Fase",
-    koColDate: "Data (2027)",
+    koColDate: "Data e Hora (BRT)",
     koColPairing: "Confronto",
     koColVenue: "Estádio e Cidade-Sede",
     roundLabels: {
@@ -414,11 +488,11 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Quais são as datas e cidades dos jogos do Brasil na fase de grupos?",
-        a: "O Brasil (A1) estreia em 24 de junho contra a Nova Zelândia no Maracanã (Rio de Janeiro), joga a 2ª rodada em 29 de junho contra a Coreia do Norte na Arena Itaquera (São Paulo) e encerra o Grupo A em 4 de julho contra a vencedora de Áustria x El Salvador no Mané Garrincha (Brasília).",
+        a: "O Brasil (A1) estreia em 24 de junho às 16h00 BRT contra a Nova Zelândia no Maracanã (Rio de Janeiro), joga a 2ª rodada em 29 de junho às 20h00 BRT contra a Coreia do Norte na Arena Itaquera (São Paulo) e encerra o Grupo A em 4 de julho às 19h00 BRT contra a vencedora de Áustria x El Salvador no Mané Garrincha (Brasília).",
       },
       {
         q: "Onde o Brasil joga nas oitavas de final se passar em 1º ou 2º do Grupo A?",
-        a: "Se vencer o Grupo A (1A), o Brasil disputa o Jogo 49 em 10 de julho na Arena Castelão, em Fortaleza, contra o 2º do Grupo B. Se avançar em 2º lugar (2A), joga o Jogo 51 em 11 de julho no Mineirão, em Belo Horizonte, contra o 1º do Grupo B.",
+        a: "Se vencer o Grupo A (1A), o Brasil disputa o Jogo 49 em 10 de julho às 20h00 BRT na Arena Castelão, em Fortaleza, contra o 2º do Grupo B. Se avançar em 2º lugar (2A), joga o Jogo 51 em 11 de julho às 13h00 BRT no Mineirão, em Belo Horizonte, contra o 1º do Grupo B.",
       },
       {
         q: "Quantas seleções passam de fase em cada grupo?",
@@ -426,7 +500,7 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Quando e onde serão as Semifinais e a Final da Copa Feminina 2027?",
-        a: "As semifinais acontecem em 20 de julho na Arena Itaquera (São Paulo) e 21 de julho no Maracanã (Rio). A disputa de 3º lugar é em 24 de julho em São Paulo e a grande Final (Jogo 64) será em 25 de julho de 2027 no Maracanã.",
+        a: "As semifinais acontecem em 20 de julho na Arena Itaquera (São Paulo) e 21 de julho no Maracanã (Rio), a disputa de 3º lugar é em 24 de julho em São Paulo e a grande Final (Jogo 64) será em 25 de julho de 2027 no Maracanã — todos com início às 16h00 BRT.",
       },
       {
         q: "Como comprar ingressos para os jogos da tabela?",
@@ -450,19 +524,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "Los 8 Grupos",
     filterTeamPlaceholder: "Filtrar por selección (ej. México, España, Colombia, Argentina)...",
     filterClear: "Limpiar",
+    tzSelectLabel: "Zona Horaria:",
+    tzBrazilOption: "Hora Oficial de Brasil (BRT, UTC-3)",
     colRankPot: "Ranking · Bombo",
     colAdvOdds: "Prob. Top 2",
-    fixturesHeading: "Partidos de Fase de Grupos y Fechas Oficiales",
+    fixturesHeading: "Partidos de Fase de Grupos, Fechas y Horarios",
     matchdayLabel: (md) => `Jornada ${md}`,
     venueAllocationNote:
-      "Los 48 partidos de la fase de grupos (24 de junio – 8 de julio de 2027) y las 16 llaves eliminatorias (10 – 25 de julio) cuentan con fecha única y estadio oficial confirmados en el calendario de la FIFA (FIFA.com, 11 dic 2026). Brasil vs. Nueva Zelanda inaugura el torneo el 24 de junio a las 16:00 BRT en el Maracaná; los demás horarios exactos serán confirmados por la FIFA.",
+      "Los 64 números de partido oficiales (#1–#64), estadios únicos, fechas y horarios locales (BRT / UTC-3 en las 8 sedes) están confirmados según el calendario oficial de la FIFA (FIFA.com, 11 dic 2026). Los dos duelos de la Jornada 3 de cada grupo se juegan en simultáneo; selecciona tu zona horaria arriba para ver la conversión automática.",
     koSectionHeading: "Calendario Fase Eliminatoria (Partidos 49–64 · 10 al 25 de Julio de 2027)",
     koSectionLead:
       "En el Mundial Femenil Brasil 2027 avanzan directamente a octavos de final las dos mejores selecciones de cada grupo, sin ronda de dieciseisavos ni tabla de mejores terceros.",
     koTableCaption: "Calendario Oficial de Eliminatorias Brasil 2027 (16 Partidos)",
     koColMatch: "Partido",
     koColRound: "Ronda",
-    koColDate: "Fecha (2027)",
+    koColDate: "Fecha y Hora (BRT)",
     koColPairing: "Cruce",
     koColVenue: "Estadio y Sede",
     roundLabels: {
@@ -484,19 +560,19 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "¿Contra quién y cuándo juega México en el Mundial Femenil 2027?",
-        a: "La Selección Mexicana Femenil quedó ubicada en el Grupo G (posición G2): debuta en la Jornada 1 el 28 de junio de 2027 ante Japón en el Mineirão (Belo Horizonte), juega la Jornada 2 el 3 de julio frente a Argelia en la Arena de Pernambuco (Recife) y cierra la Jornada 3 el 8 de julio contra Países Bajos en la Arena Castelão (Fortaleza).",
+        a: "La Selección Mexicana Femenil quedó ubicada en el Grupo G (posición G2): debuta en la Jornada 1 el 28 de junio de 2027 a las 18:00 BRT ante Japón en el Mineirão (Belo Horizonte), juega la Jornada 2 el 3 de julio a las 13:00 BRT frente a Argelia en la Arena de Pernambuco (Recife) y cierra la Jornada 3 el 8 de julio a las 16:00 BRT contra Países Bajos en la Arena Castelão (Fortaleza).",
       },
       {
         q: "¿Cuándo juegan España, Argentina y Colombia en la fase de grupos?",
-        a: "En el Grupo C, España debuta ante Australia el 26 de junio en Belo Horizonte, se mide a Malaui el 1 de julio en Brasilia y cierra el duelo directo Argentina vs. España el 5 de julio en Belo Horizonte (Argentina juega el 26 jun en Porto Alegre y el 30 jun en el Maracaná). En el Grupo B, Colombia juega el 25 de junio en Brasilia (ante Dinamarca), el 30 de junio en Belo Horizonte (ante Inglaterra) y el 5 de julio en Recife (ante Marruecos).",
+        a: "En el Grupo C, España debuta ante Australia el 26 de junio (15:00 BRT) en Belo Horizonte, se mide a Malaui el 1 de julio (14:00 BRT) en Brasilia y cierra el duelo directo Argentina vs. España el 5 de julio (19:00 BRT) en Belo Horizonte (Argentina juega el 26 jun a las 18:00 BRT en Porto Alegre y el 30 jun a las 21:00 BRT en el Maracaná). En el Grupo B, Colombia juega el 25 de junio (13:00 BRT) en Brasilia ante Dinamarca, el 30 de junio (18:00 BRT) en Belo Horizonte ante Inglaterra y el 5 de julio (16:00 BRT) en Recife ante Marruecos.",
       },
       {
         q: "¿Cuándo es el partido inaugural y el duelo Estados Unidos vs. Suecia?",
-        a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 (16:00 BRT) en el Estadio Maracaná de Río de Janeiro. En el Grupo H, Suecia y Estados Unidos se enfrentan el jueves 8 de julio de 2027 en el Estadio Nacional Mané Garrincha de Brasilia.",
+        a: "Brasil inaugura el torneo contra Nueva Zelanda el jueves 24 de junio de 2027 (16:00 BRT) en el Estadio Maracaná de Río de Janeiro. En el Grupo H, Suecia y Estados Unidos se enfrentan el jueves 8 de julio de 2027 (21:00 BRT) en el Estadio Nacional Mané Garrincha de Brasilia.",
       },
       {
         q: "¿Cuándo se juegan los Octavos, Semifinales y la Final en Brasil 2027?",
-        a: "Octavos de final del 10 al 13 de julio; Cuartos de final el 16 y 17 de julio; Semifinales el 20 de julio (São Paulo) y 21 de julio (Maracaná, Río); Tercer puesto el 24 de julio (São Paulo) y la Final el domingo 25 de julio de 2027 en el Maracaná.",
+        a: "Octavos de final del 10 al 13 de julio; Cuartos de final el 16 y 17 de julio; Semifinales el 20 de julio (São Paulo) y 21 de julio (Maracaná, Río), Tercer puesto el 24 de julio (São Paulo) y la Final el domingo 25 de julio de 2027 en el Maracaná, los cuatro partidos a las 16:00 BRT.",
       },
       {
         q: "¿Cuándo abre la venta de entradas para los 64 partidos?",
@@ -520,19 +596,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "Les 8 Groupes",
     filterTeamPlaceholder: "Filtrer par équipe (ex. France, Brésil, Maroc, Canada)...",
     filterClear: "Effacer",
+    tzSelectLabel: "Fuseau Horaire :",
+    tzBrazilOption: "Heure du Brésil (BRT, UTC-3)",
     colRankPot: "Rang FIFA · Chapeau",
     colAdvOdds: "Chance Top 2",
-    fixturesHeading: "Affiches de Poules et Dates Officielles",
+    fixturesHeading: "Affiches de Poules, Dates et Horaires Officiels",
     matchdayLabel: (md) => `Journée ${md}`,
     venueAllocationNote:
-      "Les 48 matchs de poules (24 juin – 8 juillet 2027) et les 16 rencontres à élimination directe (10 – 25 juillet) disposent tous d'une date unique et d'un stade officiel confirmés par la FIFA (FIFA.com, 11 déc. 2026). Le match d'ouverture Brésil – Nouvelle-Zélande débutera à 16h00 BRT le 24 juin au Maracanã ; les autres horaires de coup d'envoi seront précisés par la FIFA.",
+      "Les 64 numéros de matchs officiels (#1–#64), stades uniques, dates et heures de coup d'envoi (BRT / UTC-3 dans les 8 villes hôtes) sont confirmés dans le calendrier officiel de la FIFA (FIFA.com, 11 déc. 2026). Les deux rencontres de la 3e journée de chaque groupe se jouent simultanément ; choisissez votre fuseau horaire ci-dessus pour convertir les horaires.",
     koSectionHeading: "Calendrier de la Phase Finale (Matchs 49–64 · 10 au 25 Juillet 2027)",
     koSectionLead:
       "Les deux premières équipes de chaque groupe se qualifient directement pour les huitièmes de finale, sans repêchage des meilleurs troisièmes.",
     koTableCaption: "Calendrier Officiel Phase Finale Coupe du Monde Féminine 2027 (16 Matchs)",
     koColMatch: "Match",
     koColRound: "Tour",
-    koColDate: "Date (2027)",
+    koColDate: "Date & Heure (BRT)",
     koColPairing: "Affiche",
     koColVenue: "Stade et Ville Hôte",
     roundLabels: {
@@ -554,19 +632,19 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Quel est le calendrier de l'équipe de France dans le Groupe F ?",
-        a: "Tête de série F1, la France débute contre l'Islande le 27 juin 2027 à Salvador (Arena Fonte Nova), affronte le Cameroun lors de la 2e journée le 3 juillet à Porto Alegre (Estádio Beira-Rio), puis conclut face à la Jamaïque le 7 juillet à Rio de Janeiro (Maracanã).",
+        a: "Tête de série F1, la France débute contre l'Islande le 27 juin 2027 à 15h30 BRT à Salvador (Arena Fonte Nova), affronte le Cameroun lors de la 2e journée le 3 juillet à 16h00 BRT à Porto Alegre (Estádio Beira-Rio), puis conclut face à la Jamaïque le 7 juillet à 17h00 BRT à Rio de Janeiro (Maracanã).",
       },
       {
         q: "Quels sont les matchs du Maroc, de l'Algérie et du Cameroun ?",
-        a: "Le Maroc (Groupe B) affronte l'Angleterre (25 juin), le Danemark (30 juin) et la Colombie (5 juillet). L'Algérie (Groupe G) joue contre les Pays-Bas (28 juin), le Mexique (3 juillet) et le Japon (8 juillet). Le Cameroun (Groupe F) défie la Jamaïque (27 juin), la France (2–3 juillet) et l'Islande (7 juillet).",
+        a: "Le Maroc (Groupe B) affronte l'Angleterre (25 juin, 16h00 BRT), le Danemark (30 juin, 15h00 BRT) et la Colombie (5 juillet, 16h00 BRT). L'Algérie (Groupe G) joue contre les Pays-Bas (28 juin, 15h00 BRT), le Mexique (3 juillet, 13h00 BRT) et le Japon (8 juillet, 16h00 BRT). Le Cameroun (Groupe F) défie la Jamaïque (27 juin, 18h00 BRT), la France (3 juillet, 16h00 BRT) et l'Islande (7 juillet, 17h00 BRT).",
       },
       {
         q: "Quand ont lieu les huitièmes, les demi-finales et la finale ?",
-        a: "Huitièmes de finale du 10 au 13 juillet, quarts les 16 et 17 juillet, demi-finales les 20 juillet (São Paulo) et 21 juillet (Maracanã, Rio), petite finale le 24 juillet à São Paulo et Finale le dimanche 25 juillet 2027 au Maracanã.",
+        a: "Huitièmes de finale du 10 au 13 juillet, quarts les 16 et 17 juillet, demi-finales les 20 juillet (São Paulo) et 21 juillet (Maracanã, Rio), petite finale le 24 juillet à São Paulo et Finale le dimanche 25 juillet 2027 au Maracanã — les quatre dernières affiches toutes programmées à 16h00 BRT.",
       },
       {
         q: "Quelle est l'affiche du match d'ouverture le 24 juin 2027 ?",
-        a: "Le pays hôte, le Brésil, ouvre la Coupe du Monde Féminine 2027 contre la Nouvelle-Zélande le jeudi 24 juin 2027 au stade Maracanã de Rio de Janeiro.",
+        a: "Le pays hôte, le Brésil, ouvre la Coupe du Monde Féminine 2027 contre la Nouvelle-Zélande le jeudi 24 juin 2027 à 16h00 BRT au stade Maracanã de Rio de Janeiro.",
       },
       {
         q: "Quand ouvre la billetterie pour les 64 matchs du calendrier ?",
@@ -590,19 +668,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "Alle 8 Gruppen",
     filterTeamPlaceholder: "Team suchen (z. B. Deutschland, Österreich, Brasilien, USA)...",
     filterClear: "Zurücksetzen",
+    tzSelectLabel: "Zeitzone:",
+    tzBrazilOption: "Brasilien Ortszeit (BRT, UTC-3)",
     colRankPot: "FIFA-Rang · Topf",
     colAdvOdds: "Top-2-Chance",
-    fixturesHeading: "Gruppenspiele & Offizielle Spieltage",
+    fixturesHeading: "Gruppenspiele, Spieltage & Offizielle Anstoßzeiten",
     matchdayLabel: (md) => `${md}. Spieltag`,
     venueAllocationNote:
-      "Alle 48 Gruppenspiele (24. Juni – 8. Juli 2027) sowie alle 16 K.-o.-Spiele (10. – 25. Juli) sind im offiziellen FIFA-Spielplan (FIFA.com, 11. Dez. 2026) festen Einzelstadien und Einzeldaten zugewiesen. Das Eröffnungsspiel Brasilien – Neuseeland startet am 24. Juni um 16:00 Uhr BRT im Maracanã; die weiteren Anstoßzeiten folgen durch die FIFA.",
+      "Alle 64 offiziellen Spielnummern (#1–#64), Einzelstadien, Daten und Anstoßzeiten (BRT / UTC-3 in allen 8 Spielorten) sind im offiziellen FIFA-Spielplan (FIFA.com, 11. Dez. 2026) bestätigt. Beide Partien des 3. Spieltags jeder Gruppe werden zeitgleich angepfiffen; wählen Sie oben Ihre Zeitzone für die automatische Umrechnung.",
     koSectionHeading: "K.-o.-Runden-Spielplan (Spiele 49–64 · 10. bis 25. Juli 2027)",
     koSectionLead:
       "Die jeweils zwei besten Teams jeder Vierergruppe ziehen direkt ins Achtelfinale ein — ohne Sechzehntelfinale und ohne Gruppendritten-Wertung.",
     koTableCaption: "Offizieller FIFA K.-o.-Spielplan Brasilien 2027 (16 Spiele)",
     koColMatch: "Spiel",
     koColRound: "Runde",
-    koColDate: "Datum (2027)",
+    koColDate: "Datum & Zeit (BRT)",
     koColPairing: "Paarung",
     koColVenue: "Stadion & Spielort",
     roundLabels: {
@@ -624,15 +704,15 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Wann spielt Deutschland in der Gruppe E der Frauen-WM 2027?",
-        a: "Deutschland (E1) startet am Sonntag, 27. Juni 2027 in Recife gegen den Sieger aus Pfad 3 (Haiti oder Ghana), trifft am Freitag, 2. Juli in Fortaleza auf Südkorea und spielt am Mittwoch, 7. Juli im Estádio Mineirão in Belo Horizonte gegen Norwegen.",
+        a: "Deutschland (E1) startet am Sonntag, 27. Juni 2027 um 12:30 BRT in Recife gegen den Sieger aus Pfad 3 (Haiti oder Ghana), trifft am Freitag, 2. Juli um 16:00 BRT in Fortaleza auf Südkorea und spielt am Mittwoch, 7. Juli um 14:00 BRT im Estádio Mineirão in Belo Horizonte gegen Norwegen.",
       },
       {
         q: "In welche Gruppe kommt Österreich bei einem Playoff-Sieg gegen El Salvador?",
-        a: "Gewinnt Österreich das Playoff-Finale von Pfad 1 (23. Feb – 6. März 2027) gegen El Salvador, rückt das ÖFB-Team auf Position A4 in Gruppe A: am 25. Juni in Salvador gegen Nordkorea, am 29. Juni in Recife gegen Neuseeland und am 4. Juli in Brasília gegen Gastgeber Brasilien.",
+        a: "Gewinnt Österreich das Playoff-Finale von Pfad 1 (23. Feb – 6. März 2027) gegen El Salvador, rückt das ÖFB-Team auf Position A4 in Gruppe A: am 25. Juni (20:00 BRT) in Salvador gegen Nordkorea, am 29. Juni (13:00 BRT) in Recife gegen Neuseeland und am 4. Juli (19:00 BRT) in Brasília gegen Gastgeber Brasilien.",
       },
       {
         q: "Wann finden Achtelfinale, Halbfinale und Finale statt?",
-        a: "Achtelfinale vom 10. bis 13. Juli, Viertelfinale am 16. und 17. Juli, Halbfinale am 20. Juli (São Paulo) und 21. Juli (Maracanã, Rio), Spiel um Platz 3 am 24. Juli in São Paulo und das WM-Finale am Sonntag, 25. Juli 2027 im Maracanã.",
+        a: "Achtelfinale vom 10. bis 13. Juli, Viertelfinale am 16. und 17. Juli, Halbfinale am 20. Juli (São Paulo) und 21. Juli (Maracanã, Rio), Spiel um Platz 3 am 24. Juli in São Paulo und das WM-Finale am Sonntag, 25. Juli 2027 im Maracanã — jeweils um 16:00 BRT.",
       },
       {
         q: "Wie viele Teams kommen pro Gruppe weiter?",
@@ -660,19 +740,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "جميع المجموعات الـ8",
     filterTeamPlaceholder: "ابحث عن منتخب (مثل المغرب، الجزائر، البرازيل، إسبانيا)...",
     filterClear: "مسح",
+    tzSelectLabel: "المنطقة الزمنية:",
+    tzBrazilOption: "توقيت البرازيل الرسمي (BRT, UTC-3)",
     colRankPot: "تصنيف الفيفا · الوعاء",
     colAdvOdds: "فرصة أول 2",
-    fixturesHeading: "مباريات دور المجموعات والتواريخ الرسمية",
+    fixturesHeading: "مباريات دور المجموعات والتواريخ وساعات الانطلاق",
     matchdayLabel: (md) => `الجولة ${md}`,
     venueAllocationNote:
-      "جميع مباريات دور المجموعات الـ48 (24 يونيو – 8 يوليو 2027) ومواجهات الأدوار الإقصائية الـ16 (10 – 25 يوليو) محددة بتاريخ فردي وملعب رسمي معتمد في جدول الفيفا (FIFA.com، 11 ديسمبر 2026). تنطلق مباراة الافتتاح بين البرازيل ونيوزيلندا يوم 24 يونيو الساعة 16:00 بتوقيت البرازيل في ماراكانا، بينما تُعلن ساعات انطلاق بقية المباريات لاحقاً.",
+      "جميع أرقام المباريات الـ64 الرسمية (#1 إلى #64) والملاعب الفردية والتواريخ وساعات الانطلاق المحلية (توقيت البرازيل BRT / UTC-3 في المدن الثماني) معتمدة رسمياً وفق جدول الفيفا (FIFA.com، 11 ديسمبر 2026). تنطلق مباراتا الجولة الثالثة في كل مجموعة في التوقيت نفسه؛ اختر منطقتك الزمنية أعلاه لعرض التوقيت المحلي تلقائياً.",
     koSectionHeading: "جدول الأدوار الإقصائية (المباريات 49–64 · 10 إلى 25 يوليو 2027)",
     koSectionLead:
       "يتأهل صاحبا المركزين الأول والثاني من كل مجموعة مباشرة إلى دور الـ16 دون حسابات أفضل ثوالث.",
     koTableCaption: "الجدول الرسمي للأدوار الإقصائية في البرازيل 2027 (16 مباراة)",
     koColMatch: "مباراة",
     koColRound: "الدور",
-    koColDate: "التاريخ (2027)",
+    koColDate: "التاريخ والوقت (BRT)",
     koColPairing: "المواجهة",
     koColVenue: "الملعب والمدينة",
     roundLabels: {
@@ -694,15 +776,15 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "متى يلعب منتخبا المغرب والجزائر في دور المجموعات؟",
-        a: "يلعب المغرب في المجموعة B يوم 25 يونيو ضد إنجلترا، ويوم 30 يونيو ضد الدنمارك، ويوم 5 يوليو ضد كولومبيا. وتلعب الجزائر في المجموعة G يوم 28 يونيو ضد هولندا، ويوم 3 يوليو ضد المكسيك، ويوم 8 يوليو ضد اليابان.",
+        a: "يلعب المغرب في المجموعة B يوم 25 يونيو (16:00 BRT) ضد إنجلترا، ويوم 30 يونيو (15:00 BRT) ضد الدنمارك، ويوم 5 يوليو (16:00 BRT) ضد كولومبيا. وتلعب الجزائر في المجموعة G يوم 28 يونيو (15:00 BRT) ضد هولندا، ويوم 3 يوليو (13:00 BRT) ضد المكسيك، ويوم 8 يوليو (16:00 BRT) ضد اليابان.",
       },
       {
         q: "ما هي مواعيد وملاعب مباريات البرازيل في المجموعة A؟",
-        a: "تواجه البرازيل نيوزيلندا في الافتتاح يوم 24 يونيو بملعب ماراكانا (ريو)، ثم كوريا الشمالية يوم 29 يونيو في أرينا إيتاكيرا (ساو باولو)، والفائز من المسار 1 يوم 4 يوليو في ماني غارينشا (برازيليا).",
+        a: "تواجه البرازيل نيوزيلندا في الافتتاح يوم 24 يونيو (16:00 BRT) بملعب ماراكانا (ريو)، ثم كوريا الشمالية يوم 29 يونيو (20:00 BRT) في أرينا إيتاكيرا (ساو باولو)، والفائز من المسار 1 يوم 4 يوليو (19:00 BRT) في ماني غارينشا (برازيليا).",
       },
       {
         q: "متى تُقام مباريات دور الـ16 ونصف النهائي والنهائي؟",
-        a: "دور الـ16 من 10 إلى 13 يوليو، وربع النهائي يومي 16 و17 يوليو، ونصف النهائي يومي 20 يوليو (ساو باولو) و21 يوليو (ماراكانا)، والمركز الثالث يوم 24 يوليو، والنهائي يوم الأحد 25 يوليو 2027 في ماراكانا.",
+        a: "دور الـ16 من 10 إلى 13 يوليو، وربع النهائي يومي 16 و17 يوليو، ونصف النهائي يومي 20 يوليو (ساو باولو) و21 يوليو (ماراكانا)، والمركز الثالث يوم 24 يوليو، والنهائي يوم الأحد 25 يوليو 2027 في ماراكانا؛ وتنطلق مباريات نصف النهائي والثالث والنهائي عند الساعة 16:00 BRT.",
       },
       {
         q: "كم منتخباً يتأهل من كل مجموعة إلى الأدوار الإقصائية؟",
@@ -730,19 +812,21 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
     filterAllGroups: "全8グループ",
     filterTeamPlaceholder: "国名で絞り込み（例：日本、ブラジル、アメリカ、スペイン）...",
     filterClear: "リセット",
+    tzSelectLabel: "タイムゾーン:",
+    tzBrazilOption: "ブラジル現地時間 (BRT, UTC-3)",
     colRankPot: "FIFA順位 · ポット",
     colAdvOdds: "2位以内確率",
-    fixturesHeading: "グループステージ対戦カード＆公式日程",
+    fixturesHeading: "グループステージ対戦カード・日程＆開始時刻",
     matchdayLabel: (md) => `第${md}節`,
     venueAllocationNote:
-      "グループステージ全48試合（2027年6月24日〜7月8日）および決勝トーナメント全16試合（7月10日〜25日）はすべてFIFA公式日程（FIFA.com、2026年12月11日発表）で単一スタジアムと開催日が確定済みです。開幕戦ブラジル対ニュージーランドは6月24日16:00 BRTにマラカナンで開始（第2〜64試合の開始時刻はFIFA発表後に追記）。",
+      "全64試合の公式マッチ番号（#1〜#64）、開催スタジアム、日程、現地キックオフ時刻（全8都市共通 BRT / UTC-3）はFIFA公式マッチスケジュール（FIFA.com、2026年12月11日発表）に基づきすべて確定済みです。各グループ第3節の2試合は同時刻キックオフとなります。上部のタイムゾーン選択で日本時間（JST）等の現地時刻を併記できます。",
     koSectionHeading: "決勝トーナメント公式日程（第49〜64試合 · 2027年7月10日〜25日）",
     koSectionLead:
       "ブラジル2027は各組上位2チーム（計16カ国）が直接ラウンド16に進出します（3位通過の計算はありません）。",
     koTableCaption: "2027女子ワールドカップ 決勝トーナメント全16試合スケジュール",
     koColMatch: "試合",
     koColRound: "ラウンド",
-    koColDate: "開催日 (2027)",
+    koColDate: "開催日時 (BRT)",
     koColPairing: "対戦カード",
     koColVenue: "スタジアム・開催都市",
     roundLabels: {
@@ -764,19 +848,19 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "なでしこジャパン（日本・グループG）の試合日程と開催スタジアムは？",
-        a: "グループG首位シード（G1）の日本は、第1節（2027年6月28日）にベロオリゾンテ（ミネイロン）でメキシコ戦、第2節（7月3日）にリオデジャネイロ（マラカナン）でオランダ戦、第3節（7月8日）にサンパウロ（アレーナ・イタケラ）でアルジェリア戦を戦います。",
+        a: "グループG首位シード（G1）の日本は、第1節（2027年6月28日 18:00 BRT / 日本時間29日 06:00）にベロオリゾンテ（ミネイロン）でメキシコ戦、第2節（7月3日 20:00 BRT / 日本時間4日 08:00）にリオデジャネイロ（マラカナン）でオランダ戦、第3節（7月8日 16:00 BRT / 日本時間9日 04:00）にサンパウロ（アレーナ・イタケラ）でアルジェリア戦を戦います。",
       },
       {
         q: "日本がグループGを突破した場合、ラウンド16はいつ・どこで行われますか？",
-        a: "グループGを1位通過（1G）した場合は7月12日にサルヴァドール（アレーナ・フォンチ・ノヴァ）でグループH2位と対戦（第54試合）。2位通過（2G）の場合は7月13日にブラジリア（マネ・ガリンシャ）でグループH1位と対戦します（第56試合）。",
+        a: "グループGを1位通過（1G）した場合は7月12日 20:00 BRTにサルヴァドール（アレーナ・フォンチ・ノヴァ）でグループH2位と対戦（第54試合）。2位通過（2G）の場合は7月13日 18:00 BRTにブラジリア（マネ・ガリンシャ）でグループH1位と対戦します（第56試合）。",
       },
       {
         q: "開幕戦ブラジル対ニュージーランドとアメリカ対スウェーデンの日程は？",
-        a: "開幕戦ブラジル対ニュージーランドは2027年6月24日（16:00 BRT）にリオのマラカナンで開催。グループHの注目カード、スウェーデン対アメリカは7月8日にブラジリアのマネ・ガリンシャで開催されます。",
+        a: "開幕戦ブラジル対ニュージーランドは2027年6月24日（16:00 BRT）にリオのマラカナンで開催。グループHの注目カード、スウェーデン対アメリカは7月8日（21:00 BRT）にブラジリアのマネ・ガリンシャで開催されます。",
       },
       {
         q: "準決勝と決勝はいつ・どのスタジアムで行われますか？",
-        a: "準決勝は7月20日（サンパウロ）と7月21日（リオ・マラカナン）、3位決定戦は7月24日（サンパウロ）、決勝（第64試合）は2027年7月25日(日)にリオのマラカナンで開催されます。",
+        a: "準決勝は7月20日（サンパウロ）と7月21日（リオ・マラカナン）、3位決定戦は7月24日（サンパウロ）、決勝（第64試合）は2027年7月25日(日)にリオのマラカナンですべて16:00 BRT（日本時間翌日 04:00）キックオフで開催されます。",
       },
       {
         q: "全64試合のチケット販売（Visa先行販売）はいつですか？",
