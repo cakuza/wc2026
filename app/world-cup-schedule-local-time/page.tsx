@@ -138,26 +138,26 @@ export default function LocalTimeHubPage() {
             <thead>
               <tr className="border-b border-line bg-surfaceRaised font-heading text-[11px] font-bold uppercase tracking-wider text-faint">
                 <th scope="col" className="px-4 py-2.5 text-start">Region / Time Zone</th>
-                <th scope="col" className="px-4 py-2.5 text-start">Dec 11 Draw (13:30 BRT)</th>
+                <th scope="col" className="px-4 py-2.5 text-start">Jun 24, 2027 Opener (16:00 BRT)</th>
                 <th scope="col" className="px-4 py-2.5 text-start">Jun–Jul 2027 Offset vs. BRT</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line/60">
               {[
-                { region: "Brazil Host Cities (BRT · UTC-3)", draw: "1:30 PM BRT", offset: "Host time (0h)" },
-                { region: "US & Canada Eastern (EST / EDT)", draw: "11:30 AM EST", offset: "-1 hour (EDT · UTC-4)" },
-                { region: "UK & Ireland (GMT / BST)", draw: "4:30 PM GMT", offset: "+4 hours (BST · UTC+1)" },
-                { region: "Central Europe (CET / CEST)", draw: "5:30 PM CET", offset: "+5 hours (CEST · UTC+2)" },
-                { region: "Turkey (TRT · UTC+3)", draw: "7:30 PM TRT", offset: "+6 hours (no DST)" },
-                { region: "India (IST · UTC+5:30)", draw: "10:00 PM IST", offset: "+8h 30m (no DST)" },
-                { region: "Japan (JST · UTC+9)", draw: "1:30 AM JST (Dec 12)", offset: "+12 hours (no DST)" },
-                { region: "Australia East (AEDT / AEST)", draw: "3:30 AM AEDT (Dec 12)", offset: "+13 hours (AEST · UTC+10)" },
+                { region: "Brazil Host Cities (BRT · UTC-3)", opener: "4:00 PM BRT", offset: "Host time (0h)" },
+                { region: "US & Canada Eastern (EDT / EST)", opener: "3:00 PM EDT", offset: "-1 hour (EDT · UTC-4)" },
+                { region: "UK & Ireland (BST / GMT)", opener: "8:00 PM BST", offset: "+4 hours (BST · UTC+1)" },
+                { region: "Central Europe (CEST / CET)", opener: "9:00 PM CEST", offset: "+5 hours (CEST · UTC+2)" },
+                { region: "Turkey (TRT · UTC+3)", opener: "10:00 PM TRT", offset: "+6 hours (no DST)" },
+                { region: "India (IST · UTC+5:30)", opener: "12:30 AM IST (Jun 25)", offset: "+8h 30m (no DST)" },
+                { region: "Japan (JST · UTC+9)", opener: "4:00 AM JST (Jun 25)", offset: "+12 hours (no DST)" },
+                { region: "Australia East (AEST / AEDT)", opener: "5:00 AM AEST (Jun 25)", offset: "+13 hours (AEST · UTC+10)" },
               ].map((row) => (
                 <tr key={row.region}>
                   <th scope="row" className="px-4 py-2.5 text-start font-heading font-extrabold text-ink">
                     {row.region}
                   </th>
-                  <td className="px-4 py-2.5 font-semibold text-ink tabular-nums">{row.draw}</td>
+                  <td className="px-4 py-2.5 font-semibold text-ink tabular-nums">{row.opener}</td>
                   <td className="px-4 py-2.5 text-muted">{row.offset}</td>
                 </tr>
               ))}
@@ -172,7 +172,7 @@ export default function LocalTimeHubPage() {
           { href: getTodayHref(DEFAULT_TIMEZONE), label: "Match Center" },
           { href: "/schedule", label: "2026 Schedule" },
           { href: "/bracket", label: "2026 Bracket" },
-          { href: "/womens-world-cup-2027/draw", label: "2027 Dec 11 Draw Times" },
+          { href: "/womens-world-cup-2027/groups", label: "2027 Brazil 64-Match Schedule" },
           { href: "/womens-world-cup-2027/tickets", label: "2027 Brazil Tickets & Travel" },
         ].map((l) => (
           <Link

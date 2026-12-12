@@ -8,7 +8,7 @@ const BASE_URL = "https://www.worldcupmatchday.com";
 const PAGE_URL = `${BASE_URL}/world-cup-2026-format-explained`;
 // Dates from real git history (git log --follow -- app/world-cup-2026-format-explained/page.tsx), not invented.
 const ARTICLE_DATE_PUBLISHED = "2026-06-27T04:05:15+03:00";
-const ARTICLE_DATE_MODIFIED = "2026-06-27T13:14:14+03:00";
+const ARTICLE_DATE_MODIFIED = "2026-12-13T01:40:00+03:00";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -33,36 +33,36 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "How many teams are in the 2026 World Cup?",
-    a: "48 teams compete at the 2026 FIFA World Cup — up from 32 at every World Cup from 1998 to 2022. The expansion added 16 more nations and was approved by FIFA Congress in 2017.",
+    q: "How many teams were in the 2026 World Cup?",
+    a: "48 teams competed at the 2026 FIFA World Cup — up from 32 at every World Cup from 1998 to 2022. The expansion added 16 more nations and was approved by FIFA Congress in 2017.",
   },
   {
-    q: "How do teams advance from the group stage?",
-    a: "The top two teams from each of the 12 groups qualify automatically for the Round of 32. The eight best third-placed teams across all groups also advance, bringing the total to 32.",
+    q: "How did teams advance from the group stage?",
+    a: "The top two teams from each of the 12 groups qualified automatically for the Round of 32. The eight best third-placed teams across all groups also advanced, bringing the total to 32.",
   },
   {
-    q: "What happens if teams are level on points in the group stage?",
-    a: "Tied teams are first separated by head-to-head results between them, then by overall goal difference, then goals scored. If still tied, FIFA uses disciplinary records and the FIFA/Coca-Cola Men's World Ranking as a final differentiator. See our full tiebreaker guide for exact criteria.",
+    q: "What happened if teams finished level on points in the group stage?",
+    a: "Tied teams were first separated by head-to-head results between them, then by overall goal difference, then goals scored. Where still tied, FIFA used disciplinary records and the FIFA/Coca-Cola Men's World Ranking as a final differentiator. See our full tiebreaker guide for exact criteria.",
   },
   {
-    q: "How many matches are in the 2026 World Cup?",
-    a: "104 matches in total — 72 group-stage matches and 32 knockout matches. This is up from 64 matches at the 2022 World Cup.",
+    q: "How many matches were in the 2026 World Cup?",
+    a: "104 matches in total — 72 group-stage matches and 32 knockout matches. This was up from 64 matches at the 2022 World Cup.",
   },
   {
-    q: "When does the 2026 World Cup start and end?",
-    a: "The tournament runs from 11 June 2026 (opening match: Mexico vs South Africa at Estadio Azteca) to 19 July 2026 (final at New York New Jersey Stadium, East Rutherford, New Jersey).",
+    q: "When did the 2026 World Cup start and end?",
+    a: "The tournament ran from 11 June 2026 (opening match at Estadio Azteca) to 19 July 2026 (Final at New York New Jersey Stadium, East Rutherford, New Jersey, where Spain defeated Argentina 1–0 after extra time).",
   },
   {
-    q: "How many host nations does the 2026 World Cup have?",
-    a: "Three — the United States, Canada, and Mexico. It is the first World Cup to be hosted by three nations. The US hosts 11 of the 16 stadiums.",
+    q: "How many host nations did the 2026 World Cup have?",
+    a: "Three — the United States, Canada, and Mexico. It was the first World Cup hosted by three nations, with the US hosting 11 of the 16 stadiums.",
   },
   {
-    q: "Do host nations qualify automatically?",
+    q: "Did host nations qualify automatically?",
     a: "Yes. All three host nations — the United States, Canada, and Mexico — qualified automatically for the tournament as co-hosts.",
   },
   {
     q: "What is the Round of 32?",
-    a: "The Round of 32 is the first knockout round, introduced for the first time at this tournament. 32 teams play 16 single-leg matches. Winners advance to the Round of 16.",
+    a: "The Round of 32 was the first knockout round, introduced for the first time at a World Cup in 2026. 32 teams played 16 single-leg matches, with winners advancing to the Round of 16.",
   },
 ];
 
@@ -135,37 +135,37 @@ export default function FormatExplainedPage() {
 
         <Section title="The Group Stage">
           <ul className="space-y-2">
-            <li><strong className="text-ink">12 groups of 4 (Groups A–L):</strong> Every nation plays the other three teams in its group once (3 group matches each, 72 matches total from 11–27 June 2026).</li>
-            <li><strong className="text-ink">Standard scoring:</strong> 3 points for a win, 1 point for a draw, 0 for a loss. Tied teams are split by head-to-head first.</li>
+            <li><strong className="text-ink">12 groups of 4 (Groups A–L):</strong> Every nation played the other three teams in its group once (3 group matches each, 72 matches total from 11–27 June 2026).</li>
+            <li><strong className="text-ink">Standard scoring:</strong> 3 points for a win, 1 point for a draw, 0 for a loss. Tied teams were split by head-to-head first.</li>
           </ul>
         </Section>
 
-        <Section title="How Teams Qualify from the Group Stage">
+        <Section title="How Teams Qualified from the Group Stage">
           <ul className="space-y-2">
-            <li><strong className="text-ink">Top 2 per group (24 teams):</strong> Advance automatically to the Round of 32.</li>
+            <li><strong className="text-ink">Top 2 per group (24 teams):</strong> Advanced automatically to the Round of 32.</li>
             <li><strong className="text-ink">8 best third-placed teams:</strong> Ranked across all 12 groups by points, goal difference, then goals scored — bringing the knockout field to 32 teams.</li>
-            <li><strong className="text-ink">Eliminated (16 teams):</strong> The bottom 4 third-placed teams plus all 12 fourth-placed teams exit after three matches.</li>
+            <li><strong className="text-ink">Eliminated (16 teams):</strong> The bottom 4 third-placed teams plus all 12 fourth-placed teams exited after three matches.</li>
           </ul>
         </Section>
 
         <Section title="The Knockout Stage">
           <ul className="space-y-2">
             <li><strong className="text-ink">Single-elimination path (32 matches):</strong> Round of 32 (16) → Round of 16 (8) → Quarter-finals (4) → Semi-finals (2) → Third-Place Match + Final (19 July 2026 at New York New Jersey Stadium).</li>
-            <li><strong className="text-ink">No draws:</strong> Tied knockout matches go to 30 minutes of extra time, then a penalty shootout.</li>
+            <li><strong className="text-ink">No draws:</strong> Tied knockout matches went to 30 minutes of extra time, then a penalty shootout.</li>
           </ul>
         </Section>
 
         <Section title="How 2026 Differs from 2022 &amp; 2027">
           <ul className="space-y-2">
-            <li><strong className="text-ink">Expanded from 32 to 48 teams:</strong> Adds 4 more groups, 40 more matches (64 → 104), and a brand-new Round of 32.</li>
+            <li><strong className="text-ink">Expanded from 32 to 48 teams:</strong> Added 4 more groups, 40 more matches (64 → 104), and a brand-new Round of 32.</li>
             <li>
               <strong className="text-ink">Contrast with 2027 Women&apos;s World Cup:</strong>{" "}
               <Link href="/womens-world-cup-2027" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
                 Brazil 2027
               </Link>{" "}
-              uses the classic 32-team, 64-match format (8 groups of 4, top 2 straight to the Round of 16, no third-place cutoff) — follow the{" "}
-              <Link href="/womens-world-cup-2027/draw" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
-                December 11 Final Draw
+              uses the classic 32-team, 64-match format (8 groups of 4, top 2 straight to the Round of 16, no third-place cutoff) — explore the{" "}
+              <Link href="/womens-world-cup-2027/groups" className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                confirmed Groups A–H &amp; 64-match schedule
               </Link>
               .
             </li>
@@ -188,7 +188,7 @@ export default function FormatExplainedPage() {
             { href: "/groups", label: "Groups" },
             { href: "/bracket", label: "Bracket" },
             { href: "/womens-world-cup-2027", label: "2027 Women's World Cup" },
-            { href: "/womens-world-cup-2027/draw", label: "2027 Dec 11 Draw" },
+            { href: "/womens-world-cup-2027/groups", label: "2027 Groups & Schedule" },
           ].map((l) => (
             <Link
               key={l.href}

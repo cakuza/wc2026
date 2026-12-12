@@ -3,8 +3,8 @@
  * accurate as of December 11, 2026 (Final Draw completed at MAM Rio: Groups A–H confirmed;
  * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals).
  *
- * Data integrity rule: never invent unannounced match kickoff times or unconfirmed
- * single-stadium assignments for Groups B–H. State verified FIFA announcements only.
+ * Official 64-match schedule (Groups A–H and Knockout rounds) follows FIFA's
+ * December 11, 2026 release (FWWC27 Match Schedule). State verified FIFA announcements only.
  */
 
 export type WwcConfederation =
@@ -728,7 +728,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     streetAddress: "Av. Miguel Ignácio Curi, 111 — Artur Alvim",
     postalCode: "08295-005",
     description:
-      "Located in eastern São Paulo, this 2014 World Cup venue has steep stands close to the touchline and stages one semi-final plus the third-place match.",
+      "Located in eastern São Paulo, this 2014 World Cup venue has steep stands close to the touchline and stages a quarter-final, one semi-final, and the third-place match.",
     womensFootballNote:
       "Home ground of Corinthians Feminino, whose matches regularly draw Brasileirão Feminino crowds above 40,000.",
     image: "/images/wwc2027/stadiums/arena-itaquera-sao-paulo.jpg",
