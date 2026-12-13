@@ -128,7 +128,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             {wwc.hubFormatHeading}
           </h2>
           <Link
-            href={wwcHref("/womens-world-cup-2027/draw")}
+            href={wwcHref("/womens-world-cup-2027/groups")}
             className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
           >
             {wwc.hubFormatLink}
@@ -388,7 +388,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
                 FIFA.com/tickets ↗
               </a>
               <Link
-                href={wwcHref("/womens-world-cup-2027/draw")}
+                href={wwcHref("/womens-world-cup-2027/groups")}
                 className="rounded-md border border-lineStrong bg-surface px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
               >
                 {wwc.hubMascotCtaDraw}

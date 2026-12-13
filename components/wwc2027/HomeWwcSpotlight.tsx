@@ -376,7 +376,7 @@ function formatDrawClock(utcIso: string, tz: string, locale: string): string {
     }).format(new Date(utcIso));
     return isolateArabicOffsets(raw, locale);
   } catch {
-    return "16:30 UTC";
+    return "19:00 UTC";
   }
 }
 
@@ -477,7 +477,7 @@ export function HomeWwcSpotlight() {
   const favStatus = favOfficial
     ? desk.favDrawnStatus(ui.simGroupLabel(favOfficial.group), favOfficial.slot, favOpponentsText)
     : "";
-  const favHref = `${wwcHref("/womens-world-cup-2027/draw")}#draw-simulator`;
+  const favHref = `${wwcHref("/womens-world-cup-2027/groups")}#bracket-predictor`;
   const favAction = desk.favActionSim;
 
   return (
