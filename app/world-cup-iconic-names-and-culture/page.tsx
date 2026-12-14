@@ -81,7 +81,7 @@ const BRAZIL_MONONYMS = [
     portrait: "/images/culture/marta.jpg",
     portraitPos: "object-[50%_18%]",
     story:
-      "Known worldwide by one given name, Marta played in six Women's World Cups (2003–2023) and scored across five straight editions (2003–2019) — holding the all-time men's or women's World Cup scoring record ahead of Brazil's home tournament.",
+      "Known worldwide by one given name, Marta played in six Women's World Cups (2003–2023) and scored across five straight editions (2003–2019) — holding the all-time Women's World Cup scoring record (17 goals) ahead of Brazil's home tournament.",
   },
   {
     name: "Formiga",

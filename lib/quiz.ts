@@ -8,7 +8,7 @@ export type QuizQuestion = {
 // Exact 10 questions from the user's worldCupQuiz.json.
 export const QUIZ: QuizQuestion[] = [
   { id: "q1", question: "Which nation has won the most World Cups?", options: ["Brazil", "Germany", "Italy", "Argentina"], correct: "Brazil" },
-  { id: "q2", question: "Who is the all-time top scorer in World Cup history?", options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"], correct: "Miroslav Klose" },
+  { id: "q2", question: "Who is the all-time top scorer in Men's World Cup history?", options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"], correct: "Kylian Mbappé" },
   { id: "q3", question: "Which player has appeared in the most World Cup matches?", options: ["Lionel Messi", "Lothar Matthäus", "Paolo Maldini", "Cristiano Ronaldo"], correct: "Lionel Messi" },
   { id: "q4", question: "Who won the very first World Cup, in 1930?", options: ["Uruguay", "Argentina", "Brazil", "Italy"], correct: "Uruguay" },
   { id: "q5", question: "Which three countries hosted the 2026 World Cup?", options: ["USA, Canada & Mexico", "USA & Mexico", "Canada & USA", "USA only"], correct: "USA, Canada & Mexico" },

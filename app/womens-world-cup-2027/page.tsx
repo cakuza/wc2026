@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: "Who is the official mascot of the 2027 FIFA Women's World Cup?",
-    a: "The official mascot is Zanara, a vibrant red-and-green macaw native to Brazil's Atlantic Forest. Unveiled by Marta on December 6, 2026 at CCXP in São Paulo, Zanara appeared onstage at the December 11 Final Draw ceremony in Rio de Janeiro ahead of the December 14–21 Exclusive Visa Presale.",
+    a: "The official mascot is Zanara, a vibrant red-and-green macaw native to Brazil's Atlantic Forest. Unveiled by Marta on December 6, 2026 at CCXP in São Paulo, Zanara appeared onstage at the December 11 Final Draw ceremony in Rio de Janeiro before the December 14–21 Exclusive Visa Presale opened on FIFA.com/tickets.",
   },
 ];
 

@@ -572,7 +572,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w} won ${agg} on aggregate (Dec 5 2nd leg: ${sl}) and entered the Feb–Mar 2027 inter-confederation play-offs as UEFA's 8th-ranked winner.`,
     uefaRuleNote:
       "Top 7 UEFA play-off winners qualified directly for Brazil 2027; 8th-ranked winner Austria advanced to the Feb–Mar 2027 global play-offs.",
-    uefaTestSimCta: "Test in Dec 11 Draw Simulator →",
+    uefaTestSimCta: "Official Groups & Knockout Sim →",
   },
   tr: {
     simDrawCta: "Resmi A–H Grupları ve Simülatör →",
@@ -656,7 +656,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w}, toplamda ${agg} kazanarak (5 Aralık rövanşı: ${sl}) 8. sıradaki UEFA galibi olarak Şubat–Mart 2027 kıtalararası play-off'a yükseldi.`,
     uefaRuleNote:
       "En yüksek sıradaki 7 UEFA galibi doğrudan Brezilya 2027'ye gitti; 8. sıradaki Avusturya Şubat–Mart 2027 kıtalararası play-off'a kaldı.",
-    uefaTestSimCta: "11 Aralık Kura Simülatöründe Test Et →",
+    uefaTestSimCta: "Resmi A–H Grupları ve Simülatör →",
   },
   es: {
     simDrawCta: "Grupos Oficiales y Simulador →",
@@ -740,7 +740,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w} ganó ${agg} en el global (vuelta 5 dic: ${sl}) y pasa al repechaje intercontinental de feb–mar 2027 como 8ª ganadora UEFA.`,
     uefaRuleNote:
       "Las 7 ganadoras mejor ubicadas clasificaron directo a Brasil 2027; Austria (8ª) avanzó al repechaje intercontinental de feb–mar 2027.",
-    uefaTestSimCta: "Probar en el Simulador del 11 Dic →",
+    uefaTestSimCta: "Grupos Oficiales y Simulador →",
   },
   fr: {
     simDrawCta: "Groupes Officiels & Simulateur →",
@@ -824,7 +824,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w} s'impose ${agg} au cumul (retour 5 déc. : ${sl}) et accède aux barrages intercontinentaux de fév–mars 2027 en tant que 8e vainqueur UEFA.`,
     uefaRuleNote:
       "Les 7 vainqueurs les mieux classés sont qualifiés directement pour Brésil 2027 ; l'Autriche (8e) rejoint les barrages intercontinentaux.",
-    uefaTestSimCta: "Tester dans le Simulateur du 11 Déc →",
+    uefaTestSimCta: "Groupes Officiels & Simulateur →",
   },
   de: {
     simDrawCta: "Offizielle Gruppen & K.-o.-Sim →",
@@ -908,7 +908,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w} gewann insgesamt ${agg} (Rückspiel 5. Dez.: ${sl}) und zieht als 8. UEFA-Sieger in die globalen Playoffs (Feb–März 2027) ein.`,
     uefaRuleNote:
       "Die 7 bestplatzierten UEFA-Sieger qualifizierten sich direkt für Brasilien 2027; Österreich (8.) spielt in den globalen Playoffs.",
-    uefaTestSimCta: "Im Auslosungs-Simulator testen →",
+    uefaTestSimCta: "Offizielle Gruppen & K.-o.-Sim →",
   },
   pt: {
     simDrawCta: "Grupos Oficiais e Mata-Mata →",
@@ -992,7 +992,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w} venceu por ${agg} no agregado (volta 5 dez: ${sl}) e avançou à repescagem mundial (fev–mar 2027) como 8ª vencedora UEFA.`,
     uefaRuleNote:
       "As 7 vencedoras mais bem ranqueadas garantiram vaga direta no Brasil 2027; a Áustria (8ª) disputa a repescagem mundial.",
-    uefaTestSimCta: "Testar no Simulador de 11 Dez →",
+    uefaTestSimCta: "Grupos Oficiais e Mata-Mata →",
   },
   ar: {
     simDrawCta: "المجموعات الرسمية ومحاكي الإقصائيات ←",
@@ -1076,7 +1076,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `تأهل منتخب ${w} بمجموع ${agg} (إياب 5 ديسمبر: ${sl}) ليخوض الملحق العالمي في فبراير–مارس 2027 بصفته ثامن الفائزين أوروبياً.`,
     uefaRuleNote:
       "تأهل أفضل 7 فائزين أوروبيين مباشرة إلى البرازيل 2027، بينما انتقلت النمسا (الثامنة) إلى الملحق العالمي.",
-    uefaTestSimCta: "جرّب في محاكي قرعة 11 ديسمبر ←",
+    uefaTestSimCta: "المجموعات الرسمية ومحاكي الإقصائيات ←",
   },
   ja: {
     simDrawCta: "公式グループ＆決勝T予測 →",
@@ -1160,7 +1160,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
         : `${w}が2戦合計${agg}で勝利（12/5第2戦：${sl}）し、UEFA8番目の勝者として2027年2〜3月の大陸間プレーオフへ進出。`,
     uefaRuleNote:
       "上位7勝者がブラジル2027本大会へ直接出場確定。8番目の勝者オーストリアは2027年2〜3月の大陸間プレーオフへ進みました。",
-    uefaTestSimCta: "12/11 抽選シミュレーターで試す →",
+    uefaTestSimCta: "公式グループ＆決勝T予測 →",
   },
 };
 
