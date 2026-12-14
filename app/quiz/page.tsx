@@ -59,8 +59,8 @@ export default function QuizPage() {
             </li>
           </ul>
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            Each round grades your answers immediately with brief explanations so you can verify
-            exact tournament rules, host-city milestones, and scoring totals rather than guessing.
+            Each round grades your answers immediately with instant right-or-wrong feedback and
+            tracks your running score across ten shuffled questions rather than leaving you guessing.
             Whether you are revisiting the 104-match 2026 archive or brushing up on international
             football history ahead of the 2027 FIFA Women&apos;s World Cup in Brazil, every fact in
             this quiz connects directly to our permanent reference guides below.

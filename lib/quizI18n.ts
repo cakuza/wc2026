@@ -18,9 +18,9 @@ const TR: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "Dünya Kupası tarihinin tüm zamanların en golcüsü kimdir?",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "Erkekler Dünya Kupası tarihinin tüm zamanların en golcüsü kimdir?",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",
@@ -81,9 +81,9 @@ const ES: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "¿Quién es el máximo goleador histórico del Mundial?",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "¿Quién es el máximo goleador histórico del Mundial masculino?",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",
@@ -144,9 +144,9 @@ const FR: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "Qui est le meilleur buteur de tous les temps en Coupe du Monde?",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "Qui est le meilleur buteur de tous les temps en Coupe du Monde masculine ?",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",
@@ -207,9 +207,9 @@ const DE: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "Wer ist der ewige Rekordtorschütze der Weltmeisterschaft?",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "Wer ist der ewige Rekordtorschütze der Männer-Weltmeisterschaft?",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",
@@ -270,9 +270,9 @@ const PT: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "Quem é o maior artilheiro de todos os tempos na Copa do Mundo?",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "Quem é o maior artilheiro de todos os tempos na Copa do Mundo masculina?",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",
@@ -333,9 +333,9 @@ const AR: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "من هو الهداف التاريخي في كأس العالم؟",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "من هو الهداف التاريخي لكأس العالم للرجال؟",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",
@@ -396,9 +396,9 @@ const JA: QuizQuestion[] = [
   },
   {
     id: "q2",
-    question: "ワールドカップ史上最多得点者は？",
-    options: ["Miroslav Klose", "Ronaldo Nazário", "Gerd Müller", "Lionel Messi"],
-    correct: "Miroslav Klose",
+    question: "男子ワールドカップ史上最多得点者は？",
+    options: ["Kylian Mbappé", "Lionel Messi", "Miroslav Klose", "Ronaldo Nazário"],
+    correct: "Kylian Mbappé",
   },
   {
     id: "q3",

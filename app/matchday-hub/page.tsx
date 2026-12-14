@@ -45,18 +45,19 @@ export default function MatchdayHubPage() {
             fixtures.
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
-            For upcoming FIFA tournament planning, switch to our 2027 Brazil hub — featuring an
-            interactive FIFA-rule December 11 Final Draw Simulator, live qualification tracking for
-            all 29 confirmed teams, an interactive 8-city Brazilian host stadium &amp; June–July
-            climate matrix, and an official FIFA.com/tickets &amp; Brazilian Real (BRL) travel
-            guide in eight languages.
+            For upcoming FIFA tournament planning, switch to our 2027 Brazil hub — featuring
+            official Groups A–H and the complete 64-match schedule from the December 11 Final Draw,
+            an interactive knockout bracket predictor, all 29 confirmed teams plus the 3 Feb–Mar
+            2027 play-off paths, an 8-city Brazilian host stadium &amp; June–July climate matrix,
+            and an official FIFA.com/tickets (Dec 14–21 Visa Presale &amp; Dec 21 General Sales)
+            &amp; Brazilian Real (BRL) travel guide in eight languages.
           </p>
           <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
             <Link href="/womens-world-cup-2027" className="text-accentText hover:underline">
               2027 Brazil Hub →
             </Link>
-            <Link href="/womens-world-cup-2027/draw" className="text-accentText hover:underline">
-              Dec 11 Draw Simulator →
+            <Link href="/womens-world-cup-2027/groups" className="text-accentText hover:underline">
+              Groups A–H &amp; 64-Match Schedule →
             </Link>
             <Link href="/womens-world-cup-2027/tickets" className="text-accentText hover:underline">
               2027 Tickets &amp; BRL Travel →
