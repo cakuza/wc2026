@@ -511,10 +511,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "MAM Rio'da çekildi: Ev sahibi Brezilya 24 Haziran'da Maracanã'da Yeni Zelanda ile açılış maçını oynayacak (A Grubu'nda ayrıca Kuzey Kore ve Yol 1 var); son şampiyon İspanya C Grubu'nda, ABD ve İsveç ise H Grubu'nda eşleşti.",
     },
     "visa-presale": {
-      displayDate: "14–21 Aralık 2026",
+      displayDate: "14–21 Aralık 2026 · Şu An Açık",
       location: "FIFA.com/tickets",
-      title: "Özel Visa Ön Satışı Başlıyor (64 Maçın Tamamı, 30 BRL'den)",
-      summary: "1. Fazda satılan 596.521 biletin ardından Visa kart sahipleri 14 Aralık (10:00 BRT) – 21 Aralık (06:00 BRT) arasında tüm 64 maç için 30 BRL (~5 $) başlangıç fiyatıyla bilet alabilir.",
+      title: "Özel Visa Ön Satışı Şu An Açık (64 Maçın Tamamı, 30 BRL'den)",
+      summary: "FIFA.com/tickets üzerinde 21 Aralık (06:00 BRT / TSİ 12:00) tarihine kadar açık: 64 maçın tamamı için tek maçlık biletler 30 BRL'den (~5 $; maç başı en fazla 10, hane başı 100 bilet). 3. Aşama Genel Satış 21 Aralık (10:00 BRT / TSİ 16:00) – 23 Mart 2027 arasında.",
     },
     "playoff-tournament": {
       displayDate: "23 Şubat – 6 Mart 2027",
@@ -561,10 +561,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Realizado no MAM Rio: o Brasil estreia contra a Nova Zelândia em 24 de junho no Maracanã (Grupo A com Coreia do Norte e Chave 1); a campeã Espanha lidera o Grupo C e EUA x Suécia se enfrentam no Grupo H.",
     },
     "visa-presale": {
-      displayDate: "14–21 de dezembro de 2026",
+      displayDate: "14–21 de dezembro de 2026 · Aberta Agora",
       location: "FIFA.com/tickets",
-      title: "Pré-venda Exclusiva Visa (Todos os 64 Jogos, a partir de R$ 30)",
-      summary: "Após 596.521 ingressos vendidos na Fase 1, clientes Visa compram entradas para todos os 64 jogos de 14 dez (10h BRT) a 21 dez (06h BRT), a partir de R$ 30 (meia-entrada R$ 15).",
+      title: "Pré-venda Exclusiva Visa Aberta Agora (64 Jogos, desde R$ 30)",
+      summary: "Aberta em FIFA.com/tickets até 21 dez (06h00 BRT): ingressos avulsos para todos os 64 jogos a partir de R$ 30 (meia R$ 15; até 10 por jogo e 100 por residência). A 3ª Fase aberta ao público geral vai de 21 dez (10h00 BRT) a 23 mar 2027.",
     },
     "playoff-tournament": {
       displayDate: "23 de fevereiro – 6 de março de 2027",
@@ -611,10 +611,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Sorteado en el MAM Río: Brasil abre el torneo ante Nueva Zelanda el 24 de junio en el Maracaná (Grupo A con Corea del Norte y Ruta 1); España encabeza el Grupo C con Argentina y EE. UU. se mide a Suecia en el Grupo H.",
     },
     "visa-presale": {
-      displayDate: "14–21 de diciembre de 2026",
+      displayDate: "14–21 de diciembre de 2026 · Abierta Ahora",
       location: "FIFA.com/tickets",
-      title: "Preventa Exclusiva Visa (Los 64 Partidos, desde R$ 30)",
-      summary: "Tras 596.521 entradas vendidas en la Fase 1, titulares Visa pueden comprar boletos para los 64 partidos del 14 dic (10:00 BRT) al 21 dic (06:00 BRT) desde R$ 30 (~US$ 5).",
+      title: "Preventa Exclusiva Visa Abierta Ahora (Los 64 Partidos, desde R$ 30)",
+      summary: "Activa en FIFA.com/tickets hasta el 21 dic (06:00 BRT / 10:00 CET): entradas individuales para los 64 partidos desde R$ 30 (~US$ 5; máx. 10 por partido y 100 por hogar). La Fase 3 de Venta General abre del 21 dic (10:00 BRT) al 23 mar 2027.",
     },
     "playoff-tournament": {
       displayDate: "23 de febrero – 6 de marzo de 2027",
@@ -661,10 +661,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Tiré au MAM Rio : le Brésil ouvre face à la Nouvelle-Zélande le 24 juin au Maracanã (Groupe A avec Corée du Nord et Voie 1), la France hérite du Groupe F (Islande, Cameroun, Jamaïque) et États-Unis – Suède anime le Groupe H.",
     },
     "visa-presale": {
-      displayDate: "14–21 décembre 2026",
+      displayDate: "14–21 décembre 2026 · Ouverte",
       location: "FIFA.com/tickets",
-      title: "Prévente Exclusive Visa (Les 64 Matchs, dès 30 BRL)",
-      summary: "Après 596 521 billets vendus en Phase 1, les porteurs Visa accèdent aux 64 matchs du 14 déc. (10h00 BRT) au 21 déc. (06h00 BRT) à partir de 30 BRL (~5 $).",
+      title: "Prévente Exclusive Visa Ouverte (Les 64 Matchs, dès 30 BRL)",
+      summary: "En cours sur FIFA.com/tickets jusqu'au 21 déc. (06h00 BRT / 10h00 CET) : billets à l'unité pour les 64 matchs dès 30 BRL (~5 $ ; max. 10 par match, 100 par foyer). La Phase 3 grand public ouvre du 21 déc. (10h00 BRT) au 23 mars 2027.",
     },
     "playoff-tournament": {
       displayDate: "23 février – 6 mars 2027",
@@ -711,10 +711,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Im MAM Rio gelost: Gastgeber Brasilien eröffnet am 24. Juni im Maracanã gegen Neuseeland (Gruppe A mit Nordkorea & Pfad 1); Deutschland trifft in Gruppe E auf Norwegen, Südkorea & Pfad 3; USA und Schweden duellieren sich in Gruppe H.",
     },
     "visa-presale": {
-      displayDate: "14.–21. Dezember 2026",
+      displayDate: "14.–21. Dezember 2026 · Jetzt Offen",
       location: "FIFA.com/tickets",
-      title: "Exklusiver Visa-Vorverkauf (Alle 64 Spiele, ab 30 BRL)",
-      summary: "Nach 596.521 verkauften Tickets in Phase 1 können Visa-Karteninhaber vom 14. Dez. (10:00 BRT) bis 21. Dez. (06:00 BRT) Tickets für alle 64 Spiele ab 30 BRL (~5 $) erwerben.",
+      title: "Exklusiver Visa-Vorverkauf Jetzt Offen (Alle 64 Spiele, ab 30 BRL)",
+      summary: "Jetzt aktiv auf FIFA.com/tickets bis 21. Dez. (06:00 BRT / 10:00 MEZ): Einzeltickets für alle 64 Spiele ab 30 BRL (~5 $; max. 10 pro Spiel, 100 pro Haushalt). Phase 3 (Freier Verkauf) läuft vom 21. Dez. (10:00 BRT) bis 23. März 2027.",
     },
     "playoff-tournament": {
       displayDate: "23. Februar – 6. März 2027",
@@ -761,10 +761,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "أُسفرت قرعة ريو عن افتتاح البرازيل البطولة ضد نيوزيلندا يوم 24 يونيو في ماراكانا، ووقوع المغرب مع إنجلترا وكولومبيا والدنمارك في B، والجزائر مع اليابان وهولندا والمكسيك في G، وقمة أمريكا والسويد في H.",
     },
     "visa-presale": {
-      displayDate: "14–21 ديسمبر 2026",
+      displayDate: "14–21 ديسمبر 2026 · مفتوح الآن",
       location: "FIFA.com/tickets",
-      title: "البيع المسبق الحصري لحاملي Visa (جميع الـ64 مباراة من 30 ريالاً)",
-      summary: "بعد بيع 596,521 تذكرة في المرحلة الأولى، يُفتح البيع المسبق لحاملي بطاقات Visa من 14 ديسمبر (10:00 BRT) إلى 21 ديسمبر (06:00 BRT) بأسعار تبدأ من 30 ريالاً برازيلياً (~5 دولارات).",
+      title: "بيع Visa المسبق مفتوح الآن (جميع الـ64 مباراة من 30 ريالاً)",
+      summary: "مفتوح الآن عبر FIFA.com/tickets حتى 21 ديسمبر (06:00 BRT): تذاكر فردية للـ64 مباراة من 30 ريالاً برازيلياً (~5 دولارات؛ بحد أقصى 10 لكل مباراة و100 للأسرة). وتبدأ المرحلة 3 العامة من 21 ديسمبر (10:00 BRT) حتى 23 مارس 2027.",
     },
     "playoff-tournament": {
       displayDate: "23 فبراير – 6 مارس 2027",
@@ -811,10 +811,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "MAM Rioで決定：開催国ブラジルは6月24日のマラカナン開幕戦でニュージーランドと対戦（A組）。日本（なでしこジャパン）はグループGでメキシコ・オランダ・アルジェリアと同組、H組ではアメリカとスウェーデンが激突。",
     },
     "visa-presale": {
-      displayDate: "2026年12月14日〜21日",
+      displayDate: "2026年12月14日〜21日 · 開催中",
       location: "FIFA.com/tickets",
-      title: "Visa限定先行販売（全64試合対象・30レアル〜）",
-      summary: "第1期での596,521枚販売に続き、12月14日（10:00 BRT）〜21日（06:00 BRT）にVisaカード会員向け先行販売を全64試合対象で実施（30レアル／約5ドル〜）。",
+      title: "Visa限定先行販売 開催中（全64試合対象・30レアル〜）",
+      summary: "FIFA.com/ticketsにて12月21日（06:00 BRT / 18:00 JST）まで受付中：全64試合の単券が30レアル（約5ドル）〜、1試合最大10枚（1世帯通算100枚）。第3期一般販売は12月21日 10:00 BRT〜2027年3月23日 10:00 BRTに開催。",
     },
     "playoff-tournament": {
       displayDate: "2027年2月23日〜3月6日",
