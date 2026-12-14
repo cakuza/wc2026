@@ -1,7 +1,8 @@
 /**
  * Verified official facts for the 2027 FIFA Women's World Cup (Brazil),
- * accurate as of December 11, 2026 (Final Draw completed at MAM Rio: Groups A–H confirmed;
- * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals).
+ * accurate as of December 14, 2026 (Final Draw & 64-match schedule confirmed Dec 11 at MAM Rio;
+ * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals; Exclusive Visa Presale live
+ * Dec 14–21, 2026; Phase 3 General Public Sales confirmed Dec 21, 2026 – Mar 23, 2027).
  *
  * Official 64-match schedule (Groups A–H and Knockout rounds) follows FIFA's
  * December 11, 2026 release (FWWC27 Match Schedule). State verified FIFA announcements only.
@@ -952,11 +953,11 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     id: "visa-presale",
     dateIso: "2026-12-14",
     timeBrt: "10:00:00",
-    displayDate: "December 14–21, 2026",
-    title: "Exclusive Visa Presale Opens (All 64 Matches, from BRL 30)",
+    displayDate: "December 14–21, 2026 · Open Now",
+    title: "Exclusive Visa Presale Open Now (All 64 Matches, from BRL 30)",
     location: "FIFA.com/tickets",
     summary:
-      "Visa cardholders can purchase tickets across all 64 matches from Dec 14 (10:00 BRT) to Dec 21 (06:00 BRT), starting at BRL 30 (~$5 USD; BRL 15 Brazilian meia-entrada), following 596,521 tickets sold in Phase 1.",
+      "Live now at FIFA.com/tickets until Dec 21 (06:00 BRT / 10:00 CET): individual tickets for all 64 matches from BRL 30 (~$5 USD; BRL 15 Brazilian meia-entrada), max 10 per match (100 per household). Phase 3 General Public Sales open Dec 21 (10:00 BRT) – Mar 23, 2027.",
     status: "upcoming",
   },
   {

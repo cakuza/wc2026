@@ -185,7 +185,7 @@ export function WwcTicketsView() {
 
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link
-            href={wwcHref("/womens-world-cup-2027/draw")}
+            href={wwcHref("/womens-world-cup-2027/groups")}
             className="rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
           >
             {tk.ctaDraw}
