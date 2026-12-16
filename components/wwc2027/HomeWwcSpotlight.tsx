@@ -57,7 +57,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Official Groups A–H · Dec 11 Draw Results",
     officialGroupsSub:
       "Drawn Dec 11 at MAM Rio · Brazil vs New Zealand opens Jun 24 (16:00 BRT) at Maracanã; Sweden vs USA set for Jul 8 in Brasília",
-    ticketsPresaleBadge: "Dec 14–21 Visa Presale →",
+    ticketsPresaleBadge: "1M+ Sold · Tickets & Dec 21 →",
     fullScheduleLink: "All 64 Matches & Group Dates →",
     potCalcLink: "All 29/32 Qualified Teams →",
     drawGuideLink: "Full Groups & Knockout Simulator →",
@@ -78,7 +78,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Resmi A–H Grupları · 11 Aralık Kura Sonuçları",
     officialGroupsSub:
       "11 Aralık MAM Rio kurası kesinleşti · Açılış: 24 Haz 16:00 BRT Brezilya – Yeni Zelanda (Maracanã); 8 Tem İsveç – ABD (Brasília)",
-    ticketsPresaleBadge: "14–21 Ara Visa Ön Satışı →",
+    ticketsPresaleBadge: "1M+ Satıldı · Bilet & 21 Ara →",
     fullScheduleLink: "64 Maçlık Tam Fikstür ve Tarihler →",
     potCalcLink: "Kesinleşen 29/32 Takım →",
     drawGuideLink: "Tüm Gruplar ve Eleme Simülatörü →",
@@ -99,7 +99,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Grupos Oficiales A–H · Sorteo 11 Dic",
     officialGroupsSub:
       "Sorteados el 11 dic en MAM Río · Inauguración: Brasil vs Nueva Zelanda (24 jun, Maracaná); Suecia vs EE. UU. (8 jul, Brasilia)",
-    ticketsPresaleBadge: "Preventa Visa 14–21 Dic →",
+    ticketsPresaleBadge: "1M+ Vendidas · Fase 3 (21 Dic) →",
     fullScheduleLink: "Calendario de 64 Partidos y Grupos →",
     potCalcLink: "Las 29/32 Clasificadas →",
     drawGuideLink: "Grupos y Simulador Eliminatorio →",
@@ -120,7 +120,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Groupes Officiels A–H · Tirage du 11 Déc",
     officialGroupsSub:
       "Tirés le 11 déc. au MAM Rio · Ouverture : Brésil – Nouvelle-Zélande (24 juin, Maracanã) ; Suède – États-Unis (8 juil., Brasília)",
-    ticketsPresaleBadge: "Prévente Visa 14–21 Déc →",
+    ticketsPresaleBadge: "1M+ Billets · Vente 21 Déc →",
     fullScheduleLink: "Calendrier Complet des 64 Matchs →",
     potCalcLink: "Les 29/32 Qualifiées →",
     drawGuideLink: "Groupes & Simulateur Phase Finale →",
@@ -141,7 +141,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Offizielle Gruppen A–H · Auslosung 11. Dez.",
     officialGroupsSub:
       "Am 11. Dez. im MAM Rio gelost · Eröffnung: Brasilien – Neuseeland (24. Juni, Maracanã); Schweden – USA (8. Juli, Brasília)",
-    ticketsPresaleBadge: "Visa-Vorverkauf 14.–21. Dez. →",
+    ticketsPresaleBadge: "1M+ Tickets · Verkauf 21.12. →",
     fullScheduleLink: "Alle 64 Spiele & Gruppentermine →",
     potCalcLink: "Alle 29/32 Qualifizierten →",
     drawGuideLink: "Gruppen & K.-o.-Simulator →",
@@ -162,7 +162,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Grupos Oficiais A–H · Sorteio de 11 Dez",
     officialGroupsSub:
       "Definidos em 11 dez no MAM Rio · Abertura: Brasil x Nova Zelândia (24 jun, 16h BRT, Maracanã); Suécia x EUA (8 jul, Brasília)",
-    ticketsPresaleBadge: "Pré-venda Visa 14–21 Dez →",
+    ticketsPresaleBadge: "1M+ Vendidos · Ingressos Fase 3 →",
     fullScheduleLink: "Tabela Completa dos 64 Jogos →",
     potCalcLink: "Todas as 29/32 Classificadas →",
     drawGuideLink: "Grupos e Simulador Mata-Mata →",
@@ -183,7 +183,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "المجموعات الرسمية A–H · نتائج قرعة 11 ديسمبر",
     officialGroupsSub:
       "سُحبت في 11 ديسمبر بمتحف MAM ريو · الافتتاح: البرازيل ضد نيوزيلندا (24 يونيو، ماراكانا)؛ السويد ضد أمريكا (8 يوليو، برازيليا)",
-    ticketsPresaleBadge: "بيع Visa المسبق 14–21 ديسمبر ←",
+    ticketsPresaleBadge: "مليون+ تذكرة · المرحلة 3 (21 ديسمبر) ←",
     fullScheduleLink: "جدول المباريات الـ64 الكامل ←",
     potCalcLink: "جميع المنتخبات الـ29 المتأهلة ←",
     drawGuideLink: "المجموعات ومحاكي الأدوار الإقصائية ←",
@@ -204,7 +204,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "公式グループA–H · 12月11日抽選結果",
     officialGroupsSub:
       "12月11日MAMリオで決定 · 開幕戦ブラジルvsニュージーランド（6月24日マラカナン）、スウェーデンvsアメリカ（7月8日ブラジリア）",
-    ticketsPresaleBadge: "12月14〜21日 Visa先行販売 →",
+    ticketsPresaleBadge: "100万枚突破 · 12/21一般販売 →",
     fullScheduleLink: "全64試合日程＆グループ表 →",
     potCalcLink: "確定29/32カ国一覧 →",
     drawGuideLink: "全グループ＆決勝Tシミュレーター →",
@@ -477,7 +477,7 @@ export function HomeWwcSpotlight() {
   const favStatus = favOfficial
     ? desk.favDrawnStatus(ui.simGroupLabel(favOfficial.group), favOfficial.slot, favOpponentsText)
     : "";
-  const favHref = `${wwcHref("/womens-world-cup-2027/groups")}#bracket-predictor`;
+  const favHref = wwcHref("/womens-world-cup-2027/bracket");
   const favAction = desk.favActionSim;
 
   return (
@@ -552,16 +552,16 @@ export function HomeWwcSpotlight() {
 
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
               <Link
-                href={`${wwcHref("/womens-world-cup-2027/draw")}#draw-simulator`}
+                href={wwcHref("/womens-world-cup-2027/schedule")}
                 className="flex items-center justify-center rounded-md bg-accent px-4 py-2.5 text-center font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
               >
-                {ui.simDrawCta}
+                {wwc.crumbSchedule} {lang === "ar" ? "←" : "→"}
               </Link>
               <Link
-                href={wwcHref("/womens-world-cup-2027")}
+                href={wwcHref("/womens-world-cup-2027/how-to-watch")}
                 className="flex items-center justify-center rounded-md border border-lineStrong bg-surfaceRaised px-4 py-2 text-center font-heading text-xs font-extrabold uppercase tracking-wider text-ink transition hover:border-accent"
               >
-                {wwc.spotCtaHub} {lang === "ar" ? "←" : "→"}
+                {wwc.crumbWatch} {lang === "ar" ? "←" : "→"}
               </Link>
             </div>
           </div>
@@ -714,17 +714,23 @@ export function HomeWwcSpotlight() {
           {/* Honest utility links bar beneath official Groups A–H */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surfaceRaised/70 px-4 py-2.5 sm:px-5">
             <Link
-              href={wwcHref("/womens-world-cup-2027/groups")}
+              href={wwcHref("/womens-world-cup-2027/schedule")}
               className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
             >
               {desk.fullScheduleLink}
             </Link>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Link
-                href={wwcHref("/womens-world-cup-2027/draw")}
+                href={wwcHref("/womens-world-cup-2027/bracket")}
                 className="font-heading text-xs font-bold uppercase tracking-wider text-ink hover:text-accentText hover:underline"
               >
-                {desk.drawGuideLink}
+                {wwc.crumbBracket} {lang === "ar" ? "←" : "→"}
+              </Link>
+              <Link
+                href={wwcHref("/womens-world-cup-2027/groups")}
+                className="font-heading text-xs font-bold uppercase tracking-wider text-muted hover:text-ink"
+              >
+                {wwc.subGroups}
               </Link>
               <Link
                 href={wwcHref("/womens-world-cup-2027/teams")}

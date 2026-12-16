@@ -447,12 +447,8 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
     label: item.label,
   }));
 
-  // Desktop top bar shows 7 core 2027 routes to prevent header wrapping at 1024px+ (Stadiums & Dec 11 Draw stay in drawer, footer & hub).
-  const wwcDesktopLinks = wwcAllLinks.filter(
-    (l) =>
-      l.basePath !== "/womens-world-cup-2027/draw" &&
-      l.basePath !== "/womens-world-cup-2027/stadiums",
-  );
+  // Desktop top bar shows 7 core routes at 1024px+ and surfaces 8 Stadiums at xl (1280px+); Dec 11 Draw remains in drawer, footer & hub.
+  const wwcDesktopLinks = wwcAllLinks.filter((l) => l.basePath !== "/womens-world-cup-2027/draw");
 
   // Pure 2026 edition links — excludes 2027 link because the Edition Toggle already switches editions cleanly.
   const vaultDesktopLinks = getDesktopLinks(isTournamentComplete).filter(
@@ -524,6 +520,8 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                       href={l.href}
                       aria-current={active ? "page" : undefined}
                       className={`whitespace-nowrap rounded px-1.5 py-2 font-heading text-[12.5px] font-bold uppercase tracking-wide transition xl:px-2.5 xl:text-sm ${
+                        l.basePath === "/womens-world-cup-2027/stadiums" ? "hidden xl:inline-flex " : ""
+                      }${
                         active
                           ? "bg-accent text-onAccent"
                           : "text-muted hover:bg-hover hover:text-ink"

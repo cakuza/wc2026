@@ -332,12 +332,56 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
 
   const items = useMemo<SearchItem[]>(() => {
     const wwc = getWwcCopy(lang);
+    const scheduleHref = localizedWwcHref("/womens-world-cup-2027/schedule", lang);
+    const groupsHref = localizedWwcHref("/womens-world-cup-2027/groups", lang);
+    const bracketHref = localizedWwcHref("/womens-world-cup-2027/bracket", lang);
+    const watchHref = localizedWwcHref("/womens-world-cup-2027/how-to-watch", lang);
     const drawHref = localizedWwcHref("/womens-world-cup-2027/draw", lang);
     const teamsHref = localizedWwcHref("/womens-world-cup-2027/teams", lang);
     const stadiumsHref = localizedWwcHref("/womens-world-cup-2027/stadiums", lang);
     const ticketsHref = localizedWwcHref("/womens-world-cup-2027/tickets", lang);
     const list: SearchItem[] = [
       // Core interactive tools & landmark pages
+      {
+        id: "tool-schedule-27",
+        label: `${wwc.navLabel} — ${wwc.crumbSchedule}`,
+        sub: "Jun 24 – Jul 25, 2027 · .ics & Printable A4",
+        href: scheduleHref,
+        edition: "2027",
+        category: copy.catTool,
+        flagCode: "br",
+        keywords: "schedule fikstur tabela calendario calendrier spielplan 64 matches printable a4 wallchart ics calendar dates",
+      },
+      {
+        id: "tool-bracket-27",
+        label: `${wwc.navLabel} — ${wwc.crumbBracket}`,
+        sub: "R16 to Jul 25 Maracanã Final · Top-4 & PNG",
+        href: bracketHref,
+        edition: "2027",
+        category: copy.catTool,
+        flagCode: "br",
+        keywords: "bracket knockout wallchart eleme agaci chaveamento cuadro tableau turnierbaum predictor simulator 2027",
+      },
+      {
+        id: "tool-watch-27",
+        label: `${wwc.navLabel} — ${wwc.crumbWatch}`,
+        sub: "Netflix · BBC & ITV · Globo · CazéTV · RTVE · M6",
+        href: watchHref,
+        edition: "2027",
+        category: copy.catTool,
+        flagCode: "br",
+        keywords: "how to watch tv stream broadcast channel netflix bbc itv globo cazetv sportv rtve m6 paramount network 10 hangi kanalda onde assistir donde ver",
+      },
+      {
+        id: "tool-groups-27",
+        label: `${wwc.navLabel} — ${wwc.subGroups} (A–H)`,
+        sub: "Official Dec 11 Rio Final Draw Standings",
+        href: groupsHref,
+        edition: "2027",
+        category: copy.catTool,
+        flagCode: "br",
+        keywords: "groups gruplar grupos groupes gruppen a b c d e f g h draw",
+      },
       {
         id: "tool-draw-sim",
         label: copy.drawSim,
@@ -346,12 +390,12 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
         edition: "2027",
         category: copy.catTool,
         flagCode: "br",
-        keywords: "draw simulator kura simulatoru pot torba rio mam elo netflix zanara",
+        keywords: "draw simulator kura simulatoru pot torba rio mam elo zanara",
       },
       {
         id: "tool-tickets-27",
         label: `${wwc.navLabel} — ${wwc.crumbTickets}`,
-        sub: "FIFA.com/tickets · BRL · Visa Presale",
+        sub: "FIFA.com/tickets · 1M+ Sold · BRL & PIX",
         href: ticketsHref,
         edition: "2027",
         category: copy.catTool,
@@ -437,7 +481,7 @@ export function QuickSearch({ fullWidth = false }: { fullWidth?: boolean } = {})
         id: `t27-${t.key}`,
         label: loc,
         sub: `2027 · ${t.confederation}`,
-        href: teamsHref,
+        href: `${teamsHref}#team-${t.key}`,
         edition: "2027",
         category: copy.catTeam27,
         flagCode: t.code,

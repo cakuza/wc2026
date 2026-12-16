@@ -306,7 +306,7 @@ export const SCHEDULE_COPY: Record<Lang, ScheduleCopy> = {
     faqs: [
       {
         q: "¿Cuándo debuta España y cuándo juega México en el Mundial Femenino 2027?",
-        a: "España (C1) debuta el 26 de junio ante Australia en Belo Horizonte (16:00 BRT). México (G2) abre el 28 de junio contra Japón en Belo Horizonte, el 3 de julio frente a Argelia en Recife y el 8 de julio ante Países Bajos en Fortaleza.",
+        a: "España (C1) debuta el 26 de junio ante Australia en Belo Horizonte (15:00 BRT / 20:00 CEST). México (G2) abre el 28 de junio contra Japón en Belo Horizonte, el 3 de julio frente a Argelia en Recife y el 8 de julio ante Países Bajos en Fortaleza.",
       },
       {
         q: "¿Cómo añadir los 64 partidos a Google Calendar o Apple Calendar?",
@@ -371,7 +371,7 @@ export const SCHEDULE_COPY: Record<Lang, ScheduleCopy> = {
     faqs: [
       {
         q: "Quand joue l'Équipe de France (Groupe F) au Mondial 2027 ?",
-        a: "La France (F1) joue contre l'Islande le 27 juin à Porto Alegre, contre le Cameroun le 2 juillet à Rio (Maracanã) et contre la Jamaïque le 7 juillet à Fortaleza.",
+        a: "La France (F1) affronte l'Islande le 27 juin (15h30 BRT / 20h30 Paris) à Salvador, le Cameroun le 3 juillet (16h00 BRT / 21h00 Paris) à Porto Alegre et la Jamaïque le 7 juillet (17h00 BRT / 22h00 Paris) au Maracanã de Rio de Janeiro.",
       },
       {
         q: "Comment convertir les horaires au fuseau de Paris ou Montréal ?",
@@ -436,7 +436,7 @@ export const SCHEDULE_COPY: Record<Lang, ScheduleCopy> = {
     faqs: [
       {
         q: "Wann spielt Deutschland (DFB-Team) in der Gruppenphase?",
-        a: "Deutschland (E1) trifft am 27. Juni in Brasília auf Play-Off Pfad 3 (Haiti/Ghana), am 2. Juli in Porto Alegre auf Südkorea und am 7. Juli in Salvador auf Norwegen.",
+        a: "Deutschland (E1) spielt am 27. Juni (12:30 BRT / 17:30 MESZ) in Recife gegen Play-Off Pfad 3 (Haiti/Ghana), am 2. Juli (16:00 BRT / 21:00 MESZ) in Fortaleza gegen Südkorea und am 7. Juli (14:00 BRT / 19:00 MESZ) in Belo Horizonte gegen Norwegen.",
       },
       {
         q: "Wie groß ist die Zeitverschiebung zwischen Brasilien (BRT) und Deutschland (MESZ)?",
@@ -566,7 +566,7 @@ export const SCHEDULE_COPY: Record<Lang, ScheduleCopy> = {
     faqs: [
       {
         q: "なでしこジャパン（G組）のグループ3試合はいつ・どこで行われますか？",
-        a: "6月28日（21:00 BRT＝日本時間6/29 09:00）にベロオリゾンテでメキシコ戦、7月3日（19:00 BRT＝日本時間7/4 07:00）にフォルタレザでオランダ戦、7月8日（17:00 BRT＝日本時間7/9 05:00）にブラジリアでアルジェリア戦です。",
+        a: "6月28日（18:00 BRT＝日本時間6/29 06:00）にベロオリゾンテでメキシコ戦、7月3日（20:00 BRT＝日本時間7/4 08:00）にリオデジャネイロ（マラカナン）でオランダ戦、7月8日（16:00 BRT＝日本時間7/9 04:00）にサンパウロ（アレーナ・イタケラ）でアルジェリア戦です。",
       },
       {
         q: "ブラジル現地時間（BRT）と日本時間（JST）の時差は？",

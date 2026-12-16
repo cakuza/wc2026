@@ -48,4 +48,13 @@ for (const lang of ALL_LANGS) {
   check(wwc.subWatch.length > 0 && wwc.crumbWatch.length > 0, `${lang} nav/crumb watch labels present`);
 }
 
+// JA how-to-watch FAQ #3 parity with Match #14 (18:00 BRT = 06:00 JST)
+const jaWatchFaq2 = getWatchPageCopy("ja").faqs[2].a;
+check(
+  jaWatchFaq2.includes("18:00") &&
+    jaWatchFaq2.includes("06:00") &&
+    !jaWatchFaq2.includes("21:00キックオフ（日本対メキシコ"),
+  "JA watch FAQ #3 matches Match #14 kickoff (18:00 BRT / 06:00 JST)",
+);
+
 console.log(`PASS Phase 4 how-to-watch test (${checks} assertions passed)`);
