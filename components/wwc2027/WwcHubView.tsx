@@ -76,6 +76,12 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             >
               {wwc.crumbBracket} →
             </Link>
+            <Link
+              href={wwcHref("/womens-world-cup-2027/how-to-watch")}
+              className="rounded-md border border-lineStrong bg-surfaceRaised px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent"
+            >
+              {wwc.crumbWatch} →
+            </Link>
           </div>
         </div>
 

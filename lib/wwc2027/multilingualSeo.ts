@@ -15,7 +15,8 @@ export type WwcSectionPath =
   | "/womens-world-cup-2027/draw"
   | "/womens-world-cup-2027/teams"
   | "/womens-world-cup-2027/stadiums"
-  | "/womens-world-cup-2027/tickets";
+  | "/womens-world-cup-2027/tickets"
+  | "/womens-world-cup-2027/how-to-watch";
 
 export const WWC_SECTION_PATHS: readonly WwcSectionPath[] = [
   "/womens-world-cup-2027",
@@ -26,6 +27,7 @@ export const WWC_SECTION_PATHS: readonly WwcSectionPath[] = [
   "/womens-world-cup-2027/teams",
   "/womens-world-cup-2027/stadiums",
   "/womens-world-cup-2027/tickets",
+  "/womens-world-cup-2027/how-to-watch",
 ];
 
 export function isLocalizedLang(value: string): value is LocalizedLang {
@@ -168,6 +170,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "1 Milyon+ bilet satıldı! 14–21 Ara Visa Ön Satışı ve 21 Aralık 3. Aşama Genel Satış (R$ 30 başlangıç), Türkiye'ye 90 gün vizesiz giriş ve Brezilya seyahat rehberi.",
     },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "2027 Kadınlar Dünya Kupası Hangi Kanalda? Yayın",
+      description:
+        "2027 FIFA Kadınlar Dünya Kupası TV ve canlı yayın rehberi: ABD/Kanada (Netflix), Brezilya (Globo, SporTV, CazéTV), İngiltere (BBC/ITV), TSİ maç saatleri ve .ics.",
+    },
   },
   pt: {
     "/womens-world-cup-2027": {
@@ -209,6 +216,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "Ingressos Copa Feminina 2027: 1M+ e Fase 3",
       description:
         "Mais de 1 milhão de ingressos vendidos! Pré-venda Visa (14–21 dez) e Venda Geral Fase 3 em 21 dez (desde R$ 30 e meia-entrada R$ 15 via cartão ou PIX) no Brasil.",
+    },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "Onde Assistir Copa Feminina 2027: Globo e CazéTV",
+      description:
+        "Onde assistir à Copa do Mundo Feminina 2027 ao vivo: TV Globo (até 56 jogos abertos), SporTV (64), CazéTV grátis no YouTube, Netflix (EUA) e horários dos jogos.",
     },
   },
   es: {
@@ -252,6 +264,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "¡Más de 1 millón vendidas! Preventa Visa (14–21 dic) y Venta General Fase 3 desde el 21 dic para los 64 partidos (desde R$ 30 / ~US$ 5), PIX, app móvil y e-Visa.",
     },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "Dónde Ver Mundial Femenino 2027: TV y Streaming",
+      description:
+        "Canales oficiales del Mundial Femenino 2027: RTVE en abierto en España, Netflix en EE. UU. (con Andrés Cantor) y Canadá, Globo/CazéTV en Brasil y horarios locales.",
+    },
   },
   fr: {
     "/womens-world-cup-2027": {
@@ -293,6 +310,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "Billets Mondial Féminin 2027 : Vente 21 Déc.",
       description:
         "Plus d'1M de billets vendus ! Prévente Visa (14–21 déc.) puis Vente Générale Phase 3 dès le 21 déc. pour les 64 matchs (dès 30 BRL / ~5 $), app mobile et visa.",
+    },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "Où Voir Mondial Féminin 2027 : Chaînes TV (M6)",
+      description:
+        "Diffuseurs officiels du Mondial Féminin 2027 : Groupe M6 en France, Netflix au Canada et aux États-Unis, BBC/ITV au Royaume-Uni, Globo/CazéTV et horaires de Paris.",
     },
   },
   de: {
@@ -336,6 +358,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Über 1 Mio. Tickets verkauft! Visa-Vorverkauf (14.–21. Dez.) & freier Phase-3-Start am 21. Dez. für alle 64 Spiele (ab 30 BRL / ~5 $), App-Pflicht & Reise-Tipps.",
     },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "Frauen-WM 2027 Übertragung: TV & Live-Streams",
+      description:
+        "Offizielle TV-Rechte der Frauen-WM 2027: EBU-Rahmenabkommen Europa, BBC/ITV (UK), RTVE (ES), M6 (FR), Netflix (USA/CA), Globo/CazéTV (BR) & alle MESZ-Anstoßzeiten.",
+    },
   },
   ar: {
     "/womens-world-cup-2027": {
@@ -378,6 +405,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "تجاوز المبيعات مليون+ تذكرة! بيع Visa المسبق (14–21 ديسمبر) والبيع العام المرحلة 3 يوم 21 ديسمبر (من 30 ريالاً / ~5$)، ودليل التأشيرة للمغرب والعالم.",
     },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "القنوات الناقلة لكأس العالم للسيدات 2027 والبث",
+      description:
+        "القنوات الناقلة الرسمية لمونديال السيدات 2027: Netflix (أمريكا وكندا)، Globo وCazéTV (البرازيل)، BBC/ITV (بريطانيا)، RTVE (إسبانيا)، M6 (فرنسا) والمواعيد المحلية.",
+    },
   },
   ja: {
     "/womens-world-cup-2027": {
@@ -419,6 +451,11 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "2027女子W杯チケット：100万枚突破＆一般販売",
       description:
         "販売累計100万枚超！12/14〜21のVisa先行販売と12/21開始の第3期一般販売（30レアル〜）、アプリ入場・日本の90日ビザ免除と現地観戦ガイド。",
+    },
+    "/womens-world-cup-2027/how-to-watch": {
+      title: "2027女子W杯 放送予定・配信ガイド・日本時間",
+      description:
+        "2027年FIFA女子ワールドカップ公式放送局（米国/カナダNetflix、ブラジルGlobo/CazéTV、英BBC/ITV、豪Paramount+/10）となでしこジャパン全戦の日本時間まとめ。",
     },
   },
 };

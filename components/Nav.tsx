@@ -125,6 +125,13 @@ function PrimaryIcon({ href }: { href: string }) {
           <path d="M13 5v2M13 17v2M13 11v2" />
         </svg>
       );
+    case "/womens-world-cup-2027/how-to-watch":
+      return (
+        <svg {...common} xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="m17 2-5 5-5-5" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -430,8 +437,9 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
     { basePath: "/womens-world-cup-2027/groups" as const, label: wwc.subGroups },
     { basePath: "/womens-world-cup-2027/bracket" as const, label: wwc.subBracket },
     { basePath: "/womens-world-cup-2027/teams" as const, label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
-    { basePath: "/womens-world-cup-2027/stadiums" as const, label: wwc.subStadiums },
+    { basePath: "/womens-world-cup-2027/how-to-watch" as const, label: wwc.subWatch },
     { basePath: "/womens-world-cup-2027/tickets" as const, label: wwc.subTickets },
+    { basePath: "/womens-world-cup-2027/stadiums" as const, label: wwc.subStadiums },
     { basePath: "/womens-world-cup-2027/draw" as const, label: wwc.subDraw },
   ].map((item) => ({
     href: routeLang ? localizedWwcHref(item.basePath, routeLang) : item.basePath,
@@ -439,8 +447,12 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
     label: item.label,
   }));
 
-  // Desktop top bar shows 7 core 2027 routes to prevent header wrapping at 1024px+ (Dec 11 Draw remains in drawer, footer & hub).
-  const wwcDesktopLinks = wwcAllLinks.filter((l) => l.basePath !== "/womens-world-cup-2027/draw");
+  // Desktop top bar shows 7 core 2027 routes to prevent header wrapping at 1024px+ (Stadiums & Dec 11 Draw stay in drawer, footer & hub).
+  const wwcDesktopLinks = wwcAllLinks.filter(
+    (l) =>
+      l.basePath !== "/womens-world-cup-2027/draw" &&
+      l.basePath !== "/womens-world-cup-2027/stadiums",
+  );
 
   // Pure 2026 edition links — excludes 2027 link because the Edition Toggle already switches editions cleanly.
   const vaultDesktopLinks = getDesktopLinks(isTournamentComplete).filter(
