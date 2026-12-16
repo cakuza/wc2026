@@ -10,9 +10,9 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/groups`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Groups & Match Schedule",
+  title: "2027 Women's World Cup Groups & 64 Matches",
   description:
-    "Official 2027 FIFA Women's World Cup Groups A–H, 64-match schedule in Brazil (Jun 24–Jul 25), USWNT & Brazil dates, and interactive knockout bracket predictor.",
+    "Official 2027 FIFA Women's World Cup Groups A–H, all 64 matches with automatic local kickoff times, post-draw storylines, and interactive knockout simulator.",
   keywords: [
     "2027 Women's World Cup groups",
     "2027 Women's World Cup match schedule",

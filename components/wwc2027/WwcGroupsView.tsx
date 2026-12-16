@@ -183,6 +183,47 @@ export function WwcGroupsView() {
         </div>
       </header>
 
+      {/* Post-Draw Group Storylines & Headline Matchups */}
+      <section aria-labelledby="wwc-group-storylines-heading" className="mt-7">
+        <h2
+          id="wwc-group-storylines-heading"
+          className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
+        >
+          {ui.groupStorylinesHeading}
+        </h2>
+        <p className="mt-1 max-w-[70ch] text-xs leading-[1.6] text-muted sm:text-sm">
+          {ui.groupStorylinesSub}
+        </p>
+        <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
+          {ui.groupStorylines.map((story) => (
+            <article
+              key={`${story.anchorGroup}-${story.title}`}
+              className="flex flex-col justify-between rounded-lg border border-line bg-surface p-4"
+            >
+              <div>
+                <p className="wwc-emerald-text font-heading text-[10px] font-extrabold uppercase tracking-[0.16em]">
+                  {story.badge}
+                </p>
+                <h3 className="mt-1 font-heading text-base font-extrabold leading-snug text-ink">
+                  {story.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-[1.6] text-muted">{story.body}</p>
+              </div>
+              <a
+                href={`#group-${story.anchorGroup.toLowerCase()}`}
+                onClick={() => {
+                  setSelectedGroup("ALL");
+                  setTeamQuery("");
+                }}
+                className="mt-3 inline-flex w-fit font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
+              >
+                {ui.storylineJumpLabel}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Group & Country Filter Bar */}
       <section
         aria-label={gp.filterGroupLabel}

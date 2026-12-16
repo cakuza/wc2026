@@ -52,14 +52,14 @@ const EN: WwcTicketsCopy = {
   eyebrow: "2027 FIFA Women's World Cup · Official Tickets, e-Visa & Travel Guide",
   h1: "2027 Women's World Cup Tickets & Brazil Travel Guide",
   lead:
-    "Official tickets for Brazil 2027 (June 24 – July 25, 2027) are sold exclusively at FIFA.com/tickets. After fans across 111 countries snapped up 596,521 tickets in Phase 1, the Exclusive Visa Presale is OPEN NOW (December 14–21, 2026) for all 64 individual matches (from BRL 30 / ~$5), followed immediately by Phase 3 General Public Sales (December 21, 2026 – March 23, 2027) alongside Official Hospitality, $80.90 Brazil e-Visa, mobile app, and June–July travel rules.",
-  officialBannerLabel: "Live Now · Dec 14–21 Visa Presale on FIFA.com/tickets",
+    "Official tickets for Brazil 2027 (June 24 – July 25, 2027) are sold exclusively at FIFA.com/tickets. Total tournament sales surpassed 1,000,000+ tickets after Phase 1 (596,521 sold across 111 countries) and opening day of the Exclusive Visa Presale (400,000+ sold in the first 9 hours on Dec 14, led by Brazil, USA, UK, Mexico, and France). The Dec 14–21 Visa Presale is OPEN NOW (from BRL 30 / ~$5), followed immediately by Phase 3 General Public Sales (December 21, 2026 – March 23, 2027) plus Official Hospitality, $80.90 Brazil e-Visa, mobile app, and travel rules.",
+  officialBannerLabel: "Live Now · Dec 14–21 Visa Presale (1M+ Tickets Sold)",
   officialBannerText:
-    "WorldCupMatchDay is an independent editorial guide and does not sell tickets. The Exclusive Visa Presale is open now until Monday, December 21 at 06:00 BRT (10:00 CET) with a free FIFA ID (buyers 18+, max 10 tickets per match / 100 per household), while Official Hospitality is live on FIFA.com/hospitality. Phase 3 General Public Sales open Dec 21 at 10:00 BRT (14:00 CET).",
+    "WorldCupMatchDay is an independent editorial guide and does not sell tickets. After 400,000+ tickets sold in the first 9 hours of the Visa Presale (pushing total sales past 1,000,000+), the Maracanã Opening Match and Final Visa allocations sold out in 70 minutes — FIFA confirmed additional seats for high-demand matches reopen in Phase 3 General Public Sales starting Dec 21 at 10:00 BRT (14:00 CET) for all cards (buyers 18+, max 10/match, 100/household). Official Hospitality is live on FIFA.com/hospitality.",
   officialPortalCta: "Visit FIFA.com/tickets ↗",
   phasesHeading: "Official FIFA Ticket Sales Phases & BRL 30 Pricing",
   phasesLead:
-    "FIFA closed Phase 1 multi-match packages on December 8 with 596,521 tickets sold (including 518,333 in the first 24 hours and a 90-minute sellout of the Brazil Team Pass). Following the December 11 MAM Rio Final Draw that locked all 64 fixtures, single-match Visa Presale tickets opened on December 14, with open-to-all Phase 3 sales confirmed from December 21 through March 23, 2027.",
+    "FIFA closed Phase 1 multi-match packages on December 8 with 596,521 tickets sold (518,333 in 24 hours; Brazil Team Pass sold out in 90 minutes). On December 14, the Exclusive Visa Presale added 400,000+ opening-day sales in 9 hours to pass 1,000,000+ total tickets across top buyer nations Brazil, the United States, the United Kingdom, Mexico, and France, with open-to-all Phase 3 general sales (and Maracanã restocks) confirmed from December 21 through March 23, 2027.",
   phasesTableCaption: "2027 FIFA Women's World Cup Official Ticket Sales Calendar",
   colPhase: "Sales Phase",
   colTiming: "Official Window",
@@ -82,18 +82,18 @@ const EN: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "Phase 2 — Exclusive Visa Presale (All 64 Matches)",
       timing: "Dec 14 (10:00 BRT / 14:00 CET) – Dec 21, 2026 (06:00 BRT / 10:00 CET)",
-      access: "Qualifying Visa credit/debit cards · First-come, first-served",
+      access: "Qualifying Visa cards (+ PIX in Brazil) · First-come, first-served",
       details:
-        "Single-match tickets (Categories 1–3) for all 64 matches including the Bronze Final and Maracanã Final, with full dates and kickoff times known. Up to 10 tickets per match (max 100 per household). Category 3 starts at BRL 30 (~USD 5), plus half-price meia-entrada (from BRL 15) for eligible Brazilian residents.",
+        "400,000+ tickets sold in the first 9 hours (crossing 1M+ tournament sales); Maracanã Opener & Final Visa allocations sold out in 70 minutes before Phase 3 restocks. Category 3 starts at BRL 30 (~USD 5), plus half-price meia-entrada (from BRL 15) for eligible Brazilian residents (up to 10/match, 100/household).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "Phase 3 — General Public Sales (Individual Tickets)",
       timing: "Dec 21, 2026 (10:00 BRT / 14:00 CET) – Mar 23, 2027 (10:00 BRT / 14:00 CET)",
-      access: "All fans & accepted payment methods on FIFA.com/tickets",
+      access: "All fans & accepted payment methods (Visa, Mastercard, PIX in BR)",
       details:
-        "Open single-match releases across all 8 host cities for group-stage and knockout fixtures (up to 10 tickets per match / 100 per household), opening 4 hours after the Visa Presale closes.",
+        "Open-to-all single-match release (opening 4 hours after Visa Presale closes) with confirmed additional inventory for Maracanã Opener, Final, and high-demand matches (up to 10 tickets/match, 100/household).",
       status: "upcoming",
     },
     {
@@ -107,7 +107,7 @@ const EN: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "Official starting prices verified by FIFA on December 9, 2026: selected Category 3 single-match tickets start at BRL 30 (~USD 5), with half-price meia-entrada (from BRL 15) guaranteed to eligible Brazilian students, seniors (60+), low-income youth, and fans with disabilities under Brazil's General World Cup Law (Lei nº 15.421/2026).",
+    "Official starting prices verified by FIFA: selected Category 3 single-match tickets start at BRL 30 (~USD 5), with half-price meia-entrada (from BRL 15) guaranteed to eligible Brazilian students, seniors (60+), CadÚnico low-income youth, and fans with disabilities under Brazil's General World Cup Law (Lei nº 15.421/2026). PIX is accepted for Brazilian buyers on FIFA.com/tickets.",
   rulesHeading: "5 Strict FIFA Ticketing & Mobile App Rules",
   rules: [
     {
@@ -178,8 +178,8 @@ const EN: WwcTicketsCopy = {
   faqHeading: "2027 Tickets, Brazil e-Visa & Travel FAQ",
   faqs: [
     {
-      q: "When is the 2027 Women's World Cup Visa Presale and how much do tickets cost?",
-      a: "The Exclusive Visa Presale is open now at FIFA.com/tickets from Monday, December 14, 2026 at 10:00 BRT (08:00 ET / 13:00 GMT / 14:00 CET) until Monday, December 21, 2026 at 06:00 BRT (10:00 CET), followed by Phase 3 General Public Sales (Dec 21, 2026 at 10:00 BRT – Mar 23, 2027 at 10:00 BRT). Single-match tickets for all 64 games (including the Final at Maracanã) start at BRL 30 (~USD 5) in Category 3, with half-price meia-entrada (from BRL 15) for eligible Brazilian residents and caps of 10 tickets per match (100 per household).",
+      q: "When is the 2027 Women's World Cup Visa Presale and how do I get Opener or Final tickets?",
+      a: "The Exclusive Visa Presale is open at FIFA.com/tickets from Dec 14 (10:00 BRT) to Dec 21, 2026 (06:00 BRT), selling 400,000+ tickets in its first 9 hours to push overall sales past 1,000,000+. While initial Visa allocations for the Jun 24 Brazil vs. New Zealand Opener and Jul 25 Maracanã Final sold out in 70 minutes, FIFA confirmed additional ticket inventory will open for all payment methods in Phase 3 General Public Sales (Dec 21, 2026 at 10:00 BRT – Mar 23, 2027). Category 3 starts at BRL 30 (~USD 5; meia-entrada from BRL 15; caps 10/match, 100/household).",
     },
     {
       q: "Do U.S., Canadian, Australian, UK, or European fans need a visa for Brazil in 2027?",
@@ -212,14 +212,14 @@ const TR: WwcTicketsCopy = {
   eyebrow: "2027 FIFA Kadınlar Dünya Kupası · Bilet, Vize ve Brezilya Rehberi",
   h1: "2027 Kadınlar Dünya Kupası Biletleri ve Brezilya Seyahat Rehberi",
   lead:
-    "Brezilya 2027 (24 Haziran – 25 Temmuz 2027) resmi biletleri yalnızca FIFA.com/tickets üzerinden satılıyor. 111 ülkeden 596.521 biletin satıldığı 1. Aşamanın ardından, 64 maçın tamamı için tek maçlık Özel Visa Ön Satışı ŞU AN AÇIK (14–21 Aralık 2026, R$ 30 / ~5 $ başlangıçlı); hemen ardından 3. Aşama Genel Satış 21 Aralık 2026 – 23 Mart 2027 arasında başlıyor.",
-  officialBannerLabel: "Şu An Açık · 14–21 Aralık Visa Ön Satışı",
+    "Brezilya 2027 (24 Haziran – 25 Temmuz 2027) resmi biletleri yalnızca FIFA.com/tickets üzerinden satılıyor. 1. Aşamada 111 ülkeden 596.521 biletin ardından, 14 Aralık'ta başlayan Visa Ön Satışının ilk 9 saatinde 400.000+ bilet daha satılarak toplam 1 Milyon+ bilet barajı aşıldı (en çok alım yapan 5 ülke: Brezilya, ABD, Birleşik Krallık, Meksika, Fransa). 14–21 Aralık Visa Ön Satışı şu an açık; 21 Aralık TSİ 16:00'da ise tüm kartlara açık 3. Aşama Genel Satış başlıyor.",
+  officialBannerLabel: "Şu An Açık · 14–21 Ara Visa Ön Satışı (1M+ Bilet Satıldı)",
   officialBannerText:
-    "WorldCupMatchDay bağımsız bir yayın rehberidir ve bilet satışı yapmaz. Özel Visa Ön Satışı 21 Aralık Pazartesi TSİ 12:00'ye (06:00 BRT) kadar FIFA.com/tickets üzerinde açık (18+ alıcı, maç başı en fazla 10 / hane başı 100 bilet); Resmi Hospitality paketleri ise FIFA.com/hospitality'de yayında. Tüm taraftarlara açık 3. Aşama Genel Satış 21 Aralık TSİ 16:00'da (10:00 BRT) açılıyor.",
+    "WorldCupMatchDay bağımsız bir rehberdir ve bilet satışı yapmaz. İlk 9 saatte 400.000+ bilet satılıp toplam satış 1 Milyon+ bileti geçerken Maracanã Açılış ve Final Visa kotası 70 dakikada tükendi; FIFA yüksek talep gören bu maçlar için 21 Aralık TSİ 16:00'da (10:00 BRT) tüm kartlara açık 3. Aşama Genel Satış'ta ek kontenjan açılacağını doğruladı (18+ alıcı, maç başı 10 / hane başı 100 bilet).",
   officialPortalCta: "FIFA.com/tickets'a Git ↗",
   phasesHeading: "Resmi FIFA Bilet Satış Takvimi ve R$ 30 Başlangıç Fiyatı",
   phasesLead:
-    "FIFA, 8 Aralık'ta kapanan 1. Aşamada 596.521 bilet satıldığını açıkladı (ilk 24 saatte 518.333 bilet; Brezilya grup paketi 90 dakikada tükendi). 11 Aralık Kurası ile tüm fikstürler netleştikten sonra 14 Aralık'ta 64 maçın Visa Ön Satışı açıldı; herkesin katılabileceği 3. Aşama Genel Satış ise 21 Aralık 2026 – 23 Mart 2027 arasında düzenlenecek.",
+    "1. Aşamada 596.521 bilet satıldı (ilk 24 saatte 518.333 bilet; Brezilya paketi 90 dakikada bitti). 14 Aralık'ta açılan 2. Aşama Visa Ön Satışı'nın ilk 9 saatinde 400.000+ bilet daha satılarak turnuva toplamı 1.000.000+ bilete ulaştı; Brezilya, ABD, İngiltere, Meksika ve Fransa ilk 5 alıcı ülke oldu. Herkese açık 3. Aşama Genel Satış 21 Aralık 2026 – 23 Mart 2027 arasında yapılacak.",
   phasesTableCaption: "2027 FIFA Kadınlar Dünya Kupası Resmi Bilet Satış Takvimi",
   colPhase: "Satış Aşaması",
   colTiming: "Resmi Tarih / Saat",
@@ -242,18 +242,18 @@ const TR: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "2. Aşama — Özel Visa Ön Satışı (64 Maçın Tamamı)",
       timing: "14 Aralık (10:00 BRT / TSİ 16:00) – 21 Aralık 2026 (06:00 BRT / TSİ 12:00)",
-      access: "Geçerli Visa kredi/banka kartları · İlk gelen alır",
+      access: "Geçerli Visa kartları (Brezilya içi PIX dahil) · İlk gelen alır",
       details:
-        "Üçüncülük ve Maracanã Finali dahil 64 maçın tamamı için 1.–3. Kategori tek maçlık biletler (maç başı en fazla 10, hane başı 100 bilet). Seçili 3. Kategori biletler R$ 30 (~5 $) seviyesinden başlıyor; Brezilya'da hak sahiplerine yarı fiyatlı meia-entrada (R$ 15'ten) uygulanıyor.",
+        "İlk 9 saatte 400.000+ bilet satılarak toplam 1M+ barajı geçildi; Maracanã Açılış ve Final Visa kotası 70 dakikada tükendi (ek stoklar 3. Aşamada). Seçili 3. Kategori biletler R$ 30 (~5 $) başlangıçlı; yarı fiyatlı meia-entrada R$ 15+ (maç başı 10 / hane başı 100).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "3. Aşama — Genel Satış Dönemi (Tek Maç)",
       timing: "21 Aralık 2026 (10:00 BRT / TSİ 16:00) – 23 Mart 2027 (10:00 BRT / TSİ 16:00)",
-      access: "Tüm taraftarlara ve FIFA.com/tickets üzerindeki geçerli ödeme yöntemlerine açık",
+      access: "Tüm taraftarlara ve ödeme yöntemlerine (Visa/Mastercard/PIX) açık",
       details:
-        "Visa Ön Satışı kapandıktan 4 saat sonra başlar; 8 ev sahibi şehirdeki grup ve eleme maçları için herkese açık tek maçlık bilet satışı (maç başı en fazla 10 / hane başı 100 bilet).",
+        "Visa Ön Satışı kapandıktan 4 saat sonra başlar; Maracanã Açılış ve Final dahil yüksek talep gören maçlar için yeni bilet stokları tüm kartlara açılır (maç başı 10 / hane başı 100).",
       status: "upcoming",
     },
     {
@@ -267,7 +267,7 @@ const TR: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "FIFA'nın 9 Aralık 2026 resmi duyurusuna göre seçili 3. Kategori tek maçlık biletler R$ 30 (~5 ABD doları) seviyesinden başlar; Brezilya Dünya Kupası Yasası (Lei nº 15.421/2026) kapsamında Brezilya'daki öğrenci, 60+ yaş ve hak sahiplerine %50 indirimli meia-entrada (R$ 15'ten itibaren) sunulur.",
+    "FIFA'nın resmi açıklamasına göre seçili 3. Kategori biletler R$ 30 (~5 $) seviyesinden başlar; Brezilya yasası (Lei nº 15.421/2026) kapsamında öğrenci, 60+ yaş ve CadÚnico hak sahiplerine %50 indirimli meia-entrada (R$ 15+) uygulanır ve Brezilya'da PIX ödemesi de kabul edilir.",
   rulesHeading: "Bilet Almadan Önce 5 Kritik FIFA ve Mobil Uygulama Kuralı",
   rules: [
     {
@@ -338,8 +338,8 @@ const TR: WwcTicketsCopy = {
   faqHeading: "2027 Biletleri, Vize ve Brezilya Seyahati SSS",
   faqs: [
     {
-      q: "2027 Kadınlar Dünya Kupası Visa Ön Satışı ne zaman ve bilet fiyatları ne kadar?",
-      a: "Özel Visa Ön Satışı şu an FIFA.com/tickets üzerinde açık: 14 Aralık 2026 Pazartesi TSİ 16:00'dan (10:00 BRT) 21 Aralık 2026 Pazartesi TSİ 12:00'ye (06:00 BRT) kadar sürüyor; ardından 21 Aralık TSİ 16:00 – 23 Mart 2027 arasında 3. Aşama Genel Satış açılacak. Final dahil 64 maçın tek maçlık biletleri 3. Kategoride R$ 30 (~5 $) seviyesinden başlıyor (meia-entrada R$ 15+; maç başı en fazla 10, hane başı 100 bilet).",
+      q: "2027 Kadınlar Dünya Kupası Visa Ön Satışı ne zaman ve Açılış/Final bileti kalır mı?",
+      a: "Özel Visa Ön Satışı FIFA.com/tickets üzerinde 14 Aralık TSİ 16:00 – 21 Aralık TSİ 12:00 arasında açık; ilk 9 saatte 400.000+ bilet satılarak toplam 1 Milyon+ bilet aşıldı. Maracanã Açılış ve Final Visa kotası 70 dakikada tükense de FIFA, 21 Aralık 2026 TSİ 16:00 – 23 Mart 2027 arasında tüm kartlara açık 3. Aşama Genel Satış'ta bu maçlar için yeni bilet stoklarının açılacağını doğruladı (R$ 30+ / meia-entrada R$ 15+).",
     },
     {
       q: "Brezilya 2027 için Türk, Avrupa veya ABD vatandaşlarına vize gerekiyor mu?",
@@ -372,14 +372,14 @@ const PT: WwcTicketsCopy = {
   eyebrow: "Copa do Mundo Feminina 2027 · Ingressos, Meia-Entrada e Viagem",
   h1: "Ingressos Copa Feminina 2027: Pré-venda Visa, Preços (R$ 30) e Guia Brasil",
   lead:
-    "Os ingressos oficiais para o Brasil 2027 (24 de junho a 25 de julho de 2027) são vendidos exclusivamente em FIFA.com/tickets. Após 596.521 ingressos vendidos na Fase 1, a Pré-venda Exclusiva Visa JÁ ESTÁ ABERTA (14 a 21 de dezembro de 2026) para todos os 64 jogos individuais — a partir de R$ 30 e meia-entrada R$ 15 — seguida pela Venda Geral ao Público em 21 de dezembro de 2026 a 23 de março de 2027.",
-  officialBannerLabel: "Aberta Agora · Pré-venda Visa 14 a 21 de Dezembro",
+    "Os ingressos oficiais para o Brasil 2027 (24 de junho a 25 de julho de 2027) são vendidos exclusivamente em FIFA.com/tickets. O torneio já superou 1 milhão+ de ingressos vendidos após os 596.521 da Fase 1 (111 países) e mais de 400.000 ingressos nas primeiras 9 horas da Pré-venda Visa de 14 de dezembro (liderada por Brasil, EUA, Reino Unido, México e França). A Pré-venda Visa segue até 21 dez (desde R$ 30 e meia-entrada R$ 15 via cartão Visa ou PIX), seguida pela Venda Geral Fase 3 em 21 dez 2026 – 23 mar 2027.",
+  officialBannerLabel: "Aberta Agora · Pré-venda Visa 14–21 Dez (1 Milhão+ Vendidos)",
   officialBannerText:
-    "O WorldCupMatchDay é um guia editorial independente e não comercializa ingressos. A Pré-venda Exclusiva Visa está aberta agora até segunda-feira, 21 de dezembro, às 06h00 (BRT), em FIFA.com/tickets (FIFA ID 18+, limite de 10 por jogo e 100 por residência), enquanto a Hospitalidade Oficial já funciona em FIFA.com/hospitality. A Fase 3 para todo o público abre em 21 de dezembro às 10h00 (BRT).",
+    "O WorldCupMatchDay é um guia editorial independente e não comercializa ingressos. Com 400.000+ bilhetes vendidos nas primeiras 9 horas (superando 1 milhão+ no total), os lotes Visa da Abertura e da Final no Maracanã esgotaram em 70 minutos — mas a FIFA confirmou novos lotes para todos os públicos e cartões na Fase 3 (a partir de 21 dez às 10h00 BRT; limite 10 por jogo / 100 por residência). Hospitalidade oficial segue em FIFA.com/hospitality.",
   officialPortalCta: "Acessar FIFA.com/tickets ↗",
   phasesHeading: "Fases Oficiais de Venda FIFA e Ingressos a Partir de R$ 30",
   phasesLead:
-    "A FIFA encerrou a Fase 1 em 8 de dezembro com 596.521 ingressos vendidos em 111 países (518.333 nas primeiras 24 horas). Com os 64 jogos definidos no Sorteio de 11 de dezembro, os ingressos avulsos abriram na Pré-venda Visa em 14 de dezembro, e a 3ª Fase aberta ao público geral acontece de 21 de dezembro a 23 de março de 2027.",
+    "Após 596.521 ingressos na Fase 1 (518.333 em 24 horas), a Pré-venda Visa aberta em 14 de dezembro registrou mais 400.000+ vendas em 9 horas e levou o Mundial a 1 milhão+ de ingressos emitidos (top 5 países: Brasil, EUA, Reino Unido, México e França). A 3ª Fase aberta a todos os meios de pagamento e PIX começa em 21 de dezembro às 10h00 BRT até 23 de março de 2027.",
   phasesTableCaption: "Calendário Oficial de Ingressos — Copa do Mundo Feminina 2027",
   colPhase: "Fase de Vendas",
   colTiming: "Janela Oficial (BRT)",
@@ -402,18 +402,18 @@ const PT: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "Fase 2 — Pré-venda Exclusiva Visa (Todos os 64 Jogos)",
       timing: "14 dez (10h00 BRT) a 21 dez 2026 (06h00 BRT)",
-      access: "Cartões Visa elegíveis (crédito/débito) · Ordem de chegada",
+      access: "Cartões Visa elegíveis (+ PIX no Brasil) · Ordem de chegada",
       details:
-        "Ingressos avulsos (Categorias 1–3) para todas as 64 partidas até a Disputa de 3º em SP e Final no Maracanã (até 10 por jogo / 100 por residência). Categoria 3 selecionada a partir de R$ 30 (~US$ 5) e meia-entrada legal a partir de R$ 15.",
+        "400.000+ ingressos vendidos em 9 horas (superando 1 milhão+ no torneio); lotes Visa de Abertura e Final no Maracanã esgotaram em 70 minutos antes da reposição da Fase 3. Categoria 3 a partir de R$ 30 (~US$ 5) e meia-entrada desde R$ 15 (até 10/jogo, 100/residência).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "Fase 3 — Venda Geral ao Público (Jogos Avulsos)",
       timing: "21 dez 2026 (10h00 BRT) a 23 mar 2027 (10h00 BRT)",
-      access: "Todos os torcedores e meios de pagamento em FIFA.com/tickets",
+      access: "Todos os torcedores, cartões (Visa, Mastercard, etc.) e PIX",
       details:
-        "Venda aberta ao público geral nas 8 cidades-sede (até 10 ingressos por partida / 100 por residência), iniciando 4 horas após o encerramento da Pré-venda Visa.",
+        "Abertura geral 4 horas após o fim da Pré-venda Visa, incluindo novos estoques confirmados para Abertura, Final no Maracanã e os 64 jogos (até 10 ingressos/jogo, 100/residência).",
       status: "upcoming",
     },
     {
@@ -427,7 +427,7 @@ const PT: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "Preços iniciais confirmados pela FIFA em 9 de dezembro de 2026: ingressos selecionados de Categoria 3 começam em R$ 30 (~US$ 5), com meia-entrada (a partir de R$ 15) assegurada a estudantes, idosos (60+), jovens de baixa renda (ID Jovem) e PcD nos termos da Lei Geral da Copa (Lei nº 15.421/2026).",
+    "Preços iniciais confirmados pela FIFA: Categoria 3 desde R$ 30 (~US$ 5), com meia-entrada (desde R$ 15) garantida a estudantes, idosos (60+), jovens do CadÚnico (ID Jovem) e PcD pela Lei nº 15.421/2026. Residentes no Brasil podem pagar diretamente via PIX em FIFA.com/tickets.",
   rulesHeading: "5 Regras Obrigatórias da FIFA e do Aplicativo de Ingressos",
   rules: [
     {
@@ -498,8 +498,8 @@ const PT: WwcTicketsCopy = {
   faqHeading: "Perguntas Frequentes: Ingressos, Meia-Entrada e Viagem",
   faqs: [
     {
-      q: "Quando abre a Pré-venda Visa da Copa Feminina 2027 e quanto custam os ingressos?",
-      a: "A Pré-venda Exclusiva Visa já está aberta em FIFA.com/tickets de segunda-feira, 14 de dezembro de 2026 às 10h00 (BRT) até segunda-feira, 21 de dezembro de 2026 às 06h00 (BRT), seguida pela 3ª Fase de Venda Geral ao Público (21 dez 2026 às 10h00 BRT até 23 mar 2027 às 10h00 BRT). Há ingressos avulsos para todas as 64 partidas desde R$ 30 (meia-entrada R$ 15+), com limite de 10 por partida e 100 por residência.",
+      q: "Quando vai até a Pré-venda Visa e ainda haverá ingressos para Abertura e Final no Maracanã?",
+      a: "A Pré-venda Visa segue em FIFA.com/tickets até 21 dez (06h00 BRT), somando 400.000+ vendas em 9 horas para superar 1 milhão+ de ingressos no torneio. Os lotes Visa da abertura Brasil x Nova Zelândia (24 jun) e da Final (25 jul) esgotaram em 70 minutos, porém a FIFA confirmou novas cargas para a Venda Geral Fase 3 aberta a todos os cartões e PIX (21 dez às 10h00 BRT – 23 mar 2027), desde R$ 30 (meia R$ 15+).",
     },
     {
       q: "Quais pacotes de ingressos existem e onde o Brasil joga na fase de grupos?",
@@ -532,14 +532,14 @@ const ES: WwcTicketsCopy = {
   eyebrow: "Mundial Femenino 2027 · Entradas Oficiales, e-Visa y Viaje a Brasil",
   h1: "Entradas Mundial Femenino 2027: Preventa Visa (14–21 Dic) y Guía de Brasil",
   lead:
-    "Las entradas oficiales para Brasil 2027 (24 de junio – 25 de julio de 2027) se venden exclusivamente en FIFA.com/tickets. Tras venderse 596.521 entradas en 111 países durante la Fase 1, la Preventa Exclusiva Visa YA ESTÁ ABIERTA (14 al 21 de diciembre de 2026) para los 64 partidos individuales (desde R$ 30 / ~US$ 5), y la Fase 3 de Venta General abrirá del 21 de diciembre de 2026 al 23 de marzo de 2027.",
-  officialBannerLabel: "Abierta Ahora · Preventa Visa 14 al 21 de Diciembre",
+    "Las entradas oficiales para Brasil 2027 (24 de junio – 25 de julio de 2027) se venden exclusivamente en FIFA.com/tickets. El torneo superó el millón de entradas vendidas (1.000.000+) tras sumar 596.521 en Fase 1 (111 países) y más de 400.000 en las primeras 9 horas de la Preventa Visa del 14 de diciembre (top 5 países: Brasil, EE. UU., Reino Unido, México y Francia). La Preventa Visa sigue abierta hasta el 21 dic (desde R$ 30 / ~US$ 5), antes de la Fase 3 abierta al público del 21 dic 2026 al 23 mar 2027.",
+  officialBannerLabel: "Abierta Ahora · Preventa Visa 14–21 Dic (1M+ Vendidas)",
   officialBannerText:
-    "WorldCupMatchDay es una guía editorial independiente y no vende entradas. La Preventa Exclusiva Visa está activa hasta el lunes 21 de diciembre a las 06:00 BRT (10:00 CET) en FIFA.com/tickets (FIFA ID 18+, máx. 10 por partido y 100 por hogar), mientras Hospitality oficial ya está disponible en FIFA.com/hospitality. La Fase 3 para todo el público inicia el 21 de diciembre a las 10:00 BRT (14:00 CET).",
+    "WorldCupMatchDay es una guía editorial independiente y no vende entradas. Tras venderse 400.000+ entradas en 9 horas (superando 1.000.000+ en total), los cupos Visa del estreno y la Final en Maracaná se agotaron en 70 minutos — la FIFA confirmó que abrirá nuevo inventario para partidos clave en la Fase 3 desde el 21 dic a las 10:00 BRT (14:00 CET) para todas las tarjetas (18+, máx. 10/partido y 100/hogar). Hospitalidad oficial activa en FIFA.com/hospitality.",
   officialPortalCta: "Ir a FIFA.com/tickets ↗",
   phasesHeading: "Fases Oficiales de Venta FIFA y Precios desde R$ 30 (~US$ 5)",
   phasesLead:
-    "La FIFA cerró la Fase 1 el 8 de diciembre con 596.521 entradas vendidas (518.333 en las primeras 24 horas y el abono de Brasil agotado en 90 minutos). Las entradas sueltas de Preventa Visa para los 64 encuentros abrieron el 14 de diciembre tras el Sorteo del 11 de diciembre, seguidas de la Venta General del 21 de diciembre de 2026 al 23 de marzo de 2027.",
+    "Tras cerrar la Fase 1 con 596.521 entradas (518.333 en 24 horas), la Preventa Visa abrió el 14 de diciembre con 400.000+ ventas en 9 horas superando 1 millón+ en total (Brasil, EE. UU., Reino Unido, México y Francia lideran las compras). La Fase 3 abierta a todos los medios de pago inicia del 21 de diciembre al 23 de marzo de 2027.",
   phasesTableCaption: "Calendario Oficial de Venta de Entradas — Mundial Femenino 2027",
   colPhase: "Fase de Venta",
   colTiming: "Fechas y Horario",
@@ -562,18 +562,18 @@ const ES: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "Fase 2 — Preventa Exclusiva Visa (Los 64 Partidos)",
       timing: "14 dic (10:00 BRT / 14:00 CET) – 21 dic 2026 (06:00 BRT / 10:00 CET)",
-      access: "Tarjetas Visa válidas · Por orden de llegada",
+      access: "Tarjetas Visa válidas (+ PIX en Brasil) · Por orden de llegada",
       details:
-        "Entradas individuales (Categorías 1–3) para los 64 partidos hasta el Tercer Puesto y la Final en Maracaná (máx. 10 por partido y 100 por hogar). Categoría 3 seleccionada desde R$ 30 (~US$ 5) y meia-entrada a mitad de precio (desde R$ 15) para residentes brasileños elegibles.",
+        "400.000+ entradas vendidas en 9 horas (superando 1M+ totales); cupos Visa de Inauguración y Final en Maracaná agotados en 70 minutos antes de reponer en Fase 3. Categoría 3 desde R$ 30 (~US$ 5) y meia-entrada desde R$ 15 (máx. 10/partido, 100/hogar).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "Fase 3 — Venta General al Público (Entradas Individuales)",
       timing: "21 dic 2026 (10:00 BRT / 14:00 CET) – 23 mar 2027 (10:00 BRT / 14:00 CET)",
-      access: "Todo el público y métodos de pago aceptados en FIFA.com/tickets",
+      access: "Todo el público y tarjetas aceptadas (Visa, Mastercard, PIX en BR)",
       details:
-        "Venta abierta al público general en las 8 sedes (hasta 10 entradas por partido / 100 por hogar), lanzada 4 horas después de cerrar la Preventa Visa.",
+        "Lanzada 4 horas después de cerrar Visa; incluye nueva asignación confirmada para Inauguración, Final en Maracaná y todos los partidos (hasta 10 entradas/partido, 100/hogar).",
       status: "upcoming",
     },
     {
@@ -587,7 +587,7 @@ const ES: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "Precios iniciales verificados por la FIFA el 9 de diciembre de 2026: entradas seleccionadas de Categoría 3 desde R$ 30 (~US$ 5), además de meia-entrada (desde R$ 15) garantizada a estudiantes, mayores de 60 años y beneficiarios residentes en Brasil bajo la Ley General de la Copa (Lei nº 15.421/2026).",
+    "Precios iniciales verificados por FIFA: Categoría 3 desde R$ 30 (~US$ 5), más meia-entrada (desde R$ 15) para estudiantes, mayores de 60 años y jóvenes de CadÚnico en Brasil (Lei nº 15.421/2026). También acepta PIX para compradores en Brasil.",
   rulesHeading: "5 Reglas Clave de FIFA y de la App Móvil de Entradas",
   rules: [
     {
@@ -658,8 +658,8 @@ const ES: WwcTicketsCopy = {
   faqHeading: "Preguntas Frecuentes: Entradas, e-Visa y Viaje a Brasil",
   faqs: [
     {
-      q: "¿Cuándo es la Preventa Visa del Mundial Femenino 2027 y cuánto cuestan las entradas?",
-      a: "La Preventa Exclusiva Visa ya está abierta en FIFA.com/tickets desde el lunes 14 de diciembre de 2026 a las 10:00 BRT (08:00 ET / 14:00 CET) hasta el lunes 21 de diciembre de 2026 a las 06:00 BRT (10:00 CET), seguida por la Fase 3 abierta al público general del 21 de diciembre de 2026 al 23 de marzo de 2027 (10:00 BRT). Ofrece entradas individuales para los 64 partidos desde R$ 30 (meia-entrada R$ 15+), con tope de 10 por partido y 100 por hogar.",
+      q: "¿Cuándo termina la Preventa Visa y habrá nuevas entradas para Inauguración y Final?",
+      a: "La Preventa Visa sigue en FIFA.com/tickets hasta el 21 dic (06:00 BRT) tras vender 400.000+ entradas en 9 horas y superar 1.000.000+ acumuladas. Aunque los cupos Visa de la Inauguración y la Final en Maracaná volaron en 70 minutos, la FIFA confirmó nuevos lotes para todas las tarjetas en la Fase 3 General (21 dic 10:00 BRT – 23 mar 2027) desde R$ 30.",
     },
     {
       q: "¿Necesito visa para viajar a Brasil en 2027 desde EE. UU., Canadá, España o Latinoamérica?",
@@ -692,14 +692,14 @@ const FR: WwcTicketsCopy = {
   eyebrow: "Coupe du Monde Féminine 2027 · Billetterie, e-Visa & Guide Brésil",
   h1: "Billets Mondial Féminin 2027 : Prévente Visa (14–21 Déc.) & Voyage Brésil",
   lead:
-    "Les billets officiels pour Brésil 2027 (24 juin – 25 juillet 2027) sont vendus exclusivement sur FIFA.com/tickets. Après 596 521 billets écoulés dans 111 pays en Phase 1, la Prévente Exclusive Visa EST OUVERTE (14 au 21 décembre 2026) pour les 64 matchs à l'unité (dès 30 BRL / ~5 $), avant l'ouverture de la Phase 3 grand public du 21 décembre 2026 au 23 mars 2027.",
-  officialBannerLabel: "Ouverte Maintenant · Prévente Visa du 14 au 21 Décembre",
+    "Les billets officiels pour Brésil 2027 (24 juin – 25 juillet 2027) sont vendus sur FIFA.com/tickets. Le tournoi a franchi le cap du 1 million+ de billets vendus : 596 521 en Phase 1 (111 pays) suivis de plus de 400 000 billets écoulés lors des 9 premières heures de la Prévente Visa du 14 décembre (top 5 : Brésil, États-Unis, Royaume-Uni, Mexique et France). La Prévente Visa reste ouverte jusqu'au 21 déc. (dès 30 BRL / ~5 $), avant la Phase 3 grand public du 21 déc. 2026 au 23 mars 2027.",
+  officialBannerLabel: "Ouverte Maintenant · Prévente Visa 14–21 Déc. (1M+ Vendus)",
   officialBannerText:
-    "WorldCupMatchDay est un guide éditorial indépendant et ne vend aucun billet. La Prévente Exclusive Visa est en cours jusqu'au lundi 21 décembre à 10h00 CET (06h00 BRT) sur FIFA.com/tickets (FIFA ID 18+, max. 10 billets par match et 100 par foyer), tandis que l'Hospitalité officielle est disponible sur FIFA.com/hospitality. La Phase 3 grand public ouvre le 21 décembre à 14h00 CET (10h00 BRT).",
+    "WorldCupMatchDay est un guide éditorial indépendant et ne vend aucun billet. Après 400 000+ ventes en 9 heures (dépassant 1 000 000+ au total), les quotas Visa d'Ouverture et de Finale au Maracanã sont partis en 70 minutes — la FIFA ouvrira de nouveaux stocks sur ces affiches en Phase 3 dès le 21 déc. à 14h00 CET (10h00 BRT) pour toutes cartes (18+, max. 10/match et 100/foyer). Hospitalité officielle sur FIFA.com/hospitality.",
   officialPortalCta: "Aller sur FIFA.com/tickets ↗",
   phasesHeading: "Phases Officielles FIFA & Billets dès 30 BRL (~5 $)",
   phasesLead:
-    "La FIFA a clôturé la Phase 1 le 8 décembre avec 596 521 billets vendus (dont 518 333 en 24 heures et le Brazil Team Pass épuisé en 90 minutes). Suite au tirage du 11 décembre fixant les 64 rencontres, la Prévente Visa a ouvert le 14 décembre, suivie de la Phase 3 grand public confirmée du 21 décembre 2026 au 23 mars 2027.",
+    "Après 596 521 billets en Phase 1, la Prévente Visa du 14 décembre a ajouté 400 000+ ventes en 9 heures pour dépasser 1 million+ de billets cumulés (Brésil, États-Unis, Royaume-Uni, Mexique et France en tête). La Phase 3 ouverte à tous les moyens de paiement court du 21 décembre 2026 au 23 mars 2027.",
   phasesTableCaption: "Calendrier Officiel de Billetterie — Coupe du Monde Féminine 2027",
   colPhase: "Phase de Vente",
   colTiming: "Dates & Horaires",
@@ -722,18 +722,18 @@ const FR: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "Phase 2 — Prévente Exclusive Visa (Les 64 Matchs)",
       timing: "14 déc. (10h00 BRT / 14h00 CET) – 21 déc. 2026 (06h00 BRT / 10h00 CET)",
-      access: "Titulaires de carte Visa · Premier arrivé, premier servi",
+      access: "Cartes Visa éligibles (+ PIX au Brésil) · Premier arrivé",
       details:
-        "Billets à l'unité (Catégories 1–3) pour les 64 matchs jusqu'à la Finale au Maracanã (max. 10 par match / 100 par foyer). Catégorie 3 sélectionnée dès 30 BRL (~5 $) et demi-tarif meia-entrada (dès 15 BRL) pour les résidents brésiliens éligibles.",
+        "400 000+ billets écoulés en 9 heures (1M+ au total) ; quotas Visa d'Ouverture et Finale au Maracanã épuisés en 70 min avant réassort en Phase 3. Catégorie 3 dès 30 BRL (~5 $) et demi-tarif meia-entrada dès 15 BRL (max. 10/match, 100/foyer).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "Phase 3 — Vente Générale au Public (Billets à l'Unité)",
       timing: "21 déc. 2026 (10h00 BRT / 14h00 CET) – 23 mars 2027 (10h00 BRT / 14h00 CET)",
-      access: "Tous supporters & moyens de paiement sur FIFA.com/tickets",
+      access: "Tous supporters & moyens de paiement (cartes + PIX au Brésil)",
       details:
-        "Vente grand public ouverte dans les 8 villes hôtes (jusqu'à 10 billets par match / 100 par foyer), lancée 4 heures après la clôture de la Prévente Visa.",
+        "Ouverture 4 heures après la Prévente Visa avec nouveaux contingents confirmés pour l'Ouverture, la Finale au Maracanã et les 64 rencontres (jusqu'à 10 billets/match, 100/foyer).",
       status: "upcoming",
     },
     {
@@ -747,7 +747,7 @@ const FR: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "Tarifs d'appel confirmés par la FIFA le 9 décembre 2026 : certains billets de Catégorie 3 débutent à 30 BRL (~5 USD), avec demi-tarif meia-entrada (dès 15 BRL) réservé aux étudiants, seniors (60+) et ayants droit résidant au Brésil (Lei nº 15.421/2026).",
+    "Tarifs d'appel confirmés par la FIFA : Catégorie 3 dès 30 BRL (~5 USD), demi-tarif meia-entrada (dès 15 BRL) garanti aux étudiants, seniors (60+) et bénéficiaires CadÚnico au Brésil (Lei nº 15.421/2026), avec paiement PIX accepté au Brésil.",
   rulesHeading: "5 Règles Officielles FIFA & Application Mobile",
   rules: [
     {
@@ -818,8 +818,8 @@ const FR: WwcTicketsCopy = {
   faqHeading: "FAQ Billets 2027, e-Visa & Voyage au Brésil",
   faqs: [
     {
-      q: "Quand a lieu la Prévente Visa du Mondial Féminin 2027 et quel est le prix des billets ?",
-      a: "La Prévente Exclusive Visa est actuellement ouverte sur FIFA.com/tickets du lundi 14 décembre 2026 à 14h00 CET (10h00 BRT) au lundi 21 décembre 2026 à 10h00 CET (06h00 BRT), suivie dès le 21 décembre à 14h00 CET par la Phase 3 grand public jusqu'au 23 mars 2027. Billets individuels pour les 64 matchs dès 30 BRL (meia-entrada 15 BRL+), limités à 10 par match et 100 par foyer.",
+      q: "Quand se termine la Prévente Visa et y aura-t-il d'autres places pour l'Ouverture et la Finale ?",
+      a: "La Prévente Visa court jusqu'au 21 déc. (10h00 CET) sur FIFA.com/tickets, après 400 000+ billets écoulés en 9 heures qui ont porté le total à 1 000 000+. Même si les quotas Visa d'Ouverture et de Finale au Maracanã sont partis en 70 minutes, la FIFA ouvrira de nouveaux stocks pour toutes cartes en Phase 3 (21 déc. 14h00 CET – 23 mars 2027) dès 30 BRL.",
     },
     {
       q: "Faut-il un visa pour aller au Brésil en 2027 depuis la France, l'Europe ou le Canada ?",
@@ -852,14 +852,14 @@ const DE: WwcTicketsCopy = {
   eyebrow: "FIFA Frauen-WM 2027 · Tickets, e-Visum & Brasilien-Reiseguide",
   h1: "Frauen-WM 2027 Tickets: Visa-Vorverkauf (14.–21. Dez.) & Brasilien-Guide",
   lead:
-    "Offizielle Tickets für Brasilien 2027 (24. Juni – 25. Juli 2027) gibt es ausschließlich auf FIFA.com/tickets. Nach 596.521 verkauften Tickets in 111 Ländern in Phase 1 ist der exklusive Visa-Vorverkauf JETZT OFFEN (14.–21. Dezember 2026) für alle 64 Einzelspiele (ab 30 BRL / ~5 USD), direkt gefolgt vom freien Phase-3-Verkauf vom 21. Dezember 2026 bis 23. März 2027.",
-  officialBannerLabel: "Jetzt Offen · Visa-Vorverkauf 14.–21. Dezember",
+    "Offizielle Tickets für Brasilien 2027 (24. Juni – 25. Juli 2027) gibt es auf FIFA.com/tickets. Nach 596.521 verkauften Tickets in Phase 1 (111 Länder) und über 400.000 Tickets in den ersten 9 Stunden des Visa-Vorverkaufs am 14. Dezember hat das Turnier die Marke von 1 Million+ Tickets überschritten (Top-5-Käuferländer: Brasilien, USA, Großbritannien, Mexiko, Frankreich). Der Visa-Vorverkauf läuft noch bis 21. Dez. (ab 30 BRL / ~5 USD), direkt gefolgt von Phase 3 für alle Fans (21. Dez. 2026 – 23. März 2027).",
+  officialBannerLabel: "Jetzt Offen · Visa-Vorverkauf 14.–21. Dez. (1M+ Verkauft)",
   officialBannerText:
-    "WorldCupMatchDay ist ein unabhängiger Guide und verkauft keine Tickets. Der Visa-Vorverkauf läuft jetzt bis Montag, 21. Dezember um 10:00 MEZ (06:00 BRT) auf FIFA.com/tickets (FIFA ID ab 18 Jahren, max. 10 Tickets pro Spiel / 100 pro Haushalt); Hospitality-Pakete sind auf FIFA.com/hospitality erhältlich. Der freie Phase-3-Verkauf für alle Fans startet am 21. Dezember um 14:00 MEZ (10:00 BRT).",
+    "WorldCupMatchDay ist ein unabhängiger Guide und verkauft keine Tickets. Nach 400.000+ verkauften Tickets in den ersten 9 Stunden (über 1.000.000+ gesamt) waren die Visa-Kontingente für Eröffnungsspiel und Finale im Maracanã nach 70 Minuten vergriffen — laut FIFA öffnen für diese Top-Spiele ab 21. Dez. um 14:00 MEZ (10:00 BRT) neue Kontingente für alle Karten in Phase 3 (18+, max. 10/Spiel, 100/Haushalt).",
   officialPortalCta: "Zu FIFA.com/tickets ↗",
   phasesHeading: "Offizielle FIFA-Verkaufsphasen & Preise ab 30 BRL (~5 $)",
   phasesLead:
-    "Die FIFA schloss Phase 1 am 8. Dezember mit 596.521 verkauften Tickets ab (518.333 in den ersten 24 Stunden; der Brazil Team Pass war nach 90 Minuten ausverkauft). Nach der Auslosung am 11. Dezember startete am 14. Dezember der Visa-Vorverkauf für alle 64 Partien; Phase 3 für alle Fans läuft vom 21. Dezember 2026 bis 23. März 2027.",
+    "Nach 596.521 Tickets in Phase 1 brachte der Start des Visa-Vorverkaufs am 14. Dezember weitere 400.000+ Verkäufe in 9 Stunden — damit liegt die Gesamtzahl über 1 Million+ (Top 5: Brasilien, USA, UK, Mexiko, Frankreich). Phase 3 für alle Zahlungsarten läuft vom 21. Dezember 2026 bis 23. März 2027.",
   phasesTableCaption: "Offizieller Ticket-Verkaufskalender — FIFA Frauen-WM 2027",
   colPhase: "Verkaufsphase",
   colTiming: "Offizielles Zeitfenster",
@@ -882,18 +882,18 @@ const DE: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "Phase 2 — Exklusiver Visa-Vorverkauf (Alle 64 Spiele)",
       timing: "14. Dez. (10:00 BRT / 14:00 MEZ) – 21. Dez. 2026 (06:00 BRT / 10:00 MEZ)",
-      access: "Berechtigte Visa-Kredit-/Debitkarten · First-come, first-served",
+      access: "Berechtigte Visa-Karten (+ PIX in Brasilien) · First-come",
       details:
-        "Einzeltickets (Kategorien 1–3) für alle 64 Spiele inklusive Finale im Maracanã (max. 10 pro Spiel / 100 pro Haushalt). Kategorie 3 ab 30 BRL (~5 USD) sowie meia-entrada zum halben Preis (ab 15 BRL) für berechtigte Einwohner Brasiliens.",
+        "400.000+ Tickets in 9 Stunden verkauft (über 1M+ gesamt); Visa-Kontingente für Eröffnung & Maracanã-Finale nach 70 Min. vergriffen (Nachschub in Phase 3). Kategorie 3 ab 30 BRL (~5 $) & meia-entrada ab 15 BRL (max. 10/Spiel, 100/Haushalt).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "Phase 3 — Freier Verkauf (Einzeltickets)",
       timing: "21. Dez. 2026 (10:00 BRT / 14:00 MEZ) – 23. März 2027 (10:00 BRT / 14:00 MEZ)",
-      access: "Alle Fans & Zahlungsarten auf FIFA.com/tickets",
+      access: "Alle Fans & Zahlungsarten (Visa, Mastercard, PIX in Brasilien)",
       details:
-        "Offener Einzelverkauf für alle 8 Spielorte (max. 10 pro Spiel / 100 pro Haushalt), Start 4 Stunden nach Ende des Visa-Vorverkaufs.",
+        "Startet 4 Stunden nach Ende des Visa-Vorverkaufs inklusive neuer Kontingente für Eröffnung, Maracanã-Finale & alle 64 Partien (max. 10/Spiel, 100/Haushalt).",
       status: "upcoming",
     },
     {
@@ -907,7 +907,7 @@ const DE: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "Von der FIFA am 9. Dezember 2026 bestätigte Einstiegspreise: Ausgewählte Einzeltickets der Kategorie 3 starten bei 30 BRL (~5 USD); dazu gilt meia-entrada zum halben Preis (ab 15 BRL) für berechtigte brasilianische Studierende, Senioren (60+) und Sozialberechtigte nach dem WM-Gesetz (Lei nº 15.421/2026).",
+    "Bestätigte FIFA-Einstiegspreise: Kategorie 3 ab 30 BRL (~5 USD); halber Preis (meia-entrada ab 15 BRL) für Studierende, Senioren (60+) und CadÚnico-Berechtigte in Brasilien (Lei nº 15.421/2026). PIX-Zahlung für Einwohner Brasiliens auf FIFA.com/tickets freigeschaltet.",
   rulesHeading: "5 Verbindliche FIFA-Regeln & Mobile-Ticket-Pflicht",
   rules: [
     {
@@ -978,8 +978,8 @@ const DE: WwcTicketsCopy = {
   faqHeading: "FAQ zu Tickets, Einreise & Brasilien-Reise 2027",
   faqs: [
     {
-      q: "Wann läuft der Visa-Vorverkauf für die Frauen-WM 2027 und was kosten Tickets?",
-      a: "Der exklusive Visa-Vorverkauf ist jetzt auf FIFA.com/tickets offen: Montag, 14. Dezember 2026 (14:00 MEZ / 10:00 BRT) bis Montag, 21. Dezember 2026 (10:00 MEZ / 06:00 BRT). Direkt danach folgt vom 21. Dezember 2026 bis 23. März 2027 (jeweils 10:00 BRT) die freie Verkaufsphase 3. Einzeltickets für alle 64 Spiele starten bei 30 BRL (meia-entrada ab 15 BRL; Limit 10 pro Spiel / 100 pro Haushalt).",
+      q: "Wie lange läuft der Visa-Vorverkauf und gibt es noch Final-Tickets?",
+      a: "Der Visa-Vorverkauf auf FIFA.com/tickets läuft bis 21. Dez. (10:00 MEZ) und verzeichnete über 400.000 Verkäufe in 9 Stunden (über 1 Million+ Gesamttickets). Zwar waren die Visa-Kontingente für Eröffnungsspiel und Maracanã-Finale nach 70 Minuten vergriffen, doch die FIFA bestätigt für Phase 3 (21. Dez. 14:00 MEZ – 23. März 2027) neue Ticketkontingente für alle Karten ab 30 BRL.",
     },
     {
       q: "Brauchen Fans aus Deutschland, Österreich, der Schweiz oder den USA ein Visum für Brasilien?",
@@ -1012,14 +1012,14 @@ const AR: WwcTicketsCopy = {
   eyebrow: "كأس العالم للسيدات 2027 · التذاكر الرسمية والتأشيرة ودليل البرازيل",
   h1: "تذاكر كأس العالم للسيدات 2027: بيع Visa المسبق (14–21 ديسمبر) ودليل السفر",
   lead:
-    "تُباع التذاكر الرسمية لمونديال البرازيل 2027 (24 يونيو – 25 يوليو 2027) حصرياً عبر FIFA.com/tickets. بعد بيع 596,521 تذكرة في 111 دولة خلال المرحلة الأولى، أصبح البيع المسبق الحصري لحاملي Visa مفتوحاً الآن (14–21 ديسمبر 2026) لجميع المباريات الـ64 الفردية (من 30 ريالاً برازيلياً / ~5 دولارات)، تليه المرحلة الثالثة العامة من 21 ديسمبر 2026 حتى 23 مارس 2027.",
-  officialBannerLabel: "مفتوح الآن · بيع Visa المسبق (14–21 ديسمبر)",
+    "تُباع التذاكر الرسمية لمونديال البرازيل 2027 (24 يونيو – 25 يوليو 2027) عبر FIFA.com/tickets، وقد تجاوز إجمالي المبيعات مليون+ تذكرة (1,000,000+) بعد بيع 596,521 تذكرة في المرحلة الأولى (111 دولة) وأكثر من 400,000 تذكرة في أول 9 ساعات من بيع Visa المسبق يوم 14 ديسمبر (أكثر 5 دول شراءً: البرازيل، أمريكا، بريطانيا، المكسيك، فرنسا). يستمر بيع Visa المسبق حتى 21 ديسمبر (من 30 ريالاً / ~5 دولارات)، وتليه المرحلة 3 العامة من 21 ديسمبر 2026 إلى 23 مارس 2027.",
+  officialBannerLabel: "مفتوح الآن · بيع Visa المسبق 14–21 ديسمبر (أكثر من مليون تذكرة)",
   officialBannerText:
-    "موقع WorldCupMatchDay دليل تحريري مستقل ولا يبيع التذاكر. بيع Visa المسبق مفتوح الآن على FIFA.com/tickets حتى الاثنين 21 ديسمبر الساعة 06:00 بتوقيت برازيليا (12:00 مكة) بحساب FIFA ID (عمر 18+، بحد أقصى 10 تذاكر للمباراة و100 للأسرة)، بينما تتوفر باقات الضيافة على FIFA.com/hospitality. ويبدأ البيع العام (المرحلة 3) يوم 21 ديسمبر الساعة 10:00 بتوقيت برازيليا (16:00 مكة).",
+    "موقع WorldCupMatchDay دليل تحريري مستقل ولا يبيع التذاكر. بعد بيع 400,000+ تذكرة في أول 9 ساعات (متجاوزاً مليون+ تذكرة إجمالاً)، نفدت حصص Visa للافتتاح والنهائي في ماراكانا خلال 70 دقيقة — وأكدت الفيفا طرح تذاكر إضافية للمباريات عالية الطلب في المرحلة 3 العامة ابتداءً من 21 ديسمبر الساعة 10:00 برازيليا (16:00 مكة) لجميع البطاقات (18+، حد 10 للمباراة / 100 للأسرة).",
   officialPortalCta: "زيارة FIFA.com/tickets ↗",
   phasesHeading: "مراحل بيع تذاكر الفيفا الرسمية والأسعار من 30 ريالاً برازيلياً",
   phasesLead:
-    "أغلقت الفيفا المرحلة الأولى في 8 ديسمبر ببيع 596,521 تذكرة (منها 518,333 خلال أول 24 ساعة ونفاد باقة البرازيل في 90 دقيقة). وبعد قرعة 11 ديسمبر واعتماد الـ64 مباراة، فُتح بيع Visa المسبق في 14 ديسمبر على أن تبدأ المرحلة الثالثة للجمهور العام من 21 ديسمبر 2026 إلى 23 مارس 2027.",
+    "بعد بيع 596,521 تذكرة في المرحلة الأولى، أضاف بيع Visa المسبق في 14 ديسمبر أكثر من 400,000 تذكرة خلال 9 ساعات ليتجاوز المجموع مليون+ تذكرة (بقيادة البرازيل وأمريكا وبريطانيا والمكسيك وفرنسا). وتنطلق المرحلة الثالثة المفتوحة لجميع المشجعين من 21 ديسمبر 2026 حتى 23 مارس 2027.",
   phasesTableCaption: "الجدول الرسمي لمراحل بيع تذاكر كأس العالم للسيدات 2027",
   colPhase: "مرحلة البيع",
   colTiming: "الفترة الرسمية",
@@ -1042,18 +1042,18 @@ const AR: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "المرحلة 2 — البيع المسبق الحصري لحاملي Visa (الـ64 مباراة)",
       timing: "14 ديسمبر (10:00 برازيليا / 16:00 مكة) – 21 ديسمبر 2026 (06:00 برازيليا / 12:00 مكة)",
-      access: "بطاقات Visa المؤهلة · أسبقية الحجز",
+      access: "بطاقات Visa المؤهلة (+ PIX في البرازيل) · أسبقية الحجز",
       details:
-        "تذاكر فردية (الفئات 1–3) لجميع المباريات الـ64 بما فيها النهائي في ماراكانا (بحد أقصى 10 للمباراة / 100 للأسرة). تبدأ الفئة الثالثة المختارة من 30 ريالاً (~5 دولارات) وmeia-entrada من 15 ريالاً للمقيمين المؤهلين.",
+        "400,000+ تذكرة خلال 9 ساعات (متجاوزاً مليون+ تذكرة)؛ نفدت حصص Visa للافتتاح ونهائي ماراكانا في 70 دقيقة قبل طرح دفعة المرحلة 3. تبدأ الفئة 3 من 30 ريالاً (~5$) وmeia-entrada من 15 ريالاً (حد 10 للمباراة / 100 للأسرة).",
       status: "next",
     },
     {
       id: "general-public",
       phase: "المرحلة 3 — البيع العام للجمهور (تذاكر فردية)",
       timing: "21 ديسمبر 2026 (10:00 برازيليا / 16:00 مكة) – 23 مارس 2027 (10:00 برازيليا / 16:00 مكة)",
-      access: "مفتوح لجميع المشجعين ووسائل الدفع على FIFA.com/tickets",
+      access: "جميع المشجعين والبطاقات (Visa وMastercard وPIX في البرازيل)",
       details:
-        "طرح عام مفتوح في المدن الثماني المستضيفة (حتى 10 تذاكر للمباراة / 100 للأسرة)، ينطلق بعد 4 ساعات من إغلاق بيع Visa المسبق.",
+        "ينطلق بعد 4 ساعات من إغلاق Visa المسبق، متضمناً دفعات إضافية مؤكدة للافتتاح ونهائي ماراكانا وجميع المباريات الـ64 (حتى 10 للمباراة / 100 للأسرة).",
       status: "upcoming",
     },
     {
@@ -1067,7 +1067,7 @@ const AR: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "الأسعار الرسمية المؤكدة من الفيفا في 9 ديسمبر 2026: تبدأ تذاكر مختارة من الفئة 3 بسعر 30 ريالاً برازيلياً (~5 دولارات أمريكية)، مع تذاكر مخفضة بنسبة 50% (meia-entrada من 15 ريالاً) للطلاب وكبار السن (60+) والمستحقين في البرازيل وفق القانون البرازيلي (Lei nº 15.421/2026).",
+    "الأسعار المؤكدة من الفيفا: الفئة 3 من 30 ريالاً (~5 دولارات)، مع meia-entrada بنصف السعر (من 15 ريالاً) للطلاب وكبار السن (60+) ومسجلي CadÚnico في البرازيل (Lei nº 15.421/2026)، ودعم الدفع عبر PIX داخل البرازيل.",
   rulesHeading: "5 قواعد إلزامية من الفيفا وتطبيق التذاكر الرقمي",
   rules: [
     {
@@ -1138,8 +1138,8 @@ const AR: WwcTicketsCopy = {
   faqHeading: "الأسئلة الشائعة: التذاكر والتأشيرة والسفر إلى البرازيل",
   faqs: [
     {
-      q: "متى يبدأ البيع المسبق لحاملي Visa لكأس العالم للسيدات 2027 وما أسعار التذاكر؟",
-      a: "البيع المسبق الحصري لحاملي Visa مفتوح الآن على FIFA.com/tickets من الاثنين 14 ديسمبر 2026 الساعة 10:00 بتوقيت برازيليا (16:00 مكة) حتى الاثنين 21 ديسمبر 2026 الساعة 06:00 بتوقيت برازيليا (12:00 مكة)، وتليه المرحلة 3 العامة للجميع من 21 ديسمبر 2026 الساعة 10:00 برازيليا حتى 23 مارس 2027. تبدأ التذاكر الفردية للـ64 مباراة من 30 ريالاً (وmeia-entrada من 15 ريالاً) بحد أقصى 10 للمباراة و100 للأسرة.",
+      q: "متى ينتهي بيع Visa المسبق وهل ستتوفر تذاكر للافتتاح والنهائي؟",
+      a: "يستمر بيع Visa المسبق عبر FIFA.com/tickets حتى 21 ديسمبر (06:00 برازيليا)، بعد بيع 400,000+ تذكرة في 9 ساعات وتجاوز مليون+ تذكرة إجمالاً. رغم نفاد حصة Visa للافتتاح ونهائي ماراكانا خلال 70 دقيقة، أكدت الفيفا فتح حصص جديدة لجميع البطاقات في المرحلة 3 العامة (21 ديسمبر 10:00 برازيليا – 23 مارس 2027) من 30 ريالاً.",
     },
     {
       q: "هل يحتاج المشجعون إلى تأشيرة دخول للبرازيل في 2027 وهل التذكرة شرط للتقديم؟",
@@ -1172,14 +1172,14 @@ const JA: WwcTicketsCopy = {
   eyebrow: "2027 FIFA女子ワールドカップ · 公式チケット・ビザ・現地観戦ガイド",
   h1: "2027女子W杯チケット：Visa先行販売（12/14〜21）・価格・ブラジル旅行ガイド",
   lead:
-    "ブラジル2027（2027年6月24日〜7月25日）の公式チケットはFIFA.com/tickets限定で販売されます。596,521枚が販売された第1期に続き、全64試合の単券（1試合券）を対象としたVisa会員限定先行販売が現在開催中（2026年12月14日〜21日、カテゴリー3一部席種は30レアル／約5ドル〜）。さらに第3期一般販売も2026年12月21日〜2027年3月23日に確定しました。",
-  officialBannerLabel: "開催中 · 12月14日〜21日 Visa先行販売（FIFA.com/tickets）",
+    "ブラジル2027（2027年6月24日〜7月25日）の公式チケットはFIFA.com/tickets限定で販売され、第1期の596,521枚（111カ国）と12月14日のVisa先行販売開始9時間での400,000枚+販売により、大会累計販売数は早くも100万枚（1M+）を突破しました（購入上位5カ国：ブラジル、米国、英国、メキシコ、フランス）。12月14〜21日のVisa先行販売に続き、第3期一般販売も12月21日〜2027年3月23日に実施されます。",
+  officialBannerLabel: "開催中 · Visa先行販売 12/14〜21（累計100万枚+突破）",
   officialBannerText:
-    "WorldCupMatchDayは独立系編集ガイドでありチケット販売は行いません。Visa先行販売は12月21日(月) 06:00 BRT（18:00 JST）まで受付中（FIFA ID登録・購入者18歳以上・1試合最大10枚／1世帯通算100枚）、公式ホスピタリティはFIFA.com/hospitalityで発売中です。全ファン対象の一般販売（第3期）は12月21日 10:00 BRT（22:00 JST）に開始します。",
+    "WorldCupMatchDayは独立系編集ガイドでありチケット販売は行いません。初日9時間で400,000枚+が売れ累計100万枚+に達し、マラカナン開幕戦・決勝のVisa先行枠は70分で完売しましたが、FIFAは12月21日 10:00 BRT（22:00 JST）開始の第3期一般販売（全カード対応）で人気試合の追加在庫を再放出すると発表済みです（18歳以上・1試合最大10枚／1世帯100枚）。",
   officialPortalCta: "FIFA.com/tickets を開く ↗",
   phasesHeading: "FIFA公式チケット販売フェーズ＆最低価格30レアル（約5ドル）",
   phasesLead:
-    "12月8日終了の第1期では計596,521枚（初日24時間で518,333枚、ブラジル代表パックは90分で完売）を販売。12月11日の抽選会で全64試合のカードと会場が確定したのに続き、12月14日に全64試合のVisa先行販売がスタート。12月21日〜2027年3月23日には第3期一般販売が実施されます。",
+    "第1期（596,521枚・初日24時間518,333枚）に続き、12月14日のVisa先行販売は最初の9時間で400,000枚+を追加し累計100万枚+（1M+）を突破（上位5カ国：ブラジル・米国・英国・メキシコ・フランス）。全ファン対象の一般販売第3期は12月21日〜2027年3月23日に開催されます。",
   phasesTableCaption: "2027 FIFA女子ワールドカップ 公式チケット販売カレンダー",
   colPhase: "販売フェーズ",
   colTiming: "公式期間（現地BRT / 日本時間）",
@@ -1202,18 +1202,18 @@ const JA: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "フェーズ2 — Visa限定先行販売（全64試合の単券）",
       timing: "12月14日 10:00 BRT（22:00 JST）〜 12月21日 06:00 BRT（18:00 JST）",
-      access: "対象Visaクレジット／デビットカード会員 · 先着順",
+      access: "対象Visaカード（ブラジル国内はPIX対応） · 先着順",
       details:
-        "グループステージから3位決定戦・マラカナン決勝まで全64試合の単券（カテゴリー1〜3、1試合最大10枚・1世帯100枚）。一部カテゴリー3は30レアル（約5米ドル）〜、ブラジル居住の学生等にはmeia-entrada（15レアル〜）を適用。",
+        "最初の9時間で400,000枚+を販売（累計100万枚+突破）。マラカナン開幕戦と決勝のVisa枠は70分で完売（第3期で追加放出）。カテゴリー3は30レアル〜、meia-entradaは15レアル〜（1試合最大10枚・1世帯100枚）。",
       status: "next",
     },
     {
       id: "general-public",
       phase: "フェーズ3 — 一般販売（単券）",
       timing: "2026年12月21日 10:00 BRT（22:00 JST）〜 2027年3月23日 10:00 BRT（22:00 JST）",
-      access: "FIFA.com/tickets 対応の全決済手段（全ファン対象）",
+      access: "全ファン・主要決済手段（Visa・Mastercard・ブラジルPIX等）",
       details:
-        "全8開催都市の全試合を対象に一般向け単券販売を実施（1試合最大10枚・1世帯通算100枚）。Visa先行販売終了の4時間後に開始。",
+        "Visa先行販売終了の4時間後に開始。開幕戦・マラカナン決勝を含む人気カードの追加在庫も全カード向けに開放されます（1試合最大10枚・1世帯100枚）。",
       status: "upcoming",
     },
     {
@@ -1227,7 +1227,7 @@ const JA: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "2026年12月9日のFIFA公式発表に基づく開始価格：カテゴリー3の一部単券は30ブラジル・レアル（約5米ドル）から設定され、ブラジルのワールドカップ一般法（Lei nº 15.421/2026）に基づきブラジル居住の学生・60歳以上等の対象者には半額のmeia-entrada（15レアル〜）が提供されます。",
+    "FIFA公式確認価格：カテゴリー3は30レアル（約5米ドル）〜、ブラジル法（Lei nº 15.421/2026）により学生・60歳以上・CadÚnico対象者は半額のmeia-entrada（15レアル〜）。ブラジル国内購入者はFIFA.com/ticketsでPIX決済も利用可能です。",
   rulesHeading: "購入前に必読のFIFA公式ルール＆モバイルアプリ入場規定（5項目）",
   rules: [
     {
@@ -1298,8 +1298,8 @@ const JA: WwcTicketsCopy = {
   faqHeading: "2027チケット・ビザ・ブラジル現地観戦FAQ",
   faqs: [
     {
-      q: "2027女子ワールドカップのVisa先行販売はいつですか？チケット価格はいくらから？",
-      a: "Visa限定先行販売は現在FIFA.com/ticketsにて開催中です（現地2026年12月14日 10:00 BRT／22:00 JST 〜 12月21日 06:00 BRT／18:00 JST）。直後の12月21日 10:00 BRT〜2027年3月23日 10:00 BRTには全ファン対象の一般販売（第3期）が続きます。全64試合の単券が30レアル（約5ドル）〜、meia-entradaは15レアル〜（1試合最大10枚・1世帯100枚）。",
+      q: "Visa先行販売はいつまでですか？開幕戦や決勝の追加チケットは出ますか？",
+      a: "Visa限定先行販売はFIFA.com/ticketsで12月21日 06:00 BRT（18:00 JST）まで実施され、初日9時間で400,000枚+が売れて累計100万枚（1M+）を超えました。開幕戦ブラジル対NZ（6/24）と決勝（7/25）のVisa先行枠は70分で完売しましたが、FIFAは12月21日 22:00 JST開始の第3期一般販売（全カード対応）で追加枠を再販売すると案内しています（30レアル〜）。",
     },
     {
       q: "日本や欧米からブラジルへ観戦に行く場合、ビザは必要ですか？",
