@@ -9,7 +9,9 @@ export type LocalizedLang = (typeof LOCALIZED_LANGS)[number];
 
 export type WwcSectionPath =
   | "/womens-world-cup-2027"
+  | "/womens-world-cup-2027/schedule"
   | "/womens-world-cup-2027/groups"
+  | "/womens-world-cup-2027/bracket"
   | "/womens-world-cup-2027/draw"
   | "/womens-world-cup-2027/teams"
   | "/womens-world-cup-2027/stadiums"
@@ -17,7 +19,9 @@ export type WwcSectionPath =
 
 export const WWC_SECTION_PATHS: readonly WwcSectionPath[] = [
   "/womens-world-cup-2027",
+  "/womens-world-cup-2027/schedule",
   "/womens-world-cup-2027/groups",
+  "/womens-world-cup-2027/bracket",
   "/womens-world-cup-2027/draw",
   "/womens-world-cup-2027/teams",
   "/womens-world-cup-2027/stadiums",
@@ -149,6 +153,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Brezilya 2027'nin 8 resmi stadyumunda oynanacak tüm 64 maç (Maracanã, Arena Itaquera, Brasília, Belo Horizonte...), yerel saatler ve Haziran–Temmuz iklim rehberi.",
     },
+    "/womens-world-cup-2027/schedule": {
+      title: "2027 Kadınlar Dünya Kupası Fikstürü: 64 Maç",
+      description:
+        "24 Haziran–25 Temmuz 2027 Brezilya Kadınlar Dünya Kupası tüm 64 maç günlük fikstürü, aşama/ülke/şehir filtreleri, yerel saat çevirici, .ics takvim ve A4 baskı.",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "2027 Kadınlar Dünya Kupası Eleme Ağacı Tablo",
+      description:
+        "Brezilya 2027 resmi Son 16, Çeyrek Final, Yarı Final ve 25 Temmuz Maracanã Finali eleme ağacı, ilk 4 seri başı koruması, 2023 vs 2027 kıyaslaması ve A4 tablo.",
+    },
     "/womens-world-cup-2027/tickets": {
       title: "2027 Dünya Kupası Biletleri (1M+) ve 21 Ara",
       description:
@@ -180,6 +194,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "8 Estádios da Copa Feminina 2027 e Todos Jogos",
       description:
         "Todos os 64 jogos separados por estádio e cidade-sede (Maracanã, Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Fonte Nova e Pernambuco), horários BRT e clima.",
+    },
+    "/womens-world-cup-2027/schedule": {
+      title: "Tabela e Jogos da Copa Feminina 2027: 64 Datas",
+      description:
+        "Todos os 64 jogos da Copa Feminina 2027 dia a dia (24 jun–25 jul), filtros por seleção, sede e fase, fuso automático, agenda .ics e tabela A4 para imprimir.",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "Chaveamento Copa Feminina 2027: Mata-Mata A4",
+      description:
+        "Chaveamento oficial das oitavas até a final de 25 jul no Maracanã, simulador interativo, proteção das 4 cabeças de chave, comparativo 2023 vs 2027 e A4.",
     },
     "/womens-world-cup-2027/tickets": {
       title: "Ingressos Copa Feminina 2027: 1M+ e Fase 3",
@@ -213,6 +237,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Los 64 partidos ordenados en los 8 estadios oficiales de Brasil 2027 (Maracaná, Itaquera, Brasilia, Belo Horizonte, Fortaleza...), horarios locales, aforos y clima.",
     },
+    "/womens-world-cup-2027/schedule": {
+      title: "Calendario Mundial Femenino 2027: 64 Partidos",
+      description:
+        "Los 64 partidos del Mundial Femenino Brasil 2027 día por día (24 jun–25 jul), filtros por fase, país y sede, tu hora local, archivo .ics y cuadro imprimible A4.",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "Cuadro y Llaves Mundial Femenino 2027 Brasil",
+      description:
+        "Cuadro eliminatorio oficial desde octavos hasta la final del Maracaná (25 jul), simulador interactivo, protección Top-4 FIFA, comparativa 2023 vs 2027 y PDF A4.",
+    },
     "/womens-world-cup-2027/tickets": {
       title: "Entradas Mundial Femenino 2027: Venta General",
       description:
@@ -244,6 +278,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "8 Stades Mondial Féminin 2027 et Calendrier",
       description:
         "Les 64 matchs détaillés par stade et ville hôte au Brésil (Maracanã, Itaquera, Brasília, Belo Horizonte...), heures BRT/locales, capacités et météo d'hiver.",
+    },
+    "/womens-world-cup-2027/schedule": {
+      title: "Calendrier Mondial Féminin 2027 : 64 Matchs",
+      description:
+        "Calendrier complet jour par jour des 64 matchs du Mondial Féminin 2027 (24 juin–25 juil.), filtres par équipe/ville/tour, heure locale, synchro .ics et tableau A4.",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "Tableau Final Mondial Féminin 2027 & Arbre",
+      description:
+        "Tableau officiel de la phase finale (huitièmes à la finale du Maracanã le 25 juil.), simulateur, protection Top 4 FIFA, comparatif 2023 vs 2027 et version A4.",
     },
     "/womens-world-cup-2027/tickets": {
       title: "Billets Mondial Féminin 2027 : Vente 21 Déc.",
@@ -277,6 +321,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "Alle 64 Spiele nach Stadion & Spielort sortiert (Maracanã, Arena Itaquera, Brasília, Mineirão, Castelão, Beira-Rio, Salvador, Recife) mit Ortszeiten & Klima.",
     },
+    "/womens-world-cup-2027/schedule": {
+      title: "Frauen-WM 2027 Spielplan: Alle 64 Termine",
+      description:
+        "Alle 64 Spiele der Frauen-WM 2027 Tag für Tag (24. Jun–25. Jul) mit DFB-Filter, Ortszeiten, Ruhetagen, 1-Klick-.ics-Kalender und A4-Wandspielplan zum Drucken.",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "Frauen-WM 2027 Turnierbaum & K.-o.-Plan A4",
+      description:
+        "Offizieller K.-o.-Turnierbaum vom Achtelfinale bis zum Maracanã-Finale (25. Juli), interaktiver Rechner, Top-4-Setzlistenschutz, 2023-vs-2027-Vergleich & A4.",
+    },
     "/womens-world-cup-2027/tickets": {
       title: "Frauen-WM 2027 Tickets: Visa & Verkauf 21.12.",
       description:
@@ -309,6 +363,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       description:
         "المباريات الـ64 موزعة على الملاعب الثمانية الرسمية في البرازيل (ماراكانا، إيتاكيرا، برازيليا، بيلو هوريزونتي...) مع المواعيد المحلية والطقس والسعة.",
     },
+    "/womens-world-cup-2027/schedule": {
+      title: "جدول مباريات كأس العالم للسيدات 2027 كاملة",
+      description:
+        "الجدول الزمني الكامل لمباريات كأس العالم للسيدات 2027 يوماً بيوم (24 يونيو–25 يوليو) بتوقيتك المحلي مع تصفية حسب المنتخب والملعب وملف .ics ونسخة A4 للطباعة.",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "شجرة إقصائيات كأس العالم للسيدات 2027 كاملة",
+      description:
+        "المسار الرسمي للأدوار الإقصائية من دور الـ16 حتى نهائي ماراكانا (25 يوليو)، محاكي البطولة، حماية المصنفات الأربع الأوائل، مقارنة 2023 و2027 وجدول A4.",
+    },
     "/womens-world-cup-2027/tickets": {
       title: "تذاكر كأس العالم للسيدات 2027: البيع والمراحل",
       description:
@@ -340,6 +404,16 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
       title: "2027女子W杯 全8スタジアム別の試合日程・会場",
       description:
         "マラカナン、アレーナ・イタケラ、ブラジリアなど全8会場ごとの確定64試合一覧・日本時間対応・6〜7月の気候比較と収容人数ガイド。",
+    },
+    "/womens-world-cup-2027/schedule": {
+      title: "2027女子W杯 試合日程・全64試合スケジュール表",
+      description:
+        "2027年FIFA女子ワールドカップ全64試合の日別タイムライン（6/24〜7/25）。なでしこジャパン絞り込み、日本時間自動変換、.ics一括登録＆A4印刷表対応。",
+    },
+    "/womens-world-cup-2027/bracket": {
+      title: "2027女子W杯 決勝トーナメント表・組み合わせ図",
+      description:
+        "ラウンド16から7月25日マラカナン決勝までの公式トーナメント表。優勝予想シミュレーター、上位4シード保護、2023年大会との比較表、A4印刷用チャート。",
     },
     "/womens-world-cup-2027/tickets": {
       title: "2027女子W杯チケット：100万枚突破＆一般販売",

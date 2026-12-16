@@ -97,7 +97,9 @@ export function Footer() {
 
   const WWC_2027_LINKS = [
     { href: localizedWwcHref("/womens-world-cup-2027", lang), label: wwc.crumbHub },
+    { href: localizedWwcHref("/womens-world-cup-2027/schedule", lang), label: wwc.subSchedule },
     { href: localizedWwcHref("/womens-world-cup-2027/groups", lang), label: wwc.subGroups },
+    { href: localizedWwcHref("/womens-world-cup-2027/bracket", lang), label: wwc.subBracket },
     { href: localizedWwcHref("/womens-world-cup-2027/draw", lang), label: wwc.subDraw },
     { href: localizedWwcHref("/womens-world-cup-2027/teams", lang), label: wwc.subTeams(WWC2027_QUALIFIED_TEAMS.length, 32) },
     { href: localizedWwcHref("/womens-world-cup-2027/stadiums", lang), label: wwc.subStadiums },

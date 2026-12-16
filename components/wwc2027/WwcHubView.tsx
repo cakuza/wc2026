@@ -63,6 +63,20 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
           <p className="mt-2.5 max-w-[66ch] text-[15px] leading-[1.6] text-muted sm:text-base">
             {wwc.hubLead(confirmedCount)}
           </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
+            <Link
+              href={wwcHref("/womens-world-cup-2027/schedule")}
+              className="rounded-md bg-accent px-3.5 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+            >
+              {wwc.crumbSchedule} →
+            </Link>
+            <Link
+              href={wwcHref("/womens-world-cup-2027/bracket")}
+              className="rounded-md border border-lineStrong bg-surfaceRaised px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent"
+            >
+              {wwc.crumbBracket} →
+            </Link>
+          </div>
         </div>
 
         {/* Integrated 4-column editorial data strip (no card-in-card nesting) */}

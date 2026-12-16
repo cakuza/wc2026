@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import type { Lang } from "@/lib/i18n";
+import { WWC2027_GROUP_FIXTURES, WWC2027_KNOCKOUT_FIXTURES } from "@/lib/wwc2027/groupsScheduleData";
+import { getWwcCopy } from "@/lib/wwc2027/i18n";
+import { LOCALIZED_LANGS, LOCALIZED_WWC_SEO, WWC_SECTION_PATHS } from "@/lib/wwc2027/multilingualSeo";
+import { getBracketCopy, getScheduleCopy } from "@/lib/wwc2027/scheduleBracketCopy";
+
+let checks = 0;
+
+function check(cond: unknown, msg: string) {
+  assert.ok(cond, msg);
+  checks += 1;
+}
+
+// 1. Chronological 64 fixtures check
+const combinedCount = WWC2027_GROUP_FIXTURES.length + WWC2027_KNOCKOUT_FIXTURES.length;
+check(combinedCount === 64, "Combined group + knockout fixtures equals 64");
+
+// 2. Section paths include schedule and bracket
+check(WWC_SECTION_PATHS.includes("/womens-world-cup-2027/schedule"), "WWC_SECTION_PATHS includes schedule");
+check(WWC_SECTION_PATHS.includes("/womens-world-cup-2027/bracket"), "WWC_SECTION_PATHS includes bracket");
+
+// 3. SEO titles strictly <= 50 chars and globally unique across all localized SEO titles
+const seenTitles = new Set<string>([
+  "2027 Women's World Cup Schedule: All 64 Dates",
+  "2027 Women's World Cup Bracket & Wallchart",
+]);
+for (const enTitle of seenTitles) {
+  check(enTitle.length <= 50, `EN title "${enTitle}" length (${enTitle.length}) <= 50`);
+}
+
+for (const lang of LOCALIZED_LANGS) {
+  for (const path of WWC_SECTION_PATHS) {
+    const seo = LOCALIZED_WWC_SEO[lang][path];
+    check(seo && seo.title.length > 0 && seo.title.length <= 50, `${lang}${path} title length <= 50 (got ${seo?.title.length})`);
+    check(!seenTitles.has(seo.title), `Unique title for ${lang}${path}: "${seo.title}"`);
+    seenTitles.add(seo.title);
+    check(
+      seo.description.length >= (lang === "ja" ? 50 : 80),
+      `${lang}${path} description >= ${lang === "ja" ? 50 : 80} chars (got ${seo.description.length})`,
+    );
+  }
+}
+
+const ALL_LANGS: readonly Lang[] = ["en", ...LOCALIZED_LANGS];
+// 4. All 8 locales have Schedule, Bracket copy, FAQs, and i18n nav/crumb labels
+for (const lang of ALL_LANGS) {
+  const sc = getScheduleCopy(lang);
+  const bc = getBracketCopy(lang);
+  const wwc = getWwcCopy(lang);
+  check(sc.faqs.length >= 4 && sc.phaseRows.length === 10, `${lang} schedule copy complete`);
+  check(bc.faqs.length >= 4 && bc.quadrants.length === 4 && bc.compareRows.length === 9, `${lang} bracket copy complete`);
+  check(wwc.subSchedule.length > 0 && wwc.subBracket.length > 0, `${lang} nav labels present`);
+  check(wwc.crumbSchedule.length > 0 && wwc.crumbBracket.length > 0, `${lang} breadcrumbs present`);
+}
+
+// 5. Explicit live verification string guarantees
+check(SCHEDULE_COPY_CHECK(), "EN/PT schedule live assertions covered");
+
+function SCHEDULE_COPY_CHECK(): boolean {
+  const enS = getScheduleCopy("en");
+  const ptS = getScheduleCopy("pt");
+  const enB = getBracketCopy("en");
+  return (
+    enS.stageAll.includes("All 64 Matches") &&
+    enS.h1.includes("Printable") &&
+    ptS.h1.includes("64 Jogos") &&
+    enB.compareHeading.includes("2023 vs. 2027") &&
+    enB.quadrantsHeading.includes("Top-4")
+  );
+}
+
+console.log(`PASS Phase 3 routes test (${checks} assertions passed)`);
