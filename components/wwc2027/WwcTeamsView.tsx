@@ -7,6 +7,7 @@ import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
+import { WwcTeamPathInspector } from "@/components/wwc2027/WwcTeamPathInspector";
 import { WwcTeamQuickFilter } from "@/components/wwc2027/WwcTeamQuickFilter";
 import {
   WWC2027_CONFEDERATIONS,
@@ -107,6 +108,9 @@ export function WwcTeamsView() {
 
       {/* Instant country status lookup */}
       <WwcTeamQuickFilter />
+
+      {/* Team-by-Team Schedule & Knockout Path Inspector */}
+      <WwcTeamPathInspector />
 
       {/* Semantic responsive confederation table — immediate slot overview */}
       <section className="mt-8">
