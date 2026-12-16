@@ -254,3 +254,52 @@ body {
     letter-spacing: 0.08em;
   }
 }
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .wwc-no-print,
+  header,
+  footer,
+  nav[aria-label="Language versions"],
+  nav[aria-label="Breadcrumb"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main,
+  section,
+  article,
+  div {
+    background-color: transparent !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+
+  table,
+  .wwc-card,
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table,
+  th,
+  td {
+    border-color: #cbd5e1 !important;
+  }
+}

@@ -9,6 +9,7 @@ import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
 import { WwcBracketPredictor } from "@/components/wwc2027/WwcBracketPredictor";
+import { WwcCalendarWallchartBar } from "@/components/wwc2027/WwcCalendarWallchartBar";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
 import {
@@ -450,6 +451,9 @@ export function WwcGroupsView() {
       <p className="mt-4 rounded-lg border border-line bg-surfaceRaised/70 px-4 py-3 text-xs leading-relaxed text-muted">
         {gp.venueAllocationNote}
       </p>
+
+      {/* 1-Click .ics Calendar Sync & Printable A4 Wallchart */}
+      <WwcCalendarWallchartBar />
 
       {/* Interactive 16-Match Knockout Bracket & Champion Predictor */}
       <WwcBracketPredictor />
