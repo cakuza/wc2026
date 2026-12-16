@@ -822,14 +822,16 @@ export function MatchDetail({
               <div className="space-y-2 text-sm leading-relaxed text-muted">
                 {homeStanding && (
                   <p>
-                    {homeName} are on {pointText(homeStanding.points)} in Group {match.group}
-                    {typeof homeRank === "number" && homeRank >= 0 ? ` and currently ${ordinal(homeRank + 1)} in the group` : ""}.
+                    {isConfirmedFinished
+                      ? `${homeName} finished Group ${match.group} on ${pointText(homeStanding.points)}${typeof homeRank === "number" && homeRank >= 0 ? ` (${ordinal(homeRank + 1)} place)` : ""}.`
+                      : `${homeName} are on ${pointText(homeStanding.points)} in Group ${match.group}${typeof homeRank === "number" && homeRank >= 0 ? ` and currently ${ordinal(homeRank + 1)} in the group` : ""}.`}
                   </p>
                 )}
                 {awayStanding && (
                   <p>
-                    {awayName} are on {pointText(awayStanding.points)} in Group {match.group}
-                    {typeof awayRank === "number" && awayRank >= 0 ? ` and currently ${ordinal(awayRank + 1)} in the group` : ""}.
+                    {isConfirmedFinished
+                      ? `${awayName} finished Group ${match.group} on ${pointText(awayStanding.points)}${typeof awayRank === "number" && awayRank >= 0 ? ` (${ordinal(awayRank + 1)} place)` : ""}.`
+                      : `${awayName} are on ${pointText(awayStanding.points)} in Group ${match.group}${typeof awayRank === "number" && awayRank >= 0 ? ` and currently ${ordinal(awayRank + 1)} in the group` : ""}.`}
                   </p>
                 )}
                 {groupThirdPlace && (

@@ -605,7 +605,7 @@ export default function WorldCupIconicNamesAndCulturePage() {
               <li>
                 <strong className="text-ink">France (INSEE):</strong>{" "}
                 <a
-                  href="https://insee.fr/fr/statistiques/8595130?sommaire=8595113"
+                  href="https://www.insee.fr/fr/statistiques/8595130?sommaire=8595113"
                   target="_blank"
                   rel="noopener"
                   className="text-sky-300 underline underline-offset-2 hover:text-ink [html[data-theme=light]_&]:text-sky-700"
