@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { MATCHES, matchSlug, matchBySlug } from "../lib/matches";
 import { getVenueRecord, VENUE_REGISTRY } from "../lib/venueRegistry";
 import { buildMatchSportsEventSchema, buildFactualMatchDescription } from "../lib/sportsEventSchema";
@@ -252,6 +254,41 @@ async function runTests() {
   assert(Boolean(etZone && etZone.title === "World Cup 2026 Results in Eastern Time (ET)"), `ET title unexpected: "${etZone?.title}"`);
   assert(Boolean(etZone && etZone.description.includes("104 completed 2026 World Cup matches")), `ET description unexpected: "${etZone?.description}"`);
   console.log("✔ Eastern Time schedule metadata verified.");
+
+  // 7. Archive visible FAQPage parity, past-tense copy & canonical www.insee.fr URL
+  const cultureSrc = readFileSync(join(process.cwd(), "app/world-cup-iconic-names-and-culture/page.tsx"), "utf8");
+  assert(
+    cultureSrc.includes("https://www.insee.fr/fr/statistiques/8595130?sommaire=8595113"),
+    "Culture page must link directly to https://www.insee.fr/ (avoiding 302 redirect)",
+  );
+  const matchDetailSrc = readFileSync(join(process.cwd(), "components/MatchDetail.tsx"), "utf8");
+  assert(
+    matchDetailSrc.includes("finished Group ${match.group} on") && matchDetailSrc.includes("isConfirmedFinished"),
+    "MatchDetail must render past-tense 'finished Group' summary when completed",
+  );
+  const matchPageSrc = readFileSync(join(process.cwd(), "app/matches/[matchId]/page.tsx"), "utf8");
+  assert(
+    matchPageSrc.includes('id="match-faq-heading"') && matchPageSrc.includes("matchFaqs.map"),
+    "Match page must render visible Match Quick Facts matching FAQPage JSON-LD",
+  );
+  const teamPageSrc = readFileSync(join(process.cwd(), "app/teams/[slug]/page.tsx"), "utf8");
+  const teamDetailSrc = readFileSync(join(process.cwd(), "components/TeamDetail.tsx"), "utf8");
+  assert(
+    teamPageSrc.includes("When did ${withArticle(name)} play their first match") &&
+      teamDetailSrc.includes("When did ${withArticle(teamName)} play their first match"),
+    "Team page JSON-LD and TeamDetail Quick Answers Q1 must use matching past-tense phrasing",
+  );
+  assert(
+    teamPageSrc.includes("What group were ${withArticle(name)} in at the 2026 World Cup?") &&
+      teamDetailSrc.includes("What group were ${withArticle(teamName)} in at the 2026 World Cup?"),
+    "Team page JSON-LD and TeamDetail Quick Answers Q2 must use matching past-tense phrasing",
+  );
+  assert(
+    teamPageSrc.includes("Did ${withArticle(name)} reach the 2026 World Cup knockout stage?") &&
+      teamDetailSrc.includes("Did {withArticle(teamName)} reach the 2026 World Cup knockout stage?"),
+    "Eliminated team Q3 must be rendered visibly inside TeamDetail to match FAQPage JSON-LD",
+  );
+  console.log("✔ 2026 Vault visible FAQPage parity, past-tense copy & canonical INSEE URL verified.");
 
   console.log("\n=== GOOGLE EVENT VALIDATOR FIXTURE REPORT ===");
   console.log("- Cleared Warnings: Factual description, full venue address (16 host venues), homeTeam/awayTeam/competitor nodes, stable IDs, canonical FIFA organizer URL.");

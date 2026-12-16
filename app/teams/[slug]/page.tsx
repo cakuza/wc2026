@@ -253,7 +253,9 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
       : `${withArticle(name, true)} play ${opponentName} on ${dateStr}${venueStr}${timeStr}.`;
     faqEntities.push({
       "@type": "Question",
-      name: `When do ${withArticle(name)} play their first match at the 2026 FIFA World Cup?`,
+      name: played
+        ? `When did ${withArticle(name)} play their first match at the 2026 FIFA World Cup?`
+        : `When do ${withArticle(name)} play their first match at the 2026 FIFA World Cup?`,
       acceptedAnswer: {
         "@type": "Answer",
         text: resultText,
@@ -263,10 +265,14 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
 
   faqEntities.push({
     "@type": "Question",
-    name: `What group are ${withArticle(name)} in at the 2026 World Cup?`,
+    name: archiveState.isComplete
+      ? `What group were ${withArticle(name)} in at the 2026 World Cup?`
+      : `What group are ${withArticle(name)} in at the 2026 World Cup?`,
     acceptedAnswer: {
       "@type": "Answer",
-      text: `${withArticle(name, true)} are in Group ${team.group} with ${teammates.join(", ")}.`,
+      text: archiveState.isComplete
+        ? `${withArticle(name, true)} were in Group ${team.group} with ${teammates.join(", ")}.`
+        : `${withArticle(name, true)} are in Group ${team.group} with ${teammates.join(", ")}.`,
     },
   });
 

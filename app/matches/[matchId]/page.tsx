@@ -310,39 +310,36 @@ export default async function MatchPage({
     scorers: snap?.scorers,
   });
 
+  const matchFaqs = [
+    {
+      q: isCompleted ? `When was ${faqRef} played?` : `When is ${faqRef}?`,
+      a: isCompleted
+        ? `${faqRef} was played on ${dateStr}${timeStr}.`
+        : `${faqRef} is on ${dateStr}${timeStr}.`,
+    },
+    {
+      q: isCompleted ? `Where was ${faqRef} played?` : `Where is ${faqRef} played?`,
+      a: isCompleted
+        ? `The match was played at ${venueStr}.`
+        : `The match is played at ${venueStr}.`,
+    },
+    {
+      q: isCompleted ? `What stage was ${faqRef}?` : `What stage is ${faqRef}?`,
+      a: `${groupOrStage ? `${groupOrStage} – ` : ""}${faqRef} at the 2026 FIFA World Cup.`,
+    },
+  ];
+
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: isCompleted ? `When was ${faqRef} played?` : `When is ${faqRef}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: isCompleted
-            ? `${faqRef} was played on ${dateStr}${timeStr}.`
-            : `${faqRef} is on ${dateStr}${timeStr}.`,
-        },
+    mainEntity: matchFaqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
       },
-      {
-        "@type": "Question",
-        name: isCompleted ? `Where was ${faqRef} played?` : `Where is ${faqRef} played?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: isCompleted
-            ? `The match was played at ${venueStr}.`
-            : `The match is played at ${venueStr}.`,
-        },
-      },
-      {
-        "@type": "Question",
-        name: isCompleted ? `What stage was ${faqRef}?` : `What stage is ${faqRef}?`,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: `${groupOrStage ? `${groupOrStage} – ` : ""}${faqRef} at the 2026 FIFA World Cup.`,
-        },
-      },
-    ],
+    })),
   };
 
   const allMatchEvents = readStaticMatchEvents();
@@ -431,8 +428,8 @@ export default async function MatchPage({
         knockoutPreviewData={knockoutPreviewData}
       />
 
-      {isCompleted && (
-        <div className="mx-auto max-w-4xl px-4 pb-10">
+      <div className="mx-auto max-w-4xl px-4 pb-10">
+        {isCompleted && (
           <section
             aria-labelledby="match-archive-summary-heading"
             className="mt-6 rounded-xl border border-line bg-surface p-5 sm:p-6"
@@ -492,8 +489,27 @@ export default async function MatchPage({
               </Link>
             </div>
           </section>
-        </div>
-      )}
+        )}
+
+        <section aria-labelledby="match-faq-heading" className="mt-6">
+          <h2
+            id="match-faq-heading"
+            className="mb-2.5 font-heading text-xs font-extrabold uppercase tracking-[0.2em] text-faint"
+          >
+            Match Quick Facts
+          </h2>
+          <dl className="space-y-2">
+            {matchFaqs.map((item) => (
+              <div key={item.q} className="rounded-lg border border-line bg-surface/60 px-4 py-3">
+                <dt className="font-heading text-xs font-extrabold uppercase tracking-wide text-faint">
+                  {item.q}
+                </dt>
+                <dd className="mt-1 text-sm text-ink">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
     </>
   );
 }

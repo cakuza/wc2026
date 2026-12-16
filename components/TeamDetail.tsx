@@ -375,7 +375,9 @@ export function TeamDetail({
             return (
               <div className="rounded-lg border border-line bg-surface/60 px-4 py-3">
                 <p className="font-heading text-[11px] font-extrabold uppercase tracking-wide text-faint">
-                  {fill(t("qa_first_match_q"), { team: withArticle(teamName) })}
+                  {snap?.status === "FINISHED" && lang === "en"
+                    ? `When did ${withArticle(teamName)} play their first match at the 2026 FIFA World Cup?`
+                    : fill(t("qa_first_match_q"), { team: withArticle(teamName) })}
                 </p>
                 <p className="mt-1 text-sm text-ink">
                   {snap?.status === "FINISHED"
@@ -408,14 +410,18 @@ export function TeamDetail({
             return (
               <div className="rounded-lg border border-line bg-surface/60 px-4 py-3">
                 <p className="font-heading text-[11px] font-extrabold uppercase tracking-wide text-faint">
-                  {fill(t("qa_group_q"), { team: withArticle(teamName) })}
+                  {isTournamentComplete && lang === "en"
+                    ? `What group were ${withArticle(teamName)} in at the 2026 World Cup?`
+                    : fill(t("qa_group_q"), { team: withArticle(teamName) })}
                 </p>
                 <p className="mt-1 text-sm text-ink">
-                  {fill(t("qa_group_a"), {
-                    team: withArticle(teamName, true),
-                    group: team.group,
-                    teammates: teammatesStr,
-                  })}
+                  {isTournamentComplete && lang === "en"
+                    ? `${withArticle(teamName, true)} were in Group ${team.group} with ${teammatesStr}.`
+                    : fill(t("qa_group_a"), {
+                        team: withArticle(teamName, true),
+                        group: team.group,
+                        teammates: teammatesStr,
+                      })}
                 </p>
               </div>
             );
@@ -431,6 +437,24 @@ export function TeamDetail({
                 </p>
                 <p className="mt-1 text-sm text-ink">
                   {fill(t("qa_qualify_a"), { team: withArticle(teamName, true), group: team.group })}
+                </p>
+              </div>
+            );
+          })()}
+
+          {!hasKnockoutJourney && isTournamentComplete && (() => {
+            const teamName = country(team.key);
+            const rankIdx = standingsRows?.findIndex((r) => r.teamKey === team.key) ?? -1;
+            const rankOrdinal =
+              rankIdx === 0 ? "1st" : rankIdx === 1 ? "2nd" : rankIdx === 2 ? "3rd" : rankIdx === 3 ? "4th" : null;
+            return (
+              <div className="rounded-lg border border-line bg-surface/60 px-4 py-3">
+                <p className="font-heading text-[11px] font-extrabold uppercase tracking-wide text-faint">
+                  Did {withArticle(teamName)} reach the 2026 World Cup knockout stage?
+                </p>
+                <p className="mt-1 text-sm text-ink">
+                  No. {withArticle(teamName, true)} were eliminated in the group stage of the 2026 FIFA World Cup
+                  {rankOrdinal ? `, finishing ${rankOrdinal} in Group ${team.group}` : ` in Group ${team.group}`}.
                 </p>
               </div>
             );
@@ -688,7 +712,7 @@ export function TeamDetail({
             {(() => {
               const wwc27 = WWC2027_QUALIFIED_TEAMS.find((w) => w.code === team.code);
               const wwcHubHref = localizedWwcHref("/womens-world-cup-2027", lang);
-              const wwcDrawHref = localizedWwcHref("/womens-world-cup-2027/draw", lang);
+              const wwcGroupsHref = localizedWwcHref("/womens-world-cup-2027/groups", lang);
               const wwcTeamsHref = localizedWwcHref("/womens-world-cup-2027/teams", lang);
               return wwc27 ? (
                 <p className="mt-1 text-sm text-muted">
@@ -696,9 +720,9 @@ export function TeamDetail({
                   <Link href={wwcHubHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
                     2027 FIFA Women&apos;s World Cup in Brazil
                   </Link>
-                  {wwc27.note ? ` (${wwc27.note})` : ""} — follow the{" "}
-                  <Link href={wwcDrawHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
-                    December 11 Final Draw
+                  {wwc27.note ? ` (${wwc27.note})` : ""} — explore the{" "}
+                  <Link href={wwcGroupsHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
+                    official Groups A–H &amp; schedule
                   </Link>{" "}
                   and{" "}
                   <Link href={wwcTeamsHref} className="font-semibold text-ink underline decoration-accent/60 underline-offset-2 hover:text-accentText">
