@@ -487,6 +487,19 @@ export interface WwcInteractiveCopy {
   uefaEqSentence: (winner: string, runnerUp: string, agg: string, secondLeg: string, isDirect: boolean) => string;
   uefaRuleNote: string;
   uefaTestSimCta: string;
+
+  // Per-Stadium Confirmed Match Schedules & Post-Draw Group Storylines
+  stadiumMatchesHeading: (count: number) => string;
+  stadiumMatchesHint: string;
+  groupStorylinesHeading: string;
+  groupStorylinesSub: string;
+  storylineJumpLabel: string;
+  groupStorylines: readonly {
+    badge: string;
+    title: string;
+    body: string;
+    anchorGroup: "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H";
+  }[];
 }
 
 const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
@@ -573,6 +586,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Top 7 UEFA play-off winners qualified directly for Brazil 2027; 8th-ranked winner Austria advanced to the Feb–Mar 2027 global play-offs.",
     uefaTestSimCta: "Official Groups & Knockout Sim →",
+    stadiumMatchesHeading: (count) => `${count} Official Matches at This Stadium`,
+    stadiumMatchesHint: "All confirmed 2027 fixtures with Brasília (BRT) & local kickoff times",
+    groupStorylinesHeading: "Post-Draw Storylines & Key Group Matchups",
+    groupStorylinesSub: "How the December 11 MAM Rio Final Draw shaped the headline battles across Groups A–H.",
+    storylineJumpLabel: "Jump to Group →",
+    groupStorylines: [
+      {
+        badge: "Group H · Rivalry Renewed",
+        title: "USA vs. Sweden Meet for a 7th World Cup",
+        body: "Four-time champions USA face familiar foe Sweden on July 8 in Brasília (#47), following games against the Philippines (Jun 28, Porto Alegre) and Republic of Ireland (Jul 4, São Paulo).",
+        anchorGroup: "H",
+      },
+      {
+        badge: "Groups B & C · Title Heavyweights",
+        title: "Holders Spain vs. Australia & England's Depth Test",
+        body: "World No. 1 Spain open against Australia on June 26 in Belo Horizonte before facing Argentina, while Euro 2025 winners England meet Morocco, Linda Caicedo's Colombia, and Denmark.",
+        anchorGroup: "C",
+      },
+      {
+        badge: "Groups A & G · Hosts & Four-Continent Clash",
+        title: "Brazil's Maracanã Opener & Japan–Netherlands Battle",
+        body: "Brazil launch the tournament vs. New Zealand at Maracanã (Jun 24) and also face North Korea, while Group G pairs 2011 winners Japan with Mexico, the Netherlands, and debutant Algeria.",
+        anchorGroup: "A",
+      },
+      {
+        badge: "Groups D, E & F · Historic Debuts & Play-Offs",
+        title: "First-Timers Algeria, Iceland & Malawi Join France & Germany",
+        body: "CONCACAF winners Canada (#8) lead Group D alongside China and Italy; Germany (#3) and Norway meet in Group E; while Algeria, Iceland, and Malawi debut and three Play-Off winners arrive by March 6.",
+        anchorGroup: "F",
+      },
+    ],
   },
   tr: {
     simDrawCta: "Resmi A–H Grupları ve Simülatör →",
@@ -657,6 +701,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "En yüksek sıradaki 7 UEFA galibi doğrudan Brezilya 2027'ye gitti; 8. sıradaki Avusturya Şubat–Mart 2027 kıtalararası play-off'a kaldı.",
     uefaTestSimCta: "Resmi A–H Grupları ve Simülatör →",
+    stadiumMatchesHeading: (count) => `Bu Stadyumda ${count} Resmi Maç`,
+    stadiumMatchesHint: "Brezilya (BRT) ve yerel saatinizle kesinleşen tüm 2027 maçları",
+    groupStorylinesHeading: "Kura Sonrası Öne Çıkan Grup Hikayeleri ve Dev Eşleşmeler",
+    groupStorylinesSub: "11 Aralık MAM Rio Kurası'nın A–H gruplarında ortaya çıkardığı en kritik rekabetler.",
+    storylineJumpLabel: "Gruba Git →",
+    groupStorylines: [
+      {
+        badge: "H Grubu · Klasik Rekabet",
+        title: "ABD ve İsveç 7. Kez Dünya Kupası'nda Karşılaşacak",
+        body: "4 kez şampiyon ABD, Porto Alegre'de Filipinler (28 Haz) ve São Paulo'da İrlanda (4 Tem) maçlarının ardından 8 Temmuz'da Brasília'da (#47) yine İsveç ile karşılaşacak.",
+        anchorGroup: "H",
+      },
+      {
+        badge: "B & C Grupları · Şampiyonluk Adayları",
+        title: "Son Şampiyon İspanya–Avustralya ve İngiltere'nin Zorlu Grubu",
+        body: "FIFA 1 numarası İspanya 26 Haziran'da Belo Horizonte'de Avustralya ile açıp Arjantin ile oynayacak; İngiltere ise Fas, Kolombiya ve Danimarka karşısında ter dökecek.",
+        anchorGroup: "C",
+      },
+      {
+        badge: "A & G Grupları · Ev Sahibi ve 4 Kıta Çarpışması",
+        title: "Brezilya'nın Maracanã Açılışı ve Japonya–Hollanda Randevusu",
+        body: "Brezilya 24 Haziran'da Maracanã'da Yeni Zelanda ile perdeyi açıp Kuzey Kore ile karşılaşırken, G Grubu'nda Japonya, Meksika, Hollanda ve Cezayir bir arada.",
+        anchorGroup: "A",
+      },
+      {
+        badge: "D, E & F Grupları · İlk Kez Katılanlar ve Play-Off'lar",
+        title: "Cezayir, İzlanda ve Malavi Tarihinde İlk Kez Sahne Alıyor",
+        body: "Cezayir, İzlanda ve Malavi tarihlerindeki ilk Kadınlar Dünya Kupası biletini alırken, CONCACAF şampiyonu Kanada D Grubu'nda, Almanya ve Norveç ise E Grubu'nda buluştu.",
+        anchorGroup: "F",
+      },
+    ],
   },
   es: {
     simDrawCta: "Grupos Oficiales y Simulador →",
@@ -741,6 +816,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Las 7 ganadoras mejor ubicadas clasificaron directo a Brasil 2027; Austria (8ª) avanzó al repechaje intercontinental de feb–mar 2027.",
     uefaTestSimCta: "Grupos Oficiales y Simulador →",
+    stadiumMatchesHeading: (count) => `${count} Partidos Oficiales en Este Estadio`,
+    stadiumMatchesHint: "Todos los encuentros confirmados con hora de Brasilia (BRT) y tu hora local",
+    groupStorylinesHeading: "Historias Clave y Grandes Duelos Tras el Sorteo",
+    groupStorylinesSub: "Los cruces y rivalidades que dejó el Sorteo del 11 de diciembre en Río en los Grupos A–H.",
+    storylineJumpLabel: "Ir al Grupo →",
+    groupStorylines: [
+      {
+        badge: "Grupo H · Duelo Histórico",
+        title: "EE. UU. y Suecia Se Miden por 7ª Vez en un Mundial",
+        body: "Tras debutar ante Filipinas (28 jun) e Irlanda (4 jul), EE. UU. cerrará ante Suecia el 8 de julio en Brasilia (#47) reeditando el duelo de octavos de 2023.",
+        anchorGroup: "H",
+      },
+      {
+        badge: "Grupos B y C · Campeonas y Candidatas",
+        title: "España Ante Australia y Argentina; Inglaterra Frente a Colombia",
+        body: "La campeona España arranca el 26 jun en Belo Horizonte ante Australia y cierra el grupo frente a Argentina; Inglaterra se mide a Colombia, Dinamarca y Marruecos.",
+        anchorGroup: "C",
+      },
+      {
+        badge: "Grupos A y G · Anfitriona y Choque de Estilos",
+        title: "Brasil Abre en Maracaná y México Reta a Japón y Países Bajos",
+        body: "Brasil inaugura el 24 jun contra Nueva Zelanda en Río, mientras el Grupo G reúne a México, Japón (campeona 2011), Países Bajos y la debutante Argelia.",
+        anchorGroup: "A",
+      },
+      {
+        badge: "Grupos D, E y F · Estrenos Históricos y Repechaje",
+        title: "Argelia, Islandia y Malaui Debutarán Mientras Faltan 3 Plazas",
+        body: "Canadá lidera el Grupo D ante China e Italia, Alemania y Noruega chocan en el E, Francia encabeza el F y tres plazas del repechaje se definen del 23 feb al 6 mar.",
+        anchorGroup: "F",
+      },
+    ],
   },
   fr: {
     simDrawCta: "Groupes Officiels & Simulateur →",
@@ -825,6 +931,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Les 7 vainqueurs les mieux classés sont qualifiés directement pour Brésil 2027 ; l'Autriche (8e) rejoint les barrages intercontinentaux.",
     uefaTestSimCta: "Groupes Officiels & Simulateur →",
+    stadiumMatchesHeading: (count) => `${count} Matchs Officiels dans Ce Stade`,
+    stadiumMatchesHint: "Toutes les affiches 2027 confirmées en heure de Brasília (BRT) et heure locale",
+    groupStorylinesHeading: "Affiches Phares & Enjeux des Groupes A–H",
+    groupStorylinesSub: "Les grands chocs et premières historiques issus du tirage officiel du 11 décembre à Rio.",
+    storylineJumpLabel: "Voir le Groupe →",
+    groupStorylines: [
+      {
+        badge: "Groupe H · Classique Mondial",
+        title: "États-Unis – Suède pour la 7e Fois en Coupe du Monde",
+        body: "Après les Philippines (28 juin) et l'Irlande (4 juil.), l'USWNT retrouve la Suède le 8 juillet à Brasília (#47), trois ans après leur huitième de finale 2023.",
+        anchorGroup: "H",
+      },
+      {
+        badge: "Groupes B & C · Chocs des Favorites",
+        title: "L'Espagne face à l'Australie et l'Angleterre devant la Colombie",
+        body: "Tenante du titre, l'Espagne débute contre l'Australie le 26 juin à Belo Horizonte, tandis que l'Angleterre croise la Colombie, le Danemark et le Maroc.",
+        anchorGroup: "C",
+      },
+      {
+        badge: "Groupes A & G · Pays Hôte & 4 Confédérations",
+        title: "Ouverture du Brésil au Maracanã et Duel Japon – Pays-Bas",
+        body: "Le Brésil lance le tournoi face à la Nouvelle-Zélande au Maracanã (24 juin) avant la Corée du Nord ; le Japon affronte les Pays-Bas, le Mexique et l'Algérie dans le G.",
+        anchorGroup: "A",
+      },
+      {
+        badge: "Groupes D, E & F · Bleues, Débutantes & Barrages",
+        title: "La France avec l'Islande, le Cameroun et la Jamaïque",
+        body: "La France ouvre le 27 juin à Salvador face à l'Islande néophyte ; l'Algérie et le Malawi vivent aussi leur 1re phase finale, et 3 places se jouent en fév–mars.",
+        anchorGroup: "F",
+      },
+    ],
   },
   de: {
     simDrawCta: "Offizielle Gruppen & K.-o.-Sim →",
@@ -909,6 +1046,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "Die 7 bestplatzierten UEFA-Sieger qualifizierten sich direkt für Brasilien 2027; Österreich (8.) spielt in den globalen Playoffs.",
     uefaTestSimCta: "Offizielle Gruppen & K.-o.-Sim →",
+    stadiumMatchesHeading: (count) => `${count} Offizielle Spiele in diesem Stadion`,
+    stadiumMatchesHint: "Alle bestätigten Partien 2027 in Brasília-Zeit (BRT) & Deiner Ortszeit",
+    groupStorylinesHeading: "Auslosungs-Highlights & Top-Duelle der Gruppen A–H",
+    groupStorylinesSub: "Was die Auslosung vom 11. Dezember in Rio für Deutschland, Titelverteidiger Spanien & Co. bedeutet.",
+    storylineJumpLabel: "Zur Gruppe →",
+    groupStorylines: [
+      {
+        badge: "Gruppe E · DFB-Weg",
+        title: "Deutschland trifft auf Norwegen, Südkorea & Playoff-Pfad 3",
+        body: "DFB-Frauen (#3) starten am 27. Juni in Recife gegen Haiti/Ghana, spielen am 2. Juli in Fortaleza gegen Südkorea und am 7. Juli in Belo Horizonte gegen Norwegen.",
+        anchorGroup: "E",
+      },
+      {
+        badge: "Gruppe H · WM-Dauerbrenner",
+        title: "USA vs. Schweden zum 7. Mal bei einer Frauen-WM",
+        body: "Rekordweltmeister USA trifft nach Spielen gegen die Philippinen und Irland am 8. Juli in Brasília (#47) erneut auf Achtelfinal-Bezwinger Schweden.",
+        anchorGroup: "H",
+      },
+      {
+        badge: "Gruppen B & C · Topfavoriten",
+        title: "Spanien startet gegen Australien, England fordert Kolumbien",
+        body: "Weltmeister Spanien (#1) beginnt am 26. Juni in Belo Horizonte gegen Australien; Europameister England trifft auf Marokko, Kolumbien und Dänemark.",
+        anchorGroup: "C",
+      },
+      {
+        badge: "Gruppen A & G · Gastgeber & Debütanten",
+        title: "Brasilien eröffnet im Maracanã; Algerien, Island & Malawi erstmals dabei",
+        body: "Brasilien empfängt am 24. Juni Neuseeland im Maracanã. Algerien, Island und Malawi feiern ihre WM-Premiere; die letzten 3 Teams stehen am 6. März fest.",
+        anchorGroup: "A",
+      },
+    ],
   },
   pt: {
     simDrawCta: "Grupos Oficiais e Mata-Mata →",
@@ -993,6 +1161,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "As 7 vencedoras mais bem ranqueadas garantiram vaga direta no Brasil 2027; a Áustria (8ª) disputa a repescagem mundial.",
     uefaTestSimCta: "Grupos Oficiais e Mata-Mata →",
+    stadiumMatchesHeading: (count) => `${count} Jogos Oficiais neste Estádio`,
+    stadiumMatchesHint: "Todas as partidas confirmadas de 2027 no Horário de Brasília (BRT) e local",
+    groupStorylinesHeading: "Destaques e Grandes Clássicos Definidos no Sorteio",
+    groupStorylinesSub: "Os caminhos de Brasil, Espanha, EUA e Inglaterra após o Sorteio de 11 de dezembro no MAM Rio.",
+    storylineJumpLabel: "Ver Grupo →",
+    groupStorylines: [
+      {
+        badge: "Grupo A · Caminho do Brasil",
+        title: "Estreia no Maracanã e Duelo Contra a Coreia do Norte em SP",
+        body: "O Brasil abre em 24 jun no Maracanã contra a Nova Zelândia, joga em 29 jun na Arena Itaquera (SP) contra a Coreia do Norte e fecha o grupo em 4 jul em Brasília (#34).",
+        anchorGroup: "A",
+      },
+      {
+        badge: "Grupo H · Clássico Mundial",
+        title: "Estados Unidos x Suécia pela 7ª Vez na História das Copas",
+        body: "Após encarar Filipinas (28 jun) e Irlanda (4 jul), as americanas encerram a fase em 8 jul no Mané Garrincha diante da Suécia em duelo direto pelo 1º lugar.",
+        anchorGroup: "H",
+      },
+      {
+        badge: "Grupos B e C · Campeãs em Campo",
+        title: "Espanha Encara Austrália e Argentina; Inglaterra Pega Colômbia",
+        body: "A atual campeã Espanha abre em Belo Horizonte contra a Austrália (26 jun) e enfrenta a Argentina em 5 jul; a Inglaterra mede forças com Marrocos, Colômbia e Dinamarca.",
+        anchorGroup: "C",
+      },
+      {
+        badge: "Grupos D, F e G · Estreias Históricas",
+        title: "Argélia, Islândia e Malaui Fazem Sua 1ª Copa; 3 Vagas na Repescagem",
+        body: "A Seleção Japonesa enfrenta México, Holanda e a estreante Argélia no G; França encara a estreante Islândia no F; e as 3 últimas vagas saem em fev–mar de 2027.",
+        anchorGroup: "G",
+      },
+    ],
   },
   ar: {
     simDrawCta: "المجموعات الرسمية ومحاكي الإقصائيات ←",
@@ -1077,6 +1276,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "تأهل أفضل 7 فائزين أوروبيين مباشرة إلى البرازيل 2027، بينما انتقلت النمسا (الثامنة) إلى الملحق العالمي.",
     uefaTestSimCta: "المجموعات الرسمية ومحاكي الإقصائيات ←",
+    stadiumMatchesHeading: (count) => `${count} مباريات رسمية في هذا الملعب`,
+    stadiumMatchesHint: "جميع مباريات 2027 المؤكدة بتوقيت البرازيل (BRT) وتوقيتك المحلي",
+    groupStorylinesHeading: "أبرز مواجهات وقصص المجموعات A–H بعد القرعة",
+    groupStorylinesSub: "ماذا أسفرت قرعة 11 ديسمبر الرسمية في ريو لمنتخبات المغرب والجزائر والبرازيل وإسبانيا وأمريكا.",
+    storylineJumpLabel: "الانتقال للمجموعة ←",
+    groupStorylines: [
+      {
+        badge: "المجموعة B · طريق المغرب",
+        title: "المغرب في مواجهة إنجلترا وكولومبيا والدنمارك",
+        body: "يستهل منتخب المغرب مشواره يوم 25 يونيو في ساو باولو أمام إنجلترا، ثم يواجه الدنمارك في بورتو أليغري (30 يونيو) وكولومبيا في ريسيفي (5 يوليو).",
+        anchorGroup: "B",
+      },
+      {
+        badge: "المجموعة G · مشاركة تاريخية",
+        title: "الجزائر في أول ظهور مونديالي أمام اليابان وهولندا والمكسيك",
+        body: "تلعب الجزائر أول مباراة في تاريخها بكأس العالم للسيدات يوم 28 يونيو ضد هولندا في فورتاليزا، ثم المكسيك (3 يوليو) واليابان (8 يوليو).",
+        anchorGroup: "G",
+      },
+      {
+        badge: "المجموعة H · قمة تقليدية",
+        title: "أمريكا والسويد في مواجهة سابعة بتاريخ كأس العالم",
+        body: "تلتقي الولايات المتحدة مع السويد يوم 8 يوليو في برازيليا (#47) بعد مواجهتي الفلبين وأيرلندا في أقوى ختام لدور المجموعات.",
+        anchorGroup: "H",
+      },
+      {
+        badge: "المجموعة A وC · البرازيل وإسبانيا",
+        title: "افتتاح البرازيل في ماراكانا وحاملة اللقب إسبانيا أمام أستراليا",
+        body: "تفتتح البرازيل البطولة ضد نيوزيلندا يوم 24 يونيو في ماراكانا، بينما تبدأ إسبانيا الدفاع عن لقبها أمام أستراليا يوم 26 يونيو في بيلو هوريزونتي.",
+        anchorGroup: "A",
+      },
+    ],
   },
   ja: {
     simDrawCta: "公式グループ＆決勝T予測 →",
@@ -1161,6 +1391,37 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaRuleNote:
       "上位7勝者がブラジル2027本大会へ直接出場確定。8番目の勝者オーストリアは2027年2〜3月の大陸間プレーオフへ進みました。",
     uefaTestSimCta: "公式グループ＆決勝T予測 →",
+    stadiumMatchesHeading: (count) => `このスタジアムの公式戦 ${count}試合`,
+    stadiumMatchesHint: "ブラジル時間（BRT）および日本時間（JST等）の確定全日程",
+    groupStorylinesHeading: "組み合わせ抽選後の注目カード＆大会ストーリー",
+    groupStorylinesSub: "12月11日のMAM Rio公式抽選で決まったなでしこジャパン（G組）と強豪国の行方。",
+    storylineJumpLabel: "グループを見る →",
+    groupStorylines: [
+      {
+        badge: "グループG · なでしこジャパン",
+        title: "日本はメキシコ・オランダ・初出場アルジェリアと対戦",
+        body: "6/28にミネイロンでメキシコ、7/3にマラカナンでオランダ、7/8にイタケラでアルジェリアと激突。突破すれば7/12サルヴァドールまたは7/13ブラジリアへ進みます。",
+        anchorGroup: "G",
+      },
+      {
+        badge: "グループH · 因縁の再戦",
+        title: "アメリカ対スウェーデンがW杯7度目の顔合わせ",
+        body: "女王奪還を狙うアメリカはフィリピン、アイルランド戦を経て、7月8日ブラジリア最終戦（第47試合）で2023年R16敗戦相手のスウェーデンと対戦します。",
+        anchorGroup: "H",
+      },
+      {
+        badge: "グループB & C · 優勝候補の激突",
+        title: "前回女王スペインはオーストラリアと同組、イングランドはB組",
+        body: "スペイン（FIFA1位）は6/26にベロオリゾンテでオーストラリアと開幕戦を迎えアルゼンチンとも対戦。イングランドはモロッコ、コロンビア、デンマークと同組。",
+        anchorGroup: "C",
+      },
+      {
+        badge: "グループA & D/E/F · 開幕戦＆3カ国初出場",
+        title: "開催国ブラジルはマラカナン開幕、アルジェリア・アイスランド・マラウイ初参戦",
+        body: "6月24日の開幕戦でブラジルがニュージーランドと対戦。アルジェリア、アイスランド、マラウイが初出場を決め、残り3枠は2027年2〜3月のPOで決まります。",
+        anchorGroup: "A",
+      },
+    ],
   },
 };
 

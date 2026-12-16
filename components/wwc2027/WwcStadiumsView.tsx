@@ -1,15 +1,28 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
+import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
+import { useTimezone } from "@/components/TimezoneProvider";
+import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
 import { WwcBrazilMap } from "@/components/wwc2027/WwcBrazilMap";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { WWC2027_META, WWC2027_QUALIFIED_TEAMS, WWC2027_STADIUMS } from "@/lib/wwc2027/data";
 import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
-import { getWwcCopy } from "@/lib/wwc2027/i18n";
+import { getOfficialWwcDraw, type SimTeam } from "@/lib/wwc2027/drawSimulator";
+import {
+  BRAZIL_HOST_TIMEZONE,
+  WWC2027_GROUP_FIXTURES,
+  WWC2027_KNOCKOUT_FIXTURES,
+  formatScheduleDate,
+  formatViewerLocalKickoff,
+  getWwcGroupsPageCopy,
+  toBrazilKickoffIso,
+} from "@/lib/wwc2027/groupsScheduleData";
+import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import {
   getBrazilRegionLabel,
   getLocalizedStadiumCopy,
@@ -17,6 +30,28 @@ import {
 } from "@/lib/wwc2027/interactiveI18n";
 import { getLocalizedUiMisc } from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
+
+type StadiumMatchItem =
+  | {
+      kind: "group";
+      matchNumber: number;
+      dateIso: string;
+      kickoffBrt: string;
+      stageLabel: string;
+      home: SimTeam;
+      away: SimTeam;
+      isFinal: false;
+    }
+  | {
+      kind: "knockout";
+      matchNumber: number;
+      dateIso: string;
+      kickoffBrt: string;
+      stageLabel: string;
+      homeCode: string;
+      awayCode: string;
+      isFinal: boolean;
+    };
 
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
@@ -44,7 +79,85 @@ export function WwcStadiumsView() {
   const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
+  const gp = getWwcGroupsPageCopy(lang);
   const misc = getLocalizedUiMisc(lang);
+  const officialDraw = useMemo(() => getOfficialWwcDraw(), []);
+  const { timeZone, setTimeZone } = useTimezone();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const tzOptions = useMemo(() => {
+    const list: { value: string; label: string }[] = [
+      { value: BRAZIL_HOST_TIMEZONE, label: gp.tzBrazilOption },
+    ];
+    if (
+      mounted &&
+      timeZone &&
+      timeZone !== BRAZIL_HOST_TIMEZONE &&
+      !COMMON_TIMEZONES.includes(timeZone)
+    ) {
+      list.push({ value: timeZone, label: formatTimeZoneLabel(timeZone) });
+    }
+    for (const tz of COMMON_TIMEZONES) {
+      list.push({ value: tz, label: formatTimeZoneLabel(tz) });
+    }
+    return list;
+  }, [gp.tzBrazilOption, mounted, timeZone]);
+
+  const formatTeam = (team: SimTeam) => {
+    if (team.isPlaceholder) {
+      return team.name.replace("Play-Off Winner", ui.simPlayoffWinnerPrefix);
+    }
+    if (team.key === "north-korea" && lang === "en") return "North Korea";
+    if (team.key === "south-korea" && lang === "en") return "South Korea";
+    if (team.key === "north-korea" && lang === "tr") return "Kuzey Kore";
+    if (team.key === "south-korea" && lang === "tr") return "Güney Kore";
+    return wwcCountryName(team.key, lang, team.name);
+  };
+
+  const stadiumFixturesBySlug = useMemo(() => {
+    const groupTeamLookup = new Map(officialDraw.groups.map((g) => [g.group, g.teams]));
+    const bySlug: Record<string, StadiumMatchItem[]> = {};
+    for (const st of WWC2027_STADIUMS) {
+      const items: StadiumMatchItem[] = [];
+      for (const gf of WWC2027_GROUP_FIXTURES) {
+        if (gf.lockedVenueCity !== st.city) continue;
+        const teams = groupTeamLookup.get(gf.group);
+        if (!teams) continue;
+        items.push({
+          kind: "group",
+          matchNumber: gf.matchNumber,
+          dateIso: gf.dateIso,
+          kickoffBrt: gf.kickoffBrt,
+          stageLabel: ui.simGroupLabel(gf.group),
+          home: teams[gf.homeSlot],
+          away: teams[gf.awaySlot],
+          isFinal: false,
+        });
+      }
+      for (const kf of WWC2027_KNOCKOUT_FIXTURES) {
+        if (kf.stadiumSlug !== st.slug) continue;
+        items.push({
+          kind: "knockout",
+          matchNumber: kf.matchNumber,
+          dateIso: kf.dateIso,
+          kickoffBrt: kf.kickoffBrt,
+          stageLabel: gp.roundLabels[kf.round],
+          homeCode: kf.homeCode,
+          awayCode: kf.awayCode,
+          isFinal: kf.round === "final",
+        });
+      }
+      items.sort((a, b) =>
+        `${a.dateIso}T${a.kickoffBrt}`.localeCompare(`${b.dateIso}T${b.kickoffBrt}`),
+      );
+      bySlug[st.slug] = items;
+    }
+    return bySlug;
+  }, [officialDraw, gp.roundLabels, ui]);
+
   const predictorCta = getBracketPredictorCopy(lang).jumpCta.replace("↓", lang === "ar" ? "←" : "→");
   const totalCapacity = WWC2027_STADIUMS.reduce((sum, s) => sum + s.capacity, 0);
   const maxCapacity = Math.max(...WWC2027_STADIUMS.map((s) => s.capacity));
@@ -303,8 +416,29 @@ export function WwcStadiumsView() {
         </div>
       </section>
 
-      {/* Editorial Venue Cards with Real Wikimedia Stadium Photographs */}
-      <section className="mt-8 grid gap-5 sm:mt-9 sm:grid-cols-2">
+      {/* Editorial Venue Cards with Real Wikimedia Stadium Photographs & Confirmed Match Schedules */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-xs sm:mt-9">
+        <label
+          htmlFor="wwc-stadiums-tz-select"
+          className="font-heading text-[11px] font-extrabold uppercase tracking-wider text-muted"
+        >
+          {gp.tzSelectLabel}
+        </label>
+        <select
+          id="wwc-stadiums-tz-select"
+          value={mounted ? timeZone : BRAZIL_HOST_TIMEZONE}
+          onChange={(e) => setTimeZone(e.target.value)}
+          className="rounded-md border border-lineStrong bg-surfaceRaised px-2.5 py-1.5 text-xs font-semibold text-ink focus:border-accent focus:outline-none"
+        >
+          {tzOptions.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <section className="mt-5 grid gap-5 sm:grid-cols-2">
         {WWC2027_STADIUMS.map((st) => {
           const capPct = Math.round((st.capacity / maxCapacity) * 100);
           const region = getBrazilRegionLabel(st.regionId, lang);
@@ -315,6 +449,7 @@ export function WwcStadiumsView() {
             womensFootballNote: st.womensFootballNote,
             climateNote: st.climateNote,
           });
+          const venueMatches = stadiumFixturesBySlug[st.slug] ?? [];
           return (
             <article
               key={st.slug}
@@ -373,6 +508,84 @@ export function WwcStadiumsView() {
                     {stCopy.keyMatches}
                   </p>
                   <span className="text-[11px] font-semibold text-faint">{stCopy.climateNote}</span>
+                </div>
+
+                {/* Confirmed Match-by-Match Schedule at This Stadium */}
+                <div className="mt-4 border-t border-line pt-3.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-heading text-xs font-extrabold uppercase tracking-wider text-ink">
+                      {ui.stadiumMatchesHeading(venueMatches.length)}
+                    </h3>
+                    <span className="text-[11px] text-faint">{ui.stadiumMatchesHint}</span>
+                  </div>
+                  <ul className="mt-2.5 space-y-1.5 text-xs">
+                    {venueMatches.map((m) => {
+                      const isoKickoff = toBrazilKickoffIso(m.dateIso, m.kickoffBrt);
+                      const dateStr = formatScheduleDate(m.dateIso, undefined, lang);
+                      const localKickoff = mounted
+                        ? formatViewerLocalKickoff(m.dateIso, m.kickoffBrt, timeZone, lang)
+                        : null;
+                      return (
+                        <li
+                          key={m.matchNumber}
+                          className={`flex flex-col gap-1 rounded border px-2.5 py-2 ${
+                            m.isFinal
+                              ? "border-accent/45 bg-accent/5"
+                              : "border-line/70 bg-surfaceRaised/60"
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="rounded bg-surface px-1.5 py-0.5 font-heading text-[10px] font-extrabold text-faint tabular-nums">
+                                #{m.matchNumber}
+                              </span>
+                              <time
+                                dateTime={isoKickoff}
+                                className="font-heading text-[11px] font-extrabold uppercase text-accentText tabular-nums"
+                              >
+                                {dateStr} · {m.kickoffBrt} BRT
+                              </time>
+                              {localKickoff ? (
+                                <span
+                                  dir="ltr"
+                                  title={timeZone}
+                                  className="rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-heading text-[10px] font-bold text-emerald-400 tabular-nums"
+                                >
+                                  {localKickoff}
+                                </span>
+                              ) : null}
+                            </div>
+                            <span
+                              className={`font-heading text-[10px] font-extrabold uppercase tracking-wider ${
+                                m.isFinal ? "text-accentText" : "text-faint"
+                              }`}
+                            >
+                              {m.stageLabel}
+                            </span>
+                          </div>
+                          {m.kind === "group" ? (
+                            <div className="flex flex-wrap items-center gap-1.5 font-heading text-xs font-extrabold uppercase text-ink">
+                              <span className="inline-flex items-center gap-1">
+                                {m.home.code ? <Flag code={m.home.code} width={15} height={10} /> : null}
+                                <span>{formatTeam(m.home)}</span>
+                              </span>
+                              <span className="text-[10px] font-bold text-faint">–</span>
+                              <span className="inline-flex items-center gap-1">
+                                {m.away.code ? <Flag code={m.away.code} width={15} height={10} /> : null}
+                                <span>{formatTeam(m.away)}</span>
+                              </span>
+                            </div>
+                          ) : (
+                            <div className="font-heading text-xs font-extrabold uppercase text-ink">
+                              <span dir="ltr" className="inline-block">
+                                {m.homeCode} – {m.awayCode}
+                              </span>
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               </div>
             </article>

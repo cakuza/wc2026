@@ -9,9 +9,9 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/stadiums`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Stadiums & 8 Host Cities",
+  title: "2027 Women's World Cup Stadiums & Match Dates",
   description:
-    "All 8 Brazil 2027 Women's World Cup stadiums & host cities: Maracanã, Arena Itaquera, Brasília, Belo Horizonte, Fortaleza, June–July weather & Brazil dates.",
+    "All 64 Brazil 2027 matches mapped by stadium & host city (Maracanã, São Paulo, Brasília, Belo Horizonte & 4 more), with local kickoff times & June–July weather.",
   keywords: [
     "2027 Women's World Cup stadiums",
     "FIFA Women's World Cup 2027 venues",

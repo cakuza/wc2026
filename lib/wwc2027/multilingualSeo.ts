@@ -130,9 +130,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık resmi A–H grupları, 24 Haz Brezilya–Yeni Zelanda açılışı, 8 stadyum ve bilet rehberi.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "2027 Kadınlar Dünya Kupası Gruplar ve Fikstür",
+      title: "2027 Kadınlar Dünya Kupası Grupları & 64 Maç",
       description:
-        "2027 FIFA Kadınlar Dünya Kupası resmi A–H grupları, 64 maçlık turnuva fikstürü (24 Haz–25 Tem) ve interaktif Son 16–Maracanã Finali eleme ağacı tahmincisi.",
+        "2027 FIFA Kadınlar Dünya Kupası resmi A–H grupları, kura sonrası dev eşleşmeler, yerel saatli 64 maç fikstürü ve eleme ağacı tahmincisi.",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027 Kadınlar Dünya Kupası Kurası: Resmi Torbalar",
@@ -145,14 +145,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Brezilya 2027'ye katılan 29/32 ülke tam listesi (Brezilya, İspanya, İngiltere, ABD, Almanya, Fransa, Japonya, Kanada), 7 Aralık torbaları ve 10 Aralık play-off eşleşmeleri.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "2027 Kadınlar Dünya Kupası: 8 Brezilya Stadyumu",
+      title: "2027 Kadınlar Dünya Kupası: 8 Stadyum & Maçları",
       description:
-        "Brezilya 2027'nin 8 resmi stadyumu: Maracanã (24 Haz Açılış & Final), Arena Itaquera (29 Haz Brezilya & Yarı Final), Brasília (4 Tem), iklim ve şehir rehberi.",
+        "Brezilya 2027'nin 8 resmi stadyumunda oynanacak tüm 64 maç (Maracanã, Arena Itaquera, Brasília, Belo Horizonte...), yerel saatler ve Haziran–Temmuz iklim rehberi.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "2027 Kadınlar Dünya Kupası Bilet ve Brezilya",
+      title: "2027 Dünya Kupası Biletleri (1M+) ve 21 Ara",
       description:
-        "14–21 Aralık Visa Ön Satışı (64 maçın tamamı, R$ 30 / ~5 $ başlangıç), zorunlu mobil bilet uygulaması, Türkiye'ye 90 gün vizesiz giriş ve Brezilya seyahat rehberi.",
+        "1 Milyon+ bilet satıldı! 14–21 Ara Visa Ön Satışı ve 21 Aralık 3. Aşama Genel Satış (R$ 30 başlangıç), Türkiye'ye 90 gün vizesiz giriş ve Brezilya seyahat rehberi.",
     },
   },
   pt: {
@@ -162,9 +162,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Copa do Mundo Feminina da FIFA 2027 no Brasil (24 jun–25 jul 2027): Grupos A–H oficiais, abertura Brasil x Nova Zelândia no Maracanã, 8 sedes e ingressos.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Grupos e Tabela da Copa Feminina 2027 Brasil",
+      title: "Grupos A–H e Tabela Copa Feminina 2027 Brasil",
       description:
-        "Grupos oficiais A–H, tabela dos 64 jogos da Copa Feminina 2027 no Brasil e simulador interativo do chaveamento do mata-mata até a Final no Maracanã.",
+        "Grupos oficiais A–H, destaques pós-sorteio, tabela completa dos 64 jogos da Copa Feminina 2027 no Brasil e simulador interativo do mata-mata.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteio Copa Feminina 2027: Potes Oficiais 11 Dez",
@@ -177,14 +177,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Lista completa das 29/32 seleções classificadas ao Brasil 2027 (Brasil, Espanha, Inglaterra, EUA, Alemanha, França, Japão, Canadá), potes oficiais e repescagem.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Estádios e Sedes da Copa Feminina 2027 Brasil",
+      title: "8 Estádios da Copa Feminina 2027 e Todos Jogos",
       description:
-        "Os 8 estádios da Copa Feminina 2027: Maracanã (24 jun Brasil e Final), Arena Itaquera (29 jun Brasil e Semifinal), Mané Garrincha (4 jul Brasil), clima e capacidades.",
+        "Todos os 64 jogos separados por estádio e cidade-sede (Maracanã, Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Fonte Nova e Pernambuco), horários BRT e clima.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Ingressos Copa Feminina 2027: Fases e Guia Brasil",
+      title: "Ingressos Copa Feminina 2027: 1M+ e Fase 3",
       description:
-        "Pré-venda Visa de 14 a 21 dez para todos os 64 jogos em FIFA.com/tickets (a partir de R$ 30 e meia-entrada R$ 15), regra do app móvel, clima e voos nas 8 sedes.",
+        "Mais de 1 milhão de ingressos vendidos! Pré-venda Visa (14–21 dez) e Venda Geral Fase 3 em 21 dez (desde R$ 30 e meia-entrada R$ 15 via cartão ou PIX) no Brasil.",
     },
   },
   es: {
@@ -194,9 +194,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Mundial Femenino / Mundial Femenil 2027 en Brasil (24 jun–25 jul 2027): Grupos A–H oficiales, fechas de México y España, 8 ciudades sede y entradas Visa.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Grupos y Calendario Mundial Femenino 2027",
+      title: "Grupos y 64 Partidos Mundial Femenino 2027",
       description:
-        "Grupos oficiales A–H, calendario de 64 partidos del Mundial Femenino / Mundial Femenil 2027 (México, España, Colombia) y simulador interactivo de llaves.",
+        "Grupos oficiales A–H, duelos clave y calendario de 64 partidos con tu hora local para el Mundial Femenino / Femenil 2027 y simulador de llaves.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
@@ -209,14 +209,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Lista completa de las 29/32 selecciones clasificadas a Brasil 2027 (España, Brasil, Inglaterra, EE. UU., Colombia, Argentina, México), bombos y repechaje.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Estadios y Sedes Mundial Femenino 2027 Brasil",
+      title: "8 Estadios Mundial Femenino 2027 y Partidos",
       description:
-        "Los 8 estadios oficiales de Brasil 2027: Maracaná (24 jun Inauguración y Final), Arena Itaquera (29 jun y Semifinal), Brasilia (4 jul), clima de invierno y aforos.",
+        "Los 64 partidos ordenados en los 8 estadios oficiales de Brasil 2027 (Maracaná, Itaquera, Brasilia, Belo Horizonte, Fortaleza...), horarios locales, aforos y clima.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Entradas Mundial Femenino 2027: Fases y Viaje",
+      title: "Entradas Mundial Femenino 2027: Venta General",
       description:
-        "Preventa Visa del 14 al 21 dic para los 64 partidos en FIFA.com/tickets (desde R$ 30 / ~US$ 5), app móvil obligatoria, e-Visa de US$ 80,90 y guía de viaje a Brasil.",
+        "¡Más de 1 millón vendidas! Preventa Visa (14–21 dic) y Venta General Fase 3 desde el 21 dic para los 64 partidos (desde R$ 30 / ~US$ 5), PIX, app móvil y e-Visa.",
     },
   },
   fr: {
@@ -226,9 +226,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : Groupes A–H officiels, ouverture Brésil–Nouvelle-Zélande, 8 villes hôtes et billets.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Groupes Coupe du Monde Féminine 2027 & Matchs",
+      title: "Groupes A–H Mondial Féminin 2027 & 64 Matchs",
       description:
-        "Groupes officiels A–H, calendrier des 64 matchs de la Coupe du Monde Féminine 2027 (France en F) et simulateur interactif du tableau de la phase finale.",
+        "Groupes officiels A–H, grandes affiches et calendrier complet des 64 matchs (France en F) en heure locale avec simulateur interactif de phase finale.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Tirage Coupe du Monde Féminine 2027 : Groupes",
@@ -241,14 +241,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Liste complète des 29/32 nations qualifiées pour Brésil 2027 (France, Espagne, Angleterre, Brésil, États-Unis, Canada), chapeaux officiels et barrages de février.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Stades et Villes Hôtes Mondial Féminin 2027",
+      title: "8 Stades Mondial Féminin 2027 et Calendrier",
       description:
-        "Les 8 stades officiels de Brésil 2027 : Maracanã (24 juin Ouverture et Finale), Arena Itaquera (29 juin et Demi-finale), Brasília (4 juil.), météo et capacités.",
+        "Les 64 matchs détaillés par stade et ville hôte au Brésil (Maracanã, Itaquera, Brasília, Belo Horizonte...), heures BRT/locales, capacités et météo d'hiver.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Billets Mondial Féminin 2027 : Phases et Brésil",
+      title: "Billets Mondial Féminin 2027 : Vente 21 Déc.",
       description:
-        "Prévente Visa du 14 au 21 déc. pour les 64 matchs sur FIFA.com/tickets (dès 30 BRL / ~5 $), billet mobile obligatoire, exemption de visa UE / e-Visa Canada et météo.",
+        "Plus d'1M de billets vendus ! Prévente Visa (14–21 déc.) puis Vente Générale Phase 3 dès le 21 déc. pour les 64 matchs (dès 30 BRL / ~5 $), app mobile et visa.",
     },
   },
   de: {
@@ -258,9 +258,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): offizielle Gruppen A–H, Eröffnung Brasilien–Neuseeland, 8 Stadien und Ticket-Infos.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Frauen-WM 2027 Gruppen & Spielplan Brasilien",
+      title: "Frauen-WM 2027 Gruppen A–H & Alle 64 Spiele",
       description:
-        "Offizielle Gruppen A–H, 64-Spiele-Plan der Frauen-WM 2027 in Brasilien (Deutschland in E) und interaktiver K.-o.-Turnierbaum-Rechner bis zum Finale.",
+        "Offizielle Gruppen A–H, DFB-Highlights, kompletter 64-Spiele-Plan in Deiner Ortszeit (Deutschland in E) und interaktiver K.-o.-Turnierbaum-Rechner.",
     },
     "/womens-world-cup-2027/draw": {
       title: "Frauen-WM 2027 Auslosung: Offizielle Lostöpfe",
@@ -273,14 +273,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Alle 29/32 qualifizierten Teams für Brasilien 2027 (Deutschland, Spanien, England, Brasilien, USA, Frankreich, Japan, Kanada), Lostöpfe & Februar-Playoffs.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 Stadien & Spielorte der Frauen-WM 2027 Brasilien",
+      title: "8 Stadien der Frauen-WM 2027 & Spielplan",
       description:
-        "Alle 8 Stadien der Frauen-WM 2027: Maracanã (24. Juni Eröffnung & Finale), Arena Itaquera (29. Juni & Halbfinale), Brasília (4. Juli), Juni/Juli-Klima & Kapazitäten.",
+        "Alle 64 Spiele nach Stadion & Spielort sortiert (Maracanã, Arena Itaquera, Brasília, Mineirão, Castelão, Beira-Rio, Salvador, Recife) mit Ortszeiten & Klima.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Frauen-WM 2027 Tickets: Phasen & Brasilien-Guide",
+      title: "Frauen-WM 2027 Tickets: Visa & Verkauf 21.12.",
       description:
-        "Visa-Vorverkauf vom 14.–21. Dez. für alle 64 Spiele auf FIFA.com/tickets (ab 30 BRL / ~5 $), App-Ticketpflicht, visafreie Einreise (DACH/EU) & Winterklima-Tipps.",
+        "Über 1 Mio. Tickets verkauft! Visa-Vorverkauf (14.–21. Dez.) & freier Phase-3-Start am 21. Dez. für alle 64 Spiele (ab 30 BRL / ~5 $), App-Pflicht & Reise-Tipps.",
     },
   },
   ar: {
@@ -290,9 +290,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): المجموعات الرسمية A–H، افتتاح البرازيل ونيوزيلندا، الملاعب الثمانية ودليل التذاكر.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "مجموعات وجدول مباريات كأس العالم للسيدات 2027",
+      title: "مجموعات كأس العالم للسيدات 2027 والـ64 مباراة",
       description:
-        "المجموعات الرسمية A–H وجدول المباريات الـ64 لكأس العالم للسيدات 2027 في البرازيل (المغرب والجزائر) ومحاكي شجرة الأدوار الإقصائية التفاعلي حتى النهائي.",
+        "المجموعات الرسمية A–H، أبرز مواجهات المغرب والجزائر، جدول المباريات الـ64 بتوقيتك المحلي، ومحاكي شجرة الإقصائيات التفاعلي حتى نهائي ماراكانا.",
     },
     "/womens-world-cup-2027/draw": {
       title: "قرعة كأس العالم للسيدات 2027: الأوعية الرسمية",
@@ -305,14 +305,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "القائمة الكاملة لـ29/32 منتخباً متأهلاً إلى البرازيل 2027 (البرازيل والمغرب والجزائر وإسبانيا وإنجلترا وأمريكا)، مع أوعية القرعة ومواجهات ملحق فبراير.",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "8 ملاعب ومدن مستضيفة لكأس العالم للسيدات 2027",
+      title: "8 ملاعب لكأس العالم للسيدات 2027 وجدولها",
       description:
-        "الملاعب الثمانية الرسمية في البرازيل 2027: ماراكانا (24 يونيو الافتتاح والنهائي)، أرينا إيتاكيرا (29 يونيو ونصف النهائي)، برازيليا (4 يوليو)، والطقس والسعة.",
+        "المباريات الـ64 موزعة على الملاعب الثمانية الرسمية في البرازيل (ماراكانا، إيتاكيرا، برازيليا، بيلو هوريزونتي...) مع المواعيد المحلية والطقس والسعة.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "تذاكر كأس العالم للسيدات 2027 ودليل السفر",
+      title: "تذاكر كأس العالم للسيدات 2027: البيع والمراحل",
       description:
-        "البيع المسبق لحاملي Visa من 14 إلى 21 ديسمبر لجميع الـ64 مباراة عبر FIFA.com/tickets (من 30 ريالاً / ~5 دولارات)، تطبيق التذاكر الإلزامي والتأشيرة والطقس.",
+        "تجاوز المبيعات مليون+ تذكرة! بيع Visa المسبق (14–21 ديسمبر) والبيع العام المرحلة 3 يوم 21 ديسمبر (من 30 ريالاً / ~5$)، ودليل التأشيرة للمغرب والعالم.",
     },
   },
   ja: {
@@ -322,9 +322,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2027年FIFA女子ワールドカップ ブラジル大会（6月24日〜7月25日）：公式グループA〜H決定、開幕戦ブラジルvsニュージーランド、日本はG組、公式8会場ガイド。",
     },
     "/womens-world-cup-2027/groups": {
-      title: "2027女子W杯 グループ一覧・全64試合日程表",
+      title: "2027女子W杯 グループA–H一覧＆全64試合日程",
       description:
-        "2027年FIFA女子ワールドカップ公式グループA〜H組み合わせ、全64試合日程（なでしこG組）、決勝トーナメント優勝予想シミュレーター。",
+        "2027年FIFA女子W杯公式グループA〜H組み合わせ、なでしこジャパン注目ポイント、日本時間対応の全64試合日程＆決勝Tシミュレーター。",
     },
     "/womens-world-cup-2027/draw": {
       title: "2027女子W杯 抽選会：12月11日・公式ポット確定",
@@ -337,14 +337,14 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "なでしこジャパン、ブラジル、スペイン、イングランド、アメリカ、ドイツ、カナダなど確定29/32カ国の一覧、公式ポット分けと2月大陸間プレーオフ対戦カード。",
     },
     "/womens-world-cup-2027/stadiums": {
-      title: "2027女子W杯 ブラジル公式8スタジアム・開催都市",
+      title: "2027女子W杯 全8スタジアム別の試合日程・会場",
       description:
-        "ブラジル2027全8会場ガイド：マラカナン（6/24開幕戦・決勝）、アレーナ・イタケラ（6/29ブラジル戦・準決勝）、ブラジリア（7/4）、6〜7月の気候と収容人数。",
+        "マラカナン、アレーナ・イタケラ、ブラジリアなど全8会場ごとの確定64試合一覧・日本時間対応・6〜7月の気候比較と収容人数ガイド。",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "2027女子W杯チケット購入方法・日程＆ブラジル旅行",
+      title: "2027女子W杯チケット：100万枚突破＆一般販売",
       description:
-        "12月14日〜21日Visa先行販売（全64試合の単券・30レアル／約5ドル〜）、公式アプリ限定入場ルール、日本人の90日ビザ免除と6〜7月の雨季・国内線ガイド。",
+        "販売累計100万枚超！12/14〜21のVisa先行販売と12/21開始の第3期一般販売（30レアル〜）、アプリ入場・日本の90日ビザ免除と現地観戦ガイド。",
     },
   },
 };

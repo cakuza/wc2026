@@ -9,9 +9,9 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/tickets`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Tickets & Brazil Travel",
+  title: "2027 Women's World Cup Tickets & Dec 21 Sale",
   description:
-    "Dec 14–21 Visa Presale for all 64 Brazil 2027 matches (from BRL 30 / ~$5), mobile-only ticket app rule, $80.90 Brazil e-Visa & June–July winter travel guide.",
+    "1M+ tickets sold! Dec 14–21 Visa Presale & Dec 21 Phase 3 General Sale for all 64 Brazil 2027 matches (from BRL 30 / ~$5), PIX, mobile app, and $80.90 e-Visa guide.",
   keywords: [
     "2027 Women's World Cup tickets",
     "Women's World Cup 2027 Visa presale December 14",
