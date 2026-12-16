@@ -63,7 +63,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE,
       changeFrequency: "weekly" as const,
       priority:
-        sectionPath === "/womens-world-cup-2027" || sectionPath === "/womens-world-cup-2027/groups"
+        sectionPath === "/womens-world-cup-2027" ||
+        sectionPath === "/womens-world-cup-2027/groups" ||
+        sectionPath === "/womens-world-cup-2027/schedule"
           ? 0.9
           : 0.85,
     })),
@@ -73,7 +75,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Verified PR #38 / PR #39 closeout routes + WWC 2027 Official Dec 11 Final Draw & Groups/Schedule routes
     { url: BASE,                                     lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 1.0 },
     { url: `${BASE}/womens-world-cup-2027`,          lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
+    { url: `${BASE}/womens-world-cup-2027/schedule`, lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
     { url: `${BASE}/womens-world-cup-2027/groups`,   lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
+    { url: `${BASE}/womens-world-cup-2027/bracket`,  lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/draw`,     lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/teams`,    lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/stadiums`, lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.85 },

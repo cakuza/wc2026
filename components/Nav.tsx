@@ -33,6 +33,7 @@ function PrimaryIcon({ href }: { href: string }) {
         </svg>
       );
     case "/schedule":
+    case "/womens-world-cup-2027/schedule":
       return (
         <svg {...common} xmlns="http://www.w3.org/2000/svg">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
@@ -54,6 +55,7 @@ function PrimaryIcon({ href }: { href: string }) {
         </svg>
       );
     case "/bracket":
+    case "/womens-world-cup-2027/bracket":
       return (
         <svg {...common} xmlns="http://www.w3.org/2000/svg">
           <rect x="2" y="3" width="6" height="4" rx="1" />
@@ -422,26 +424,31 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   const strippedPathname = stripLangPrefix(pathname);
 
   // Pure 2027 edition links — preserve localized prefix when browsing /[lang]/womens-world-cup-2027*.
-  const wwcDesktopLinks = [
+  const wwcAllLinks = [
     { basePath: "/womens-world-cup-2027" as const, label: wwc.subOverview },
+    { basePath: "/womens-world-cup-2027/schedule" as const, label: wwc.subSchedule },
     { basePath: "/womens-world-cup-2027/groups" as const, label: wwc.subGroups },
-    { basePath: "/womens-world-cup-2027/draw" as const, label: wwc.subDraw },
+    { basePath: "/womens-world-cup-2027/bracket" as const, label: wwc.subBracket },
     { basePath: "/womens-world-cup-2027/teams" as const, label: wwc.subTeams(confirmedCount, WWC2027_META.totalTeams) },
     { basePath: "/womens-world-cup-2027/stadiums" as const, label: wwc.subStadiums },
     { basePath: "/womens-world-cup-2027/tickets" as const, label: wwc.subTickets },
+    { basePath: "/womens-world-cup-2027/draw" as const, label: wwc.subDraw },
   ].map((item) => ({
     href: routeLang ? localizedWwcHref(item.basePath, routeLang) : item.basePath,
     basePath: item.basePath,
     label: item.label,
   }));
 
+  // Desktop top bar shows 7 core 2027 routes to prevent header wrapping at 1024px+ (Dec 11 Draw remains in drawer, footer & hub).
+  const wwcDesktopLinks = wwcAllLinks.filter((l) => l.basePath !== "/womens-world-cup-2027/draw");
+
   // Pure 2026 edition links — excludes 2027 link because the Edition Toggle already switches editions cleanly.
   const vaultDesktopLinks = getDesktopLinks(isTournamentComplete).filter(
     (l) => l.href !== "/womens-world-cup-2027",
   );
 
-  // Mobile 4-slot primary bar — strictly scoped to the active edition (Tickets lives in MobileDrawer + hub/draw/footer).
-  const mobilePrimary2027 = wwcDesktopLinks.slice(0, 4);
+  // Mobile 4-slot primary bar — Overview, Schedule, Groups, Bracket.
+  const mobilePrimary2027 = wwcAllLinks.slice(0, 4);
 
   const mobilePrimary2026 = getPrimaryLinks(isTournamentComplete).map((l) =>
     l.href === "/womens-world-cup-2027"
@@ -504,7 +511,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                       key={l.href}
                       href={l.href}
                       aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap rounded px-2 py-2 font-heading text-[13px] font-bold uppercase tracking-wide transition xl:px-2.5 xl:text-sm ${
+                      className={`whitespace-nowrap rounded px-1.5 py-2 font-heading text-[12.5px] font-bold uppercase tracking-wide transition xl:px-2.5 xl:text-sm ${
                         active
                           ? "bg-accent text-onAccent"
                           : "text-muted hover:bg-hover hover:text-ink"
@@ -599,7 +606,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
         onSwitchEdition={switchEdition}
         label2027={label2027}
         label2026={label2026}
-        wwcLinks={wwcDesktopLinks}
+        wwcLinks={wwcAllLinks}
       />
     </header>
   );
