@@ -57,6 +57,37 @@ for (const lang of ALL_LANGS) {
 // 5. Explicit live verification string guarantees
 check(SCHEDULE_COPY_CHECK(), "EN/PT schedule live assertions covered");
 
+// 6. Audit FAQ schedule parity regression assertions (ES, FR, DE, JA vs canonical WWC2027_GROUP_FIXTURES)
+{
+  const esFaq0 = getScheduleCopy("es").faqs[0].a;
+  const frFaq0 = getScheduleCopy("fr").faqs[0].a;
+  const deFaq0 = getScheduleCopy("de").faqs[0].a;
+  const jaFaq0 = getScheduleCopy("ja").faqs[0].a;
+  check(esFaq0.includes("15:00"), "ES FAQ matches Match #5 kickoff (15:00 BRT)");
+  check(
+    frFaq0.includes("Salvador") &&
+      frFaq0.includes("3 juillet") &&
+      frFaq0.includes("Porto Alegre") &&
+      frFaq0.includes("Maracanã"),
+    "FR FAQ matches official Group F venues & dates (#11, #28, #44)",
+  );
+  check(
+    deFaq0.includes("Recife") &&
+      deFaq0.includes("Fortaleza") &&
+      deFaq0.includes("Belo Horizonte"),
+    "DE FAQ matches official Group E venues (#9, #25, #42)",
+  );
+  check(
+    jaFaq0.includes("18:00") &&
+      jaFaq0.includes("ベロオリゾンテ") &&
+      jaFaq0.includes("20:00") &&
+      jaFaq0.includes("マラカナン") &&
+      jaFaq0.includes("16:00") &&
+      jaFaq0.includes("サンパウロ"),
+    "JA FAQ matches official Group G kickoffs & venues (#14, #30, #46)",
+  );
+}
+
 function SCHEDULE_COPY_CHECK(): boolean {
   const enS = getScheduleCopy("en");
   const ptS = getScheduleCopy("pt");
