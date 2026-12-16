@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Lang } from "@/lib/i18n";
 import { WWC2027_GROUP_FIXTURES, WWC2027_KNOCKOUT_FIXTURES } from "@/lib/wwc2027/groupsScheduleData";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
@@ -38,6 +40,10 @@ for (const lang of LOCALIZED_LANGS) {
     check(
       seo.description.length >= (lang === "ja" ? 50 : 80),
       `${lang}${path} description >= ${lang === "ja" ? 50 : 80} chars (got ${seo.description.length})`,
+    );
+    check(
+      seo.description.length <= 165,
+      `${lang}${path} description <= 165 chars (got ${seo.description.length})`,
     );
   }
 }
@@ -86,6 +92,19 @@ check(SCHEDULE_COPY_CHECK(), "EN/PT schedule live assertions covered");
       jaFaq0.includes("サンパウロ"),
     "JA FAQ matches official Group G kickoffs & venues (#14, #30, #46)",
   );
+}
+
+// 7. Mobile sr-only caption containment & light-mode WCAG contrast overrides in app/globals.css
+{
+  const globalsCss = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+  const wrapperBlock = globalsCss.match(/\.wwc-table-wrapper\s*\{[\s\S]*?\}/)?.[0] ?? "";
+  check(wrapperBlock.includes("position: relative;"), ".wwc-table-wrapper declares position: relative;");
+  check(
+    globalsCss.includes(".wwc-table-wrapper caption:not(.sr-only)"),
+    "@container mobile table rule preserves .sr-only captions",
+  );
+  check(globalsCss.includes("#065f46"), "Light-mode high-contrast emerald override (#065f46) present");
+  check(globalsCss.includes("#92400e"), "Light-mode high-contrast amber override (#92400e) present");
 }
 
 function SCHEDULE_COPY_CHECK(): boolean {

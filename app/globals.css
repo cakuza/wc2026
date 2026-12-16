@@ -120,6 +120,7 @@ body {
 
 /* Responsive accessible data tables (modern-web-guidance: responsive-table) */
 .wwc-table-wrapper {
+  position: relative;
   overflow: auto;
   max-inline-size: 100%;
   container-type: inline-size;
@@ -163,6 +164,18 @@ body {
   color: rgb(var(--color-wwc-emerald));
 }
 
+html[data-theme="light"] .text-emerald-300,
+html[data-theme="light"] .text-emerald-400,
+html[data-theme="light"] .text-emerald-400\/90 {
+  color: #065f46;
+}
+
+html[data-theme="light"] .text-amber-300,
+html[data-theme="light"] .text-amber-400,
+html[data-theme="light"] .text-amber-500 {
+  color: #92400e;
+}
+
 .wwc-progress-fill {
   background-color: rgb(var(--color-wwc-emerald));
 }
@@ -175,7 +188,7 @@ body {
 
 @container (width < 600px) {
   .wwc-table-wrapper table,
-  .wwc-table-wrapper caption,
+  .wwc-table-wrapper caption:not(.sr-only),
   .wwc-table-wrapper thead,
   .wwc-table-wrapper tbody,
   .wwc-table-wrapper tr,
