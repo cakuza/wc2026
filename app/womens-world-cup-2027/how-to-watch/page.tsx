@@ -11,7 +11,7 @@ const URL = `${BASE}/womens-world-cup-2027/how-to-watch`;
 export const metadata: Metadata = {
   title: "How to Watch 2027 Women's World Cup: TV & Stream",
   description:
-    "Official 2027 Women's World Cup TV channels & live streams: Netflix (US & Canada), BBC & ITV (UK free), TV Globo/SporTV/CazéTV (Brazil), Network 10/Paramount+ (Australia), RTVE (Spain) & M6 (France).",
+    "Official 2027 Women's World Cup TV & streams: Netflix (US/Canada), BBC & ITV (UK free), Globo/SporTV/CazéTV (Brazil), Paramount+/10 (AU), RTVE (ES) & M6.",
   keywords: [
     "how to watch 2027 Women's World Cup",
     "2027 Women's World Cup Netflix US Canada",

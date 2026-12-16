@@ -148,7 +148,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "2027 Kadınlar Dünya Kupası Katılan Takımlar 29/32",
       description:
-        "Brezilya 2027'ye katılan 29/32 ülke tam listesi (Brezilya, İspanya, İngiltere, ABD, Almanya, Fransa, Japonya, Kanada), 7 Aralık torbaları ve 10 Aralık play-off eşleşmeleri.",
+        "Brezilya 2027'ye katılan 29/32 ülke listesi (Brezilya, İspanya, İngiltere, ABD, Almanya, Fransa, Japonya, Kanada), resmi torbalar ve play-off yolu.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "2027 Kadınlar Dünya Kupası: 8 Stadyum & Maçları",
@@ -200,7 +200,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/stadiums": {
       title: "8 Estádios da Copa Feminina 2027 e Todos Jogos",
       description:
-        "Todos os 64 jogos separados por estádio e cidade-sede (Maracanã, Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Fonte Nova e Pernambuco), horários BRT e clima.",
+        "Todos os 64 jogos nos 8 estádios oficiais do Brasil 2027 (Maracanã, Arena Itaquera, Mané Garrincha, Mineirão, Castelão, Beira-Rio, Fonte Nova e Recife).",
     },
     "/womens-world-cup-2027/schedule": {
       title: "Tabela e Jogos da Copa Feminina 2027: 64 Datas",

@@ -12,7 +12,7 @@ const URL = `${BASE}/womens-world-cup-2027/bracket`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Bracket & Wallchart",
   description:
-    "Interactive 2027 FIFA Women's World Cup knockout bracket simulator (R16 to July 25 Maracanã Final), Top-4 seed quadrant protection, 2023 vs. 2027 comparison & printable A4 wallchart.",
+    "Interactive 2027 Women's World Cup knockout bracket (R16 to July 25 Maracanã Final), Top-4 seed quadrants, 2023 vs. 2027 paths & printable A4 wallchart.",
   keywords: [
     "2027 Women's World Cup bracket",
     "2027 Women's World Cup knockout bracket predictor",

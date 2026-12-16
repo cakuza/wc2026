@@ -12,7 +12,7 @@ const URL = `${BASE}/womens-world-cup-2027/schedule`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Schedule: All 64 Dates",
   description:
-    "Full chronological 2027 FIFA Women's World Cup Brazil schedule (June 24 – July 25): all 64 matches by day, country/city filters, local kickoff times, .ics sync & printable A4 wallchart.",
+    "Full 2027 FIFA Women's World Cup Brazil schedule (June 24 – July 25): all 64 matches by day, team/city filters, local times, .ics sync & A4 wallchart.",
   keywords: [
     "2027 Women's World Cup schedule",
     "FIFA Women's World Cup 2027 Brazil dates",
