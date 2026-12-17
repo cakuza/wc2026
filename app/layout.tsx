@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
+import { VercelTelemetry } from "@/components/VercelTelemetry";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { TimezoneProvider } from "@/components/TimezoneProvider";
@@ -135,7 +135,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </TimezoneProvider>
           </LanguageProvider>
         </ThemeProvider>
-        <Analytics />
+        <VercelTelemetry />
       </body>
     </html>
   );

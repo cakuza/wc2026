@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
 import type { Lang } from "@/lib/i18n";
 import { buildWwcIcsCalendar, type IcsFilterSpec } from "@/lib/wwc2027/calendarIcs";
-import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
+import { WWC2027_QUALIFIED_TEAMS, WWC2027_STADIUMS } from "@/lib/wwc2027/data";
+import { trackWcmdEvent, type WcmdEventMap } from "@/components/VercelTelemetry";
 import { SIM_GROUP_LETTERS, type SimGroupLetter } from "@/lib/wwc2027/drawSimulator";
 import { wwcCountryName } from "@/lib/wwc2027/i18n";
 
@@ -139,6 +140,31 @@ function defaultTeamForLang(lang: Lang): string {
   }
 }
 
+export function parseIcsTelemetryFromFilename(
+  filename: string,
+): WcmdEventMap["ics_download"] {
+  const trimmed = filename.trim();
+  if (trimmed === "wwc-2027-brazil-all-64-matches.ics") {
+    return { scope: "all", target: "all-64" };
+  }
+  const groupMatch = /^wwc-2027-group-([a-h])\.ics$/i.exec(trimmed);
+  if (groupMatch) {
+    return { scope: "group", target: groupMatch[1].toUpperCase() };
+  }
+  const slugMatch = /^wwc-2027-(.+)\.ics$/i.exec(trimmed);
+  if (slugMatch) {
+    const slug = slugMatch[1].toLowerCase();
+    if (WWC2027_STADIUMS.some((s) => s.slug === slug)) {
+      return { scope: "stadium", target: slug };
+    }
+    return { scope: "team", target: slug };
+  }
+  return {
+    scope: "all",
+    target: trimmed.replace(/\.ics$/i, "").slice(0, 48) || "unknown",
+  };
+}
+
 export function triggerIcsDownload(filename: string, icsContent: string) {
   const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -149,6 +175,7 @@ export function triggerIcsDownload(filename: string, icsContent: string) {
   link.click();
   document.body.removeChild(link);
   window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  trackWcmdEvent("ics_download", parseIcsTelemetryFromFilename(filename));
 }
 
 export function WwcCalendarWallchartBar({
@@ -232,7 +259,16 @@ export function WwcCalendarWallchartBar({
           <button
             type="button"
             data-testid="wwc-print-wallchart-btn"
-            onClick={() => window.print()}
+            onClick={() => {
+              trackWcmdEvent("wallchart_print", {
+                page:
+                  typeof window !== "undefined"
+                    ? window.location.pathname || "/womens-world-cup-2027"
+                    : "/womens-world-cup-2027",
+                lang,
+              });
+              window.print();
+            }}
             className="rounded-md border border-lineStrong bg-surfaceRaised px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
           >
             {c.printBtn}
