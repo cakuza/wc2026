@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
+import { trackWcmdEvent } from "@/components/VercelTelemetry";
 import {
   PLAYOFF_PATHS,
   buildDefaultBracketState,
@@ -294,6 +295,10 @@ export function WwcBracketPredictor() {
     } catch {
       window.prompt(bp.btnCopyLink, shareUrl);
     }
+    trackWcmdEvent("bracket_export", {
+      action: "share_link",
+      champion: tree.champion.key,
+    });
   };
 
   const handleDownloadPng = async () => {
@@ -774,6 +779,10 @@ export function WwcBracketPredictor() {
         a.href = canvas.toDataURL("image/png");
         a.click();
       }
+      trackWcmdEvent("bracket_export", {
+        action: "png",
+        champion: tree.champion.key,
+      });
     } catch {
       // Canvas unavailable
     } finally {
