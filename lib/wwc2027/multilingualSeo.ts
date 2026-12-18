@@ -99,6 +99,7 @@ export const LOCALIZED_WWC_KEYWORDS: Record<LocalizedLang, string[]> = {
     "Entradas Mundial Femenino 2027 preventa Visa precios",
     "Visa para Brasil Mundial Femenino 2027 guía de viaje",
     "Selecciones clasificadas y estadios Brasil 2027",
+    "Repechaje Mundial Femenino 2027 Venezuela El Salvador Haití",
   ],
   fr: [
     "Coupe du Monde Féminine 2027",
@@ -237,12 +238,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/draw": {
       title: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
       description:
-        "Resultado oficial del Sorteo del 11 dic en Río: Grupos A–H confirmados (Brasil vs Nueva Zelanda, España con Argentina, Colombia con Inglaterra, EE. UU. vs Suecia).",
+        "Grupos A–H oficiales del Sorteo en Río y cruces del Repechaje Mundial Femenino 2027: Venezuela–Sudáfrica (D), El Salvador–Austria (A) y Haití–Ghana (E).",
     },
     "/womens-world-cup-2027/teams": {
-      title: "Selecciones Clasificadas Mundial Femenino 2027",
+      title: "Clasificadas y Repechaje Mundial Femenino 2027",
       description:
-        "Lista completa de las 29/32 selecciones clasificadas a Brasil 2027 (España, Brasil, Inglaterra, EE. UU., Colombia, Argentina, México), bombos y repechaje.",
+        "29/32 clasificadas a Brasil 2027 y llaves del Repechaje Mundial Femenino 2027: Venezuela vs Sudáfrica, El Salvador vs Austria y Haití vs Ghana (feb–mar).",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Estadios Mundial Femenino 2027 y Partidos",
@@ -642,6 +643,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "¿Cómo fueron los 4 bombos oficiales y cuándo abre la Preventa Visa?",
       a: "Con el Ranking FIFA del 7 dic 2026: Bombo 1 con Brasil (A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8). La Preventa Exclusiva Visa para los 64 partidos va del 14 dic (10:00 BRT) al 21 dic (06:00 BRT) en FIFA.com/tickets desde R$ 30 (~US$ 5).",
+    },
+    {
+      q: "¿Cuándo se juega el Repechaje Mundial Femenino 2027 y qué rivales tienen Venezuela, El Salvador y Haití?",
+      a: "El Torneo de Repechaje Intercontinental del Mundial Femenino 2027 se disputa del 23 de febrero al 6 de marzo de 2027 con tres finales a partido único ya ubicadas en los grupos oficiales: Ruta 1 El Salvador (#77) vs. Austria (#23) entra al Grupo A (A4, ante Brasil el 4 de julio en Brasilia); Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) va al Grupo D (D4, con Canadá, China e Italia); y Ruta 3 Haití (#45) vs. Ghana (#55) entra al Grupo E (E2, con Alemania, Corea del Sur y Noruega).",
     },
   ],
   fr: [

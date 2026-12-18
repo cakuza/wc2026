@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { breadcrumbLd } from "@/components/BreadcrumbNav";
 import { WwcStadiumsView } from "@/components/wwc2027/WwcStadiumsView";
 import { WWC2027_STADIUMS } from "@/lib/wwc2027/data";
+import { getWwcCopy } from "@/lib/wwc2027/i18n";
 import { buildWwcAlternates } from "@/lib/wwc2027/multilingualSeo";
 
 const BASE = "https://www.worldcupmatchday.com";
@@ -17,6 +18,9 @@ export const metadata: Metadata = {
     "FIFA Women's World Cup 2027 venues",
     "Estadio Itaquera Arena Sao Paulo 2027",
     "Maracana 2027 Women's World Cup Final",
+    "Estádio Jornalista Mário Filho Maracanã 2027",
+    "Porto Alegre 2027 Women's World Cup matches",
+    "Belo Horizonte Mineirao 2027 matches",
     "Brazil 2027 host cities weather June July",
     "where does Brazil play Women's World Cup 2027",
   ],
@@ -70,43 +74,18 @@ export default function Wwc2027StadiumsPage() {
     })),
   };
 
+  const enCopy = getWwcCopy("en");
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Which 8 stadiums and cities host the 2027 FIFA Women's World Cup in Brazil?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The eight official Brazil 2027 host venues are Estádio do Maracanã (Rio de Janeiro, 78,838), Estádio Nacional Mané Garrincha (Brasília, 72,788), Arena Castelão (Fortaleza, 63,903), Estádio Mineirão (Belo Horizonte, 61,927), Estádio Beira-Rio (Porto Alegre, 50,842), Arena Itaquera / Neo Química Arena (São Paulo, 49,205), Arena Fonte Nova (Salvador, 47,915), and Arena de Pernambuco (Recife, 44,300).",
-        },
+    mainEntity: enCopy.stadiumsFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
       },
-      {
-        "@type": "Question",
-        name: "Where does host nation Brazil play its Group A matches in 2027?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Locked into Position A1, host nation Brazil plays its three group-stage matches on June 24, 2027 at Estádio do Maracanã in Rio de Janeiro (Opening Match), June 29 at Arena Itaquera in São Paulo, and July 4 at Estádio Nacional Mané Garrincha in Brasília.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which stadiums host the 2027 Women's World Cup Semi-Finals, Third-Place Match, and Final?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Estádio do Maracanã in Rio de Janeiro hosts one Semi-Final and the July 25, 2027 Final, while Arena Itaquera (São Paulo Stadium) hosts the other Semi-Final and the Third-Place Bronze Final.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the June and July weather like across Brazil's 8 World Cup stadiums?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "June–July is Brazilian winter: Fortaleza (24–31°C), Recife (22–29°C, coastal rainy season), and Salvador (22–28°C, coastal showers) stay tropical; Rio de Janeiro (20–26°C), Brasília (15–26°C, dry 1,120m altitude), Belo Horizonte (15–25°C), and São Paulo (14–23°C) are mild and dry; and Porto Alegre in the south is the coldest venue at 10–19°C.",
-        },
-      },
-    ],
+    })),
   };
 
   return (

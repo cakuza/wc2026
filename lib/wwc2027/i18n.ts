@@ -452,7 +452,7 @@ const EN: WwcCopy = {
   stadiumsFaqs: [
     {
       q: "Which 8 stadiums and cities host the 2027 FIFA Women's World Cup in Brazil?",
-      a: "The eight official Brazil 2027 host venues are Estádio do Maracanã (Rio de Janeiro, 78,838), Estádio Nacional Mané Garrincha (Brasília, 72,788), Arena Castelão (Fortaleza, 63,903), Estádio Mineirão (Belo Horizonte, 61,927), Estádio Beira-Rio (Porto Alegre, 50,842), Arena Itaquera / Neo Química Arena (São Paulo, 49,205), Arena Fonte Nova (Salvador, 47,915), and Arena de Pernambuco (Recife, 44,300).",
+      a: "The eight official Brazil 2027 host venues are Estádio do Maracanã (officially Estádio Jornalista Mário Filho; Rio de Janeiro, 78,838), Estádio Nacional Mané Garrincha (Brasília, 72,788), Arena Castelão (Fortaleza, 63,903), Estádio Mineirão (Belo Horizonte, 61,927), Estádio Beira-Rio (Porto Alegre, 50,842), Arena Itaquera / Neo Química Arena (São Paulo, 49,205), Arena Fonte Nova (Salvador, 47,915), and Arena de Pernambuco (Recife, 44,300).",
     },
     {
       q: "Where does host nation Brazil play its Group A matches in 2027?",
@@ -465,6 +465,14 @@ const EN: WwcCopy = {
     {
       q: "What is the June and July weather like across Brazil's 8 World Cup stadiums?",
       a: "June–July is Brazilian winter: Fortaleza (24–31°C), Recife (22–29°C, coastal rainy season), and Salvador (22–28°C, coastal showers) stay tropical; Rio de Janeiro (20–26°C), Brasília (15–26°C, dry 1,120m altitude), Belo Horizonte (15–25°C), and São Paulo (14–23°C) are mild and dry; and Porto Alegre in the south is the coldest venue at 10–19°C.",
+    },
+    {
+      q: "Why is Neo Química Arena called Arena Itaquera — and why is Maracanã listed as Estádio Jornalista Mário Filho?",
+      a: "Under FIFA tournament naming rules, corporate stadium sponsors are omitted during World Cup play, so Corinthians' Neo Química Arena in eastern São Paulo appears on official match schedules as Arena Itaquera (or São Paulo Stadium, hosting a tournament-high 10 matches including Brazil vs. North Korea on June 29, USA vs. Republic of Ireland on July 4, and Semi-Final 1 on July 20). Meanwhile, Estádio Jornalista Mário Filho is the official municipal name of Rio de Janeiro's Estádio do Maracanã — named after Brazilian sports journalist Mário Filho — which hosts 9 matches led by the June 24 Opening Match and July 25 Final.",
+    },
+    {
+      q: "Which 2027 Women's World Cup matches are played in Porto Alegre and Belo Horizonte?",
+      a: "Estádio Beira-Rio in Porto Alegre (the tournament's coolest winter venue at 10–19°C) hosts 7 matches: Malawi vs. Argentina (Jun 26, #6), United States vs. Philippines (Jun 28, 21:00 BRT, #15), Denmark vs. Morocco (Jun 30, #20), France vs. Cameroon (Jul 3, #28), Australia vs. Malawi (Jul 5, #38), Philippines vs. Republic of Ireland (Jul 8, #48), and Round of 16 Match #53 (1E vs 2F, Jul 12). Estádio Mineirão in Belo Horizonte stages 8 matches: Spain vs. Australia (Jun 26, #5), Japan vs. Mexico (Jun 28, #14), England vs. Colombia (Jun 30, #19), Jamaica vs. Iceland (Jul 2, #27), Argentina vs. Spain (Jul 5, #37), Norway vs. Germany (Jul 7, #42), Round of 16 Match #51 (1B vs 2A, Jul 11), and Quarter-Final Match #57 (Jul 16).",
     },
   ],
 };
@@ -922,6 +930,10 @@ const PT: WwcCopy = {
       q: "Como é o clima em junho e julho nas 8 cidades-sede do Brasil?",
       a: "Junho e julho são inverno no Brasil: Fortaleza (24–31°C), Recife (22–29°C, época chuvosa) e Salvador (22–28°C) têm calor tropical; Rio (20–26°C), Brasília (15–26°C, ar seco a 1.120 m), Belo Horizonte (15–25°C) e São Paulo (14–23°C) têm tempo ameno e seco; e Porto Alegre é a sede mais fria (10–19°C).",
     },
+    {
+      q: "Quais são os jogos da Copa do Mundo Feminina 2027 em Porto Alegre (Beira-Rio) e Belo Horizonte (Mineirão)?",
+      a: "O Estádio Beira-Rio, em Porto Alegre (sede mais fria do torneio, 10–19°C), recebe 7 jogos: Malawi x Argentina (26 jun), Estados Unidos x Filipinas (28 jun, 21h00 BRT), Dinamarca x Marrocos (30 jun), França x Camarões (3 jul), Austrália x Malawi (5 jul), Filipinas x Irlanda (8 jul) e as Oitavas de Final #53 (1E x 2F, 12 jul). Já o Mineirão, em Belo Horizonte, sedia 8 partidas, incluindo Espanha x Austrália (26 jun), Japão x México (28 jun), Inglaterra x Colômbia (30 jun), Argentina x Espanha (5 jul), Noruega x Alemanha (7 jul), Oitavas #51 (11 jul) e Quartas de Final #57 (16 jul).",
+    },
   ],
 };
 
@@ -1054,7 +1066,7 @@ const ES: WwcCopy = {
     "Las 32 posiciones (A1–H4) reflejan el sorteo oficial del 11 de diciembre en el MAM Río, incluido el debut Brasil vs. Nueva Zelanda en el Maracaná (24 jun) y Suecia vs. EE. UU. en Brasilia (8 jul).",
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Ruta Repechaje",
-  drawPlayoffHeading: "Rutas del Repechaje Mundial Ubicadas en los Grupos A, D y E",
+  drawPlayoffHeading: "Repechaje Mundial Femenino 2027: Llaves en los Grupos A, D y E",
   drawPlayoffBody:
     "Las tres finales a partido único del repechaje mundial (23 feb – 6 mar 2027) ya conocen su grupo tras el sorteo del 11 dic: Ruta 1 Austria (#23) vs. El Salvador (#77) va al Grupo A (A4, contra Brasil el 4 jul en Brasilia) · Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) va al Grupo D (D4 con Canadá, China e Italia) · Ruta 3 Haití (#45) vs. Ghana (#55) va al Grupo E (E2 con Alemania, Corea del Sur y Noruega).",
   drawCtaTeams: (c) => `Ver las ${c} Clasificadas`,
@@ -1094,7 +1106,7 @@ const ES: WwcCopy = {
   teamsAzPlayoffNote:
     "Repechaje mundial (23 feb – 6 mar 2027) ubicado el 11 dic: Ruta 1 Austria (#23) vs. El Salvador (#77) → Grupo A (A4) · Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) → Grupo D (D4) · Ruta 3 Haití (#45) vs. Ghana (#55) → Grupo E (E2).",
   teamsCtaTickets: "Guía de Entradas y Viaje →",
-  teamsFaqHeading: "Preguntas Frecuentes: Selecciones Clasificadas y Repechaje 2027",
+  teamsFaqHeading: "Preguntas Frecuentes: Clasificadas y Repechaje Mundial Femenino 2027",
   teamsFaqs: [
     {
       q: "¿Cuáles son los 29 países clasificados al Mundial Femenino (Mundial Femenil) 2027?",
@@ -1105,8 +1117,8 @@ const ES: WwcCopy = {
       a: "España lidera el Grupo C junto a Australia, Argentina y Malaui; México comparte el Grupo G con Japón, Países Bajos y Argelia; Colombia juega en el Grupo B frente a Inglaterra, Dinamarca y Marruecos; y EE. UU. encabeza el Grupo H ante Suecia, Irlanda y Filipinas.",
     },
     {
-      q: "¿Cómo se deciden las últimas 3 plazas en el repechaje de febrero y marzo de 2027?",
-      a: "Tres finales a partido único (23 feb – 6 mar 2027) completan los cupos ya ubicados en el sorteo: Ruta 1 Austria vs. El Salvador va al Grupo A (A4, ante Brasil el 4 jul en Brasilia), Ruta 2 Venezuela vs. Sudáfrica al Grupo D (D4) y Ruta 3 Haití vs. Ghana al Grupo E (E2).",
+      q: "¿Cuándo se juega el Repechaje Mundial Femenino 2027 y cómo se definen las últimas 3 plazas?",
+      a: "El Repechaje Mundial Femenino 2027 (Torneo de Repechaje Intercontinental de la FIFA) se juega del 23 de febrero al 6 de marzo de 2027 con tres finales a partido único cuyos ganadores ya tienen grupo asignado desde el sorteo del 11 de diciembre: Ruta 1 El Salvador (#77) vs. Austria (#23) va al Grupo A (posición A4, enfrentando a Brasil el 4 de julio en Brasilia); Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) entra al Grupo D (D4, junto a Canadá, China e Italia); y Ruta 3 Haití (#45) vs. Ghana (#55) va al Grupo E (E2, con Alemania, Corea del Sur y Noruega).",
     },
     {
       q: "¿Qué selecciones debutan en la Copa Mundial Femenina en Brasil 2027?",
