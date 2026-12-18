@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import {
   Theme,
   DEFAULT_THEME,
@@ -30,10 +30,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return resolveInitialTheme();
   });
 
-  const isTransitioningRef = useRef(false);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  // Synchronize state and DOM
+  // Synchronize state and DOM synchronously so tall pages never render split ViewTransition textures
   const updateTheme = useCallback((newTheme: Theme, isExplicitUserAction = false) => {
     if (isExplicitUserAction) {
       setStoredTheme(newTheme);
@@ -42,48 +39,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(newTheme);
   }, []);
 
-  const changeThemeWithTransition = useCallback((nextTheme: Theme) => {
-    if (isTransitioningRef.current) return;
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const supportsViewTransition =
-      typeof document !== "undefined" && "startViewTransition" in document;
-
-    if (!supportsViewTransition || prefersReducedMotion) {
-      updateTheme(nextTheme, true);
-      return;
-    }
-
-    isTransitioningRef.current = true;
-    setIsTransitioning(true);
-
-    try {
-      const transition = (document as any).startViewTransition(() => {
-        updateTheme(nextTheme, true);
-      });
-
-      transition.finished.finally(() => {
-        isTransitioningRef.current = false;
-        setIsTransitioning(false);
-      });
-    } catch (e) {
-      updateTheme(nextTheme, true);
-      isTransitioningRef.current = false;
-      setIsTransitioning(false);
-    }
-  }, [updateTheme]);
-
   const toggleTheme = useCallback(() => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    changeThemeWithTransition(nextTheme);
-  }, [theme, changeThemeWithTransition]);
+    updateTheme(nextTheme, true);
+  }, [theme, updateTheme]);
 
   const setTheme = useCallback((newTheme: Theme) => {
-    changeThemeWithTransition(newTheme);
-  }, [changeThemeWithTransition]);
+    updateTheme(newTheme, true);
+  }, [updateTheme]);
 
   // Sync explicit theme preference across tabs; default to Dark when unset
   useEffect(() => {
@@ -107,7 +70,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, isTransitioning }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, isTransitioning: false }}>
       {children}
     </ThemeContext.Provider>
   );
