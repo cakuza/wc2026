@@ -10,7 +10,7 @@ import { articleSchema } from "@/lib/schema";
 const BASE_URL = "https://www.worldcupmatchday.com";
 const PAGE_URL = `${BASE_URL}/world-cup-iconic-names-and-culture`;
 const ARTICLE_DATE_PUBLISHED = "2026-12-10T01:05:00+03:00";
-const ARTICLE_DATE_MODIFIED = "2026-12-10T13:48:00+03:00";
+const ARTICLE_DATE_MODIFIED = "2026-12-18T19:00:00+03:00";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -107,6 +107,7 @@ type NextWaveCohort = {
   eyebrow: string;
   givenNameFocus: string;
   players: string;
+  country: string;
   flag: string;
   portraits: { src: string; alt: string; pos: string }[];
   catalyst: string;
@@ -120,6 +121,7 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     eyebrow: "Post-Title Regional Pattern",
     givenNameFocus: "Ferran",
     players: "Ferran Torres · Spain",
+    country: "Spain",
     flag: "es",
     portraits: [
       {
@@ -138,6 +140,7 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     eyebrow: "Shirt Diminutive → Given Name",
     givenNameFocus: "Rodri",
     players: "Rodri (Rodrigo Hernández) · Spain",
+    country: "Spain",
     flag: "es",
     portraits: [
       {
@@ -156,6 +159,7 @@ const NEXT_WAVE_2026_COHORT: NextWaveCohort[] = [
     eyebrow: "Mainstream vs. Rare Name",
     givenNameFocus: "Jude & Bukayo",
     players: "Bellingham & Saka · England",
+    country: "England",
     flag: "gb-eng",
     portraits: [
       {
@@ -233,16 +237,17 @@ export default function WorldCupIconicNamesAndCulturePage() {
         {/* Magazine-Grade Visual Hero + Integrated 4-Tile Almanac Strip */}
         <header className="overflow-hidden rounded-2xl border border-lineStrong bg-surface">
           <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="pointer-events-none absolute inset-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg"
-                alt=""
+                alt="Estádio do Maracanã in Rio de Janeiro, host stadium of the 2027 Women's World Cup Final"
                 width={1200}
                 height={750}
                 className="h-full w-full object-cover object-center opacity-25"
               />
               <div
+                aria-hidden="true"
                 className="absolute inset-0"
                 style={{
                   background:
@@ -421,7 +426,7 @@ export default function WorldCupIconicNamesAndCulturePage() {
 
                   <div className="mt-3.5">
                     <div className="flex items-center gap-2">
-                      <Flag code={card.flag} alt="" width={18} height={13} />
+                      <Flag code={card.flag} name={`${card.country} flag`} width={18} height={13} />
                       <h3 className="font-heading text-lg font-black uppercase tracking-wide text-ink">
                         {card.givenNameFocus}
                       </h3>
@@ -503,7 +508,7 @@ export default function WorldCupIconicNamesAndCulturePage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <Flag code="br" alt="" width={20} height={14} />
+                    <Flag code="br" name="Brazil flag" width={20} height={14} />
                     <h3 className="font-heading text-lg font-black uppercase tracking-wide text-ink">
                       {legend.name}
                     </h3>

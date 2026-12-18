@@ -38,14 +38,24 @@ for (const lang of LOCALIZED_LANGS) {
     check(!seenTitles.has(seo.title), `Unique title for ${lang}${path}: "${seo.title}"`);
     seenTitles.add(seo.title);
     check(
-      seo.description.length >= (lang === "ja" ? 50 : 80),
-      `${lang}${path} description >= ${lang === "ja" ? 50 : 80} chars (got ${seo.description.length})`,
+      seo.description.length >= (lang === "ja" ? 105 : 80),
+      `${lang}${path} description >= ${lang === "ja" ? 105 : 80} chars (got ${seo.description.length})`,
     );
     check(
-      seo.description.length <= 165,
-      `${lang}${path} description <= 165 chars (got ${seo.description.length})`,
+      seo.description.length <= (lang === "ja" ? 155 : 165),
+      `${lang}${path} description <= ${lang === "ja" ? 155 : 165} chars (got ${seo.description.length})`,
     );
   }
+}
+
+// 3b. Iconic names & culture page must not emit empty alt="" strings
+for (const relFile of [
+  "app/world-cup-iconic-names-and-culture/page.tsx",
+  "components/WorldCupNamingExplorer.tsx",
+  "components/Brazil2027StarsShowcase.tsx",
+]) {
+  const src = readFileSync(join(process.cwd(), relFile), "utf8");
+  check(!src.includes('alt=""'), `${relFile} contains zero empty alt="" attributes`);
 }
 
 const ALL_LANGS: readonly Lang[] = ["en", ...LOCALIZED_LANGS];

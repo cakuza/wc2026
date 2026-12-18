@@ -320,7 +320,7 @@ export function Brazil2027StarsShowcase() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Flag code={s.flagCode} alt="" width={18} height={13} />
+                    <Flag code={s.flagCode} name={`${s.country} flag`} width={18} height={13} />
                     <h4 className="font-heading text-base font-black uppercase tracking-wide text-ink sm:text-lg">
                       {s.givenName}
                     </h4>
