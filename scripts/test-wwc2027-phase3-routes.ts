@@ -159,9 +159,10 @@ check(SCHEDULE_COPY_CHECK(), "EN/PT schedule live assertions covered");
     groupFaqText.includes("Group of Death") &&
       groupFaqText.includes("1,847") &&
       groupFaqText.includes("17.5") &&
+      groupFaqText.includes("all four confirmed qualifiers already inside the top 40") &&
       groupFaqText.includes("Philippines") &&
       groupFaqText.includes("08:00 PHT"),
-    "EN group FAQs cover Group of Death (1,847 Elo / 17.5 avg rank) and Philippines PHT schedule",
+    "EN group FAQs cover Group of Death (1,847 Elo / 17.5 avg rank, confirmed-qualifiers precision) and Philippines PHT schedule",
   );
 }
 

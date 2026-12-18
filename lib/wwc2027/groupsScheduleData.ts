@@ -364,7 +364,7 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "Which group is the 2027 Women's World Cup Group of Death?",
-        a: "Two groups top the statistical Group of Death rankings depending on the metric: Group B ranks #1 by Top-3 weighted Elo power (1,847), pairing European champions England (#2), Denmark (#11), 2023 quarter-finalists Colombia (#22), and 2023 Round-of-16 side Morocco (#65). By four-team average FIFA ranking, Group H is the tightest group in the draw (17.5 average rank — the only group with all four teams inside the top 40: United States #4, Sweden #10, Republic of Ireland #17, and Philippines #39), while Group E (1,838 Elo power) pairs two past World Cup winners in Germany (#3) and Norway (#13) alongside South Korea (#20) and Play-Off Path 3 (Haiti or Ghana).",
+        a: "Two groups top the statistical Group of Death rankings depending on the metric: Group B ranks #1 by Top-3 weighted Elo power (1,847), pairing European champions England (#2), Denmark (#11), 2023 quarter-finalists Colombia (#22), and 2023 Round-of-16 side Morocco (#65). By four-team average FIFA ranking, Group H is the tightest group in the draw (17.5 average rank — the only group with all four confirmed qualifiers already inside the top 40: United States #4, Sweden #10, Republic of Ireland #17, and Philippines #39), while Group E (1,838 Elo power) pairs two past World Cup winners in Germany (#3) and Norway (#13) alongside South Korea (#20) and Play-Off Path 3 (Haiti or Ghana).",
       },
       {
         q: "When and where do the Philippines (Filipinas) play in Group H at Brazil 2027?",
