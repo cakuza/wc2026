@@ -702,7 +702,7 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     streetAddress: "Av. Pres. Castelo Branco, Portão 3 — Maracanã",
     postalCode: "20271-130",
     description:
-      "Brazil's largest tournament stadium hosts the June 24 Group A opening match (Brazil vs. New Zealand), a quarter-final, one semi-final, and the July 25 Final.",
+      "Officially named Estádio Jornalista Mário Filho, Brazil's largest tournament stadium (78,838) stages 9 matches, led by the June 24 Group A opener (Brazil vs. New Zealand), England vs. Denmark (Jul 5), Quarter-Final #58, Semi-Final #62, and the July 25 Final.",
     womensFootballNote:
       "Hosted the 2016 Olympic Women's Football gold-medal final and Brazil's semi-final in front of more than 70,000 spectators.",
     image: "/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg",
@@ -725,11 +725,11 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -23.5453,
     lon: -46.4743,
     capacity: 49205,
-    keyMatches: "Brazil vs. North Korea (Jun 29), Quarter-final, Semi-final & Third-place Match",
+    keyMatches: "England vs. Morocco (Jun 25), Brazil vs. North Korea (Jun 29), USA vs. Ireland (Jul 4), QF, Semi-Final & Third-Place Match",
     streetAddress: "Av. Miguel Ignácio Curi, 111 — Artur Alvim",
     postalCode: "08295-005",
     description:
-      "Located in eastern São Paulo, this 2014 World Cup venue has steep stands close to the touchline and stages a quarter-final, one semi-final, and the third-place match.",
+      "Listed by FIFA without corporate naming as Arena Itaquera (Corinthians' Neo Química Arena), eastern São Paulo's tight-touchline stadium hosts a tournament-high 10 matches, including Quarter-Final #60, Semi-Final #61, and the July 24 Third-Place Match.",
     womensFootballNote:
       "Home ground of Corinthians Feminino, whose matches regularly draw Brasileirão Feminino crowds above 40,000.",
     image: "/images/wwc2027/stadiums/arena-itaquera-sao-paulo.jpg",
@@ -779,11 +779,11 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -19.8659,
     lon: -43.9711,
     capacity: 61927,
-    keyMatches: "Group stage, Round of 16 & Quarter-final (Jul 16)",
+    keyMatches: "Spain vs. Australia (Jun 26), England vs. Colombia (Jun 30), Norway vs. Germany (Jul 7), R16 & Quarter-Final (Jul 16)",
     streetAddress: "Av. Antônio Abrahão Caram, 1001 — São José",
     postalCode: "31275-000",
     description:
-      "Belo Horizonte's two-tier stadium sits in the Pampulha district and typically sees mild, dry evening conditions in June and July.",
+      "Belo Horizonte's 61,927-seat Pampulha venue hosts 8 fixtures — including Spain vs. Australia, England vs. Colombia, Norway vs. Germany, and Quarter-Final #57 — in mild, dry winter evenings.",
     womensFootballNote:
       "Hosted the 2016 Olympic women's quarter-final between Brazil and Australia (decided on penalties) and a semi-final.",
     image: "/images/wwc2027/stadiums/mineirao-belo-horizonte.jpg",
@@ -833,11 +833,11 @@ export const WWC2027_STADIUMS: WwcStadium[] = [
     lat: -30.0655,
     lon: -51.2361,
     capacity: 50842,
-    keyMatches: "USA vs. Philippines (Jun 28), France vs. Cameroon (Jul 3) & Round of 16",
+    keyMatches: "USA vs. Philippines (Jun 28), France vs. Cameroon (Jul 3), Philippines vs. Ireland (Jul 8) & Round of 16 (Jul 12)",
     streetAddress: "Av. Padre Cacique, 891 — Praia de Belas",
     postalCode: "90810-240",
     description:
-      "Set beside Lake Guaíba in Porto Alegre, Beira-Rio is the coolest stadium of the eight, with June–July winter temperatures around 10–19°C.",
+      "Set beside Lake Guaíba in Porto Alegre, Beira-Rio is the coolest venue of the eight (10–19°C in June–July) and hosts 7 matches, including two Philippines Group H fixtures and Round of 16 Match #53.",
     womensFootballNote:
       "Home stadium of Internacional Feminino and a regular host for women's domestic knockout matches in Rio Grande do Sul.",
     image: "/images/wwc2027/stadiums/beira-rio-porto-alegre.jpg",

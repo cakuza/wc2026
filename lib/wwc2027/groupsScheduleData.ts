@@ -362,6 +362,14 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
         q: "How can fans buy tickets for specific group or knockout matches?",
         a: "FIFA's Exclusive Visa Presale covers all 64 matches from December 14 (10:00 BRT) to December 21 (06:00 BRT), 2026 at FIFA.com/tickets, with category prices starting from BRL 30 (~$5 USD; BRL 15 Brazilian meia-entrada).",
       },
+      {
+        q: "Which group is the 2027 Women's World Cup Group of Death?",
+        a: "Two groups top the statistical Group of Death rankings depending on the metric: Group B ranks #1 by Top-3 weighted Elo power (1,847), pairing European champions England (#2), Denmark (#11), 2023 quarter-finalists Colombia (#22), and 2023 Round-of-16 side Morocco (#65). By four-team average FIFA ranking, Group H is the tightest group in the draw (17.5 average rank — the only group with all four teams inside the top 40: United States #4, Sweden #10, Republic of Ireland #17, and Philippines #39), while Group E (1,838 Elo power) pairs two past World Cup winners in Germany (#3) and Norway (#13) alongside South Korea (#20) and Play-Off Path 3 (Haiti or Ghana).",
+      },
+      {
+        q: "When and where do the Philippines (Filipinas) play in Group H at Brazil 2027?",
+        a: "Drawn into slot H2 from Pot 4 (FIFA #39), the Philippines play three Group H fixtures across two cities: Matchday 1 vs. United States on Monday, June 28, 2027 at 21:00 BRT (Tuesday, June 29 at 08:00 PHT Manila) at Estádio Beira-Rio in Porto Alegre (Match #15); Matchday 2 vs. Sweden on Sunday, July 4 at 13:00 BRT (Monday, July 5 at 00:00 PHT) at Arena Castelão in Fortaleza (Match #31); and Matchday 3 vs. Republic of Ireland on Thursday, July 8 at 21:00 BRT (Friday, July 9 at 08:00 PHT) back at Estádio Beira-Rio in Porto Alegre (Match #48).",
+      },
     ],
   },
   tr: {

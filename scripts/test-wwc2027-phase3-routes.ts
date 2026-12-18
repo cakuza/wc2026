@@ -2,9 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang } from "@/lib/i18n";
-import { WWC2027_GROUP_FIXTURES, WWC2027_KNOCKOUT_FIXTURES } from "@/lib/wwc2027/groupsScheduleData";
+import { WWC2027_GROUP_FIXTURES, WWC2027_KNOCKOUT_FIXTURES, getWwcGroupsPageCopy } from "@/lib/wwc2027/groupsScheduleData";
 import { getWwcCopy } from "@/lib/wwc2027/i18n";
-import { LOCALIZED_LANGS, LOCALIZED_WWC_SEO, WWC_SECTION_PATHS } from "@/lib/wwc2027/multilingualSeo";
+import {
+  LOCALIZED_DRAW_FAQS,
+  LOCALIZED_LANGS,
+  LOCALIZED_WWC_SEO,
+  WWC_SECTION_PATHS,
+} from "@/lib/wwc2027/multilingualSeo";
 import { getBracketCopy, getScheduleCopy } from "@/lib/wwc2027/scheduleBracketCopy";
 
 let checks = 0;
@@ -115,6 +120,49 @@ check(SCHEDULE_COPY_CHECK(), "EN/PT schedule live assertions covered");
   );
   check(globalsCss.includes("#065f46"), "Light-mode high-contrast emerald override (#065f46) present");
   check(globalsCss.includes("#92400e"), "Light-mode high-contrast amber override (#92400e) present");
+}
+
+// 8. Google Trends + Spanish Repechaje SEO & FAQ parity assertions
+{
+  const esTeamsSeo = LOCALIZED_WWC_SEO.es["/womens-world-cup-2027/teams"];
+  const esDrawSeo = LOCALIZED_WWC_SEO.es["/womens-world-cup-2027/draw"];
+  check(esTeamsSeo.title.includes("Repechaje Mundial Femenino 2027"), "ES /teams SEO title targets Repechaje Mundial Femenino 2027");
+  check(esTeamsSeo.description.includes("Repechaje Mundial Femenino 2027"), "ES /teams SEO description targets Repechaje Mundial Femenino 2027");
+  check(esDrawSeo.description.includes("Repechaje Mundial Femenino 2027"), "ES /draw SEO description targets Repechaje Mundial Femenino 2027");
+  check(
+    LOCALIZED_DRAW_FAQS.es.some((f) => f.q.includes("Repechaje Mundial Femenino 2027") && f.a.includes("Venezuela") && f.a.includes("El Salvador")),
+    "ES draw FAQs include Repechaje Mundial Femenino 2027 details",
+  );
+  check(
+    getWwcCopy("es").teamsFaqs.some((f) => f.q.includes("Repechaje Mundial Femenino 2027") && f.a.includes("Haití")),
+    "ES teams FAQs include Repechaje Mundial Femenino 2027 details",
+  );
+
+  const enStadiumFaqs = getWwcCopy("en").stadiumsFaqs;
+  const stadiumFaqText = enStadiumFaqs.map((f) => `${f.q} ${f.a}`).join(" ");
+  check(
+    stadiumFaqText.includes("Estádio Jornalista Mário Filho") &&
+      stadiumFaqText.includes("Arena Itaquera") &&
+      stadiumFaqText.includes("Porto Alegre") &&
+      stadiumFaqText.includes("Belo Horizonte"),
+    "EN stadium FAQs cover official tournament & municipal names plus Porto Alegre and Belo Horizonte",
+  );
+  const stadiumsPageSrc = readFileSync(join(process.cwd(), "app/womens-world-cup-2027/stadiums/page.tsx"), "utf8");
+  check(
+    stadiumsPageSrc.includes("stadiumsFaqs.map"),
+    "app/womens-world-cup-2027/stadiums/page.tsx derives FAQPage JSON-LD from getWwcCopy('en').stadiumsFaqs",
+  );
+
+  const enGroupFaqs = getWwcGroupsPageCopy("en").faqs;
+  const groupFaqText = enGroupFaqs.map((f) => `${f.q} ${f.a}`).join(" ");
+  check(
+    groupFaqText.includes("Group of Death") &&
+      groupFaqText.includes("1,847") &&
+      groupFaqText.includes("17.5") &&
+      groupFaqText.includes("Philippines") &&
+      groupFaqText.includes("08:00 PHT"),
+    "EN group FAQs cover Group of Death (1,847 Elo / 17.5 avg rank) and Philippines PHT schedule",
+  );
 }
 
 function SCHEDULE_COPY_CHECK(): boolean {
