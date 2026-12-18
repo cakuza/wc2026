@@ -163,7 +163,7 @@ function EditionToggle({
         aria-pressed={edition === "2027"}
         onClick={() => onSelect("2027")}
         className={`whitespace-nowrap rounded font-heading font-extrabold uppercase tracking-wider transition ${
-          compact ? "px-1.5 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]"
+          compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
         } ${
           edition === "2027"
             ? "bg-accent text-onAccent shadow-sm"
@@ -177,7 +177,7 @@ function EditionToggle({
         aria-pressed={edition === "2026"}
         onClick={() => onSelect("2026")}
         className={`whitespace-nowrap rounded font-heading font-extrabold uppercase tracking-wider transition ${
-          compact ? "px-1.5 py-0.5 text-[10px]" : "px-2.5 py-1 text-[11px]"
+          compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
         } ${
           edition === "2026"
             ? "bg-accent text-onAccent shadow-sm"
@@ -202,6 +202,8 @@ function MobileDrawer({
   label2027,
   label2026,
   wwcLinks,
+  showWinnersHistoryLink,
+  vaultLinks,
 }: {
   open: boolean;
   onClose: () => void;
@@ -214,6 +216,8 @@ function MobileDrawer({
   label2027: string;
   label2026: string;
   wwcLinks: { href: string; label: string }[];
+  showWinnersHistoryLink: boolean;
+  vaultLinks: { href: string; label: string }[];
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
@@ -268,9 +272,18 @@ function MobileDrawer({
   if (!open) return null;
 
   const secondary2026 = getSecondaryLinks(isTournamentComplete);
+  const drawer2026Links = [
+    ...vaultLinks,
+    ...secondary2026
+      .filter((s) => !vaultLinks.some((v) => v.href === s.href))
+      .map((s) => ({
+        href: s.href,
+        label: lang === "en" ? (s.label ?? t(s.key)) : t(s.key),
+      })),
+  ];
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t("nav_more")}>
+    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={t("nav_more")}>
       <button
         type="button"
         aria-label={t("nav_more")}
@@ -354,6 +367,20 @@ function MobileDrawer({
                   </Link>
                 );
               })}
+              {showWinnersHistoryLink && (
+                <Link
+                  href="/womens-world-cup-2027/winners-history"
+                  onClick={onClose}
+                  aria-current={pathname === "/womens-world-cup-2027/winners-history" ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide transition ${
+                    pathname === "/womens-world-cup-2027/winners-history"
+                      ? "bg-accent text-onAccent"
+                      : "text-muted hover:bg-hover hover:text-ink"
+                  }`}
+                >
+                  Winners &amp; History (1991–2027)
+                </Link>
+              )}
               <div className="my-2 border-t border-line" />
               <Link
                 href="/world-cup-2026"
@@ -385,7 +412,7 @@ function MobileDrawer({
               </Link>
             </>
           ) : (
-            secondary2026.map((l) => {
+            drawer2026Links.map((l) => {
               const active = isActive(pathname, l.href);
               return (
                 <Link
@@ -397,7 +424,7 @@ function MobileDrawer({
                     active ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
                   }`}
                 >
-                  {lang === "en" ? (l.label ?? t(l.key)) : t(l.key)}
+                  {l.label}
                 </Link>
               );
             })
@@ -455,6 +482,20 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
     (l) => l.href !== "/womens-world-cup-2027",
   );
 
+  const isMoreActive =
+    edition === "2027"
+      ? strippedPathname === "/womens-world-cup-2027/tickets" ||
+        strippedPathname === "/womens-world-cup-2027/stadiums" ||
+        strippedPathname === "/womens-world-cup-2027/draw" ||
+        strippedPathname === "/womens-world-cup-2027/winners-history"
+      : isActive(pathname, "/today") ||
+        isActive(pathname, "/schedule") ||
+        isActive(pathname, "/world-cup-schedule-local-time") ||
+        isActive(pathname, "/matchday-hub") ||
+        isActive(pathname, "/quiz") ||
+        isActive(pathname, "/about") ||
+        isActive(pathname, "/faq");
+
   // Mobile 4-slot primary bar — Overview, Schedule, Groups, Bracket.
   const mobilePrimary2027 = wwcAllLinks.slice(0, 4);
 
@@ -467,7 +508,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   return (
     <header className="sticky top-0 z-40 border-b-[3px] border-accent bg-header">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-4">
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-4 lg:gap-5">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 lg:gap-3.5 xl:gap-4">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-1.5"
@@ -478,7 +519,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
               }
             }}
           >
-            <span className="whitespace-nowrap font-heading text-[13.5px] font-extrabold tracking-tight text-ink sm:text-xl">
+            <span className="whitespace-nowrap font-heading text-[13.5px] font-extrabold tracking-tight text-ink sm:text-lg xl:text-xl">
               WorldCupMatchDay
             </span>
           </Link>
@@ -504,24 +545,28 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
             />
           </div>
 
-          {/* Contextual Desktop Nav — strictly scoped to the active edition */}
+          {/* Contextual Desktop Nav — strictly scoped to the active edition; responsive progressive visibility prevents header overflow */}
           <nav
             aria-label={edition === "2027" ? "2027 Women's World Cup" : "2026 World Cup Vault"}
-            className="hidden items-center gap-1 border-s border-line ps-4 lg:flex"
+            className="hidden min-w-0 items-center gap-0.5 border-s border-line ps-3 lg:flex xl:gap-1 xl:ps-3.5"
           >
             {edition === "2027"
-              ? wwcDesktopLinks.map((l) => {
+              ? wwcDesktopLinks.map((l, idx) => {
                   const active =
                     strippedPathname === l.basePath ||
                     (pathname === "/" && l.basePath === "/womens-world-cup-2027");
+                  const visClass =
+                    idx < 4
+                      ? "inline-flex "
+                      : idx < 6
+                        ? "hidden xl:inline-flex "
+                        : "hidden ";
                   return (
                     <Link
                       key={l.href}
                       href={l.href}
                       aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap rounded px-1.5 py-2 font-heading text-[12.5px] font-bold uppercase tracking-wide transition xl:px-2.5 xl:text-sm ${
-                        l.basePath === "/womens-world-cup-2027/stadiums" ? "hidden xl:inline-flex " : ""
-                      }${
+                      className={`${visClass}whitespace-nowrap rounded px-1.5 py-1.5 font-heading text-[12px] font-bold uppercase tracking-wide transition xl:px-2 xl:text-[12.5px] ${
                         active
                           ? "bg-accent text-onAccent"
                           : "text-muted hover:bg-hover hover:text-ink"
@@ -531,16 +576,22 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                     </Link>
                   );
                 })
-              : vaultDesktopLinks.map((l) => {
+              : vaultDesktopLinks.map((l, idx) => {
                   const active =
                     isActive(pathname, l.href) ||
                     (pathname === "/" && l.href === "/world-cup-2026");
+                  const visClass =
+                    idx < 4
+                      ? "inline-flex "
+                      : idx < 6
+                        ? "hidden xl:inline-flex "
+                        : "hidden ";
                   return (
                     <Link
                       key={l.href}
                       href={l.href}
                       aria-current={active ? "page" : undefined}
-                      className={`whitespace-nowrap rounded px-2 py-2 font-heading text-[13px] font-bold uppercase tracking-wide transition ${
+                      className={`${visClass}whitespace-nowrap rounded px-1.5 py-1.5 font-heading text-[12px] font-bold uppercase tracking-wide transition xl:px-2 xl:text-[12.5px] ${
                         active
                           ? "bg-accent text-onAccent"
                           : "text-muted hover:bg-hover hover:text-ink"
@@ -550,10 +601,26 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                     </Link>
                   );
                 })}
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+              className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-1.5 py-1.5 font-heading text-[12px] font-bold uppercase tracking-wide transition xl:px-2 xl:text-[12.5px] ${
+                menuOpen || isMoreActive
+                  ? "bg-accent text-onAccent"
+                  : "text-muted hover:bg-hover hover:text-ink"
+              }`}
+            >
+              <span>{t("nav_more")}</span>
+              <span aria-hidden="true" className="text-[10px] leading-none">
+                ▾
+              </span>
+            </button>
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div className="hidden sm:block">
             <QuickSearch />
           </div>
@@ -617,6 +684,8 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
         label2027={label2027}
         label2026={label2026}
         wwcLinks={wwcAllLinks}
+        showWinnersHistoryLink={!routeLang && lang === "en"}
+        vaultLinks={vaultDesktopLinks.map((l) => ({ href: l.href, label: navText(l) }))}
       />
     </header>
   );
