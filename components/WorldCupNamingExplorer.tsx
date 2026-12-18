@@ -464,7 +464,7 @@ export function WorldCupNamingExplorer() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Flag code={star.flagCode} alt="" width={20} height={14} />
+                        <Flag code={star.flagCode} name={`${star.country} flag`} width={20} height={14} />
                         <h3 className="font-heading text-xl font-black uppercase tracking-wide text-ink">
                           {star.givenName}
                         </h3>
