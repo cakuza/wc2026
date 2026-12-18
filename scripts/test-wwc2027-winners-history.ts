@@ -79,6 +79,49 @@ const h1Count = (noScript.match(/<h1\b/g) || []).length;
 check(h1Count === 1, `winners-history renders exactly one <h1> (got ${h1Count})`);
 check(!rawHtml.includes('alt=""'), "winners-history emits zero empty alt attributes");
 
+// Visual kit portraits, dual Germany+Norway flags, and stacked responsive tables
+check(
+  rawHtml.includes("/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg"),
+  "winners-history renders Maracanã backdrop image",
+);
+for (const kitImg of [
+  "/images/culture/alexia-putellas.jpg",
+  "/images/culture/sophia-wilson.jpg",
+  "/images/culture/ada-hegerberg.jpg",
+  "/images/culture/hinata-miyazawa.jpg",
+  "/images/culture/marta.jpg",
+  "/images/culture/gabi-portilho.jpg",
+]) {
+  check(rawHtml.includes(kitImg), `winners-history uses match-kit portrait ${kitImg}`);
+}
+check(!rawHtml.includes("mia-hamm.jpg"), "winners-history avoids civilian-jacket mia-hamm.jpg");
+check(
+  rawHtml.includes("https://flagcdn.com/w80/de.png") && rawHtml.includes("https://flagcdn.com/w80/no.png"),
+  "winners-history renders both Germany and Norway flags",
+);
+check(
+  rawHtml.includes("wwc-table-wrapper") && rawHtml.includes("wwc-stack-table") && !rawHtml.includes("min-w-[820px]"),
+  "winners-history uses stacked responsive tables without fixed 820px mobile overflow",
+);
+
+// /tickets visual parity & zero empty alts (EN + TR + AR)
+for (const ticketRel of [
+  "womens-world-cup-2027/tickets.html",
+  "tr/womens-world-cup-2027/tickets.html",
+  "ar/womens-world-cup-2027/tickets.html",
+]) {
+  const tkPath = join(OUT_DIR, ticketRel);
+  check(existsSync(tkPath), `out/${ticketRel} exists`);
+  const tkHtml = readFileSync(tkPath, "utf8").replace(/<!-- -->/g, "");
+  check(!tkHtml.includes('alt=""'), `${ticketRel} emits zero empty alt attributes`);
+  check(
+    tkHtml.includes("/images/wwc2027/stadiums/maracana-rio-de-janeiro.jpg") &&
+      tkHtml.includes("https://flagcdn.com/w80/us.png") &&
+      tkHtml.includes("https://flagcdn.com/w80/br.png"),
+    `${ticketRel} renders Maracanã hero and country flags`,
+  );
+}
+
 const BANNED_AI_PHRASES = [
   "cathedral of football",
   "sets the stage",

@@ -183,6 +183,7 @@ html[data-theme="light"] .text-amber-500 {
   }
 
   .wwc-table-wrapper tbody tr {
+    width: auto;
     margin: 0.75rem;
     border: 1px solid rgb(var(--color-line));
     border-radius: 0.75rem;
