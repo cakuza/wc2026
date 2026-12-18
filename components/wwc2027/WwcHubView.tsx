@@ -82,6 +82,14 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             >
               {wwc.crumbWatch} →
             </Link>
+            {lang === "en" && (
+              <Link
+                href="/womens-world-cup-2027/winners-history"
+                className="rounded-md border border-lineStrong bg-surfaceRaised px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent"
+              >
+                Past Winners (1991–2023) →
+              </Link>
+            )}
           </div>
         </div>
 
@@ -414,12 +422,20 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
                 {wwc.hubMascotCtaDraw}
               </Link>
               {lang === "en" && (
-                <Link
-                  href="/world-cup-iconic-names-and-culture"
-                  className="rounded-md border border-line bg-surfaceRaised px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-muted transition hover:border-accent hover:text-ink"
-                >
-                  Brazil&apos;s Naming Culture →
-                </Link>
+                <>
+                  <Link
+                    href="/womens-world-cup-2027/winners-history"
+                    className="rounded-md border border-line bg-surfaceRaised px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-muted transition hover:border-accent hover:text-ink"
+                  >
+                    Past Champions (1991–2023) →
+                  </Link>
+                  <Link
+                    href="/world-cup-iconic-names-and-culture"
+                    className="rounded-md border border-line bg-surfaceRaised px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-muted transition hover:border-accent hover:text-ink"
+                  >
+                    Brazil&apos;s Naming Culture →
+                  </Link>
+                </>
               )}
             </div>
           </div>

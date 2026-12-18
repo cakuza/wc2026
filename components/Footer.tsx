@@ -105,6 +105,9 @@ export function Footer() {
     { href: localizedWwcHref("/womens-world-cup-2027/stadiums", lang), label: wwc.subStadiums },
     { href: localizedWwcHref("/womens-world-cup-2027/tickets", lang), label: wwc.subTickets },
     { href: localizedWwcHref("/womens-world-cup-2027/how-to-watch", lang), label: wwc.crumbWatch },
+    ...(lang === "en"
+      ? [{ href: "/womens-world-cup-2027/winners-history", label: "Winners & Finals (1991–2023)" }]
+      : []),
   ];
 
   const VAULT_2026_LINKS = [
