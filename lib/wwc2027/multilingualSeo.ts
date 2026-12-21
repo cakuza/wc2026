@@ -167,9 +167,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Brezilya 2027 resmi Son 16, Çeyrek Final, Yarı Final ve 25 Temmuz Maracanã Finali eleme ağacı, ilk 4 seri başı koruması, 2023 vs 2027 kıyaslaması ve A4 tablo.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "2027 Dünya Kupası Biletleri (1M+) ve 21 Ara",
+      title: "2027 Dünya Kupası Biletleri: Fiyatlar ve Satış",
       description:
-        "1 Milyon+ bilet satıldı! 14–21 Ara Visa Ön Satışı ve 21 Aralık 3. Aşama Genel Satış (R$ 30 başlangıç), Türkiye'ye 90 gün vizesiz giriş ve Brezilya seyahat rehberi.",
+        "1.097.053 bilet satıldı! 3. Aşama Genel Satış (23 Mart'a dek) ve PMA Taraftar Biletleri (27 Oca'ya dek) R$ 30'dan açık + Türkiye'ye 90 gün vizesiz giriş rehberi.",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "2027 Kadınlar Dünya Kupası Hangi Kanalda? Yayın",
@@ -214,9 +214,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Chaveamento oficial das oitavas até a final de 25 jul no Maracanã, simulador interativo, proteção das 4 cabeças de chave, comparativo 2023 vs 2027 e A4.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Ingressos Copa Feminina 2027: 1M+ e Fase 3",
+      title: "Ingressos Copa Feminina 2027: Valores e Fase 3",
       description:
-        "Mais de 1 milhão de ingressos vendidos! Pré-venda Visa (14–21 dez) e Venda Geral Fase 3 em 21 dez (desde R$ 30 e meia-entrada R$ 15 via cartão ou PIX) no Brasil.",
+        "1.097.053 ingressos vendidos! Venda Geral Fase 3 (até 23 mar) e Ingressos PMA abertos em FIFA.com/tickets desde R$ 30 (meia-entrada DNE/CIE R$ 15) com PIX.",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "Onde Assistir Copa Feminina 2027: Globo e CazéTV",
@@ -261,9 +261,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Cuadro eliminatorio oficial desde octavos hasta la final del Maracaná (25 jul), simulador interactivo, protección Top-4 FIFA, comparativa 2023 vs 2027 y PDF A4.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Entradas Mundial Femenino 2027: Venta General",
+      title: "Entradas Mundial Femenino 2027: Precios y Fase 3",
       description:
-        "¡Más de 1 millón vendidas! Preventa Visa (14–21 dic) y Venta General Fase 3 desde el 21 dic para los 64 partidos (desde R$ 30 / ~US$ 5), PIX, app móvil y e-Visa.",
+        "¡1.097.053 entradas vendidas! Venta General Fase 3 (hasta 23 mar) y Entradas PMA abiertas desde R$ 30 (~US$ 5), PIX, app móvil y guía e-Visa para Brasil.",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "Dónde Ver Mundial Femenino 2027: TV y Streaming",
@@ -308,9 +308,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Tableau officiel de la phase finale (huitièmes à la finale du Maracanã le 25 juil.), simulateur, protection Top 4 FIFA, comparatif 2023 vs 2027 et version A4.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Billets Mondial Féminin 2027 : Vente 21 Déc.",
+      title: "Billets Mondial Féminin 2027 : Prix et Phase 3",
       description:
-        "Plus d'1M de billets vendus ! Prévente Visa (14–21 déc.) puis Vente Générale Phase 3 dès le 21 déc. pour les 64 matchs (dès 30 BRL / ~5 $), app mobile et visa.",
+        "1 097 053 billets vendus ! Vente générale Phase 3 (jusqu'au 23 mars) et billets PMA ouverts sur les 64 matchs dès 30 BRL (~5 $), app mobile et guide e-Visa.",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "Où Voir Mondial Féminin 2027 : Chaînes TV (M6)",
@@ -355,9 +355,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Offizieller K.-o.-Turnierbaum vom Achtelfinale bis zum Maracanã-Finale (25. Juli), interaktiver Rechner, Top-4-Setzlistenschutz, 2023-vs-2027-Vergleich & A4.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "Frauen-WM 2027 Tickets: Visa & Verkauf 21.12.",
+      title: "Frauen-WM 2027 Tickets: Preise & Freier Verkauf",
       description:
-        "Über 1 Mio. Tickets verkauft! Visa-Vorverkauf (14.–21. Dez.) & freier Phase-3-Start am 21. Dez. für alle 64 Spiele (ab 30 BRL / ~5 $), App-Pflicht & Reise-Tipps.",
+        "1.097.053 Tickets verkauft! Freier Verkauf Phase 3 (bis 23. März) & PMA-Fan-Tickets offen für alle 64 Spiele ab 30 BRL (~5 $), App-Pflicht & Reise-Tipps.",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "Frauen-WM 2027 Übertragung: TV & Live-Streams",
@@ -402,9 +402,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "المسار الرسمي للأدوار الإقصائية من دور الـ16 حتى نهائي ماراكانا (25 يوليو)، محاكي البطولة، حماية المصنفات الأربع الأوائل، مقارنة 2023 و2027 وجدول A4.",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "تذاكر كأس العالم للسيدات 2027: البيع والمراحل",
+      title: "تذاكر كأس العالم للسيدات 2027: الأسعار والبيع",
       description:
-        "تجاوز المبيعات مليون+ تذكرة! بيع Visa المسبق (14–21 ديسمبر) والبيع العام المرحلة 3 يوم 21 ديسمبر (من 30 ريالاً / ~5$)، ودليل التأشيرة للمغرب والعالم.",
+        "بيع 1,097,053 تذكرة! المرحلة 3 العامة (حتى 23 مارس) وتذاكر مشجعي PMA مفتوحة الآن للـ64 مباراة من 30 ريالاً (~5$) ودليل التأشيرة والسفر للبرازيل.",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "القنوات الناقلة لكأس العالم للسيدات 2027 والبث",
@@ -449,9 +449,9 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2027年FIFA女子ワールドカップ決勝トーナメント表（ラウンド16〜7月25日マラカナン決勝）：優勝予想シミュレーター＆PNG画像保存、上位4シード別ブロック保護ルール、2023年大会との組み合わせ比較表、A4印刷用ウォールチャート。",
     },
     "/womens-world-cup-2027/tickets": {
-      title: "2027女子W杯チケット：100万枚突破＆一般販売",
+      title: "2027女子W杯チケット：価格・一般販売＆観戦ガイド",
       description:
-        "2027年FIFA女子ワールドカップ公式チケット＆ブラジル現地観戦ガイド：累計販売100万枚突破！12月14〜21日のVisa先行販売と12月21日開始の第3期一般販売（カテゴリー3は30レアル〜）、公式アプリ入場規約と日本旅券90日ビザ免除。",
+        "2027年FIFA女子ワールドカップ公式チケット＆ブラジル現地観戦ガイド：累計1,097,053枚販売！第3期一般販売（〜3/23）＆PMAサポーターチケット（〜1/27）が全64試合30レアル〜で販売中。公式アプリ入場規約＆日本旅券90日ビザ免除。",
     },
     "/womens-world-cup-2027/how-to-watch": {
       title: "2027女子W杯 放送予定・配信ガイド・日本時間",
@@ -477,7 +477,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "2027 Kadınlar Dünya Kupası'nın resmi maskotu kimdir ve biletler ne zaman satışta?",
-      a: "Resmi maskot, 6 Aralık 2026'da Marta tarafından tanıtılan Atlantik Ormanı ara papağanı Zanara'dır. 64 maçın tamamını kapsayan Özel Visa Ön Satışı 14 Aralık (10:00 BRT) – 21 Aralık (06:00 BRT) tarihleri arasında FIFA.com/tickets üzerinde 30 BRL (~5 $) başlangıç fiyatıyla açılıyor.",
+      a: "Resmi maskot, 6 Aralık 2026'da Marta tarafından tanıtılan Atlantik Ormanı ara papağanı Zanara'dır. Toplam 1.097.053 bilet satışı sonrası 3. Aşama Genel Satış (23 Mart 2027'ye kadar) ve PMA Taraftar Biletleri (27 Ocak 2027'ye kadar) FIFA.com/tickets üzerinde 30 BRL (~5 $) başlangıç fiyatıyla açık.",
     },
   ],
   pt: [
@@ -495,7 +495,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "Quem é a mascote oficial e quando abre a venda de ingressos pós-sorteio?",
-      a: "A mascote oficial é Zanara, arara da Mata Atlântica revelada por Marta em 6 dez 2026. A Pré-venda Exclusiva Visa para todos os 64 jogos abre de 14 dez (10h BRT) a 21 dez (06h BRT) em FIFA.com/tickets a partir de R$ 30 (R$ 15 meia-entrada).",
+      a: "A mascote oficial é Zanara, arara da Mata Atlântica revelada por Marta em 6 dez 2026. Após 1.097.053 ingressos vendidos, a Venda Geral Fase 3 (até 23 mar 2027) e os Ingressos PMA de torcida (até 27 jan 2027) estão abertos em FIFA.com/tickets a partir de R$ 30 (meia-entrada DNE/CIE R$ 15).",
     },
   ],
   es: [
@@ -513,7 +513,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "¿Quién es la mascota oficial y cuándo reabre la venta de entradas?",
-      a: "La mascota oficial es Zanara, una guacamaya de la Mata Atlántica presentada por Marta el 6 de diciembre. La Preventa Exclusiva Visa para los 64 partidos va del 14 dic (10:00 BRT) al 21 dic (06:00 BRT) en FIFA.com/tickets desde R$ 30 (~US$ 5).",
+      a: "La mascota oficial es Zanara, una guacamaya de la Mata Atlántica presentada por Marta el 6 de diciembre. Tras 1.097.053 entradas vendidas, la Venta General Fase 3 (hasta el 23 mar 2027) y las Entradas PMA (hasta el 27 ene 2027) están abiertas en FIFA.com/tickets desde R$ 30 (~US$ 5).",
     },
   ],
   fr: [
@@ -531,7 +531,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "Qui est la mascotte officielle et quand rouvre la billetterie ?",
-      a: "La mascotte officielle est Zanara, un ara de la forêt atlantique dévoilé par Marta le 6 décembre. La prévente exclusive Visa pour les 64 matchs se tient du 14 déc. (10h00 BRT) au 21 déc. (06h00 BRT) sur FIFA.com/tickets dès 30 BRL (~5 $).",
+      a: "La mascotte officielle est Zanara, un ara de la forêt atlantique dévoilé par Marta le 6 décembre. Après 1 097 053 billets vendus, la Vente Générale Phase 3 (jusqu'au 23 mars 2027) et les billets PMA (jusqu'au 27 janv. 2027) sont ouverts sur FIFA.com/tickets dès 30 BRL (~5 $).",
     },
   ],
   de: [
@@ -549,7 +549,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "Wie heißt das offizielle Maskottchen und wann startet der nächste Ticketverkauf?",
-      a: "Das Maskottchen heißt Zanara (Ara aus dem Atlantischen Regenwald, am 6. Dez. von Marta vorgestellt). Der exklusive Visa-Vorverkauf für alle 64 Spiele läuft vom 14. Dez. (10:00 BRT) bis 21. Dez. (06:00 BRT) auf FIFA.com/tickets ab 30 BRL (~5 $).",
+      a: "Das Maskottchen heißt Zanara (Ara aus dem Atlantischen Regenwald, am 6. Dez. von Marta vorgestellt). Nach 1.097.053 verkauften Tickets sind Phase 3 (bis 23. März 2027) und PMA-Fan-Tickets (bis 27. Jan. 2027) auf FIFA.com/tickets ab 30 BRL (~5 $) offen.",
     },
   ],
   ar: [
@@ -567,7 +567,7 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "ما اسم التميمة الرسمية ومتى تُفتح المرحلة التالية من التذاكر؟",
-      a: "التميمة الرسمية هي زانارا (Zanara)، ببغاء مكاو من الغابات الأطلسية كشفت عنها مارتا في 6 ديسمبر. ويمتد البيع المسبق لحاملي Visa لجميع الـ64 مباراة من 14 ديسمبر (10:00 BRT) إلى 21 ديسمبر عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
+      a: "التميمة الرسمية هي زانارا (Zanara)، ببغاء مكاو من الغابات الأطلسية كشفت عنها مارتا في 6 ديسمبر. وبعد بيع 1,097,053 تذكرة، أصبحت المرحلة 3 العامة (حتى 23 مارس 2027) وتذاكر مشجعي PMA (حتى 27 يناير 2027) مفتوحة عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
     },
   ],
   ja: [
@@ -584,8 +584,8 @@ export const LOCALIZED_HUB_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "ブラジル2027は32チーム制（4チーム×8組・全64試合）を維持し、各組上位2チームが直接ラウンド16へ進みます。",
     },
     {
-      q: "公式マスコットと次回チケット販売（Visa先行販売）の日程は？",
-      a: "公式マスコットは大西洋岸森林のコンゴウインコ「ザナラ（Zanara）」です。全64試合対象のVisa先行販売は12月14日10:00 BRT〜12月21日06:00 BRTにFIFA.com/ticketsで実施（30レアル／約5ドル〜）。",
+      q: "公式マスコットとチケット販売（第3期一般販売・PMA枠）の日程は？",
+      a: "公式マスコットは大西洋岸森林のコンゴウインコ「ザナラ（Zanara）」です。累計1,097,053枚販売後、第3期一般販売（2027年3月23日まで）とPMAサポーターチケット（2027年1月27日まで）がFIFA.com/ticketsで販売中（30レアル／約5ドル〜）。",
     },
   ],
 };
@@ -605,8 +605,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Avrupa (UEFA) hariç hayır. UEFA dışındaki konfederasyonlardan her grupta en fazla bir takım yer alır; UEFA'dan ise B, E, F ve H gruplarında olduğu gibi en fazla iki takım aynı grupta bulunabilir.",
     },
     {
-      q: "7 Aralık FIFA sıralamasına göre 4 resmi torba nasıldı ve biletler ne zaman açılıyor?",
-      a: "1. Torba: Brezilya (A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), Kanada (#8). Hollanda (#9) ve İsveç (#10) 2. Torbada, 3 kıtalararası play-off yolu ise 4. Torbada yer aldı. 64 maçın tamamı için Özel Visa Ön Satışı 14–21 Aralık 2026'da FIFA.com/tickets üzerinde 30 BRL (~5 $) fiyatla açık.",
+      q: "7 Aralık FIFA sıralamasına göre 4 resmi torba nasıldı ve biletler nasıl alınır?",
+      a: "1. Torba: Brezilya (A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), Kanada (#8). Hollanda (#9) ve İsveç (#10) 2. Torbada, 3 kıtalararası play-off yolu ise 4. Torbada yer aldı. Toplam 1.097.053 bilet satışı sonrası 3. Aşama Genel Satış (23 Mart'a dek) ve PMA Taraftar Biletleri (27 Ocak'a dek) FIFA.com/tickets üzerinde 30 BRL (~5 $) başlangıçla açık.",
     },
   ],
   pt: [
@@ -623,8 +623,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Não, exceto a Europa (UEFA), que pode ter até duas seleções por grupo (como ocorreu nos Grupos B, E, F e H).",
     },
     {
-      q: "Quais seleções estavam nos 4 potes oficiais e quando abre a Pré-venda Visa?",
-      a: "Pelo Ranking FIFA de 7 dez 2026, o Pote 1 reuniu Brasil (A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8), com Países Baixos e Suécia no Pote 2. A Pré-venda Exclusiva Visa para todos os 64 jogos ocorre de 14 dez (10h BRT) a 21 dez (06h BRT) em FIFA.com/tickets a partir de R$ 30 (meia R$ 15).",
+      q: "Quais seleções estavam nos 4 potes oficiais e como comprar ingressos na Fase 3?",
+      a: "Pelo Ranking FIFA de 7 dez 2026, o Pote 1 reuniu Brasil (A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8), com Países Baixos e Suécia no Pote 2. Após 1.097.053 bilhetes vendidos, a Fase 3 geral (até 23 mar 2027) e os Ingressos PMA (até 27 jan) estão abertos em FIFA.com/tickets desde R$ 30 (meia DNE/CIE R$ 15).",
     },
   ],
   es: [
@@ -641,8 +641,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "No, salvo Europa (UEFA), que tiene hasta dos equipos en los Grupos B, E, F y H.",
     },
     {
-      q: "¿Cómo fueron los 4 bombos oficiales y cuándo abre la Preventa Visa?",
-      a: "Con el Ranking FIFA del 7 dic 2026: Bombo 1 con Brasil (A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8). La Preventa Exclusiva Visa para los 64 partidos va del 14 dic (10:00 BRT) al 21 dic (06:00 BRT) en FIFA.com/tickets desde R$ 30 (~US$ 5).",
+      q: "¿Cómo fueron los 4 bombos oficiales y cómo comprar entradas en Fase 3?",
+      a: "Con el Ranking FIFA del 7 dic 2026: Bombo 1 con Brasil (A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8). Tras 1.097.053 entradas vendidas, la Venta General Fase 3 (hasta 23 mar 2027) y las Entradas PMA (hasta 27 ene) están abiertas en FIFA.com/tickets desde R$ 30 (~US$ 5).",
     },
     {
       q: "¿Cuándo se juega el Repechaje Mundial Femenino 2027 y qué rivales tienen Venezuela, El Salvador y Haití?",
@@ -663,8 +663,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Non, sauf pour l'Europe (UEFA) qui compte deux sélections dans les Groupes B, E, F et H.",
     },
     {
-      q: "Quelle était la composition des 4 chapeaux et quand ouvre la prévente Visa ?",
-      a: "Fixés au classement FIFA du 7 déc. 2026 : Chapeau 1 avec Brésil (A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8). La prévente Visa pour les 64 matchs a lieu du 14 au 21 décembre sur FIFA.com/tickets dès 30 BRL (~5 $).",
+      q: "Quelle était la composition des 4 chapeaux et comment acheter en Phase 3 ?",
+      a: "Fixés au classement FIFA du 7 déc. 2026 : Chapeau 1 avec Brésil (A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8). Après 1 097 053 billets vendus, la Phase 3 grand public (jusqu'au 23 mars 2027) et les billets PMA (jusqu'au 27 janv.) sont ouverts sur FIFA.com/tickets dès 30 BRL (~5 $).",
     },
   ],
   de: [
@@ -681,8 +681,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "Nein, außer Europa (UEFA): Maximal zwei UEFA-Teams teilen sich eine Gruppe (Gruppen B, E, F und H).",
     },
     {
-      q: "Wie sahen die 4 offiziellen Lostöpfe aus und wann startet der Visa-Vorverkauf?",
-      a: "Nach FIFA-Weltrangliste vom 7. Dez. 2026 bildeten Brasilien (A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8) Topf 1. Der Visa-Vorverkauf für alle 64 Spiele läuft vom 14.–21. Dezember auf FIFA.com/tickets ab 30 BRL (~5 $).",
+      q: "Wie sahen die 4 offiziellen Lostöpfe aus und wie läuft Phase 3?",
+      a: "Nach FIFA-Weltrangliste vom 7. Dez. 2026 bildeten Brasilien (A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8) Topf 1. Nach 1.097.053 verkauften Tickets sind Phase 3 (bis 23. März 2027) und PMA-Fan-Tickets (bis 27. Jan.) auf FIFA.com/tickets ab 30 BRL (~5 $) offen.",
     },
   ],
   ar: [
@@ -699,8 +699,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "لا، باستثناء أوروبا (UEFA) بحد أقصى منتخبين في المجموعة الواحدة كما حدث في المجموعات B وE وF وH.",
     },
     {
-      q: "كيف توزعت الأوعية الأربعة ومتى يبدأ بيع التذاكر التالي؟",
-      a: "وفق تصنيف الفيفا في 7 ديسمبر 2026 ضم الوعاء الأول البرازيل (A1) وإسبانيا وإنجلترا وألمانيا وأمريكا واليابان وفرنسا وكندا. وينطلق البيع المسبق لحاملي Visa لجميع الـ64 مباراة من 14 إلى 21 ديسمبر عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
+      q: "كيف توزعت الأوعية الأربعة ومتى تُباع تذاكر المرحلة 3؟",
+      a: "وفق تصنيف الفيفا في 7 ديسمبر 2026 ضم الوعاء الأول البرازيل (A1) وإسبانيا وإنجلترا وألمانيا وأمريكا واليابان وفرنسا وكندا. وبعد بيع 1,097,053 تذكرة، فُتحت المرحلة 3 العامة (حتى 23 مارس 2027) وتذاكر مشجعي PMA (حتى 27 يناير) عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
     },
   ],
   ja: [
@@ -717,8 +717,8 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       a: "欧州（UEFA・最大2カ国、B・E・F・H組）を除き、同じ大陸連盟の国は同じグループに入りません。",
     },
     {
-      q: "公式ポット分けと12月14日からのチケット先行販売は？",
-      a: "12月7日FIFAランキングによりポット1はブラジル、スペイン、イングランド、ドイツ、アメリカ、日本、フランス、カナダ。全64試合対象のVisa先行販売は12月14日10:00 BRT〜12月21日06:00 BRTにFIFA.com/ticketsで実施（30レアル〜）。",
+      q: "公式ポット分けと第3期一般販売・PMA枠の購入方法は？",
+      a: "12月7日FIFAランキングによりポット1はブラジル、スペイン、イングランド、ドイツ、アメリカ、日本、フランス、カナダ。累計1,097,053枚販売後、第3期一般販売（2027年3月23日まで）とPMAサポーターチケット（2027年1月27日まで）がFIFA.com/ticketsで販売中（30レアル〜）。",
     },
   ],
 };
