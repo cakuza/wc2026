@@ -62,9 +62,14 @@ for (const { code } of LANGUAGES) {
     ...tk.faqs.map((f) => `${f.q} ${f.a}`),
   ].join(" ");
   check(/(1,000,000\+|1M\+|1\.000\.000\+|1 milhão\+|1 million\+|1 Mio\.|مليون|100万)/.test(corpus), `${code}: mentions 1M+ sales milestone`);
+  check(/(1,097,053|1\.097\.053|1 097 053)/.test(corpus), `${code}: mentions exact 1,097,053 FIFA ticket count`);
   check(/(400,000\+|400\.000\+|400 000\+|400,000枚\+)/.test(corpus), `${code}: mentions 400k+ Visa Presale milestone`);
   check(/70/.test(corpus), `${code}: mentions 70-minute Maracanã Visa sell-out`);
   check(/PIX|Pix/.test(corpus), `${code}: mentions PIX payment support`);
+  check(/PMA/.test(corpus), `${code}: mentions PMA Supporter Tickets`);
+  check(tk.phases.find((p) => p.id === "visa-presale")?.status === "completed", `${code}: visa-presale marked completed`);
+  check(tk.phases.find((p) => p.id === "general-public")?.status === "next", `${code}: general-public marked open (next)`);
+  check(tk.phases.find((p) => p.id === "pma-supporters")?.status === "next", `${code}: pma-supporters marked open (next)`);
 }
 
 // 3. Interactive i18n stadium match headings & 4 group storylines across all 8 locales

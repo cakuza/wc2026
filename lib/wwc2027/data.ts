@@ -1,8 +1,9 @@
 /**
  * Verified official facts for the 2027 FIFA Women's World Cup (Brazil),
- * accurate as of December 14, 2026 (Final Draw & 64-match schedule confirmed Dec 11 at MAM Rio;
- * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals; Exclusive Visa Presale live
- * Dec 14–21, 2026; Phase 3 General Public Sales confirmed Dec 21, 2026 – Mar 23, 2027).
+ * accurate as of December 21, 2026 (Final Draw & 64-match schedule confirmed Dec 11 at MAM Rio;
+ * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals; 1,097,053 seats sold across
+ * Phase 1, Visa Presale & Hospitality; Phase 3 General Public Sales Dec 21, 2026 – Mar 23, 2027 &
+ * PMA Supporter Tickets Dec 21, 2026 – Jan 27, 2027 open on FIFA.com/tickets).
  *
  * Official 64-match schedule (Groups A–H and Knockout rounds) follows FIFA's
  * December 11, 2026 release (FWWC27 Match Schedule). State verified FIFA announcements only.
@@ -953,12 +954,23 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     id: "visa-presale",
     dateIso: "2026-12-14",
     timeBrt: "10:00:00",
-    displayDate: "December 14–21, 2026 · Open Now",
-    title: "Exclusive Visa Presale Open Now (All 64 Matches, from BRL 30)",
+    displayDate: "December 14–21, 2026 · Completed",
+    title: "Exclusive Visa Presale Completed (1,097,053 Total Tickets Sold)",
     location: "FIFA.com/tickets",
     summary:
-      "Live now at FIFA.com/tickets until Dec 21 (06:00 BRT / 10:00 CET): individual tickets for all 64 matches from BRL 30 (~$5 USD; BRL 15 Brazilian meia-entrada), max 10 per match (100 per household). Phase 3 General Public Sales open Dec 21 (10:00 BRT) – Mar 23, 2027.",
-    status: "upcoming",
+      "Closed Dec 21 (06:00 BRT / 10:00 CET) after 400,000+ opening-day sales pushed overall tournament sales across Phase 1 (596,521), Visa Presale, and Hospitality to 1,097,053 seats (Maracanã Opener & Final Visa allocations sold out in 70 minutes).",
+    status: "completed",
+  },
+  {
+    id: "phase3-general-sales",
+    dateIso: "2026-12-21",
+    timeBrt: "10:00:00",
+    displayDate: "Dec 21, 2026 – Mar 23, 2027 · Open Now",
+    title: "Phase 3 General Public Sales & PMA Supporter Tickets Open Now",
+    location: "FIFA.com/tickets",
+    summary:
+      "Open from Dec 21 (10:00 BRT / 14:00 CET) across all valid payment methods (+ PIX in Brazil) with additional inventory for all 64 matches, including the Maracanã Opener and Final (from BRL 30 / ~$5). PMA Supporter Tickets for qualified teams run Dec 21 – Jan 27, 2027.",
+    status: "active",
   },
   {
     id: "playoff-tournament",
