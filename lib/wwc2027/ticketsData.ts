@@ -116,7 +116,7 @@ const EN: WwcTicketsCopy = {
     },
   ],
   pricingNote:
-    "Official starting prices verified by FIFA: selected Category 3 single-match tickets start at BRL 30 (~USD 5), with half-price meia-entrada (from BRL 15) guaranteed to eligible Brazilian students, seniors (60+), CadÚnico low-income youth, and fans with disabilities under Brazil's General World Cup Law (Lei nº 15.421/2026). PIX is accepted for Brazilian buyers on FIFA.com/tickets.",
+    "Official 2027 Women's World Cup ticket prices verified by FIFA: selected Category 3 single-match tickets start at BRL 30 (~USD 5), with half-price meia-entrada (from BRL 15) guaranteed to eligible Brazilian students, seniors (60+), CadÚnico low-income youth, and fans with disabilities under Brazil's General World Cup Law (Lei nº 15.421/2026). PIX is accepted for Brazilian buyers on FIFA.com/tickets.",
   rulesHeading: "5 Strict FIFA Ticketing & Mobile App Rules",
   rules: [
     {
@@ -944,7 +944,7 @@ const DE: WwcTicketsCopy = {
     {
       id: "pma-supporters",
       phase: "PMA-Fan-Tickets (Nationalteam-Blöcke)",
-      timing: "21. Dez. 2026 (10:00 BRT) – 27. Jan. 2027 (14:00 MEZ)",
+      timing: "21. Dez. 2026 (10:00 BRT / 14:00 MEZ) – 27. Jan. 2027 (10:00 BRT / 14:00 MEZ)",
       access: "Fans der 29 qualifizierten Teams · Karte ‚PMA Supporter Tickets‘",
       details:
         "Gruppenspiel-Plätze zusammen mit Fans der eigenen Nation (Kat. 1–3). K.-o.-Runde nach Qualifikation; die letzten 3 Playoff-Sieger erhalten die Last Qualifiers Sales Phase.",
@@ -1135,7 +1135,7 @@ const AR: WwcTicketsCopy = {
   rules: [
     {
       title: "حساب FIFA ID مجاني، عمر 18+ وحد 10/100 تذكرة:",
-      body: "يشترط أن لا يقل عمر المشتري عن 18 عاماً مع تسجيل FIFA ID عبر FIFA.com/tickets، وبحد أقصى 10 تذاكر لكل مباراة و100 تذكرة إجمالاً لكل عنوان أسرة.",
+      body: "يشترط أن لا يقل عمر المشتري عن 18 عاماً مع تسجيل FIFA ID عبر \u2066FIFA.com/tickets\u2069، وبحد أقصى 10 تذاكر لكل مباراة و100 تذكرة إجمالاً لكل عنوان أسرة.",
     },
     {
       title: "دخول عبر تطبيق الهاتف فقط — لا تُقبل التذاكر المطبوعة أو PDF أو لقطات الشاشة:",
@@ -1162,7 +1162,7 @@ const AR: WwcTicketsCopy = {
       id: "evisa-entry",
       title: "التأشيرة الإلكترونية (80.90 دولاراً) والإعفاء من التأشيرة",
       badge: "الجوازات والتأشيرات",
-      body: "منذ 10 أبريل 2025، يحتاج حاملو جوازات الولايات المتحدة وكندا وأستراليا إلى تأشيرة إلكترونية مسبقة (80.90 دولاراً حصرياً عبر البوابة الرسمية brazil.vfsevisa.com؛ ولا يُشترط امتلاك تذكرة مباراة للتقديم). بينما يدخل مواطنو المغرب (حتى 90 يوماً بدون تأشيرة سياحية)، والاتحاد الأوروبي، والمملكة المتحدة، وتركيا، واليابان، ودول ميركوسور بدون تأشيرة لمدة تصل إلى 90 يوماً (يُنصح لمواطني باقي الدول بمراجعة القنصلية البرازيلية مبكراً).",
+      body: "منذ 10 أبريل 2025، يحتاج حاملو جوازات الولايات المتحدة وكندا وأستراليا إلى تأشيرة إلكترونية مسبقة (80.90 دولاراً حصرياً عبر البوابة الرسمية \u2066brazil.vfsevisa.com\u2069؛ ولا يُشترط امتلاك تذكرة مباراة للتقديم). بينما يدخل مواطنو المغرب (حتى 90 يوماً بدون تأشيرة سياحية)، والاتحاد الأوروبي، والمملكة المتحدة، وتركيا، واليابان، ودول ميركوسور بدون تأشيرة لمدة تصل إلى 90 يوماً (يُنصح لمواطني باقي الدول بمراجعة القنصلية البرازيلية مبكراً).",
     },
     {
       id: "brl-currency",
@@ -1206,7 +1206,7 @@ const AR: WwcTicketsCopy = {
     },
     {
       q: "هل يحتاج المشجعون إلى تأشيرة دخول للبرازيل في 2027 وهل التذكرة شرط للتقديم؟",
-      a: "حاملو جوازات الولايات المتحدة وكندا وأستراليا يحتاجون إلى التأشيرة الإلكترونية (80.90 دولاراً عبر البوابة الرسمية brazil.vfsevisa.com)، وتؤكد الفيفا أن تذكرة المباراة ليست شرطاً للتقديم. أما مواطنو المغرب والاتحاد الأوروبي والمملكة المتحدة وتركيا واليابان ودول ميركوسور فيدخلون البرازيل بدون تأشيرة سياحية حتى 90 يوماً.",
+      a: "حاملو جوازات الولايات المتحدة وكندا وأستراليا يحتاجون إلى التأشيرة الإلكترونية (80.90 دولاراً عبر البوابة الرسمية \u2066brazil.vfsevisa.com\u2069)، وتؤكد الفيفا أن تذكرة المباراة ليست شرطاً للتقديم. أما مواطنو المغرب والاتحاد الأوروبي والمملكة المتحدة وتركيا واليابان ودول ميركوسور فيدخلون البرازيل بدون تأشيرة سياحية حتى 90 يوماً.",
     },
     {
       q: "هل تُقبل التذاكر الورقية المطبوعة أو ملفات PDF أو لقطات الشاشة عند الملاعب؟",

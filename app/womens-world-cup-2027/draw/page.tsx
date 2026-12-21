@@ -63,7 +63,7 @@ const DRAW_FAQS = [
   },
   {
     q: "Which teams were in the four official seeding pots and when do ticket sales reopen?",
-    a: "Seeded by the December 7, 2026 FIFA Women's World Ranking: Pot 1 held Brazil (#7, A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8); Pot 2 held Netherlands, Sweden, Denmark, North Korea, Norway, Italy, Australia, and Iceland; Pot 3 held Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica; Pot 4 held Philippines, Cameroon, Morocco, Algeria, Malawi, plus the 3 Feb 23 – Mar 6, 2027 global play-off paths. The Exclusive Visa Presale across all 64 matches runs December 14 (10:00 BRT) to December 21 (06:00 BRT) on FIFA.com/tickets starting at BRL 30 (~$5 USD).",
+    a: "Seeded by the December 7, 2026 FIFA Women's World Ranking: Pot 1 held Brazil (#7, A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8); Pot 2 held Netherlands, Sweden, Denmark, North Korea, Norway, Italy, Australia, and Iceland; Pot 3 held Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica; Pot 4 held Philippines, Cameroon, Morocco, Algeria, Malawi, plus the 3 Feb 23 – Mar 6, 2027 global play-off paths. Following 1,097,053 seats sold, Phase 3 General Public Sales (through March 23, 2027) and PMA Supporter Tickets (through January 27, 2027) are open on FIFA.com/tickets starting at BRL 30 (~$5 USD).",
   },
 ];
 
