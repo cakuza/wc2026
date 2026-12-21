@@ -57,7 +57,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Official Groups A–H · Dec 11 Draw Results",
     officialGroupsSub:
       "Drawn Dec 11 at MAM Rio · Brazil vs New Zealand opens Jun 24 (16:00 BRT) at Maracanã; Sweden vs USA set for Jul 8 in Brasília",
-    ticketsPresaleBadge: "1M+ Sold · Tickets & Dec 21 →",
+    ticketsPresaleBadge: "1.1M Sold · Phase 3 Tickets →",
     fullScheduleLink: "All 64 Matches & Group Dates →",
     potCalcLink: "All 29/32 Qualified Teams →",
     drawGuideLink: "Full Groups & Knockout Simulator →",
@@ -78,7 +78,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Resmi A–H Grupları · 11 Aralık Kura Sonuçları",
     officialGroupsSub:
       "11 Aralık MAM Rio kurası kesinleşti · Açılış: 24 Haz 16:00 BRT Brezilya – Yeni Zelanda (Maracanã); 8 Tem İsveç – ABD (Brasília)",
-    ticketsPresaleBadge: "1M+ Satıldı · Bilet & 21 Ara →",
+    ticketsPresaleBadge: "1,1M Satıldı · 3. Aşama Açık →",
     fullScheduleLink: "64 Maçlık Tam Fikstür ve Tarihler →",
     potCalcLink: "Kesinleşen 29/32 Takım →",
     drawGuideLink: "Tüm Gruplar ve Eleme Simülatörü →",
@@ -99,7 +99,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Grupos Oficiales A–H · Sorteo 11 Dic",
     officialGroupsSub:
       "Sorteados el 11 dic en MAM Río · Inauguración: Brasil vs Nueva Zelanda (24 jun, Maracaná); Suecia vs EE. UU. (8 jul, Brasilia)",
-    ticketsPresaleBadge: "1M+ Vendidas · Fase 3 (21 Dic) →",
+    ticketsPresaleBadge: "1,1M Vendidas · Fase 3 Abierta →",
     fullScheduleLink: "Calendario de 64 Partidos y Grupos →",
     potCalcLink: "Las 29/32 Clasificadas →",
     drawGuideLink: "Grupos y Simulador Eliminatorio →",
@@ -120,7 +120,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Groupes Officiels A–H · Tirage du 11 Déc",
     officialGroupsSub:
       "Tirés le 11 déc. au MAM Rio · Ouverture : Brésil – Nouvelle-Zélande (24 juin, Maracanã) ; Suède – États-Unis (8 juil., Brasília)",
-    ticketsPresaleBadge: "1M+ Billets · Vente 21 Déc →",
+    ticketsPresaleBadge: "1,1M Vendus · Phase 3 Ouverte →",
     fullScheduleLink: "Calendrier Complet des 64 Matchs →",
     potCalcLink: "Les 29/32 Qualifiées →",
     drawGuideLink: "Groupes & Simulateur Phase Finale →",
@@ -141,7 +141,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Offizielle Gruppen A–H · Auslosung 11. Dez.",
     officialGroupsSub:
       "Am 11. Dez. im MAM Rio gelost · Eröffnung: Brasilien – Neuseeland (24. Juni, Maracanã); Schweden – USA (8. Juli, Brasília)",
-    ticketsPresaleBadge: "1M+ Tickets · Verkauf 21.12. →",
+    ticketsPresaleBadge: "1,1 Mio. · Phase 3 Offen →",
     fullScheduleLink: "Alle 64 Spiele & Gruppentermine →",
     potCalcLink: "Alle 29/32 Qualifizierten →",
     drawGuideLink: "Gruppen & K.-o.-Simulator →",
@@ -162,7 +162,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "Grupos Oficiais A–H · Sorteio de 11 Dez",
     officialGroupsSub:
       "Definidos em 11 dez no MAM Rio · Abertura: Brasil x Nova Zelândia (24 jun, 16h BRT, Maracanã); Suécia x EUA (8 jul, Brasília)",
-    ticketsPresaleBadge: "1M+ Vendidos · Ingressos Fase 3 →",
+    ticketsPresaleBadge: "1,1M Vendidos · Fase 3 Aberta →",
     fullScheduleLink: "Tabela Completa dos 64 Jogos →",
     potCalcLink: "Todas as 29/32 Classificadas →",
     drawGuideLink: "Grupos e Simulador Mata-Mata →",
@@ -183,7 +183,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "المجموعات الرسمية A–H · نتائج قرعة 11 ديسمبر",
     officialGroupsSub:
       "سُحبت في 11 ديسمبر بمتحف MAM ريو · الافتتاح: البرازيل ضد نيوزيلندا (24 يونيو، ماراكانا)؛ السويد ضد أمريكا (8 يوليو، برازيليا)",
-    ticketsPresaleBadge: "مليون+ تذكرة · المرحلة 3 (21 ديسمبر) ←",
+    ticketsPresaleBadge: "1.1 مليون تذكرة · المرحلة 3 مفتوحة ←",
     fullScheduleLink: "جدول المباريات الـ64 الكامل ←",
     potCalcLink: "جميع المنتخبات الـ29 المتأهلة ←",
     drawGuideLink: "المجموعات ومحاكي الأدوار الإقصائية ←",
@@ -204,7 +204,7 @@ const DESK_COPY: Record<Lang, DeskCopy> = {
     officialGroupsHeading: "公式グループA–H · 12月11日抽選結果",
     officialGroupsSub:
       "12月11日MAMリオで決定 · 開幕戦ブラジルvsニュージーランド（6月24日マラカナン）、スウェーデンvsアメリカ（7月8日ブラジリア）",
-    ticketsPresaleBadge: "100万枚突破 · 12/21一般販売 →",
+    ticketsPresaleBadge: "109万枚突破 · 第3期販売中 →",
     fullScheduleLink: "全64試合日程＆グループ表 →",
     potCalcLink: "確定29/32カ国一覧 →",
     drawGuideLink: "全グループ＆決勝Tシミュレーター →",

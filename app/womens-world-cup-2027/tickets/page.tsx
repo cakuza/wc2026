@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     "1,097,053 tickets sold! Phase 3 General Sale & PMA Supporter Tickets open Dec 21 across all 64 Brazil 2027 matches (from BRL 30 / ~$5) + $80.90 Brazil e-Visa.",
   keywords: [
     "2027 Women's World Cup tickets",
+    "2027 Women's World Cup ticket prices",
     "how much are FIFA Women's World Cup tickets",
     "Women's World Cup 2027 Final tickets",
     "PMA Supporter Tickets Brazil 2027",
