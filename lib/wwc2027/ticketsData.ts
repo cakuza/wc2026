@@ -52,21 +52,21 @@ const EN: WwcTicketsCopy = {
   eyebrow: "2027 FIFA Women's World Cup · Official Tickets, e-Visa & Travel Guide",
   h1: "2027 Women's World Cup Tickets & Brazil Travel Guide",
   lead:
-    "Official tickets for Brazil 2027 (June 24 – July 25, 2027) are sold exclusively at FIFA.com/tickets. Total tournament sales surpassed 1,000,000+ tickets after Phase 1 (596,521 sold across 111 countries) and opening day of the Exclusive Visa Presale (400,000+ sold in the first 9 hours on Dec 14, led by Brazil, USA, UK, Mexico, and France). The Dec 14–21 Visa Presale is OPEN NOW (from BRL 30 / ~$5), followed immediately by Phase 3 General Public Sales (December 21, 2026 – March 23, 2027) plus Official Hospitality, $80.90 Brazil e-Visa, mobile app, and travel rules.",
-  officialBannerLabel: "Live Now · Dec 14–21 Visa Presale (1M+ Tickets Sold)",
+    "Official tickets for Brazil 2027 (June 24 – July 25, 2027) are sold exclusively at FIFA.com/tickets. Total tournament sales surpassed 1 million+ to reach 1,097,053 seats across Phase 1 (596,521 sold across 111 countries), the Exclusive Visa Presale (400,000+ in the first 9 hours on Dec 14), and Official Hospitality (top buyer nations: Brazil, USA, UK, Mexico, and France). Phase 3 General Public Sales (Dec 21, 2026 – Mar 23, 2027) and PMA Supporter Tickets (Dec 21 – Jan 27, 2027) are OPEN NOW from BRL 30 (~$5).",
+  officialBannerLabel: "Open Now · Phase 3 General Sale & PMA Tickets (1,097,053 Sold)",
   officialBannerText:
-    "WorldCupMatchDay is an independent editorial guide and does not sell tickets. After 400,000+ tickets sold in the first 9 hours of the Visa Presale (pushing total sales past 1,000,000+), the Maracanã Opening Match and Final Visa allocations sold out in 70 minutes — FIFA confirmed additional seats for high-demand matches reopen in Phase 3 General Public Sales starting Dec 21 at 10:00 BRT (14:00 CET) for all cards (buyers 18+, max 10/match, 100/household). Official Hospitality is live on FIFA.com/hospitality.",
+    "WorldCupMatchDay is an independent editorial guide and does not sell tickets. After 1,097,053 seats sold (including 400,000+ in the first 9 hours of the Visa Presale, where Maracanã Opener & Final quotas sold out in 70 minutes), Phase 3 General Public Sales opened Dec 21 at 10:00 BRT (14:00 CET) with additional inventory across all 64 matches for all payment cards (18+, max 10/match, 100/household). PMA Supporter Tickets for qualified teams run Dec 21 – Jan 27, 2027; Official Hospitality is live on FIFA.com/hospitality.",
   officialPortalCta: "Visit FIFA.com/tickets ↗",
   phasesHeading: "Official FIFA Ticket Sales Phases & BRL 30 Pricing",
   phasesLead:
-    "FIFA closed Phase 1 multi-match packages on December 8 with 596,521 tickets sold (518,333 in 24 hours; Brazil Team Pass sold out in 90 minutes). On December 14, the Exclusive Visa Presale added 400,000+ opening-day sales in 9 hours to pass 1,000,000+ total tickets across top buyer nations Brazil, the United States, the United Kingdom, Mexico, and France, with open-to-all Phase 3 general sales (and Maracanã restocks) confirmed from December 21 through March 23, 2027.",
+    "Phase 1 multi-match packages closed Dec 8 with 596,521 tickets sold (518,333 in 24 hours; Brazil Team Pass sold out in 90 minutes). The Dec 14–21 Exclusive Visa Presale added 400,000+ opening-day sales to push overall tournament sales past 1M+ to 1,097,053 seats. Now open: Phase 3 General Public Sales (Dec 21, 2026 – Mar 23, 2027) and PMA Supporter Tickets (Dec 21, 2026 – Jan 27, 2027). FIFA lists the 5 most sought-after knockout fixtures as the Rio Maracanã Quarter-Final, Semi-Final, and Final, Belo Horizonte Mineirão Quarter-Final, and Fortaleza Arena Castelão Round of 16.",
   phasesTableCaption: "2027 FIFA Women's World Cup Official Ticket Sales Calendar",
   colPhase: "Sales Phase",
   colTiming: "Official Window",
   colAccess: "Eligibility & Format",
   colDetails: "Matches & Price Highlights",
   statusCompleted: "Completed",
-  statusNext: "Open Now · Dec 14–21",
+  statusNext: "Open Now",
   statusUpcoming: "Upcoming Phase",
   phases: [
     {
@@ -81,28 +81,37 @@ const EN: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "Phase 2 — Exclusive Visa Presale (All 64 Matches)",
-      timing: "Dec 14 (10:00 BRT / 14:00 CET) – Dec 21, 2026 (06:00 BRT / 10:00 CET)",
-      access: "Qualifying Visa cards (+ PIX in Brazil) · First-come, first-served",
+      timing: "Dec 14 (10:00 BRT) – Dec 21, 2026 (06:00 BRT / 10:00 CET)",
+      access: "Qualifying Visa cards (+ PIX in Brazil) · Closed Dec 21",
       details:
-        "400,000+ tickets sold in the first 9 hours (crossing 1M+ tournament sales); Maracanã Opener & Final Visa allocations sold out in 70 minutes before Phase 3 restocks. Category 3 starts at BRL 30 (~USD 5), plus half-price meia-entrada (from BRL 15) for eligible Brazilian residents (up to 10/match, 100/household).",
-      status: "next",
+        "400,000+ tickets sold in the first 9 hours, lifting cumulative tournament sales (with Phase 1 & Hospitality) past 1M+ to 1,097,053 seats. Initial Maracanã Opener & Final Visa allocations sold out in 70 minutes before Phase 3 restocks.",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "Phase 3 — General Public Sales (Individual Tickets)",
-      timing: "Dec 21, 2026 (10:00 BRT / 14:00 CET) – Mar 23, 2027 (10:00 BRT / 14:00 CET)",
+      timing: "Dec 21, 2026 (10:00 BRT / 14:00 CET) – Mar 23, 2027 (10:00 BRT)",
       access: "All fans & accepted payment methods (Visa, Mastercard, PIX in BR)",
       details:
-        "Open-to-all single-match release (opening 4 hours after Visa Presale closes) with confirmed additional inventory for Maracanã Opener, Final, and high-demand matches (up to 10 tickets/match, 100/household).",
-      status: "upcoming",
+        "Open now with additional inventory across all 64 matches, including the Jun 24 Maracanã Opener and Jul 25 Final (Categories 1–3 from BRL 30 / ~$5, meia-entrada BRL 15+; max 10/match, 100/household). Top 5 knockout demand: Rio QF/SF/Final, Belo Horizonte QF & Fortaleza R16.",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "PMA Supporter Tickets (National Team Sections)",
+      timing: "Dec 21, 2026 (10:00 BRT) – Jan 27, 2027 (10:00 BRT / 14:00 CET)",
+      access: "Fans of the 29 qualified teams · FIFA.com/tickets ('PMA Supporter Tickets' card)",
+      details:
+        "Group-stage seats grouped together with fans of the same nation (Categories 1–3). Knockout supporter tickets release only as teams qualify; the final 3 play-off winners enter a dedicated Last Qualifiers Sales Phase.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "Phase 4 — Last-Minute Sales & Official Resale",
+      phase: "Phase 4 — Last Qualifiers, Last-Minute & Official Resale",
       timing: "Spring 2027 through July 25, 2027",
       access: "FIFA.com/tickets & FIFA Official Resale Platform",
       details:
-        "Final seat releases and verified face-value fan-to-fan mobile ticket transfers right up to tournament matchdays.",
+        "Dedicated Last Qualifiers Sales Phase for the 3 Feb–Mar play-off winners, final seat releases, and verified face-value fan-to-fan mobile ticket transfers right up to matchdays.",
       status: "upcoming",
     },
   ],
@@ -123,8 +132,8 @@ const EN: WwcTicketsCopy = {
       body: "FIFA does not operate physical ticket booths at the 8 host arenas during the tournament; every purchase and guest transfer happens digitally.",
     },
     {
-      title: "Phase 1 multi-match packages (Team Pass, Arena Pass) & Live Official Hospitality:",
-      body: "Multi-match packages (Team Pass from BRL 205, Arena Pass up to 27% savings, and Flex Pass) were sold exclusively during Phase 1 (closed Dec 8). Now, Official FIFA Hospitality packages are live at FIFA.com/hospitality (launched Dec 11), the Exclusive Visa Single-Match Presale for all 64 matches (from BRL 30) is open Dec 14–21, and Phase 3 General Public Sales run Dec 21, 2026 – Mar 23, 2027.",
+      title: "Phase 1–2 Completed, Phase 3 & PMA Open Now + Hospitality:",
+      body: "Phase 1 multi-match packages (closed Dec 8) and the Exclusive Visa Presale (closed Dec 21) are complete with 1,097,053 total seats sold. Now open: Phase 3 General Public Sales (Dec 21, 2026 – Mar 23, 2027), PMA Supporter Tickets (Dec 21 – Jan 27, 2027), and Official Hospitality at FIFA.com/hospitality.",
     },
     {
       title: "Use only FIFA's Official Resale Platform:",
@@ -139,13 +148,13 @@ const EN: WwcTicketsCopy = {
       id: "evisa-entry",
       title: "Brazil $80.90 e-Visa (US, Canada, Australia) vs. Visa-Free",
       badge: "Passport & Entry",
-      body: "Since April 10, 2025, citizens of the United States, Canada, and Australia require an approved Brazil e-Visa (US$80.90, applied online exclusively via the official VFS portal brazil.vfsevisa.com; valid 10 years for US passports and 5 years for Canada/Australia, up to 90 days/year). FIFA confirms you do NOT need a match ticket to apply — submit ~2 months early and avoid third-party markup sites. Citizens of the UK, European Union, Mercosur, Japan, and Turkey enter Brazil visa-free for up to 90 days.",
+      body: "Since April 10, 2025, citizens of the United States, Canada, and Australia require an approved Brazil e-Visa application (electronic visa, US$80.90, applied online exclusively via the official VFS portal brazil.vfsevisa.com; valid 10 years for US passports and 5 years for Canada/Australia, up to 90 days/year). FIFA confirms you do NOT need a match ticket to apply — submit ~2 months early and avoid third-party markup sites. Citizens of the UK, European Union, Mercosur, Japan, and Turkey enter Brazil visa-free for up to 90 days.",
     },
     {
       id: "brl-currency",
-      title: "Currency: Brazilian Real (BRL / R$) & Terminal Tip",
+      title: "Currency: Brazilian Real to USD (BRL / R$) & Terminal Tip",
       badge: "Payments & Cards",
-      body: "Brazil's currency is the Brazilian Real (BRL, symbol R$). Contactless Visa and Mastercard cards (plus Apple Pay and Google Pay) are accepted nearly everywhere across all 8 host cities, from hotels and Uber/99 rides to stadium kiosks. Always choose 'Charge in BRL' on POS terminals to avoid 4–7% dynamic conversion markups, and carry small R$ notes for beach or street stalls.",
+      body: "Brazil's currency is the Brazilian Real (BRL, symbol R$). Check the live Brazilian Real to USD rate before budgeting matchday costs. Contactless Visa and Mastercard cards (plus Apple Pay and Google Pay) are accepted nearly everywhere across all 8 host cities, from hotels and Uber/99 rides to stadium kiosks. Always choose 'Charge in BRL' on POS terminals to avoid 4–7% dynamic conversion markups, and carry small R$ notes for beach or street stalls.",
     },
     {
       id: "pix-note",
@@ -178,8 +187,8 @@ const EN: WwcTicketsCopy = {
   faqHeading: "2027 Tickets, Brazil e-Visa & Travel FAQ",
   faqs: [
     {
-      q: "When is the 2027 Women's World Cup Visa Presale and how do I get Opener or Final tickets?",
-      a: "The Exclusive Visa Presale is open at FIFA.com/tickets from Dec 14 (10:00 BRT) to Dec 21, 2026 (06:00 BRT), selling 400,000+ tickets in its first 9 hours to push overall sales past 1,000,000+. While initial Visa allocations for the Jun 24 Brazil vs. New Zealand Opener and Jul 25 Maracanã Final sold out in 70 minutes, FIFA confirmed additional ticket inventory will open for all payment methods in Phase 3 General Public Sales (Dec 21, 2026 at 10:00 BRT – Mar 23, 2027). Category 3 starts at BRL 30 (~USD 5; meia-entrada from BRL 15; caps 10/match, 100/household).",
+      q: "How much are 2027 FIFA Women's World Cup tickets, Final tickets, and PMA Supporter Tickets?",
+      a: "Selected Category 3 single-match tickets start at BRL 30 (~USD 5), with half-price meia-entrada from BRL 15 for eligible Brazilian residents. Following 1,097,053 total seats sold (and the Dec 14–21 Exclusive Visa Presale closing at 06:00 BRT), Phase 3 General Public Sales opened Dec 21 (10:00 BRT) through Mar 23, 2027 for all payment cards with fresh inventory across all 64 matches — including the Jun 24 Maracanã Opener and Jul 25 Final (max 10/match, 100/household). PMA Supporter Tickets (national team group-stage sections, Categories 1–3) also run Dec 21 – Jan 27, 2027 on FIFA.com/tickets.",
     },
     {
       q: "Do U.S., Canadian, Australian, UK, or European fans need a visa for Brazil in 2027?",
@@ -203,7 +212,7 @@ const EN: WwcTicketsCopy = {
     },
     {
       q: "What 2027 Women's World Cup ticket packages exist and where does Brazil play?",
-      a: "FIFA offers three official multi-match package formats — Team Pass (following one nation's 3 group games, from BRL 205 in Phase 1), Arena Pass (city/venue bundles saving up to 27%), and Official FIFA Hospitality lounge packages — plus single-match tickets for all 64 confirmed fixtures starting December 14 (from BRL 30). Following the December 11 Final Draw, host Brazil (A1) plays New Zealand on June 24 at Maracanã (Rio), North Korea on June 29 at Arena Itaquera (São Paulo), and Play-Off Path 1 on July 4 at Mané Garrincha (Brasília).",
+      a: "Phase 1 multi-match packages (Team Pass from BRL 205, Arena Pass up to 27% savings) closed Dec 8, while Official FIFA Hospitality packages remain live alongside Phase 3 General Public Sales (Dec 21 – Mar 23, 2027, from BRL 30) and PMA Supporter Tickets (Dec 21 – Jan 27, 2027). Following the December 11 Final Draw, host Brazil (A1) plays New Zealand on June 24 at Maracanã (Rio), North Korea on June 29 at Arena Itaquera (São Paulo), and Play-Off Path 1 on July 4 at Mané Garrincha (Brasília).",
     },
   ],
 };
@@ -212,21 +221,21 @@ const TR: WwcTicketsCopy = {
   eyebrow: "2027 FIFA Kadınlar Dünya Kupası · Bilet, Vize ve Brezilya Rehberi",
   h1: "2027 Kadınlar Dünya Kupası Biletleri ve Brezilya Seyahat Rehberi",
   lead:
-    "Brezilya 2027 (24 Haziran – 25 Temmuz 2027) resmi biletleri yalnızca FIFA.com/tickets üzerinden satılıyor. 1. Aşamada 111 ülkeden 596.521 biletin ardından, 14 Aralık'ta başlayan Visa Ön Satışının ilk 9 saatinde 400.000+ bilet daha satılarak toplam 1 Milyon+ bilet barajı aşıldı (en çok alım yapan 5 ülke: Brezilya, ABD, Birleşik Krallık, Meksika, Fransa). 14–21 Aralık Visa Ön Satışı şu an açık; 21 Aralık TSİ 16:00'da ise tüm kartlara açık 3. Aşama Genel Satış başlıyor.",
-  officialBannerLabel: "Şu An Açık · 14–21 Ara Visa Ön Satışı (1M+ Bilet Satıldı)",
+    "Brezilya 2027 (24 Haziran – 25 Temmuz 2027) resmi biletleri yalnızca FIFA.com/tickets üzerinden satılıyor. 1. Aşama (596.521 bilet / 111 ülke), Visa Ön Satışı (ilk 9 saatte 400.000+ bilet) ve Resmi Hospitality ile toplam satış 1 Milyon+ barajını aşarak resmen 1.097.053 koltuğa ulaştı (ilk 5 alıcı ülke: Brezilya, ABD, Birleşik Krallık, Meksika, Fransa). 21 Aralık itibarıyla 3. Aşama Genel Satış (23 Mart 2027'ye kadar) ve PMA Milli Takım Taraftar Biletleri (27 Ocak 2027'ye kadar) ŞU AN AÇIK.",
+  officialBannerLabel: "Şu An Açık · 3. Aşama Genel Satış & PMA (1.097.053 Bilet Satıldı)",
   officialBannerText:
-    "WorldCupMatchDay bağımsız bir rehberdir ve bilet satışı yapmaz. İlk 9 saatte 400.000+ bilet satılıp toplam satış 1 Milyon+ bileti geçerken Maracanã Açılış ve Final Visa kotası 70 dakikada tükendi; FIFA yüksek talep gören bu maçlar için 21 Aralık TSİ 16:00'da (10:00 BRT) tüm kartlara açık 3. Aşama Genel Satış'ta ek kontenjan açılacağını doğruladı (18+ alıcı, maç başı 10 / hane başı 100 bilet).",
+    "WorldCupMatchDay bağımsız bir rehberdir ve bilet satışı yapmaz. Toplam 1.097.053 bilet satışı sonrasında (Visa Ön Satışı 70 dakikada Açılış ve Final kotasını tüketti), 21 Aralık TSİ 16:00 (10:00 BRT) itibarıyla tüm kartlara açık 3. Aşama Genel Satış ve 64 maç için ek bilet stokları açıldı (18+ alıcı, maç başı 10 / hane başı 100 bilet). PMA Taraftar Biletleri 27 Ocak 2027'ye kadar açık; Resmi Hospitality için FIFA.com/hospitality kullanılabilir.",
   officialPortalCta: "FIFA.com/tickets'a Git ↗",
   phasesHeading: "Resmi FIFA Bilet Satış Takvimi ve R$ 30 Başlangıç Fiyatı",
   phasesLead:
-    "1. Aşamada 596.521 bilet satıldı (ilk 24 saatte 518.333 bilet; Brezilya paketi 90 dakikada bitti). 14 Aralık'ta açılan 2. Aşama Visa Ön Satışı'nın ilk 9 saatinde 400.000+ bilet daha satılarak turnuva toplamı 1.000.000+ bilete ulaştı; Brezilya, ABD, İngiltere, Meksika ve Fransa ilk 5 alıcı ülke oldu. Herkese açık 3. Aşama Genel Satış 21 Aralık 2026 – 23 Mart 2027 arasında yapılacak.",
+    "1. Aşamada 596.521 bilet satıldı (ilk 24 saatte 518.333 bilet; Brezilya paketi 90 dakikada bitti). 14–21 Aralık Özel Visa Ön Satışı'nın ilk 9 saatinde 400.000+ bilet daha satılarak turnuva toplamı 1M+ eşiğini geçti ve resmen 1.097.053 koltuğa ulaştı. Şu an 3. Aşama Genel Satış (23 Mart'a kadar) ve PMA Taraftar Biletleri (27 Ocak'a kadar) açık. FIFA'ya göre en çok talep gören 5 eleme maçı: Rio Maracanã Çeyrek Final, Yarı Final ve Final, Belo Horizonte Mineirão Çeyrek Final ve Fortaleza Castelão Son 16.",
   phasesTableCaption: "2027 FIFA Kadınlar Dünya Kupası Resmi Bilet Satış Takvimi",
   colPhase: "Satış Aşaması",
   colTiming: "Resmi Tarih / Saat",
   colAccess: "Katılım ve Yöntem",
   colDetails: "Kapsam ve Fiyat Özeti",
   statusCompleted: "Tamamlandı",
-  statusNext: "Şu An Açık · 14–21 Ara",
+  statusNext: "Şu An Açık",
   statusUpcoming: "Sonraki Aşama",
   phases: [
     {
@@ -241,28 +250,37 @@ const TR: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "2. Aşama — Özel Visa Ön Satışı (64 Maçın Tamamı)",
-      timing: "14 Aralık (10:00 BRT / TSİ 16:00) – 21 Aralık 2026 (06:00 BRT / TSİ 12:00)",
-      access: "Geçerli Visa kartları (Brezilya içi PIX dahil) · İlk gelen alır",
+      timing: "14 Aralık (10:00 BRT) – 21 Aralık 2026 (06:00 BRT / TSİ 12:00)",
+      access: "Geçerli Visa kartları (+ PIX) · 21 Ara kapandı",
       details:
-        "İlk 9 saatte 400.000+ bilet satılarak toplam 1M+ barajı geçildi; Maracanã Açılış ve Final Visa kotası 70 dakikada tükendi (ek stoklar 3. Aşamada). Seçili 3. Kategori biletler R$ 30 (~5 $) başlangıçlı; yarı fiyatlı meia-entrada R$ 15+ (maç başı 10 / hane başı 100).",
-      status: "next",
+        "İlk 9 saatte 400.000+ bilet satılarak 1M+ barajıyla birlikte toplam satış 1.097.053 koltuğa ulaştı; Maracanã Açılış ve Final Visa kotası 70 dakikada tükendi.",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "3. Aşama — Genel Satış Dönemi (Tek Maç)",
-      timing: "21 Aralık 2026 (10:00 BRT / TSİ 16:00) – 23 Mart 2027 (10:00 BRT / TSİ 16:00)",
+      timing: "21 Aralık 2026 (TSİ 16:00 / 10:00 BRT) – 23 Mart 2027 (10:00 BRT)",
       access: "Tüm taraftarlara ve ödeme yöntemlerine (Visa/Mastercard/PIX) açık",
       details:
-        "Visa Ön Satışı kapandıktan 4 saat sonra başlar; Maracanã Açılış ve Final dahil yüksek talep gören maçlar için yeni bilet stokları tüm kartlara açılır (maç başı 10 / hane başı 100).",
-      status: "upcoming",
+        "Maracanã Açılış ve Final dahil 64 maçın tamamında ek bilet stokları tüm kartlara açık (Kat. 1–3, R$ 30 / ~5 $ başlangıçlı, meia-entrada R$ 15+; maç başı 10 / hane başı 100). En yoğun 5 eleme: Rio ÇF/YF/Final, Belo Horizonte ÇF ve Fortaleza Son 16.",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "PMA Taraftar Biletleri (Milli Takım Tribünü)",
+      timing: "21 Aralık 2026 (10:00 BRT) – 27 Ocak 2027 (10:00 BRT / TSİ 16:00)",
+      access: "Kesinleşen 29 ülke taraftarları · FIFA.com/tickets ('PMA Supporter Tickets')",
+      details:
+        "Grup maçlarında aynı ülke taraftarlarını yan yana oturtan özel tribün biletleri (Kat. 1–3). Eleme turu biletleri takım tur atladıkça, son 3 play-off takımı ise Last Qualifiers Sales Phase ile açılır.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "4. Aşama — Son Dakika Satışı ve Resmi İkinci El",
+      phase: "4. Aşama — Son Katılımcılar, Son Dakika ve Resmi İkinci El",
       timing: "İlkbahar 2027 – 25 Temmuz 2027",
       access: "FIFA.com/tickets ve FIFA Resmi Yeniden Satış Platformu",
       details:
-        "Turnuva sonuna kadar kalan koltuklar ve doğrulanmış taraftardan taraftara resmi mobil bilet devri.",
+        "Şubat–Mart play-off'larından gelecek son 3 takım için özel satış, kalan koltuklar ve doğrulanmış taraftardan taraftara resmi mobil bilet devri.",
       status: "upcoming",
     },
   ],
@@ -283,8 +301,8 @@ const TR: WwcTicketsCopy = {
       body: "Turnuva boyunca 8 stadyumun hiçbirinde fiziksel gişe satışı yapılmayacak; tüm satın alma ve misafir bilet transferleri dijitaldir.",
     },
     {
-      title: "1. Aşama paketleri (Team Pass, Arena Pass) ve Açık Olan Resmi Hospitality:",
-      body: "Çoklu maç paketleri (Team Pass, Arena Pass ve Flex Pass) yalnızca 8 Aralık'ta kapanan 1. Aşamaya özeldi. Şu an FIFA.com/hospitality üzerinden Resmi Hospitality paketleri açık (11 Aralık'tan beri), 14–21 Aralık Visa Ön Satışı'nda 64 maçın tek maçlık biletleri R$ 30'dan satılıyor ve 21 Aralık – 23 Mart 2027 arasında 3. Aşama Genel Satış başlıyor.",
+      title: "1–2. Aşama Tamamlandı · 3. Aşama, PMA ve Hospitality Açık:",
+      body: "1. Aşama paketleri (8 Ara) ve Özel Visa Ön Satışı (21 Ara) toplam 1.097.053 biletle kapandı. Şu an 3. Aşama Genel Satış (21 Ara – 23 Mar 2027), PMA Taraftar Biletleri (21 Ara – 27 Oca 2027) ve FIFA.com/hospitality üzerinden Resmi Hospitality paketleri açık.",
     },
     {
       title: "Yalnızca FIFA Resmi Yeniden Satış Platformu'nu kullanın:",
@@ -338,8 +356,8 @@ const TR: WwcTicketsCopy = {
   faqHeading: "2027 Biletleri, Vize ve Brezilya Seyahati SSS",
   faqs: [
     {
-      q: "2027 Kadınlar Dünya Kupası Visa Ön Satışı ne zaman ve Açılış/Final bileti kalır mı?",
-      a: "Özel Visa Ön Satışı FIFA.com/tickets üzerinde 14 Aralık TSİ 16:00 – 21 Aralık TSİ 12:00 arasında açık; ilk 9 saatte 400.000+ bilet satılarak toplam 1 Milyon+ bilet aşıldı. Maracanã Açılış ve Final Visa kotası 70 dakikada tükense de FIFA, 21 Aralık 2026 TSİ 16:00 – 23 Mart 2027 arasında tüm kartlara açık 3. Aşama Genel Satış'ta bu maçlar için yeni bilet stoklarının açılacağını doğruladı (R$ 30+ / meia-entrada R$ 15+).",
+      q: "2027 Kadınlar Dünya Kupası bilet fiyatları ne kadar? Açılış, Final ve PMA biletleri nasıl alınır?",
+      a: "Seçili 3. Kategori tek maçlık biletler R$ 30 (~5 $) seviyesinden, yarı fiyatlı meia-entrada ise R$ 15+'dan başlar. 1.097.053 bilet satışı sonrasında 21 Aralık'ta kapanan Visa Ön Satışı'nın ardından 3. Aşama Genel Satış (23 Mart 2027'ye kadar) tüm kartlara açıldı ve Maracanã Açılış (24 Haz) ile Final (25 Tem) dahil 64 maçta ek bilet stoğu serbest bırakıldı. Kesinleşen 29 milli takımın grup taraftar biletleri (PMA Supporter Tickets) de 27 Ocak 2027'ye kadar FIFA.com/tickets üzerinde satışta.",
     },
     {
       q: "Brezilya 2027 için Türk, Avrupa veya ABD vatandaşlarına vize gerekiyor mu?",
@@ -363,30 +381,30 @@ const TR: WwcTicketsCopy = {
     },
     {
       q: "2027 Kadınlar Dünya Kupası bilet paketleri nelerdir ve Brezilya maçları nerede?",
-      a: "FIFA üç resmi paket tipi sunar: Team Pass (bir takımın 3 grup maçı, R$ 205'ten), Arena Pass (%27'ye varan stadyum paketi indirimi) ve FIFA Resmi Hospitality loca paketleri; ayrıca 14–21 Aralık'ta 64 maçın tek maçlık biletleri R$ 30'dan açılır. 11 Aralık kurasıyla kesinleşen A Grubu'nda Brezilya (A1) 24 Haziran'da Rio Maracanã'da Yeni Zelanda, 29 Haziran'da São Paulo Arena Itaquera'da Kuzey Kore ve 4 Temmuz'da Brasília Mané Garrincha'da Yol 1 galibiyle oynuyor.",
+      a: "1. Aşama çoklu maç paketleri (Team Pass, Arena Pass) 8 Aralık'ta kapandı; Resmi FIFA Hospitality loca paketleri ise 3. Aşama Genel Satış (21 Ara – 23 Mar, R$ 30+) ve PMA Taraftar Biletleri (21 Ara – 27 Oca) ile birlikte açık. 11 Aralık kurasıyla kesinleşen A Grubu'nda Brezilya (A1) 24 Haziran'da Rio Maracanã'da Yeni Zelanda, 29 Haziran'da São Paulo Arena Itaquera'da Kuzey Kore ve 4 Temmuz'da Brasília Mané Garrincha'da Yol 1 galibiyle oynuyor.",
     },
   ],
 };
 
 const PT: WwcTicketsCopy = {
   eyebrow: "Copa do Mundo Feminina 2027 · Ingressos, Meia-Entrada e Viagem",
-  h1: "Ingressos Copa Feminina 2027: Pré-venda Visa, Preços (R$ 30) e Guia Brasil",
+  h1: "Ingressos Copa Feminina 2027: Valores (R$ 30), Fase 3 e Guia Brasil",
   lead:
-    "Os ingressos oficiais para o Brasil 2027 (24 de junho a 25 de julho de 2027) são vendidos exclusivamente em FIFA.com/tickets. O torneio já superou 1 milhão+ de ingressos vendidos após os 596.521 da Fase 1 (111 países) e mais de 400.000 ingressos nas primeiras 9 horas da Pré-venda Visa de 14 de dezembro (liderada por Brasil, EUA, Reino Unido, México e França). A Pré-venda Visa segue até 21 dez (desde R$ 30 e meia-entrada R$ 15 via cartão Visa ou PIX), seguida pela Venda Geral Fase 3 em 21 dez 2026 – 23 mar 2027.",
-  officialBannerLabel: "Aberta Agora · Pré-venda Visa 14–21 Dez (1 Milhão+ Vendidos)",
+    "Os ingressos oficiais para o Brasil 2027 (24 de junho a 25 de julho de 2027) são vendidos exclusivamente em FIFA.com/tickets. O torneio superou 1 milhão+ de ingressos e alcançou oficialmente 1.097.053 bilhetes vendidos somando a Fase 1 (596.521 em 111 países), a Pré-venda Visa (400.000+ nas primeiras 9 horas) e Hospitalidade (top 5: Brasil, EUA, Reino Unido, México e França). A Venda Geral Fase 3 (até 23 mar 2027) e os Ingressos PMA de torcida (até 27 jan 2027) estão ABERTOS AGORA a partir de R$ 30.",
+  officialBannerLabel: "Aberta Agora · Fase 3 Venda Geral e PMA (1.097.053 Vendidos)",
   officialBannerText:
-    "O WorldCupMatchDay é um guia editorial independente e não comercializa ingressos. Com 400.000+ bilhetes vendidos nas primeiras 9 horas (superando 1 milhão+ no total), os lotes Visa da Abertura e da Final no Maracanã esgotaram em 70 minutos — mas a FIFA confirmou novos lotes para todos os públicos e cartões na Fase 3 (a partir de 21 dez às 10h00 BRT; limite 10 por jogo / 100 por residência). Hospitalidade oficial segue em FIFA.com/hospitality.",
+    "O WorldCupMatchDay é um guia editorial independente e não comercializa ingressos. Após 1.097.053 ingressos vendidos (com lotes Visa da Abertura e Final esgotados em 70 minutos), a Fase 3 abriu em 21 dez às 10h00 BRT para todos os cartões e PIX com novos estoques nos 64 jogos (limite 10/jogo, 100/residência). Os ingressos PMA de torcida vão até 27 jan 2027; Hospitalidade oficial segue em FIFA.com/hospitality.",
   officialPortalCta: "Acessar FIFA.com/tickets ↗",
-  phasesHeading: "Fases Oficiais de Venda FIFA e Ingressos a Partir de R$ 30",
+  phasesHeading: "Fases Oficiais de Venda FIFA e Valores dos Ingressos (R$ 30+)",
   phasesLead:
-    "Após 596.521 ingressos na Fase 1 (518.333 em 24 horas), a Pré-venda Visa aberta em 14 de dezembro registrou mais 400.000+ vendas em 9 horas e levou o Mundial a 1 milhão+ de ingressos emitidos (top 5 países: Brasil, EUA, Reino Unido, México e França). A 3ª Fase aberta a todos os meios de pagamento e PIX começa em 21 de dezembro às 10h00 BRT até 23 de março de 2027.",
+    "Após 596.521 ingressos na Fase 1 (518.333 em 24 horas), a Pré-venda Visa (14–21 dez) somou mais 400.000+ vendas em 9 horas e levou o Mundial a 1 milhão+ (total exato: 1.097.053 ingressos). Agora estão abertas a Fase 3 geral (até 23 mar 2027) e os ingressos PMA de torcida (até 27 jan 2027). Os 5 jogos eliminatórios mais procurados são: quartas, semifinal e Final no Maracanã (Rio), quartas no Mineirão (BH) e oitavas no Castelão (Fortaleza).",
   phasesTableCaption: "Calendário Oficial de Ingressos — Copa do Mundo Feminina 2027",
   colPhase: "Fase de Vendas",
   colTiming: "Janela Oficial (BRT)",
   colAccess: "Elegibilidade e Formato",
   colDetails: "Jogos e Preços Confirmados",
   statusCompleted: "Encerrada",
-  statusNext: "Aberta · 14 a 21 Dez",
+  statusNext: "Aberta Agora",
   statusUpcoming: "Próxima Fase",
   phases: [
     {
@@ -402,10 +420,10 @@ const PT: WwcTicketsCopy = {
       id: "visa-presale",
       phase: "Fase 2 — Pré-venda Exclusiva Visa (Todos os 64 Jogos)",
       timing: "14 dez (10h00 BRT) a 21 dez 2026 (06h00 BRT)",
-      access: "Cartões Visa elegíveis (+ PIX no Brasil) · Ordem de chegada",
+      access: "Cartões Visa elegíveis (+ PIX) · Encerrada em 21 dez",
       details:
-        "400.000+ ingressos vendidos em 9 horas (superando 1 milhão+ no torneio); lotes Visa de Abertura e Final no Maracanã esgotaram em 70 minutos antes da reposição da Fase 3. Categoria 3 a partir de R$ 30 (~US$ 5) e meia-entrada desde R$ 15 (até 10/jogo, 100/residência).",
-      status: "next",
+        "400.000+ ingressos vendidos em 9 horas, elevando o total oficial para 1.097.053 (superando 1 milhão+). Lotes Visa de Abertura e Final no Maracanã esgotaram em 70 minutos antes da reposição da Fase 3.",
+      status: "completed",
     },
     {
       id: "general-public",
@@ -413,21 +431,30 @@ const PT: WwcTicketsCopy = {
       timing: "21 dez 2026 (10h00 BRT) a 23 mar 2027 (10h00 BRT)",
       access: "Todos os torcedores, cartões (Visa, Mastercard, etc.) e PIX",
       details:
-        "Abertura geral 4 horas após o fim da Pré-venda Visa, incluindo novos estoques confirmados para Abertura, Final no Maracanã e os 64 jogos (até 10 ingressos/jogo, 100/residência).",
-      status: "upcoming",
+        "Aberta agora com novos estoques confirmados para os 64 jogos, incluindo Abertura e Final no Maracanã (Categorias 1–3 desde R$ 30; meia-entrada R$ 15+; até 10/jogo, 100/residência). Top 5 demanda: Rio QF/SF/Final, Mineirão QF e Castelão oitavas.",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "Ingressos PMA de Torcida (Setor de Cada Seleção)",
+      timing: "21 dez 2026 (10h00 BRT) a 27 jan 2027 (10h00 BRT)",
+      access: "Torcidas das 29 seleções classificadas · Card 'PMA Supporter Tickets'",
+      details:
+        "Ingressos da fase de grupos que agrupam torcedores da mesma seleção (Categorias 1–3). O mata-mata abre conforme cada país avança; as 3 seleções da repescagem terão a Last Qualifiers Sales Phase.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "Fase 4 — Última Hora e Plataforma Oficial de Revenda",
+      phase: "Fase 4 — Últimos Classificados, Última Hora e Revenda",
       timing: "Outono de 2027 até 25 de julho de 2027",
       access: "FIFA.com/tickets e Plataforma Oficial de Revenda FIFA",
       details:
-        "Assentos remanescentes e transferência oficial verificada entre torcedores pelo aplicativo até os dias de jogo.",
+        "Janela dedicada às 3 seleções da repescagem (fev–mar), assentos remanescentes e transferência oficial verificada pelo app até os dias de jogo.",
       status: "upcoming",
     },
   ],
   pricingNote:
-    "Preços iniciais confirmados pela FIFA: Categoria 3 desde R$ 30 (~US$ 5), com meia-entrada (desde R$ 15) garantida a estudantes, idosos (60+), jovens do CadÚnico (ID Jovem) e PcD pela Lei nº 15.421/2026. Residentes no Brasil podem pagar diretamente via PIX em FIFA.com/tickets.",
+    "Valores dos ingressos confirmados pela FIFA: Categoria 3 desde R$ 30 (~US$ 5), com meia-entrada (desde R$ 15) garantida pela Lei nº 15.421/2026 a estudantes com DNE / CIE (Documento Nacional do Estudante / Carteira de Identificação Estudantil), idosos (60+), jovens do CadÚnico (ID Jovem) e PcD. Residentes no Brasil podem pagar via PIX em FIFA.com/tickets.",
   rulesHeading: "5 Regras Obrigatórias da FIFA e do Aplicativo de Ingressos",
   rules: [
     {
@@ -443,8 +470,8 @@ const PT: WwcTicketsCopy = {
       body: "Não haverá comercialização presencial nas 8 arenas durante o Mundial; compras e transferências a convidados são totalmente digitais.",
     },
     {
-      title: "Pacotes da Fase 1 (Team Pass, Arena Pass) e Hospitalidade Oficial aberta:",
-      body: "Os pacotes de múltiplos jogos (Team Pass desde R$ 205, Arena Pass com até 27% de desconto e Flex Pass) foram vendidos apenas na Fase 1 (encerrada em 8 dez). Já a Hospitalidade Oficial FIFA está aberta em FIFA.com/hospitality (desde 11 dez), a Pré-venda Visa de jogos avulsos (R$ 30+) segue de 14 a 21 dez, e a Venda Geral Fase 3 vai de 21 dez a 23 mar 2027.",
+      title: "Fases 1–2 encerradas · Fase 3, PMA e Hospitalidade abertas:",
+      body: "Os pacotes da Fase 1 (encerrada em 8 dez) e a Pré-venda Visa (encerrada em 21 dez) somaram 1.097.053 bilhetes vendidos. Agora estão abertas a Venda Geral Fase 3 (21 dez – 23 mar 2027), os Ingressos PMA de torcida (21 dez – 27 jan 2027) e a Hospitalidade Oficial em FIFA.com/hospitality.",
     },
     {
       title: "Evite cambistas e revendas fora do sistema FIFA:",
@@ -498,12 +525,12 @@ const PT: WwcTicketsCopy = {
   faqHeading: "Perguntas Frequentes: Ingressos, Meia-Entrada e Viagem",
   faqs: [
     {
-      q: "Quando vai até a Pré-venda Visa e ainda haverá ingressos para Abertura e Final no Maracanã?",
-      a: "A Pré-venda Visa segue em FIFA.com/tickets até 21 dez (06h00 BRT), somando 400.000+ vendas em 9 horas para superar 1 milhão+ de ingressos no torneio. Os lotes Visa da abertura Brasil x Nova Zelândia (24 jun) e da Final (25 jul) esgotaram em 70 minutos, porém a FIFA confirmou novas cargas para a Venda Geral Fase 3 aberta a todos os cartões e PIX (21 dez às 10h00 BRT – 23 mar 2027), desde R$ 30 (meia R$ 15+).",
+      q: "Quais são os valores dos ingressos na Fase 3, como funciona a meia-entrada (DNE/CIE) e os ingressos PMA?",
+      a: "Na Venda Geral Fase 3 (21 dez 2026 – 23 mar 2027, após 1.097.053 bilhetes vendidos e o fim da Pré-venda Visa), os valores dos ingressos começam em R$ 30 (~US$ 5) na Categoria 3, com novos lotes para os 64 jogos incluindo Abertura (24 jun) e Final (25 jul) no Maracanã. Estudantes têm meia-entrada desde R$ 15 mediante DNE / CIE (Carteira de Identificação Estudantil). Os Ingressos PMA de torcida ficam abertos até 27 jan 2027 em FIFA.com/tickets.",
     },
     {
       q: "Quais pacotes de ingressos existem e onde o Brasil joga na fase de grupos?",
-      a: "A FIFA trabalha com três pacotes oficiais (Team Pass de seleção a partir de R$ 205 na Fase 1, Arena Pass por estádio com até 27% de desconto e pacotes VIP de Hospitalidade Oficial FIFA), além dos ingressos avulsos para todos os 64 jogos a partir de 14 de dezembro (desde R$ 30). Após o Sorteio de 11 de dezembro, o Brasil (A1) enfrenta a Nova Zelândia em 24 de junho no Maracanã (Rio), a Coreia do Norte em 29 de junho na Arena Itaquera (São Paulo) e a vencedora da Chave 1 em 4 de julho no Mané Garrincha (Brasília).",
+      a: "Os pacotes da Fase 1 (Team Pass desde R$ 205 e Arena Pass) encerraram em 8 dez; seguem abertos a Hospitalidade Oficial VIP, a Fase 3 avulsa (21 dez – 23 mar, R$ 30+) e os Ingressos PMA de torcida (até 27 jan). Após o Sorteio de 11 dez, o Brasil (A1) enfrenta a Nova Zelândia em 24 jun no Maracanã (Rio), a Coreia do Norte em 29 jun na Arena Itaquera (SP) e a vencedora da Chave 1 em 4 jul no Estádio Nacional Mané Garrincha (Brasília).",
     },
     {
       q: "Ingresso impresso, PDF ou print de tela serão aceitos nos estádios?",
@@ -530,23 +557,23 @@ const PT: WwcTicketsCopy = {
 
 const ES: WwcTicketsCopy = {
   eyebrow: "Mundial Femenino 2027 · Entradas Oficiales, e-Visa y Viaje a Brasil",
-  h1: "Entradas Mundial Femenino 2027: Preventa Visa (14–21 Dic) y Guía de Brasil",
+  h1: "Entradas Mundial Femenino 2027: Precios (R$ 30), Fase 3 y Guía Brasil",
   lead:
-    "Las entradas oficiales para Brasil 2027 (24 de junio – 25 de julio de 2027) se venden exclusivamente en FIFA.com/tickets. El torneo superó el millón de entradas vendidas (1.000.000+) tras sumar 596.521 en Fase 1 (111 países) y más de 400.000 en las primeras 9 horas de la Preventa Visa del 14 de diciembre (top 5 países: Brasil, EE. UU., Reino Unido, México y Francia). La Preventa Visa sigue abierta hasta el 21 dic (desde R$ 30 / ~US$ 5), antes de la Fase 3 abierta al público del 21 dic 2026 al 23 mar 2027.",
-  officialBannerLabel: "Abierta Ahora · Preventa Visa 14–21 Dic (1M+ Vendidas)",
+    "Las entradas oficiales para Brasil 2027 (24 de junio – 25 de julio de 2027) se venden en FIFA.com/tickets. El torneo superó el millón (1.000.000+) y alcanzó 1.097.053 entradas vendidas tras la Fase 1 (596.521 en 111 países), la Preventa Visa (400.000+ en las primeras 9 horas) y Hospitalidad (top 5: Brasil, EE. UU., Reino Unido, México y Francia). La Venta General Fase 3 (hasta 23 mar 2027) y las Entradas PMA (hasta 27 ene 2027) están ABIERTAS AHORA desde R$ 30.",
+  officialBannerLabel: "Abierta Ahora · Venta General Fase 3 y PMA (1.097.053 Vendidas)",
   officialBannerText:
-    "WorldCupMatchDay es una guía editorial independiente y no vende entradas. Tras venderse 400.000+ entradas en 9 horas (superando 1.000.000+ en total), los cupos Visa del estreno y la Final en Maracaná se agotaron en 70 minutos — la FIFA confirmó que abrirá nuevo inventario para partidos clave en la Fase 3 desde el 21 dic a las 10:00 BRT (14:00 CET) para todas las tarjetas (18+, máx. 10/partido y 100/hogar). Hospitalidad oficial activa en FIFA.com/hospitality.",
+    "WorldCupMatchDay es una guía editorial independiente y no vende entradas. Tras 1.097.053 entradas vendidas (los cupos Visa del estreno y Final volaron en 70 min), la Fase 3 abrió el 21 dic a las 10:00 BRT para todas las tarjetas y PIX con nuevo inventario para los 64 partidos (18+, máx. 10/partido y 100/hogar). Las Entradas PMA cierran el 27 ene 2027; Hospitalidad oficial en FIFA.com/hospitality.",
   officialPortalCta: "Ir a FIFA.com/tickets ↗",
   phasesHeading: "Fases Oficiales de Venta FIFA y Precios desde R$ 30 (~US$ 5)",
   phasesLead:
-    "Tras cerrar la Fase 1 con 596.521 entradas (518.333 en 24 horas), la Preventa Visa abrió el 14 de diciembre con 400.000+ ventas en 9 horas superando 1 millón+ en total (Brasil, EE. UU., Reino Unido, México y Francia lideran las compras). La Fase 3 abierta a todos los medios de pago inicia del 21 de diciembre al 23 de marzo de 2027.",
+    "Tras 596.521 entradas en Fase 1, la Preventa Visa (14–21 dic) sumó 400.000+ ventas en 9 horas elevando el acumulado a más de 1 millón+ (1.097.053 exactas). Ya están abiertas la Fase 3 general (hasta el 23 mar 2027) y las Entradas PMA de afición (hasta el 27 ene 2027). Los 5 cruces de eliminación directa más demandados: cuartos, semifinal y Final en Maracaná, cuartos en Mineirão (BH) y octavos en Castelão (Fortaleza).",
   phasesTableCaption: "Calendario Oficial de Venta de Entradas — Mundial Femenino 2027",
   colPhase: "Fase de Venta",
   colTiming: "Fechas y Horario",
   colAccess: "Requisitos y Formato",
   colDetails: "Partidos y Precios",
   statusCompleted: "Completada",
-  statusNext: "Abierta · 14–21 Dic",
+  statusNext: "Abierta Ahora",
   statusUpcoming: "Próxima Fase",
   phases: [
     {
@@ -561,28 +588,37 @@ const ES: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "Fase 2 — Preventa Exclusiva Visa (Los 64 Partidos)",
-      timing: "14 dic (10:00 BRT / 14:00 CET) – 21 dic 2026 (06:00 BRT / 10:00 CET)",
-      access: "Tarjetas Visa válidas (+ PIX en Brasil) · Por orden de llegada",
+      timing: "14 dic (10:00 BRT) – 21 dic 2026 (06:00 BRT / 10:00 CET)",
+      access: "Tarjetas Visa válidas (+ PIX) · Cerrada el 21 dic",
       details:
-        "400.000+ entradas vendidas en 9 horas (superando 1M+ totales); cupos Visa de Inauguración y Final en Maracaná agotados en 70 minutos antes de reponer en Fase 3. Categoría 3 desde R$ 30 (~US$ 5) y meia-entrada desde R$ 15 (máx. 10/partido, 100/hogar).",
-      status: "next",
+        "400.000+ entradas en 9 horas (superando 1M+ hasta llegar a 1.097.053 totales); cupos Visa de Inauguración y Final en Maracaná agotados en 70 minutos.",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "Fase 3 — Venta General al Público (Entradas Individuales)",
-      timing: "21 dic 2026 (10:00 BRT / 14:00 CET) – 23 mar 2027 (10:00 BRT / 14:00 CET)",
+      timing: "21 dic 2026 (10:00 BRT / 14:00 CET) – 23 mar 2027 (10:00 BRT)",
       access: "Todo el público y tarjetas aceptadas (Visa, Mastercard, PIX en BR)",
       details:
-        "Lanzada 4 horas después de cerrar Visa; incluye nueva asignación confirmada para Inauguración, Final en Maracaná y todos los partidos (hasta 10 entradas/partido, 100/hogar).",
-      status: "upcoming",
+        "Abierta ahora con nuevos cupos en los 64 partidos, incluidos Inauguración y Final en Maracaná (Cat. 1–3 desde R$ 30 / ~US$ 5; meia-entrada R$ 15+; máx. 10/partido, 100/hogar).",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "Entradas PMA para Aficionados (Grada por Selección)",
+      timing: "21 dic 2026 (10:00 BRT) – 27 ene 2027 (10:00 BRT)",
+      access: "Hinchas de las 29 clasificadas · Tarjeta 'PMA Supporter Tickets'",
+      details:
+        "Asientos de fase de grupos junto a otros hinchas de tu misma selección (Cat. 1–3). Eliminatorias según clasificación; las 3 del repechaje tendrán la Last Qualifiers Sales Phase.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "Fase 4 — Última Hora y Reventa Oficial FIFA",
+      phase: "Fase 4 — Últimas Clasificadas, Última Hora y Reventa",
       timing: "Primavera boreal 2027 hasta el 25 jul 2027",
       access: "FIFA.com/tickets y Plataforma Oficial de Reventa FIFA",
       details:
-        "Últimos cupos liberados e intercambio oficial verificado entre aficionados mediante la aplicación móvil.",
+        "Venta dedicada a las 3 ganadoras del repechaje (feb–mar), últimos cupos e intercambio oficial verificado mediante la app móvil.",
       status: "upcoming",
     },
   ],
@@ -603,8 +639,8 @@ const ES: WwcTicketsCopy = {
       body: "No habrá boleterías físicas abiertas en ninguno de los 8 estadios durante el torneo.",
     },
     {
-      title: "Paquetes de Fase 1 (Team Pass, Arena Pass) y Hospitality Oficial activo:",
-      body: "Los paquetes de varios partidos (Team Pass desde R$ 205, Arena Pass hasta 27% de ahorro y Flex Pass) fueron exclusivos de la Fase 1 (cerrada el 8 dic). Actualmente ya está activo FIFA.com/hospitality (desde el 11 dic), la Preventa Visa suelta (R$ 30+) del 14 al 21 dic, y la Venta General Fase 3 del 21 dic 2026 al 23 mar 2027.",
+      title: "Fases 1–2 cerradas · Fase 3, PMA y Hospitalidad activas:",
+      body: "Los paquetes de Fase 1 (cerrada el 8 dic) y la Preventa Visa (cerrada el 21 dic) concluyeron con 1.097.053 entradas vendidas. Ahora siguen abiertas la Fase 3 General (21 dic – 23 mar 2027), las Entradas PMA (21 dic – 27 ene 2027) y FIFA.com/hospitality.",
     },
     {
       title: "Usa solo la Plataforma Oficial de Reventa FIFA:",
@@ -658,8 +694,8 @@ const ES: WwcTicketsCopy = {
   faqHeading: "Preguntas Frecuentes: Entradas, e-Visa y Viaje a Brasil",
   faqs: [
     {
-      q: "¿Cuándo termina la Preventa Visa y habrá nuevas entradas para Inauguración y Final?",
-      a: "La Preventa Visa sigue en FIFA.com/tickets hasta el 21 dic (06:00 BRT) tras vender 400.000+ entradas en 9 horas y superar 1.000.000+ acumuladas. Aunque los cupos Visa de la Inauguración y la Final en Maracaná volaron en 70 minutos, la FIFA confirmó nuevos lotes para todas las tarjetas en la Fase 3 General (21 dic 10:00 BRT – 23 mar 2027) desde R$ 30.",
+      q: "¿Cuánto cuestan las entradas en Fase 3 y cómo funcionan las Entradas PMA para Inauguración y Final?",
+      a: "Desde R$ 30 (~US$ 5) en Categoría 3 (meia-entrada R$ 15+). Tras 1.097.053 entradas vendidas y el cierre de la Preventa Visa, la Fase 3 General abrió el 21 dic (hasta el 23 mar 2027) para todas las tarjetas con nuevos cupos en los 64 partidos, incluidos Inauguración y Final en Maracaná. Las Entradas PMA por selección también están abiertas hasta el 27 ene 2027 en FIFA.com/tickets.",
     },
     {
       q: "¿Necesito visa para viajar a Brasil en 2027 desde EE. UU., Canadá, España o Latinoamérica?",
@@ -683,30 +719,30 @@ const ES: WwcTicketsCopy = {
     },
     {
       q: "¿Qué paquetes de entradas existen y dónde jugará Brasil sus partidos del Grupo A?",
-      a: "La FIFA cuenta con tres formatos de paquetes — Team Pass por selección (desde R$ 205 en Fase 1), Arena Pass por estadio (hasta 27% de ahorro) y Hospitality oficial VIP — junto con entradas individuales para los 64 partidos confirmados desde el 14 de diciembre (R$ 30+). Tras el sorteo del 11 de diciembre, Brasil (A1) juega el 24 de junio ante Nueva Zelanda en Maracaná (Río), el 29 de junio ante Corea del Norte en Arena Itaquera (São Paulo) y el 4 de julio ante la Ruta 1 en Mané Garrincha (Brasilia).",
+      a: "Los paquetes de Fase 1 (Team Pass desde R$ 205, Arena Pass) cerraron el 8 dic; siguen activos Hospitality VIP, la Fase 3 individual (21 dic – 23 mar, R$ 30+) y las Entradas PMA (hasta el 27 ene). Tras el sorteo del 11 dic, Brasil (A1) juega el 24 jun ante Nueva Zelanda en Maracaná (Río), el 29 jun ante Corea del Norte en Arena Itaquera (São Paulo) y el 4 jul ante la Ruta 1 en Mané Garrincha (Brasilia).",
     },
   ],
 };
 
 const FR: WwcTicketsCopy = {
   eyebrow: "Coupe du Monde Féminine 2027 · Billetterie, e-Visa & Guide Brésil",
-  h1: "Billets Mondial Féminin 2027 : Prévente Visa (14–21 Déc.) & Voyage Brésil",
+  h1: "Billets Mondial Féminin 2027 : Prix (30 BRL), Phase 3 & Voyage Brésil",
   lead:
-    "Les billets officiels pour Brésil 2027 (24 juin – 25 juillet 2027) sont vendus sur FIFA.com/tickets. Le tournoi a franchi le cap du 1 million+ de billets vendus : 596 521 en Phase 1 (111 pays) suivis de plus de 400 000 billets écoulés lors des 9 premières heures de la Prévente Visa du 14 décembre (top 5 : Brésil, États-Unis, Royaume-Uni, Mexique et France). La Prévente Visa reste ouverte jusqu'au 21 déc. (dès 30 BRL / ~5 $), avant la Phase 3 grand public du 21 déc. 2026 au 23 mars 2027.",
-  officialBannerLabel: "Ouverte Maintenant · Prévente Visa 14–21 Déc. (1M+ Vendus)",
+    "Les billets officiels pour Brésil 2027 (24 juin – 25 juillet 2027) sont vendus sur FIFA.com/tickets. Le tournoi a franchi 1 million+ et atteint officiellement 1 097 053 billets vendus : 596 521 en Phase 1 (111 pays), Prévente Visa (400 000+ en 9 heures) et Hospitalité (top 5 : Brésil, États-Unis, Royaume-Uni, Mexique, France). La Phase 3 grand public (jusqu'au 23 mars 2027) et les billets supporters PMA (jusqu'au 27 janv. 2027) sont OUVERTS dès 30 BRL.",
+  officialBannerLabel: "Ouverte · Phase 3 Grand Public & PMA (1 097 053 Vendus)",
   officialBannerText:
-    "WorldCupMatchDay est un guide éditorial indépendant et ne vend aucun billet. Après 400 000+ ventes en 9 heures (dépassant 1 000 000+ au total), les quotas Visa d'Ouverture et de Finale au Maracanã sont partis en 70 minutes — la FIFA ouvrira de nouveaux stocks sur ces affiches en Phase 3 dès le 21 déc. à 14h00 CET (10h00 BRT) pour toutes cartes (18+, max. 10/match et 100/foyer). Hospitalité officielle sur FIFA.com/hospitality.",
+    "WorldCupMatchDay est un guide éditorial indépendant et ne vend aucun billet. Après 1 097 053 billets vendus (quotas Visa Ouverture/Finale partis en 70 min), la Phase 3 a ouvert le 21 déc. à 14h00 CET (10h00 BRT) pour toutes cartes avec de nouveaux stocks sur les 64 matchs (18+, max. 10/match et 100/foyer). Billets PMA jusqu'au 27 janv. 2027 ; Hospitalité sur FIFA.com/hospitality.",
   officialPortalCta: "Aller sur FIFA.com/tickets ↗",
   phasesHeading: "Phases Officielles FIFA & Billets dès 30 BRL (~5 $)",
   phasesLead:
-    "Après 596 521 billets en Phase 1, la Prévente Visa du 14 décembre a ajouté 400 000+ ventes en 9 heures pour dépasser 1 million+ de billets cumulés (Brésil, États-Unis, Royaume-Uni, Mexique et France en tête). La Phase 3 ouverte à tous les moyens de paiement court du 21 décembre 2026 au 23 mars 2027.",
+    "Après 596 521 billets en Phase 1, la Prévente Visa (14–21 déc.) a ajouté 400 000+ ventes en 9 heures pour atteindre 1 million+ (1 097 053 exact). Sont désormais ouverts : la Phase 3 grand public (jusqu'au 23 mars 2027) et les billets supporters PMA (jusqu'au 27 janv. 2027). Les 5 matchs à élimination directe les plus demandés : quarts, demi-finale et Finale au Maracanã, quart à Mineirão (BH) et huitième à Castelão (Fortaleza).",
   phasesTableCaption: "Calendrier Officiel de Billetterie — Coupe du Monde Féminine 2027",
   colPhase: "Phase de Vente",
   colTiming: "Dates & Horaires",
   colAccess: "Éligibilité & Format",
   colDetails: "Matchs & Tarifs",
   statusCompleted: "Terminée",
-  statusNext: "Ouverte · 14–21 Déc.",
+  statusNext: "Ouverte",
   statusUpcoming: "Phase Suivante",
   phases: [
     {
@@ -721,28 +757,37 @@ const FR: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "Phase 2 — Prévente Exclusive Visa (Les 64 Matchs)",
-      timing: "14 déc. (10h00 BRT / 14h00 CET) – 21 déc. 2026 (06h00 BRT / 10h00 CET)",
-      access: "Cartes Visa éligibles (+ PIX au Brésil) · Premier arrivé",
+      timing: "14 déc. (10h00 BRT) – 21 déc. 2026 (06h00 BRT / 10h00 CET)",
+      access: "Cartes Visa éligibles (+ PIX au Brésil) · Close le 21 déc.",
       details:
-        "400 000+ billets écoulés en 9 heures (1M+ au total) ; quotas Visa d'Ouverture et Finale au Maracanã épuisés en 70 min avant réassort en Phase 3. Catégorie 3 dès 30 BRL (~5 $) et demi-tarif meia-entrada dès 15 BRL (max. 10/match, 100/foyer).",
-      status: "next",
+        "400 000+ billets écoulés en 9 heures (total officiel : 1 097 053, soit 1M+) ; quotas Visa d'Ouverture et Finale au Maracanã épuisés en 70 min.",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "Phase 3 — Vente Générale au Public (Billets à l'Unité)",
-      timing: "21 déc. 2026 (10h00 BRT / 14h00 CET) – 23 mars 2027 (10h00 BRT / 14h00 CET)",
+      timing: "21 déc. 2026 (14h00 CET / 10h00 BRT) – 23 mars 2027 (10h00 BRT)",
       access: "Tous supporters & moyens de paiement (cartes + PIX au Brésil)",
       details:
-        "Ouverture 4 heures après la Prévente Visa avec nouveaux contingents confirmés pour l'Ouverture, la Finale au Maracanã et les 64 rencontres (jusqu'à 10 billets/match, 100/foyer).",
-      status: "upcoming",
+        "Ouverte avec de nouveaux contingents sur les 64 matchs, dont l'Ouverture et la Finale au Maracanã (Cat. 1–3 dès 30 BRL / ~5 $, demi-tarif 15 BRL+ ; max. 10/match, 100/foyer).",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "Billets Supporters PMA (Tribunes par Sélection)",
+      timing: "21 déc. 2026 (10h00 BRT) – 27 janv. 2027 (10h00 BRT / 14h00 CET)",
+      access: "Supporters des 29 qualifiées · Carte « PMA Supporter Tickets »",
+      details:
+        "Places de phase de groupes réunies avec les fans de la même nation (Cat. 1–3). Phase finale au fil des qualifications ; les 3 barragistes auront la Last Qualifiers Sales Phase.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "Phase 4 — Dernière Minute & Revente Officielle FIFA",
+      phase: "Phase 4 — Dernières Qualifiées, Dernière Minute & Revente",
       timing: "Printemps 2027 jusqu'au 25 juillet 2027",
       access: "FIFA.com/tickets et plateforme officielle de revente FIFA",
       details:
-        "Derniers contingents disponibles et revente officielle vérifiée entre supporters via l'application mobile.",
+        "Vente dédiée aux 3 vainqueures des barrages (fév–mars), derniers contingents et revente officielle vérifiée via l'application mobile.",
       status: "upcoming",
     },
   ],
@@ -763,8 +808,8 @@ const FR: WwcTicketsCopy = {
       body: "Aucun billet ne sera vendu sur place dans les 8 arènes pendant la compétition.",
     },
     {
-      title: "Packs Phase 1 (Team Pass, Arena Pass) & Hospitalité officielle en ligne :",
-      body: "Les packs multi-matchs (Team Pass dès 205 BRL, Arena Pass jusqu'à -27 % et Flex Pass) étaient réservés à la Phase 1 (close le 8 déc.). Aujourd'hui, l'Hospitalité officielle est active sur FIFA.com/hospitality (depuis le 11 déc.), la Prévente Visa à l'unité (30 BRL+) est ouverte du 14 au 21 déc., et la Vente Générale Phase 3 court du 21 déc. 2026 au 23 mars 2027.",
+      title: "Phases 1–2 closes · Phase 3, PMA & Hospitalité ouvertes :",
+      body: "Les packs Phase 1 (clos le 8 déc.) et la Prévente Visa (close le 21 déc.) totalisent 1 097 053 billets vendus. Sont désormais ouverts : la Phase 3 grand public (21 déc. – 23 mars 2027), les billets supporters PMA (21 déc. – 27 janv. 2027) et FIFA.com/hospitality.",
     },
     {
       title: "Plateforme Officielle de Revente FIFA uniquement :",
@@ -818,8 +863,8 @@ const FR: WwcTicketsCopy = {
   faqHeading: "FAQ Billets 2027, e-Visa & Voyage au Brésil",
   faqs: [
     {
-      q: "Quand se termine la Prévente Visa et y aura-t-il d'autres places pour l'Ouverture et la Finale ?",
-      a: "La Prévente Visa court jusqu'au 21 déc. (10h00 CET) sur FIFA.com/tickets, après 400 000+ billets écoulés en 9 heures qui ont porté le total à 1 000 000+. Même si les quotas Visa d'Ouverture et de Finale au Maracanã sont partis en 70 minutes, la FIFA ouvrira de nouveaux stocks pour toutes cartes en Phase 3 (21 déc. 14h00 CET – 23 mars 2027) dès 30 BRL.",
+      q: "Quels sont les prix en Phase 3 et comment acheter des billets Finale ou PMA ?",
+      a: "Les billets Catégorie 3 débutent à 30 BRL (~5 USD ; demi-tarif 15 BRL+). Après 1 097 053 billets vendus et la clôture de la Prévente Visa, la Phase 3 grand public est ouverte du 21 déc. au 23 mars 2027 pour toutes cartes avec de nouveaux stocks sur les 64 matchs (Ouverture et Finale incluses). Les billets supporters PMA sont ouverts jusqu'au 27 janv. 2027 sur FIFA.com/tickets.",
     },
     {
       q: "Faut-il un visa pour aller au Brésil en 2027 depuis la France, l'Europe ou le Canada ?",
@@ -843,30 +888,30 @@ const FR: WwcTicketsCopy = {
     },
     {
       q: "Quels packs de billets existent et dans quelles villes le Brésil joue-t-il en poule ?",
-      a: "La FIFA propose trois types de packs — Team Pass par sélection (dès 205 BRL en Phase 1), Arena Pass par stade (jusqu'à 27 % d'économie) et Hospitalité officielle VIP — ainsi que les billets individuels des 64 matchs dès le 14 décembre (30 BRL+). Depuis le tirage du 11 décembre, le Brésil (A1) affronte la Nouvelle-Zélande le 24 juin au Maracanã (Rio), la Corée du Nord le 29 juin à l'Arena Itaquera (São Paulo) et la Voie 1 le 4 juillet au Mané Garrincha (Brasília).",
+      a: "Les packs Phase 1 (Team Pass dès 205 BRL, Arena Pass) ont fermé le 8 déc. ; l'Hospitalité VIP, la Phase 3 à l'unité (21 déc. – 23 mars, dès 30 BRL) et les billets PMA (jusqu'au 27 janv.) restent disponibles. Le Brésil (A1) joue le 24 juin au Maracanã (Rio), le 29 juin à l'Arena Itaquera (São Paulo) et le 4 juillet au Mané Garrincha (Brasília).",
     },
   ],
 };
 
 const DE: WwcTicketsCopy = {
   eyebrow: "FIFA Frauen-WM 2027 · Tickets, e-Visum & Brasilien-Reiseguide",
-  h1: "Frauen-WM 2027 Tickets: Visa-Vorverkauf (14.–21. Dez.) & Brasilien-Guide",
+  h1: "Frauen-WM 2027 Tickets: Preise (30 BRL), Phase 3 & Brasilien-Guide",
   lead:
-    "Offizielle Tickets für Brasilien 2027 (24. Juni – 25. Juli 2027) gibt es auf FIFA.com/tickets. Nach 596.521 verkauften Tickets in Phase 1 (111 Länder) und über 400.000 Tickets in den ersten 9 Stunden des Visa-Vorverkaufs am 14. Dezember hat das Turnier die Marke von 1 Million+ Tickets überschritten (Top-5-Käuferländer: Brasilien, USA, Großbritannien, Mexiko, Frankreich). Der Visa-Vorverkauf läuft noch bis 21. Dez. (ab 30 BRL / ~5 USD), direkt gefolgt von Phase 3 für alle Fans (21. Dez. 2026 – 23. März 2027).",
-  officialBannerLabel: "Jetzt Offen · Visa-Vorverkauf 14.–21. Dez. (1M+ Verkauft)",
+    "Offizielle Tickets für Brasilien 2027 (24. Juni – 25. Juli 2027) gibt es auf FIFA.com/tickets. Nach Phase 1 (596.521 in 111 Ländern), Visa-Vorverkauf (400.000+ in den ersten 9 Stunden) und Hospitality wurden über 1 Mio.+ (genau 1.097.053) Tickets verkauft (Top 5: Brasilien, USA, UK, Mexiko, Frankreich). Phase 3 im freien Verkauf (bis 23. März 2027) und PMA-Fan-Tickets (bis 27. Jan. 2027) sind JETZT OFFEN ab 30 BRL.",
+  officialBannerLabel: "Jetzt Offen · Phase 3 & PMA-Fan-Tickets (1.097.053 Verkauft)",
   officialBannerText:
-    "WorldCupMatchDay ist ein unabhängiger Guide und verkauft keine Tickets. Nach 400.000+ verkauften Tickets in den ersten 9 Stunden (über 1.000.000+ gesamt) waren die Visa-Kontingente für Eröffnungsspiel und Finale im Maracanã nach 70 Minuten vergriffen — laut FIFA öffnen für diese Top-Spiele ab 21. Dez. um 14:00 MEZ (10:00 BRT) neue Kontingente für alle Karten in Phase 3 (18+, max. 10/Spiel, 100/Haushalt).",
+    "WorldCupMatchDay ist ein unabhängiger Guide und verkauft keine Tickets. Nach 1.097.053 verkauften Tickets (Maracanã-Visa-Kontingente in 70 Min. vergriffen) startete Phase 3 am 21. Dez. um 14:00 MEZ (10:00 BRT) für alle Karten mit neuen Kontingenten für alle 64 Spiele (18+, max. 10/Spiel, 100/Haushalt). PMA-Tickets laufen bis 27. Jan. 2027; Hospitality auf FIFA.com/hospitality.",
   officialPortalCta: "Zu FIFA.com/tickets ↗",
   phasesHeading: "Offizielle FIFA-Verkaufsphasen & Preise ab 30 BRL (~5 $)",
   phasesLead:
-    "Nach 596.521 Tickets in Phase 1 brachte der Start des Visa-Vorverkaufs am 14. Dezember weitere 400.000+ Verkäufe in 9 Stunden — damit liegt die Gesamtzahl über 1 Million+ (Top 5: Brasilien, USA, UK, Mexiko, Frankreich). Phase 3 für alle Zahlungsarten läuft vom 21. Dezember 2026 bis 23. März 2027.",
+    "Nach 596.521 Tickets in Phase 1 brachte der Visa-Vorverkauf (14.–21. Dez.) über 400.000+ Verkäufe in 9 Stunden — insgesamt 1 Mio.+ (1.097.053 Tickets). Jetzt offen: Phase 3 im freien Verkauf (bis 23. März 2027) und PMA-Fan-Tickets (bis 27. Jan. 2027). Top-5-Nachfrage in der K.-o.-Runde: Viertelfinale, Halbfinale & Finale im Maracanã, Viertelfinale in Belo Horizonte und Achtelfinale in Fortaleza.",
   phasesTableCaption: "Offizieller Ticket-Verkaufskalender — FIFA Frauen-WM 2027",
   colPhase: "Verkaufsphase",
   colTiming: "Offizielles Zeitfenster",
   colAccess: "Berechtigung & Format",
   colDetails: "Spiele & Preisdetails",
   statusCompleted: "Abgeschlossen",
-  statusNext: "Offen · 14.–21. Dez.",
+  statusNext: "Jetzt Offen",
   statusUpcoming: "Nächste Phase",
   phases: [
     {
@@ -881,28 +926,37 @@ const DE: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "Phase 2 — Exklusiver Visa-Vorverkauf (Alle 64 Spiele)",
-      timing: "14. Dez. (10:00 BRT / 14:00 MEZ) – 21. Dez. 2026 (06:00 BRT / 10:00 MEZ)",
-      access: "Berechtigte Visa-Karten (+ PIX in Brasilien) · First-come",
+      timing: "14. Dez. (10:00 BRT) – 21. Dez. 2026 (06:00 BRT / 10:00 MEZ)",
+      access: "Berechtigte Visa-Karten (+ PIX) · Beendet am 21. Dez.",
       details:
-        "400.000+ Tickets in 9 Stunden verkauft (über 1M+ gesamt); Visa-Kontingente für Eröffnung & Maracanã-Finale nach 70 Min. vergriffen (Nachschub in Phase 3). Kategorie 3 ab 30 BRL (~5 $) & meia-entrada ab 15 BRL (max. 10/Spiel, 100/Haushalt).",
-      status: "next",
+        "400.000+ Tickets in 9 Stunden (Gesamtstand 1.097.053, über 1 Mio.+); Visa-Kontingente für Eröffnung & Maracanã-Finale nach 70 Min. vergriffen.",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "Phase 3 — Freier Verkauf (Einzeltickets)",
-      timing: "21. Dez. 2026 (10:00 BRT / 14:00 MEZ) – 23. März 2027 (10:00 BRT / 14:00 MEZ)",
+      timing: "21. Dez. 2026 (14:00 MEZ / 10:00 BRT) – 23. März 2027 (10:00 BRT)",
       access: "Alle Fans & Zahlungsarten (Visa, Mastercard, PIX in Brasilien)",
       details:
-        "Startet 4 Stunden nach Ende des Visa-Vorverkaufs inklusive neuer Kontingente für Eröffnung, Maracanã-Finale & alle 64 Partien (max. 10/Spiel, 100/Haushalt).",
-      status: "upcoming",
+        "Jetzt offen mit neuen Kontingenten für alle 64 Partien inkl. Eröffnung & Maracanã-Finale (Kat. 1–3 ab 30 BRL / ~5 $, Halbpreis 15 BRL+; max. 10/Spiel, 100/Haushalt).",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "PMA-Fan-Tickets (Nationalteam-Blöcke)",
+      timing: "21. Dez. 2026 (10:00 BRT) – 27. Jan. 2027 (14:00 MEZ)",
+      access: "Fans der 29 qualifizierten Teams · Karte ‚PMA Supporter Tickets‘",
+      details:
+        "Gruppenspiel-Plätze zusammen mit Fans der eigenen Nation (Kat. 1–3). K.-o.-Runde nach Qualifikation; die letzten 3 Playoff-Sieger erhalten die Last Qualifiers Sales Phase.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "Phase 4 — Last-Minute-Verkauf & Offizieller Wiederverkauf",
+      phase: "Phase 4 — Last Qualifiers, Last-Minute & Wiederverkauf",
       timing: "Frühjahr 2027 bis 25. Juli 2027",
       access: "FIFA.com/tickets & Offizielle FIFA-Wiederverkaufsplattform",
       details:
-        "Restkontingente und verifizierter Weiterverkauf zum Originalpreis über die offizielle Ticket-App.",
+        "Eigene Phase für die 3 Playoff-Gewinner (Feb–März), Restkontingente und verifizierter Weiterverkauf über die offizielle Ticket-App.",
       status: "upcoming",
     },
   ],
@@ -923,8 +977,8 @@ const DE: WwcTicketsCopy = {
       body: "Während der gesamten WM gibt es an den 8 Stadien keinen Vor-Ort-Kassenverkauf.",
     },
     {
-      title: "Phase-1-Pakete (Team Pass, Arena Pass) & Laufende FIFA-Hospitality:",
-      body: "Mehrfachpakete (Team Pass ab 205 BRL, Arena Pass mit bis zu 27 % Rabatt und Flex Pass) galten nur für Phase 1 (beendet am 8. Dez.). Aktuell laufen Hospitality-Pakete auf FIFA.com/hospitality (seit 11. Dez.), der Visa-Einzelvorverkauf (14.–21. Dez., ab 30 BRL) sowie Phase 3 im freien Verkauf vom 21. Dez. 2026 bis 23. März 2027.",
+      title: "Phase 1–2 beendet · Phase 3, PMA & Hospitality offen:",
+      body: "Phase 1 (beendet am 8. Dez.) und der Visa-Vorverkauf (beendet am 21. Dez.) erreichten zusammen 1.097.053 verkaufte Tickets. Jetzt offen: Phase 3 (21. Dez. – 23. März 2027), PMA-Fan-Tickets (21. Dez. – 27. Jan. 2027) und FIFA.com/hospitality.",
     },
     {
       title: "Nur die offizielle FIFA-Wiederverkaufsplattform nutzen:",
@@ -978,8 +1032,8 @@ const DE: WwcTicketsCopy = {
   faqHeading: "FAQ zu Tickets, Einreise & Brasilien-Reise 2027",
   faqs: [
     {
-      q: "Wie lange läuft der Visa-Vorverkauf und gibt es noch Final-Tickets?",
-      a: "Der Visa-Vorverkauf auf FIFA.com/tickets läuft bis 21. Dez. (10:00 MEZ) und verzeichnete über 400.000 Verkäufe in 9 Stunden (über 1 Million+ Gesamttickets). Zwar waren die Visa-Kontingente für Eröffnungsspiel und Maracanã-Finale nach 70 Minuten vergriffen, doch die FIFA bestätigt für Phase 3 (21. Dez. 14:00 MEZ – 23. März 2027) neue Ticketkontingente für alle Karten ab 30 BRL.",
+      q: "Was kosten die Tickets in Phase 3 und wie funktionieren Final- & PMA-Fan-Tickets?",
+      a: "Einzeltickets in Kategorie 3 starten ab 30 BRL (~5 USD; meia-entrada ab 15 BRL). Nach 1.097.053 verkauften Tickets und dem Ende des Visa-Vorverkaufs ist Phase 3 vom 21. Dez. bis 23. März 2027 für alle Karten mit neuen Kontingenten für alle 64 Spiele inkl. Eröffnung und Finale offen. PMA-Fan-Tickets laufen bis 27. Jan. 2027 auf FIFA.com/tickets.",
     },
     {
       q: "Brauchen Fans aus Deutschland, Österreich, der Schweiz oder den USA ein Visum für Brasilien?",
@@ -1003,37 +1057,37 @@ const DE: WwcTicketsCopy = {
     },
     {
       q: "Welche WM-2027-Ticketpakete gibt es und wo spielt Gastgeber Brasilien?",
-      a: "Die FIFA bietet drei Paketformate — Team Pass (ab 205 BRL in Phase 1), Arena Pass (Stadionbündel mit bis zu 27 % Rabatt) und offizielle FIFA-Hospitality-Pakete — sowie ab 14. Dezember Einzeltickets für alle 64 bestätigten Partien (ab 30 BRL). Nach der Auslosung vom 11. Dezember spielt Brasilien (A1) am 24. Juni im Maracanã (Rio) gegen Neuseeland, am 29. Juni in der Arena Itaquera (São Paulo) gegen Nordkorea und am 4. Juli im Mané Garrincha (Brasília) gegen Pfad 1.",
+      a: "Phase-1-Pakete (Team Pass ab 205 BRL, Arena Pass) endeten am 8. Dez.; VIP-Hospitality, Phase-3-Einzeltickets (21. Dez. – 23. März, ab 30 BRL) und PMA-Fan-Tickets (bis 27. Jan.) sind offen. Brasilien (A1) spielt am 24. Juni im Maracanã (Rio), am 29. Juni in der Arena Itaquera (São Paulo) und am 4. Juli im Mané Garrincha (Brasília).",
     },
   ],
 };
 
 const AR: WwcTicketsCopy = {
   eyebrow: "كأس العالم للسيدات 2027 · التذاكر الرسمية والتأشيرة ودليل البرازيل",
-  h1: "تذاكر كأس العالم للسيدات 2027: بيع Visa المسبق (14–21 ديسمبر) ودليل السفر",
+  h1: "تذاكر كأس العالم للسيدات 2027: الأسعار (30 ريالاً) والمرحلة 3 ودليل السفر",
   lead:
-    "تُباع التذاكر الرسمية لمونديال البرازيل 2027 (24 يونيو – 25 يوليو 2027) عبر FIFA.com/tickets، وقد تجاوز إجمالي المبيعات مليون+ تذكرة (1,000,000+) بعد بيع 596,521 تذكرة في المرحلة الأولى (111 دولة) وأكثر من 400,000 تذكرة في أول 9 ساعات من بيع Visa المسبق يوم 14 ديسمبر (أكثر 5 دول شراءً: البرازيل، أمريكا، بريطانيا، المكسيك، فرنسا). يستمر بيع Visa المسبق حتى 21 ديسمبر (من 30 ريالاً / ~5 دولارات)، وتليه المرحلة 3 العامة من 21 ديسمبر 2026 إلى 23 مارس 2027.",
-  officialBannerLabel: "مفتوح الآن · بيع Visa المسبق 14–21 ديسمبر (أكثر من مليون تذكرة)",
+    "تُباع التذاكر الرسمية لمونديال البرازيل 2027 (24 يونيو – 25 يوليو 2027) عبر \u2066FIFA.com/tickets\u2069، وقد تجاوز الإجمالي مليون+ تذكرة ليصل رسمياً إلى 1,097,053 تذكرة مباعة عبر المرحلة 1 (596,521 تذكرة في 111 دولة) وبيع Visa المسبق (400,000+ في أول 9 ساعات) والضيافة (أكثر 5 دول شراءً: البرازيل، أمريكا، بريطانيا، المكسيك، فرنسا). المرحلة 3 العامة (حتى 23 مارس 2027) وتذاكر مشجعي PMA (حتى 27 يناير 2027) مفتوحة الآن من 30 ريالاً.",
+  officialBannerLabel: "مفتوح الآن · المرحلة 3 العامة وتذاكر PMA (1,097,053 تذكرة)",
   officialBannerText:
-    "موقع WorldCupMatchDay دليل تحريري مستقل ولا يبيع التذاكر. بعد بيع 400,000+ تذكرة في أول 9 ساعات (متجاوزاً مليون+ تذكرة إجمالاً)، نفدت حصص Visa للافتتاح والنهائي في ماراكانا خلال 70 دقيقة — وأكدت الفيفا طرح تذاكر إضافية للمباريات عالية الطلب في المرحلة 3 العامة ابتداءً من 21 ديسمبر الساعة 10:00 برازيليا (16:00 مكة) لجميع البطاقات (18+، حد 10 للمباراة / 100 للأسرة).",
-  officialPortalCta: "زيارة FIFA.com/tickets ↗",
+    "موقع WorldCupMatchDay دليل تحريري مستقل ولا يبيع التذاكر. بعد بيع 1,097,053 تذكرة (نفدت حصص Visa للافتتاح والنهائي خلال 70 دقيقة)، فُتحت المرحلة 3 العامة يوم 21 ديسمبر (10:00 برازيليا / 16:00 مكة) لجميع البطاقات مع دفعات إضافية لجميع الـ64 مباراة (18+، حد 10 للمباراة / 100 للأسرة). وتستمر تذاكر PMA حتى 27 يناير 2027.",
+  officialPortalCta: "زيارة \u2066FIFA.com/tickets\u2069 ↗",
   phasesHeading: "مراحل بيع تذاكر الفيفا الرسمية والأسعار من 30 ريالاً برازيلياً",
   phasesLead:
-    "بعد بيع 596,521 تذكرة في المرحلة الأولى، أضاف بيع Visa المسبق في 14 ديسمبر أكثر من 400,000 تذكرة خلال 9 ساعات ليتجاوز المجموع مليون+ تذكرة (بقيادة البرازيل وأمريكا وبريطانيا والمكسيك وفرنسا). وتنطلق المرحلة الثالثة المفتوحة لجميع المشجعين من 21 ديسمبر 2026 حتى 23 مارس 2027.",
+    "بعد بيع 596,521 تذكرة في المرحلة الأولى، أضاف بيع Visa المسبق (14–21 ديسمبر) أكثر من 400,000+ تذكرة في 9 ساعات ليصل الإجمالي الرسمي إلى أكثر من مليون+ (1,097,053 تذكرة). المفتوح الآن: المرحلة 3 العامة (حتى 23 مارس 2027) وتذاكر مشجعي PMA (حتى 27 يناير 2027). أكثر 5 مباريات إقصائية طلباً: ربع ونصف النهائي والنهائي في ماراكانا، وربع النهائي في مينيراو، وثمن النهائي في كاستيلاو.",
   phasesTableCaption: "الجدول الرسمي لمراحل بيع تذاكر كأس العالم للسيدات 2027",
   colPhase: "مرحلة البيع",
   colTiming: "الفترة الرسمية",
   colAccess: "الأهلية والآلية",
   colDetails: "المباريات والأسعار",
   statusCompleted: "مكتملة",
-  statusNext: "مفتوح الآن · 14–21 ديسمبر",
+  statusNext: "مفتوح الآن",
   statusUpcoming: "المرحلة القادمة",
   phases: [
     {
       id: "packages",
       phase: "المرحلة 1 — باقات المباريات المتعددة",
       timing: "1 – 8 ديسمبر 2026",
-      access: "أسبقية الحجز عبر FIFA.com/tickets",
+      access: "أسبقية الحجز عبر \u2066FIFA.com/tickets\u2069",
       details:
         "بيع 596,521 تذكرة في 111 دولة؛ نفدت باقة Brazil Team Pass (من 205 ريالات لمباريات 24 يونيو ريو و29 يونيو ساو باولو و4 يوليو برازيليا) خلال 90 دقيقة.",
       status: "completed",
@@ -1041,28 +1095,37 @@ const AR: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "المرحلة 2 — البيع المسبق الحصري لحاملي Visa (الـ64 مباراة)",
-      timing: "14 ديسمبر (10:00 برازيليا / 16:00 مكة) – 21 ديسمبر 2026 (06:00 برازيليا / 12:00 مكة)",
-      access: "بطاقات Visa المؤهلة (+ PIX في البرازيل) · أسبقية الحجز",
+      timing: "14 ديسمبر (10:00 برازيليا) – 21 ديسمبر 2026 (06:00 برازيليا / 12:00 مكة)",
+      access: "بطاقات Visa المؤهلة (+ PIX) · أُغلقت في 21 ديسمبر",
       details:
-        "400,000+ تذكرة خلال 9 ساعات (متجاوزاً مليون+ تذكرة)؛ نفدت حصص Visa للافتتاح ونهائي ماراكانا في 70 دقيقة قبل طرح دفعة المرحلة 3. تبدأ الفئة 3 من 30 ريالاً (~5$) وmeia-entrada من 15 ريالاً (حد 10 للمباراة / 100 للأسرة).",
-      status: "next",
+        "400,000+ تذكرة خلال 9 ساعات (الإجمالي الرسمي 1,097,053 تذكرة، أكثر من مليون+)؛ نفدت حصص Visa للافتتاح ونهائي ماراكانا في 70 دقيقة.",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "المرحلة 3 — البيع العام للجمهور (تذاكر فردية)",
-      timing: "21 ديسمبر 2026 (10:00 برازيليا / 16:00 مكة) – 23 مارس 2027 (10:00 برازيليا / 16:00 مكة)",
+      timing: "21 ديسمبر 2026 (16:00 مكة / 10:00 برازيليا) – 23 مارس 2027 (10:00 برازيليا)",
       access: "جميع المشجعين والبطاقات (Visa وMastercard وPIX في البرازيل)",
       details:
-        "ينطلق بعد 4 ساعات من إغلاق Visa المسبق، متضمناً دفعات إضافية مؤكدة للافتتاح ونهائي ماراكانا وجميع المباريات الـ64 (حتى 10 للمباراة / 100 للأسرة).",
-      status: "upcoming",
+        "مفتوحة الآن بدفعات إضافية لجميع المباريات الـ64 بما فيها الافتتاح ونهائي ماراكانا (الفئات 1–3 من 30 ريالاً / ~5$، وmeia-entrada من 15 ريالاً؛ حد 10 للمباراة / 100 للأسرة).",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "تذاكر مشجعي PMA (مدرجات المنتخبات)",
+      timing: "21 ديسمبر 2026 (10:00 برازيليا) – 27 يناير 2027 (10:00 برازيليا)",
+      access: "مشجعو المنتخبات الـ29 المتأهلة · بطاقة PMA Supporter Tickets",
+      details:
+        "مقاعد دور المجموعات مجتمعة مع مشجعي نفس المنتخب (الفئات 1–3). الأدوار الإقصائية بعد التأهل، وللمتأهلات الثلاث من الملحق مرحلة Last Qualifiers.",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "المرحلة 4 — اللحظة الأخيرة ومنصة إعادة البيع الرسمية",
+      phase: "المرحلة 4 — المتأهلات الأخيرات واللحظة الأخيرة وإعادة البيع",
       timing: "ربيع 2027 حتى 25 يوليو 2027",
-      access: "FIFA.com/tickets ومنصة إعادة البيع الرسمية للفيفا",
+      access: "\u2066FIFA.com/tickets\u2069 ومنصة إعادة البيع الرسمية للفيفا",
       details:
-        "المقاعد المتبقية وإعادة البيع الرسمية الموثّقة بين المشجعين عبر التطبيق الرقمي حتى أيام المباريات.",
+        "مرحلة مخصصة لمنتخبات الملحق الثلاثة (فبراير–مارس)، المقاعد المتبقية وإعادة البيع الرسمية عبر التطبيق الرقمي.",
       status: "upcoming",
     },
   ],
@@ -1083,8 +1146,8 @@ const AR: WwcTicketsCopy = {
       body: "لا تُباع أي تذاكر ورقية أو فورية عند الملاعب الثمانية طوال فترة البطولة.",
     },
     {
-      title: "باقات المرحلة 1 (Team Pass وArena Pass) والضيافة المتاحة حالياً:",
-      body: "اقتصر بيع الباقات المتعددة (Team Pass من 205 ريالات، Arena Pass، وFlex Pass) على المرحلة الأولى التي أُغلقت في 8 ديسمبر. أما الآن فتتوفر باقات الضيافة الرسمية على FIFA.com/hospitality (منذ 11 ديسمبر)، والبيع المسبق الفردي لحاملي Visa (من 30 ريالاً) مفتوح من 14 إلى 21 ديسمبر، ثم المرحلة 3 العامة من 21 ديسمبر 2026 إلى 23 مارس 2027.",
+      title: "انتهاء المرحلتين 1 و2 · المرحلة 3 وPMA والضيافة متاحة الآن:",
+      body: "أُغلقت باقات المرحلة 1 (8 ديسمبر) وبيع Visa المسبق (21 ديسمبر) بإجمالي 1,097,053 تذكرة مباعة. وتبقى المرحلة 3 العامة (21 ديسمبر – 23 مارس 2027)، وتذاكر مشجعي PMA (21 ديسمبر – 27 يناير 2027)، والضيافة الرسمية عبر \u2066FIFA.com/hospitality\u2069 مفتوحة الآن.",
     },
     {
       title: "استخدم منصة إعادة البيع الرسمية للفيفا فقط:",
@@ -1138,8 +1201,8 @@ const AR: WwcTicketsCopy = {
   faqHeading: "الأسئلة الشائعة: التذاكر والتأشيرة والسفر إلى البرازيل",
   faqs: [
     {
-      q: "متى ينتهي بيع Visa المسبق وهل ستتوفر تذاكر للافتتاح والنهائي؟",
-      a: "يستمر بيع Visa المسبق عبر FIFA.com/tickets حتى 21 ديسمبر (06:00 برازيليا)، بعد بيع 400,000+ تذكرة في 9 ساعات وتجاوز مليون+ تذكرة إجمالاً. رغم نفاد حصة Visa للافتتاح ونهائي ماراكانا خلال 70 دقيقة، أكدت الفيفا فتح حصص جديدة لجميع البطاقات في المرحلة 3 العامة (21 ديسمبر 10:00 برازيليا – 23 مارس 2027) من 30 ريالاً.",
+      q: "كم أسعار تذاكر المرحلة 3 وكيف أحصل على تذاكر النهائي وPMA؟",
+      a: "تبدأ تذاكر الفئة 3 من 30 ريالاً (~5 دولارات؛ وmeia-entrada من 15 ريالاً). بعد بيع 1,097,053 تذكرة وإغلاق بيع Visa المسبق، فُتحت المرحلة 3 العامة يوم 21 ديسمبر حتى 23 مارس 2027 لجميع البطاقات بدفعات جديدة للـ64 مباراة بما فيها الافتتاح والنهائي، كما تستمر تذاكر مشجعي PMA حتى 27 يناير 2027 عبر \u2066FIFA.com/tickets\u2069.",
     },
     {
       q: "هل يحتاج المشجعون إلى تأشيرة دخول للبرازيل في 2027 وهل التذكرة شرط للتقديم؟",
@@ -1163,30 +1226,30 @@ const AR: WwcTicketsCopy = {
     },
     {
       q: "ما هي باقات تذاكر كأس العالم للسيدات 2027 وأين يلعب منتخب البرازيل؟",
-      a: "توفر الفيفا ثلاث باقات رسمية (Team Pass للمنتخب من 205 ريالات، وArena Pass للملعب بخصم حتى 27%، وباقات الضيافة الرسمية VIP)، إضافة إلى التذاكر الفردية لجميع المباريات الـ64 بدءاً من 14 ديسمبر (من 30 ريالاً). وعقب قرعة 11 ديسمبر، تواجه البرازيل (A1) نيوزيلندا يوم 24 يونيو في ماراكانا (ريو)، وكوريا الشمالية يوم 29 يونيو في أرينا إيتاكيرا (ساو باولو)، والفائز من المسار 1 يوم 4 يوليو في ماني غارينشا (برازيليا).",
+      a: "أُغلقت باقات المرحلة الأولى (Team Pass وArena Pass) في 8 ديسمبر، وتستمر باقات الضيافة الرسمية VIP مع المرحلة 3 العامة (21 ديسمبر – 23 مارس، من 30 ريالاً) وتذاكر مشجعي PMA (حتى 27 يناير). تواجه البرازيل (A1) نيوزيلندا يوم 24 يونيو في ماراكانا، وكوريا الشمالية يوم 29 يونيو في ساو باولو، والمسار 1 يوم 4 يوليو في برازيليا.",
     },
   ],
 };
 
 const JA: WwcTicketsCopy = {
   eyebrow: "2027 FIFA女子ワールドカップ · 公式チケット・ビザ・現地観戦ガイド",
-  h1: "2027女子W杯チケット：Visa先行販売（12/14〜21）・価格・ブラジル旅行ガイド",
+  h1: "2027女子W杯チケット：価格（30レアル〜）・第3期一般販売・旅行ガイド",
   lead:
-    "ブラジル2027（2027年6月24日〜7月25日）の公式チケットはFIFA.com/tickets限定で販売され、第1期の596,521枚（111カ国）と12月14日のVisa先行販売開始9時間での400,000枚+販売により、大会累計販売数は早くも100万枚（1M+）を突破しました（購入上位5カ国：ブラジル、米国、英国、メキシコ、フランス）。12月14〜21日のVisa先行販売に続き、第3期一般販売も12月21日〜2027年3月23日に実施されます。",
-  officialBannerLabel: "開催中 · Visa先行販売 12/14〜21（累計100万枚+突破）",
+    "ブラジル2027（2027年6月24日〜7月25日）の公式チケットはFIFA.com/tickets限定で販売され、第1期（596,521枚・111カ国）、Visa先行販売（初日9時間で400,000枚+）、公式ホスピタリティの合計は100万枚を突破し公式発表1,097,053枚に達しました（上位5カ国：ブラジル、米国、英国、メキシコ、フランス）。第3期一般販売（2027年3月23日まで）とPMAサポーターチケット（2027年1月27日まで）が現在販売中です。",
+  officialBannerLabel: "販売中 · 第3期一般販売＆PMA枠（累計1,097,053枚）",
   officialBannerText:
-    "WorldCupMatchDayは独立系編集ガイドでありチケット販売は行いません。初日9時間で400,000枚+が売れ累計100万枚+に達し、マラカナン開幕戦・決勝のVisa先行枠は70分で完売しましたが、FIFAは12月21日 10:00 BRT（22:00 JST）開始の第3期一般販売（全カード対応）で人気試合の追加在庫を再放出すると発表済みです（18歳以上・1試合最大10枚／1世帯100枚）。",
+    "WorldCupMatchDayは独立系編集ガイドでありチケット販売は行いません。累計1,097,053枚の販売（開幕戦・決勝Visa枠は70分で完売）を経て、12月21日 10:00 BRT（22:00 JST）より全カード対応の第3期一般販売が追加在庫付きで開始されました（18歳以上・1試合最大10枚／1世帯100枚）。PMA枠は2027年1月27日まで受付中です。",
   officialPortalCta: "FIFA.com/tickets を開く ↗",
   phasesHeading: "FIFA公式チケット販売フェーズ＆最低価格30レアル（約5ドル）",
   phasesLead:
-    "第1期（596,521枚・初日24時間518,333枚）に続き、12月14日のVisa先行販売は最初の9時間で400,000枚+を追加し累計100万枚+（1M+）を突破（上位5カ国：ブラジル・米国・英国・メキシコ・フランス）。全ファン対象の一般販売第3期は12月21日〜2027年3月23日に開催されます。",
+    "第1期（596,521枚）に続き、Visa先行販売（12/14〜21）は初日9時間で400,000枚+を追加し累計100万枚超（公式1,097,053枚）を達成しました。現在は第3期一般販売（3/23まで）とPMAサポーターチケット（1/27まで）が受付中。人気上位5カードはリオ準々決勝・準決勝・決勝、ベロオリゾンテ準々決勝、フォルタレザR16です。",
   phasesTableCaption: "2027 FIFA女子ワールドカップ 公式チケット販売カレンダー",
   colPhase: "販売フェーズ",
   colTiming: "公式期間（現地BRT / 日本時間）",
   colAccess: "対象・購入方式",
   colDetails: "対象試合・価格ハイライト",
   statusCompleted: "終了",
-  statusNext: "開催中 · 12/14〜21",
+  statusNext: "販売中",
   statusUpcoming: "次回フェーズ",
   phases: [
     {
@@ -1201,28 +1264,37 @@ const JA: WwcTicketsCopy = {
     {
       id: "visa-presale",
       phase: "フェーズ2 — Visa限定先行販売（全64試合の単券）",
-      timing: "12月14日 10:00 BRT（22:00 JST）〜 12月21日 06:00 BRT（18:00 JST）",
-      access: "対象Visaカード（ブラジル国内はPIX対応） · 先着順",
+      timing: "12月14日 10:00 BRT 〜 12月21日 06:00 BRT（18:00 JST）",
+      access: "対象Visaカード（ブラジル国内はPIX対応） · 12/21終了",
       details:
-        "最初の9時間で400,000枚+を販売（累計100万枚+突破）。マラカナン開幕戦と決勝のVisa枠は70分で完売（第3期で追加放出）。カテゴリー3は30レアル〜、meia-entradaは15レアル〜（1試合最大10枚・1世帯100枚）。",
-      status: "next",
+        "最初の9時間で400,000枚+を販売（累計100万枚超・公式1,097,053枚に到達）。マラカナン開幕戦と決勝のVisa枠は70分で完売。",
+      status: "completed",
     },
     {
       id: "general-public",
       phase: "フェーズ3 — 一般販売（単券）",
-      timing: "2026年12月21日 10:00 BRT（22:00 JST）〜 2027年3月23日 10:00 BRT（22:00 JST）",
+      timing: "2026年12月21日 22:00 JST（10:00 BRT）〜 2027年3月23日 10:00 BRT",
       access: "全ファン・主要決済手段（Visa・Mastercard・ブラジルPIX等）",
       details:
-        "Visa先行販売終了の4時間後に開始。開幕戦・マラカナン決勝を含む人気カードの追加在庫も全カード向けに開放されます（1試合最大10枚・1世帯100枚）。",
-      status: "upcoming",
+        "開幕戦・マラカナン決勝含む全64試合の追加在庫を販売中（カテゴリー1〜3、30レアル〜、meia-entrada 15レアル〜、1試合最大10枚・1世帯100枚）。",
+      status: "next",
+    },
+    {
+      id: "pma-supporters",
+      phase: "PMAサポーターチケット（代表国応援席）",
+      timing: "2026年12月21日 10:00 BRT 〜 2027年1月27日 10:00 BRT",
+      access: "出場決定29カ国のサポーター · 「PMA Supporter Tickets」カード",
+      details:
+        "グループリーグを同じ国のファン同士でまとまって観戦できる専用枠（カテゴリー1〜3）。決勝T分は進出決定後、PO勝者3カ国はLast Qualifiers Sales Phaseで販売。",
+      status: "next",
     },
     {
       id: "last-minute",
-      phase: "フェーズ4 — 直前販売＆FIFA公式リセール",
+      phase: "フェーズ4 — PO勝者枠・直前販売＆FIFA公式リセール",
       timing: "2027年春〜7月25日",
       access: "FIFA.com/tickets・FIFA公式リセールプラットフォーム",
       details:
-        "大会直前の残席放出および公式モバイルアプリを通じたファン間の定価公式リセール。",
+        "2〜3月のプレーオフ勝者3カ国向け専用販売、直前残席放出、公式アプリ経由の定価公式リセール。",
       status: "upcoming",
     },
   ],
@@ -1243,8 +1315,8 @@ const JA: WwcTicketsCopy = {
       body: "大会期間中、全8スタジアムに物理的な当日券売り場は設置されません。",
     },
     {
-      title: "第1期パッケージ（終了）＆ 発売中の公式ホスピタリティ:",
-      body: "Team Pass（205レアル〜）・Arena Pass（最大27%割引）・Flex Pass等の複数試合パックは第1期（12月8日終了）限定でした。現在は12月11日開始のFIFA公式ホスピタリティ（FIFA.com/hospitality）、12月14〜21日のVisa単券先行販売（30レアル〜）、そして12月21日〜2027年3月23日の第3期一般販売が案内されています。",
+      title: "第1・2期終了 ＆ 第3期一般販売・PMA枠・ホスピタリティ発売中:",
+      body: "第1期パッケージ（12/8終了）とVisa先行販売（12/21終了）で累計1,097,053枚を販売。現在は第3期一般販売（12/21〜3/23）、PMAサポーターチケット（12/21〜1/27）、FIFA公式ホスピタリティ（FIFA.com/hospitality）が受付中です。",
     },
     {
       title: "非公式転売サイトは厳禁（FIFA公式リセールのみ）:",
@@ -1298,8 +1370,8 @@ const JA: WwcTicketsCopy = {
   faqHeading: "2027チケット・ビザ・ブラジル現地観戦FAQ",
   faqs: [
     {
-      q: "Visa先行販売はいつまでですか？開幕戦や決勝の追加チケットは出ますか？",
-      a: "Visa限定先行販売はFIFA.com/ticketsで12月21日 06:00 BRT（18:00 JST）まで実施され、初日9時間で400,000枚+が売れて累計100万枚（1M+）を超えました。開幕戦ブラジル対NZ（6/24）と決勝（7/25）のVisa先行枠は70分で完売しましたが、FIFAは12月21日 22:00 JST開始の第3期一般販売（全カード対応）で追加枠を再販売すると案内しています（30レアル〜）。",
+      q: "第3期一般販売の価格と、開幕戦・決勝・PMAサポーターチケットの購入方法は？",
+      a: "カテゴリー3の単券は30レアル（約5米ドル）〜、半額対象は15レアル〜です。累計1,097,053枚販売・Visa先行販売終了後、12月21日〜2027年3月23日の第3期一般販売（全カード対応）で開幕戦・決勝を含む全64試合の追加枠が販売中。代表応援席のPMAサポーターチケットは2027年1月27日までFIFA.com/ticketsで受付中です。",
     },
     {
       q: "日本や欧米からブラジルへ観戦に行く場合、ビザは必要ですか？",
@@ -1323,7 +1395,7 @@ const JA: WwcTicketsCopy = {
     },
     {
       q: "2027女子W杯のチケットパッケージの種類と開催国ブラジルの対戦日程は？",
-      a: "FIFA公式パッケージにはTeam Pass（代表3試合パック、205レアル〜）、Arena Pass（会場別パック、最大27%割引）、公式ホスピタリティVIP枠の3種があり、12月14日からは全64試合の単券（30レアル〜）が発売されます。12月11日の抽選会により、A1ブラジルは6月24日にリオ・マラカナンでニュージーランド、6月29日にサンパウロ・アレーナ・イタケーラで北朝鮮、7月4日にブラジリア・マネ・ガヒンシャでパス1勝者と対戦します。",
+      a: "第1期パック（Team Pass・Arena Pass）は12月8日に終了し、現在は公式ホスピタリティVIP枠、第3期一般販売（12/21〜3/23、30レアル〜）、PMAサポーターチケット（〜1/27）が受付中です。A1ブラジルは6月24日にリオ・マラカナンでNZ、6月29日にサンパウロで北朝鮮、7月4日にブラジリアでパス1勝者と対戦します。",
     },
   ],
 };
