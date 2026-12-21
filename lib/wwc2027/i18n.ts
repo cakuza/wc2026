@@ -278,7 +278,7 @@ const EN: WwcCopy = {
   hubEyebrow: "10th FIFA Women's World Cup · Brazil · June 24 – July 25, 2027",
   hubH1: "2027 FIFA Women's World Cup Brazil: Tournament Guide",
   hubLead: (c) =>
-    `South America's first FIFA Women's World Cup brings 32 teams and 64 matches to 8 Brazilian stadiums, opening on June 24, 2027 with Brazil vs. New Zealand and finishing on July 25 at Rio de Janeiro's Estádio do Maracanã. Explore the official Groups A–H from the December 11 Final Draw, all ${c} confirmed qualifiers, the Dec 14–21 Visa Presale, and all 8 host venues below.`,
+    `South America's first FIFA Women's World Cup brings 32 teams and 64 matches to 8 Brazilian stadiums, opening on June 24, 2027 with Brazil vs. New Zealand and finishing on July 25 at Rio de Janeiro's Estádio do Maracanã. Explore the official Groups A–H from the December 11 Final Draw, all ${c} confirmed qualifiers, Phase 3 General Sale & PMA tickets (1,097,053 sold), and all 8 host venues below.`,
   statTeams: "Teams",
   statTeamsSub: "Confirmed so far",
   statFormat: "Groups & Format",
@@ -309,14 +309,14 @@ const EN: WwcCopy = {
   hubMascotEyebrow: "Official Tournament Mascot · Unveiled Dec 6, 2026",
   hubMascotHeading: "Meet Zanara — Official Mascot of the 2027 Women's World Cup Brazil",
   hubMascotBody:
-    "Unveiled by six-time World Player of the Year Marta at CCXP in São Paulo on December 6, 2026, Zanara is a vibrant red-and-green Atlantic Forest macaw (arara) celebrating joy, biodiversity, and South America's first Women's World Cup. After welcoming all 32 slots at the December 11 MAM Rio Final Draw, Zanara leads into the December 14–21 Exclusive Visa Presale.",
+    "Unveiled by six-time World Player of the Year Marta at CCXP in São Paulo on December 6, 2026, Zanara is a vibrant red-and-green Atlantic Forest macaw (arara) celebrating joy, biodiversity, and South America's first Women's World Cup. After welcoming all 32 slots at the December 11 MAM Rio Final Draw, Zanara leads into Phase 3 General Public Sales (1,097,053 seats sold so far) and PMA Supporter Tickets.",
   hubMascotCtaDraw: "Official Groups A–H →",
   hubMascotCtaTickets: "Tickets & Brazil Travel Guide →",
   hubMascotFacts: [
     { label: "Official Name", value: "Zanara · Brazil 2027 Official Mascot" },
     { label: "Unveiled", value: "Dec 6, 2026 · CCXP São Paulo (by Marta)" },
     { label: "Species & Origin", value: "Macaw (arara) of Brazil's Atlantic Forest" },
-    { label: "Ticket Sales", value: "Visa Presale Open (Dec 14–21) · General Sale Dec 21" },
+    { label: "Ticket Sales", value: "Phase 3 Open (Till Mar 23) · 1,097,053 Sold" },
   ],
   hubFaqHeading: "Frequently Asked Questions",
 
@@ -523,7 +523,7 @@ const TR: WwcCopy = {
   hubEyebrow: "10. FIFA Kadınlar Dünya Kupası · Brezilya · 24 Haziran – 25 Temmuz 2027",
   hubH1: "2027 FIFA Kadınlar Dünya Kupası Brezilya",
   hubLead: (c) =>
-    `Güney Amerika'da düzenlenecek ilk FIFA Kadınlar Dünya Kupası'nda 32 takım ve 64 maç Brezilya'daki 8 stadyuma yayılıyor; turnuva 24 Haziran 2027'de Maracanã'daki Brezilya – Yeni Zelanda maçıyla açılıp 25 Temmuz Finaliyle kapanacak. 11 Aralık resmi A–H grupları, kesinleşen ${c} takım, 14–21 Aralık Visa Ön Satışı ve 8 ev sahibi şehir aşağıda yer alıyor.`,
+    `Güney Amerika'da düzenlenecek ilk FIFA Kadınlar Dünya Kupası'nda 32 takım ve 64 maç Brezilya'daki 8 stadyuma yayılıyor; turnuva 24 Haziran 2027'de Maracanã'daki Brezilya – Yeni Zelanda maçıyla açılıp 25 Temmuz Finaliyle kapanacak. 11 Aralık resmi A–H grupları, kesinleşen ${c} takım, 3. Aşama Genel Satış & PMA biletleri (1.097.053 satıldı) ve 8 ev sahibi şehir aşağıda yer alıyor.`,
   statTeams: "Takımlar",
   statTeamsSub: "Şu ana kadar kesinleşen",
   statFormat: "Gruplar & Format",
@@ -554,14 +554,14 @@ const TR: WwcCopy = {
   hubMascotEyebrow: "Resmi Turnuva Maskotu · 6 Aralık 2026'da Tanıtıldı",
   hubMascotHeading: "Zanara ile Tanışın — 2027 Kadınlar Dünya Kupası Brezilya Resmi Maskotu",
   hubMascotBody:
-    "6 Aralık 2026'da São Paulo'daki CCXP etkinliğinde 6 kez Dünya Yılın Futbolcusu seçilen Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na (Mata Atlântica) özgü canlı kırmızı-yeşil tüylü neşeli bir ara papağanı (arara). 11 Aralık MAM Rio kura töreninde sahneye çıkan Zanara'nın ardından 14–21 Aralık Özel Visa Ön Satışı başlıyor.",
+    "6 Aralık 2026'da São Paulo'daki CCXP etkinliğinde 6 kez Dünya Yılın Futbolcusu seçilen Marta tarafından tanıtılan Zanara, Brezilya'nın Atlantik Ormanı'na (Mata Atlântica) özgü canlı kırmızı-yeşil tüylü neşeli bir ara papağanı (arara). 11 Aralık MAM Rio kura töreninde sahneye çıkan Zanara'nın ardından toplam 1.097.053 bilet satışıyla 3. Aşama Genel Satış ve PMA Taraftar Biletleri açıldı.",
   hubMascotCtaDraw: "Resmi A–H Grupları →",
   hubMascotCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
   hubMascotFacts: [
     { label: "Resmi Adı", value: "Zanara · Brezilya 2027 Resmi Maskotu" },
     { label: "Tanıtım", value: "6 Aralık 2026 · CCXP São Paulo (Marta)" },
     { label: "Tür ve Köken", value: "Brezilya Atlantik Ormanı ara papağanı (arara)" },
-    { label: "Bilet Satışı", value: "Visa Ön Satışı Açık (14–21 Ara) · Genel Satış 21 Ara" },
+    { label: "Bilet Satışı", value: "3. Aşama Açık (23 Mar'a dek) · 1.097.053 Satıldı" },
   ],
   hubFaqHeading: "Sık Sorulan Sorular",
 
@@ -753,7 +753,7 @@ const PT: WwcCopy = {
   hubEyebrow: "10ª Copa do Mundo Feminina da FIFA · Brasil · 24 jun – 25 jul 2027",
   hubH1: "Copa do Mundo Feminina da FIFA 2027 Brasil",
   hubLead: (c) =>
-    `A primeira Copa do Mundo Feminina na América do Sul reúne 32 seleções e 64 jogos em 8 estádios brasileiros, abrindo em 24 de junho com Brasil x Nova Zelândia e encerrando em 25 de julho no Maracanã. Confira os Grupos A–H oficiais do sorteio de 11 de dezembro, as ${c} seleções confirmadas, a Pré-venda Visa (14–21 dez) e as 8 cidades-sede.`,
+    `A primeira Copa do Mundo Feminina na América do Sul reúne 32 seleções e 64 jogos em 8 estádios brasileiros, abrindo em 24 de junho com Brasil x Nova Zelândia e encerrando em 25 de julho no Maracanã. Confira os Grupos A–H oficiais do sorteio de 11 de dezembro, as ${c} seleções confirmadas, a Venda Geral Fase 3 e Ingressos PMA (1.097.053 vendidos) e as 8 cidades-sede.`,
   statTeams: "Seleções",
   statTeamsSub: "Confirmadas até agora",
   statFormat: "Grupos e Formato",
@@ -784,14 +784,14 @@ const PT: WwcCopy = {
   hubMascotEyebrow: "Mascote Oficial da Copa Feminina 2027 · Revelada em 6 Dez 2026",
   hubMascotHeading: "Zanara — Conheça a Mascote da Copa do Mundo Feminina 2027 no Brasil",
   hubMascotBody:
-    "Apresentada pela rainha Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é a mascote oficial da Copa do Mundo Feminina da FIFA 2027: uma vibrante arara vermelha e verde da Mata Atlântica brasileira que simboliza alegria, biodiversidade e a primeira Copa Feminina na América do Sul. Após brilhar no Sorteio de 11 de dezembro no MAM Rio, a venda segue com a Pré-venda Exclusiva Visa (14 a 21 dez).",
+    "Apresentada pela rainha Marta na CCXP em São Paulo em 6 de dezembro de 2026, Zanara é a mascote oficial da Copa do Mundo Feminina da FIFA 2027: uma vibrante arara vermelha e verde da Mata Atlântica brasileira que simboliza alegria, biodiversidade e a primeira Copa Feminina na América do Sul. Após brilhar no Sorteio de 11 de dezembro no MAM Rio, a venda avançou para a Fase 3 geral e Ingressos PMA (1.097.053 ingressos vendidos).",
   hubMascotCtaDraw: "Grupos Oficiais A–H →",
   hubMascotCtaTickets: "Guia de Ingressos e Viagem →",
   hubMascotFacts: [
     { label: "Nome Oficial", value: "Zanara · Mascote da Copa Feminina 2027" },
     { label: "Revelação", value: "6 dez 2026 · CCXP São Paulo (por Marta)" },
     { label: "Espécie e Origem", value: "Arara nativa da Mata Atlântica brasileira" },
-    { label: "Ingressos", value: "Pré-venda Visa Aberta (14–21 dez) · Venda Geral 21 dez" },
+    { label: "Ingressos", value: "Fase 3 Aberta (até 23 mar) · 1.097.053 Vendidos" },
   ],
   hubFaqHeading: "Perguntas Frequentes",
   tagHostGroupA: "Anfitriã · Grupo A",
@@ -981,7 +981,7 @@ const ES: WwcCopy = {
   hubEyebrow: "10ª Copa Mundial Femenina FIFA · Brasil · 24 jun – 25 jul 2027",
   hubH1: "Copa Mundial Femenina de la FIFA 2027 Brasil",
   hubLead: (c) =>
-    `El primer Mundial Femenino (Mundial Femenil 2027) en Sudamérica reúne a 32 selecciones y 64 partidos en 8 estadios de Brasil, abriendo el 24 de junio con Brasil vs. Nueva Zelanda y cerrando el 25 de julio en el Maracaná. Explora los Grupos A–H y el calendario completo tras el sorteo del 11 de diciembre, las ${c} clasificadas, la Preventa Visa (14–21 dic) y las 8 sedes.`,
+    `El primer Mundial Femenino (Mundial Femenil 2027) en Sudamérica reúne a 32 selecciones y 64 partidos en 8 estadios de Brasil, abriendo el 24 de junio con Brasil vs. Nueva Zelanda y cerrando el 25 de julio en el Maracaná. Explora los Grupos A–H y el calendario completo tras el sorteo del 11 de diciembre, las ${c} clasificadas, la Venta General Fase 3 y Entradas PMA (1.097.053 vendidas) y las 8 sedes.`,
   statTeams: "Selecciones",
   statTeamsSub: "Confirmadas hasta hoy",
   statFormat: "Grupos y Formato",
@@ -1012,14 +1012,14 @@ const ES: WwcCopy = {
   hubMascotEyebrow: "Mascota Oficial · Presentada el 6 Dic 2026",
   hubMascotHeading: "Conoce a Zanara — Mascota Oficial del Mundial Femenino Brasil 2027",
   hubMascotBody:
-    "Presentada por la leyenda brasileña Marta el 6 de diciembre de 2026 en la CCXP de São Paulo, Zanara es una colorida guacamaya (arara) de la Mata Atlántica de Brasil que celebra la biodiversidad y el primer Mundial Femenino (Mundial Femenil 2027) en Sudamérica. Tras brillar en el sorteo del 11 de diciembre en el MAM Río, la venta continúa con la Preventa Visa (14 al 21 dic).",
+    "Presentada por la leyenda brasileña Marta el 6 de diciembre de 2026 en la CCXP de São Paulo, Zanara es una colorida guacamaya (arara) de la Mata Atlántica de Brasil que celebra la biodiversidad y el primer Mundial Femenino (Mundial Femenil 2027) en Sudamérica. Tras brillar en el sorteo del 11 de diciembre en el MAM Río, la venta avanza en la Fase 3 General y Entradas PMA (1.097.053 vendidas).",
   hubMascotCtaDraw: "Grupos Oficiales A–H →",
   hubMascotCtaTickets: "Guía de Entradas y Viaje →",
   hubMascotFacts: [
     { label: "Nombre Oficial", value: "Zanara · Mascota Oficial de Brasil 2027" },
     { label: "Presentación", value: "6 dic 2026 · CCXP São Paulo (por Marta)" },
     { label: "Especie y Origen", value: "Guacamaya (arara) de la Mata Atlántica de Brasil" },
-    { label: "Entradas", value: "Preventa Visa Abierta (14–21 dic) · Venta General 21 dic" },
+    { label: "Entradas", value: "Fase 3 Abierta (hasta 23 mar) · 1.097.053 Vendidas" },
   ],
   hubFaqHeading: "Preguntas Frecuentes",
   tagHostGroupA: "Anfitriona · Grupo A",
@@ -1203,7 +1203,7 @@ const FR: WwcCopy = {
   hubEyebrow: "10e Coupe du Monde Féminine FIFA · Brésil · 24 juin – 25 juil 2027",
   hubH1: "Coupe du Monde Féminine de la FIFA 2027 Brésil",
   hubLead: (c) =>
-    `La première Coupe du Monde Féminine en Amérique du Sud réunit 32 équipes et 64 matchs dans 8 stades brésiliens, du match d'ouverture Brésil – Nouvelle-Zélande le 24 juin jusqu'à la Finale du 25 juillet au Maracanã. Découvrez les Groupes A–H officiels du 11 décembre, les ${c} qualifiées, la prévente Visa (14–21 déc.) et les 8 villes hôtes.`,
+    `La première Coupe du Monde Féminine en Amérique du Sud réunit 32 équipes et 64 matchs dans 8 stades brésiliens, du match d'ouverture Brésil – Nouvelle-Zélande le 24 juin jusqu'à la Finale du 25 juillet au Maracanã. Découvrez les Groupes A–H officiels du 11 décembre, les ${c} qualifiées, la Phase 3 grand public & billets PMA (1 097 053 vendus) et les 8 villes hôtes.`,
   statTeams: "Équipes",
   statTeamsSub: "Qualifiées à ce jour",
   statFormat: "Groupes & Format",
@@ -1233,14 +1233,14 @@ const FR: WwcCopy = {
   hubMascotEyebrow: "Mascotte Officielle · Dévoilée le 6 Déc. 2026",
   hubMascotHeading: "Découvrez Zanara — Mascotte Officielle de la Coupe du Monde Féminine 2027",
   hubMascotBody:
-    "Dévoilée par la légende brésilienne Marta le 6 décembre 2026 à la CCXP de São Paulo, Zanara est un ara flamboyant (arara) de la forêt atlantique brésilienne incarnant la biodiversité et la première Coupe du Monde Féminine en Amérique du Sud. Après le tirage du 11 décembre au MAM Rio, la billetterie reprend avec la prévente Visa (14 au 21 déc.).",
+    "Dévoilée par la légende brésilienne Marta le 6 décembre 2026 à la CCXP de São Paulo, Zanara est un ara flamboyant (arara) de la forêt atlantique brésilienne incarnant la biodiversité et la première Coupe du Monde Féminine en Amérique du Sud. Après le tirage du 11 décembre au MAM Rio, la billetterie est ouverte en Phase 3 grand public et billets PMA (1 097 053 vendus).",
   hubMascotCtaDraw: "Groupes Officiels A–H →",
   hubMascotCtaTickets: "Billets & Guide Voyage Brésil →",
   hubMascotFacts: [
     { label: "Nom Officiel", value: "Zanara · Mascotte Officielle de Brésil 2027" },
     { label: "Révélation", value: "6 déc. 2026 · CCXP São Paulo (par Marta)" },
     { label: "Espèce & Origine", value: "Ara (arara) de la forêt atlantique brésilienne" },
-    { label: "Billetterie", value: "Prévente Visa Ouverte (14–21 déc.) · Vente Générale 21 déc." },
+    { label: "Billetterie", value: "Phase 3 Ouverte (23 mars) · 1 097 053 Vendus" },
   ],
   hubFaqHeading: "Questions Fréquentes",
   tagHostGroupA: "Pays hôte · Groupe A",
@@ -1424,7 +1424,7 @@ const DE: WwcCopy = {
   hubEyebrow: "10. FIFA Frauen-WM · Brasilien · 24. Jun – 25. Jul 2027",
   hubH1: "FIFA Frauen-Weltmeisterschaft 2027 Brasilien",
   hubLead: (c) =>
-    `Die erste Frauen-WM in Südamerika bringt 32 Teams und 64 Spiele in 8 brasilianische Stadien — vom Eröffnungsspiel Brasilien – Neuseeland am 24. Juni bis zum Finale am 25. Juli im Maracanã. Entdecke die offiziellen Gruppen A–H vom 11. Dezember, alle ${c} qualifizierten Teams, den Visa-Vorverkauf (14.–21. Dez.) und die 8 Spielorte.`,
+    `Die erste Frauen-WM in Südamerika bringt 32 Teams und 64 Spiele in 8 brasilianische Stadien — vom Eröffnungsspiel Brasilien – Neuseeland am 24. Juni bis zum Finale am 25. Juli im Maracanã. Entdecke die offiziellen Gruppen A–H vom 11. Dezember, alle ${c} qualifizierten Teams, Phase 3 & PMA-Fan-Tickets (1.097.053 verkauft) und die 8 Spielorte.`,
   statTeams: "Teams",
   statTeamsSub: "Bisher qualifiziert",
   statFormat: "Gruppen & Format",
@@ -1454,14 +1454,14 @@ const DE: WwcCopy = {
   hubMascotEyebrow: "Offizielles Maskottchen · Vorgestellt am 6. Dez. 2026",
   hubMascotHeading: "Zanara — Offizielles Maskottchen der Frauen-WM 2027 in Brasilien",
   hubMascotBody:
-    "Am 6. Dezember 2026 von Weltfußballerin Marta auf der CCXP in São Paulo enthüllt: Zanara ist ein leuchtend rot-grüner Ara (Arara) aus Brasiliens Atlantischem Regenwald. Nach der Gruppenauslosung am 11. Dezember im MAM Rio folgt vom 14.–21. Dezember der exklusive Visa-Vorverkauf.",
+    "Am 6. Dezember 2026 von Weltfußballerin Marta auf der CCXP in São Paulo enthüllt: Zanara ist ein leuchtend rot-grüner Ara (Arara) aus Brasiliens Atlantischem Regenwald. Nach der Gruppenauslosung am 11. Dezember im MAM Rio läuft nun Phase 3 im freien Verkauf samt PMA-Fan-Tickets (1.097.053 Tickets verkauft).",
   hubMascotCtaDraw: "Offizielle Gruppen A–H →",
   hubMascotCtaTickets: "Tickets & Brasilien-Guide →",
   hubMascotFacts: [
     { label: "Offizieller Name", value: "Zanara · Offizielles WM-Maskottchen 2027" },
     { label: "Vorstellung", value: "6. Dez. 2026 · CCXP São Paulo (durch Marta)" },
     { label: "Art & Herkunft", value: "Ara (Arara) aus Brasiliens Atlantischem Regenwald" },
-    { label: "Ticketverkauf", value: "Visa-Vorverkauf Offen (14.–21. Dez.) · Freier Verkauf 21. Dez." },
+    { label: "Ticketverkauf", value: "Phase 3 Offen (bis 23. Mär) · 1.097.053 Verkauft" },
   ],
   hubFaqHeading: "Häufige Fragen",
   tagHostGroupA: "Gastgeber · Gruppe A",
@@ -1645,7 +1645,7 @@ const AR: WwcCopy = {
   hubEyebrow: "كأس العالم للسيدات FIFA النسخة العاشرة · البرازيل · 24 يونيو – 25 يوليو 2027",
   hubH1: "كأس العالم للسيدات FIFA 2027 البرازيل",
   hubLead: (c) =>
-    `تستضيف البرازيل أول كأس عالم للسيدات في أمريكا الجنوبية بمشاركة 32 منتخباً و64 مباراة عبر 8 ملاعب، بدءاً من افتتاح البرازيل ونيوزيلندا يوم 24 يونيو وحتى النهائي يوم 25 يوليو في ماراكانا. استعرض المجموعات الرسمية A–H لقرعة 11 ديسمبر، والمنتخبات الـ ${c} المتأهلة، والبيع المسبق لحاملي Visa (14–21 ديسمبر).`,
+    `تستضيف البرازيل أول كأس عالم للسيدات في أمريكا الجنوبية بمشاركة 32 منتخباً و64 مباراة عبر 8 ملاعب، بدءاً من افتتاح البرازيل ونيوزيلندا يوم 24 يونيو وحتى النهائي يوم 25 يوليو في ماراكانا. استعرض المجموعات الرسمية A–H لقرعة 11 ديسمبر، والمنتخبات الـ ${c} المتأهلة، والمرحلة 3 العامة وتذاكر PMA (1,097,053 تذكرة مباعة).`,
   statTeams: "المنتخبات",
   statTeamsSub: "المتأهلة حتى الآن",
   statFormat: "المجموعات والنظام",
@@ -1676,14 +1676,14 @@ const AR: WwcCopy = {
   hubMascotEyebrow: "التميمة الرسمية · كُشف عنها في 6 ديسمبر 2026",
   hubMascotHeading: "تعرّف على زانارا (Zanara) — التميمة الرسمية لكأس العالم للسيدات 2027",
   hubMascotBody:
-    "كشفت الأسطورة البرازيلية مارتا في 6 ديسمبر 2026 بمعرض CCXP في ساو باولو عن التميمة الرسمية زانارا (Zanara)، وهي ببغاء مكاو (أرارا) ملون من غابات البرازيل الأطلسية يجسد البهجة والتنوع البيولوجي وأول مونديال للسيدات في أمريكا الجنوبية. وبعد حفل قرعة 11 ديسمبر في ريو، ينطلق البيع المسبق لحاملي Visa من 14 إلى 21 ديسمبر.",
+    "كشفت الأسطورة البرازيلية مارتا في 6 ديسمبر 2026 بمعرض CCXP في ساو باولو عن التميمة الرسمية زانارا (Zanara)، وهي ببغاء مكاو (أرارا) ملون من غابات البرازيل الأطلسية يجسد البهجة والتنوع البيولوجي وأول مونديال للسيدات في أمريكا الجنوبية. وبعد قرعة 11 ديسمبر في ريو، فُتحت المرحلة 3 العامة وتذاكر مشجعي PMA بعد بيع 1,097,053 تذكرة.",
   hubMascotCtaDraw: "المجموعات الرسمية A–H ←",
   hubMascotCtaTickets: "دليل التذاكر والسفر للبرازيل ←",
   hubMascotFacts: [
     { label: "الاسم الرسمي", value: "زانارا (Zanara) · تميمة البرازيل 2027" },
     { label: "الكشف الرسمي", value: "6 ديسمبر 2026 · CCXP ساو باولو (بمشاركة مارتا)" },
     { label: "الفصيلة والموطن", value: "ببغاء مكاو (أرارا) من الغابة الأطلسية البرازيلية" },
-    { label: "التذاكر", value: "بيع Visa مفتوح الآن (14–21 ديسمبر) · البيع العام 21 ديسمبر" },
+    { label: "التذاكر", value: "المرحلة 3 مفتوحة (حتى 23 مارس) · 1,097,053 تذكرة" },
   ],
   hubFaqHeading: "الأسئلة الشائعة",
   tagHostGroupA: "المستضيف · المجموعة A",
@@ -1867,7 +1867,7 @@ const JA: WwcCopy = {
   hubEyebrow: "第10回 FIFA 女子ワールドカップ · ブラジル · 2027年6月24日 – 7月25日",
   hubH1: "2027 FIFA 女子ワールドカップ ブラジル",
   hubLead: (c) =>
-    `南米初開催のFIFA女子ワールドカップは32カ国・全64試合をブラジル8スタジアムで開催（6月24日の開幕戦ブラジル対ニュージーランドと7月25日の決勝はマラカナン）。12月11日確定の公式グループA〜H、決定済み${c}カ国、12月14〜21日Visa先行販売情報を網羅。`,
+    `南米初開催のFIFA女子ワールドカップは32カ国・全64試合をブラジル8スタジアムで開催（6月24日の開幕戦ブラジル対ニュージーランドと7月25日の決勝はマラカナン）。12月11日確定の公式グループA〜H、決定済み${c}カ国、第3期一般販売＆PMA枠（累計1,097,053枚販売）を網羅。`,
   statTeams: "出場チーム",
   statTeamsSub: "現在決定済み",
   statFormat: "グループ＆形式",
@@ -1897,14 +1897,14 @@ const JA: WwcCopy = {
   hubMascotEyebrow: "大会公式マスコット · 2026年12月6日発表",
   hubMascotHeading: "公式マスコット「ザナラ（Zanara）」— 2027女子W杯ブラジル大会",
   hubMascotBody:
-    "2026年12月6日にサンパウロCCXPで女王マルタによってお披露目された公式マスコット「ザナラ（Zanara）」は、ブラジル大西洋岸森林（マタ・アトランティカ）の鮮やかなコンゴウインコ（アララ）。南米初の女子W杯と豊かな生物多様性を象徴し、12月11日リオ抽選会を経て12月14日〜21日のVisa先行販売へと大会を盛り上げます。",
+    "2026年12月6日にサンパウロCCXPで女王マルタによってお披露目された公式マスコット「ザナラ（Zanara）」は、ブラジル大西洋岸森林（マタ・アトランティカ）の鮮やかなコンゴウインコ（アララ）。南米初の女子W杯と豊かな生物多様性を象徴し、12月11日リオ抽選会を経て累計1,097,053枚販売の第3期一般販売＆PMA枠へと大会を盛り上げます。",
   hubMascotCtaDraw: "公式グループA–H →",
   hubMascotCtaTickets: "チケット＆ブラジル旅行ガイド →",
   hubMascotFacts: [
     { label: "公式名称", value: "ザナラ（Zanara） · 2027ブラジル大会公式マスコット" },
     { label: "発表日", value: "2026年12月6日 · サンパウロCCXP（マルタ登壇）" },
     { label: "モチーフ・由来", value: "ブラジル大西洋岸森林のコンゴウインコ（arara）" },
-    { label: "チケット販売", value: "Visa先行販売中（12/14〜21）· 一般販売 12/21開始" },
+    { label: "チケット販売", value: "第3期販売中（〜3/23）· 累計1,097,053枚" },
   ],
   hubFaqHeading: "よくある質問",
   tagHostGroupA: "開催国 · グループA",
