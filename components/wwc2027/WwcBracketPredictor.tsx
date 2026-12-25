@@ -1204,7 +1204,7 @@ export function WwcBracketPredictor() {
         </div>
       </div>
 
-      {/* Step 1 Body: (A) Feb–Mar 2027 Inter-Confederation Play-Off Picker + (B) Group A–H [1.] [2.] Picker */}
+      {/* Step 1 Body: (A) Feb 26, 2027 Rabat Inter-Confederation Play-Off Picker + (B) Group A–H [1.] [2.] Picker */}
       {showGroupPicker && (
         <div className="border-b border-line bg-canvas/50 p-4 sm:p-6">
           <div className="mb-4 rounded-lg border border-lineStrong bg-surface p-3.5">
