@@ -12,7 +12,7 @@ const URL = `${BASE}/womens-world-cup-2027/teams`;
 export const metadata: Metadata = {
   title: "2027 Women's World Cup Teams: 29/32 Country List",
   description:
-    "Full 29/32 qualified country list for the 2027 Women's World Cup in Brazil: official Groups A–H (USWNT, Lionesses, Spain, Matildas, Brazil) & Feb 2027 play-offs.",
+    "Full 29/32 qualified country list for the 2027 Women's World Cup in Brazil: official Groups A–H (USWNT, Lionesses, Spain, Matildas) & Feb 26 Rabat play-offs.",
   keywords: [
     "2027 Women's World Cup qualified teams",
     "2027 womens world cup qualified teams",
@@ -22,13 +22,15 @@ export const metadata: Metadata = {
     "England Lionesses 2027 World Cup",
     "matildas 2027 women's world cup group",
     "2027 women's world cup play-offs",
+    "2027 women's world cup intercontinental playoff schedule",
+    "Rabat Women's World Cup playoffs February 26 2027",
   ],
   alternates: buildWwcAlternates("/womens-world-cup-2027/teams", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
     title: "2027 Women's World Cup Qualified Teams — Full 29/32 Country List",
     description:
-      "Complete 29/32 country list for Brazil 2027 with official Groups A–H (USA, England, Spain, Brazil, Australia Matildas, Germany, France, Japan) & Feb 2027 play-offs.",
+      "Complete 29/32 country list for Brazil 2027 with official Groups A–H (USA, England, Spain, Brazil, Australia Matildas) & Feb 26, 2027 Rabat play-off triple-header.",
     url: URL,
     type: "website",
   },
@@ -37,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2027 Women's World Cup Teams: 29/32 Country List",
     description:
-      "Full 29/32 country list for Brazil 2027 with official Dec 11 Groups A–H, FIFA seeding pots, and the 3 Feb–Mar 2027 inter-confederation play-off finals.",
+      "Full 29/32 country list for Brazil 2027 with official Dec 11 Groups A–H, FIFA seeding pots, and the Feb 26, 2027 Rabat inter-confederation play-off triple-header.",
   },
 };
 

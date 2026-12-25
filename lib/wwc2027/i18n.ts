@@ -264,7 +264,7 @@ const EN: WwcCopy = {
   spotMeta: "Brazil · June 24 – July 25, 2027",
   spotTitle: "2027 FIFA Women's World Cup Brazil",
   spotDesc: (c, t) =>
-    `The December 11, 2026 Final Draw at MAM Rio is complete: all 8 official Groups A–H are set. Hosts Brazil open against New Zealand on June 24, 2027 at the Maracanã, defending champions Spain top Group C, England headline Group B, and USA meet Sweden in Group H (July 8, Brasília). ${c} of ${t} teams are confirmed, with 3 Feb–Mar 2027 play-off finals completing the field.`,
+    `The December 11, 2026 Final Draw at MAM Rio is complete: all 8 official Groups A–H are set. Hosts Brazil open against New Zealand on June 24, 2027 at the Maracanã, defending champions Spain top Group C, England headline Group B, and USA meet Sweden in Group H (July 8, Brasília). ${c} of ${t} teams are confirmed, with 3 final play-off ties in Rabat on Feb 26, 2027 completing the field.`,
   spotProgressLabel: "Qualified Field",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Teams (${pct}%)`,
   spotCtaHub: "2027 Brazil Hub",
@@ -296,7 +296,7 @@ const EN: WwcCopy = {
   hubFormatBody:
     "Brazil 2027 stays with the 32-nation format: 8 groups of 4 and 64 total matches. The top two teams from each group go straight to the Round of 16, with no Round of 32 and no third-place cutoff table.",
   hubConfirmedHeading: (c, t) => `Confirmed Teams (${c} of ${t})`,
-  hubConfirmedSub: "Updated December 11, 2026: official Groups A–H drawn at MAM Rio; only 3 Feb–Mar 2027 global play-off spots remain.",
+  hubConfirmedSub: "Updated December 11, 2026: official Groups A–H drawn at MAM Rio; the final 3 spots are decided on Feb 26, 2027 in Rabat, Morocco.",
   hubConfirmedLink: "Search All 29 Teams & Dec 5 Results →",
   hubMilestonesHeading: "Road to Brazil 2027: Key Dates",
   hubStadiumsHeading: "8 Official Host Cities & Stadiums",
@@ -348,7 +348,7 @@ const EN: WwcCopy = {
     { title: "What is a seeding pot?", body: "FIFA split the 32 teams into 4 strength levels (Pots 1–4, 8 teams each) using the December 7 FIFA Ranking so each group (A–H) got one team from each pot." },
     { title: "Host team (Group A, spot A1):", body: "Host Brazil were automatically placed in Group A (spot A1) and play the opening match at the Maracanã on June 24, 2027." },
     { title: "One team per continent (Europe max 2):", body: "Two teams from the same continent could not share a group — except Europe (UEFA), which can place up to 2 teams in one group." },
-    { title: "Pot 4 global play-off spots:", body: "The 3 Feb–Mar 2027 global play-off paths were drawn from Pot 4 on Dec 11 into Groups A, D, and E under continent limits (max 1 per region, max 2 from Europe)." },
+    { title: "Pot 4 global play-off spots:", body: "The 3 global play-off paths (decided Feb 26, 2027 in Rabat) were drawn from Pot 4 on Dec 11 into Groups A, D, and E under continent limits (max 1 per region, max 2 from Europe)." },
     { title: "Who advances & tiebreakers:", body: "Only the top 2 teams in each group reach the Round of 16 (no third-place table like 2026). Tied teams are separated by points, goal difference, goals scored, then head-to-head results." },
   ],
   drawPotsHeading: "How the 4 Draw Pots Work",
@@ -358,7 +358,7 @@ const EN: WwcCopy = {
     { pot: "Pot 1 (Top 8 Teams)", rule: "Host Brazil (#7, fixed in A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8)." },
     { pot: "Pot 2 (8 Teams)", rule: "Netherlands (#9), Sweden (#10), Denmark (#11), North Korea (#12), Norway (#13), Italy (#14), Australia (#15), and Iceland (#16)." },
     { pot: "Pot 3 (8 Teams)", rule: "Republic of Ireland (#17), China PR (#19), South Korea (#20), Colombia (#22), Mexico (#28), Argentina (#29), New Zealand (#33), and Jamaica (#35)." },
-    { pot: "Pot 4 (8 Teams)", rule: "Philippines (#39), Cameroon (#60), Morocco (#65), Algeria (#73), Malawi (#99), plus 3 Feb–Mar 2027 global play-off winners." },
+    { pot: "Pot 4 (8 Teams)", rule: "Philippines (#39), Cameroon (#60), Morocco (#65), Algeria (#73), Malawi (#99), plus 3 play-off winners decided Feb 26, 2027 in Rabat." },
   ],
   drawProjectedHeading: "Confirmed Pot 1 Seeds (Dec 7 Ranking)",
   drawProjectedBadge: "Confirmed · Dec 7 FIFA Ranking",
@@ -368,9 +368,9 @@ const EN: WwcCopy = {
     "All 32 slots (A1–H4) above reflect the official December 11 MAM Rio draw, including Group A's June 24 Brazil vs. New Zealand opener at the Maracanã and Group H's July 8 Sweden vs. USA clash in Brasília.",
   drawGroupLabel: (g) => `Group ${g}`,
   drawSlotPending: "Play-Off Path",
-  drawPlayoffHeading: "Global Play-Off Paths Placed Into Groups A, D & E",
+  drawPlayoffHeading: "Global Play-Off Finals in Rabat (Feb 26, 2027) · Groups A, D & E",
   drawPlayoffBody:
-    "The three single-match global play-off finals (February 23 – March 6, 2027, drawn Dec 10 in Rio) now know their exact World Cup groups: Path 1 Austria (#23) vs. El Salvador (#77) enters Group A (A4, facing Brazil on July 4 in Brasília) · Path 2 Venezuela (#42) vs. South Africa (#49) enters Group D (D4 with Canada, China PR, and Italy) · Path 3 Haiti (#45) vs. Ghana (#55) enters Group E (E2 with Germany, South Korea, and Norway).",
+    "FIFA confirmed all three single-match finals as a triple-header on Friday, February 26, 2027 at the Mohammed VI Football Complex in Rabat, Morocco (local / UTC): 13:00 (08:00 ET, Pitch 3) Path 2 Venezuela (#42) vs. South Africa (#49) → Group D (D4 with Canada, China PR, and Italy) · 16:30 (11:30 ET, Pitch 2) Path 1 Austria (#23) vs. El Salvador (#77) → Group A (A4, facing Brazil on July 4 in Brasília) · 20:00 (15:00 ET, Pitch 3) Path 3 Haiti (#45) vs. Ghana (#55) → Group E (E2 with Germany, South Korea, and Norway).",
   drawCtaTeams: (c) => `See All ${c} Confirmed Teams`,
   drawCtaStadiums: "All 8 Host Stadiums",
   drawCtaTickets: "Tickets & Travel Guide",
@@ -381,7 +381,7 @@ const EN: WwcCopy = {
   teamsLeadBeforeLink: (c, r) =>
     `Updated December 11, 2026: ${c} nations have qualified directly for Brazil — including hosts Brazil (A1), defending champions Spain (C1), and all 11 direct European qualifiers (England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland, Germany, France, and Denmark) — and every team now has its official group after the `,
   teamsLeadLink: "December 11 Final Draw",
-  teamsLeadAfterLink: `. The final 3 places (Group A A4, Group D D4, and Group E E2) are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).`,
+  teamsLeadAfterLink: `. The final 3 places (Group A A4, Group D D4, and Group E E2) are decided in a triple-header on Friday, Feb 26, 2027 at the Mohammed VI Football Complex in Rabat, Morocco (Austria, El Salvador, Ghana, Haiti, South Africa, Venezuela).`,
   filterHeading: "Check Your Country's Status",
   filterSub: "Search any of the 29 confirmed nations or the 6 global play-off finalists.",
   filterPlaceholder: "e.g. England, USA, Sweden, Spain...",
@@ -393,7 +393,7 @@ const EN: WwcCopy = {
   statusGlobalPlayoff: "Global Play-Offs",
   uefaHeading: "Dec 5 UEFA Play-Off Final Results (7 Direct + Austria to Global Play-Offs)",
   uefaLead:
-    "All 8 two-legged ties concluded Saturday, December 5, 2026. England, Netherlands, Sweden, Italy, Norway, debutants Iceland, and Republic of Ireland qualified directly for Brazil; Austria (8th-ranked winner) advanced to the Feb–Mar 2027 global play-offs.",
+    "All 8 two-legged ties concluded Saturday, December 5, 2026. England, Netherlands, Sweden, Italy, Norway, debutants Iceland, and Republic of Ireland qualified directly for Brazil; Austria (8th-ranked winner) advanced to the Feb 26, 2027 Rabat play-off final.",
   uefaBadge: "Completed · 8 Ties",
   uefaFirstLeg: "Match 1 (Dec 1):",
   uefaSecondLeg: "Match 2 (Dec 5):",
@@ -409,7 +409,7 @@ const EN: WwcCopy = {
   teamsAzHeading: (c, t) => `A–Z Country List (${c} of ${t} Confirmed)`,
   teamsAzSub: "Alphabetical quick-reference directory of all 29 nations qualified for Brazil 2027, with their official Dec 11 group slots and FIFA seeding pots.",
   teamsAzPlayoffNote:
-    "Global Play-Off Finals (Feb 23 – Mar 6, 2027) placed on Dec 11: Path 1 Austria (#23) vs. El Salvador (#77) → Group A (A4) · Path 2 Venezuela (#42) vs. South Africa (#49) → Group D (D4) · Path 3 Haiti (#45) vs. Ghana (#55) → Group E (E2).",
+    "Global Play-Off Finals (Fri, Feb 26, 2027 · Mohammed VI Football Complex, Rabat; local / UTC): 13:00 Path 2 Venezuela (#42) vs. South Africa (#49, Pitch 3) → Group D (D4) · 16:30 Path 1 Austria (#23) vs. El Salvador (#77, Pitch 2) → Group A (A4) · 20:00 Path 3 Haiti (#45) vs. Ghana (#55, Pitch 3) → Group E (E2).",
   teamsCtaTickets: "Tickets & Brazil Travel Guide →",
   teamsFaqHeading: "2027 Qualified Teams, Country List & Play-Offs FAQ",
   teamsFaqs: [
@@ -427,7 +427,7 @@ const EN: WwcCopy = {
     },
     {
       q: "How do the 2027 Women's World Cup play-offs decide the final 3 spots?",
-      a: "Three single-match Inter-Confederation Play-Off Finals (February 23 – March 6, 2027) fill the remaining berths already placed into groups on December 11: Path 1 Austria vs. El Salvador enters Group A (A4, facing Brazil on July 4 in Brasília), Path 2 Venezuela vs. South Africa enters Group D (D4), and Path 3 Haiti vs. Ghana enters Group E (E2).",
+      a: "Three single-match Inter-Confederation Play-Off Finals take place back-to-back on Friday, February 26, 2027 at the Mohammed VI Football Complex in Rabat, Morocco (local / UTC): 13:00 (08:00 ET, Pitch 3) Path 2 Venezuela vs. South Africa enters Group D (D4), 16:30 (11:30 ET, Pitch 2) Path 1 Austria vs. El Salvador enters Group A (A4, facing Brazil on July 4 in Brasília), and 20:00 (15:00 ET, Pitch 3) Path 3 Haiti vs. Ghana enters Group E (E2).",
     },
     {
       q: "Which nations are making their Women's World Cup debut in Brazil 2027?",
@@ -509,7 +509,7 @@ const TR: WwcCopy = {
   spotMeta: "Brezilya · 24 Haziran – 25 Temmuz 2027",
   spotTitle: "2027 FIFA Kadınlar Dünya Kupası Brezilya",
   spotDesc: (c, t) =>
-    `11 Aralık 2026 MAM Rio Final Kurası tamamlandı ve resmi A–H grupları kesinleşti: Ev sahibi Brezilya 24 Haziran 2027'de Maracanã'da Yeni Zelanda ile açılışı yapıyor; son şampiyon İspanya C, İngiltere B, ABD ve İsveç ise H Grubu'nda (8 Temmuz, Brasília). ${c}/${t} takım kesinleşti; son 3 bilet Şubat–Mart 2027 play-off finallerinde belli olacak.`,
+    `11 Aralık 2026 MAM Rio Final Kurası tamamlandı ve resmi A–H grupları kesinleşti: Ev sahibi Brezilya 24 Haziran 2027'de Maracanã'da Yeni Zelanda ile açılışı yapıyor; son şampiyon İspanya C, İngiltere B, ABD ve İsveç ise H Grubu'nda (8 Temmuz, Brasília). ${c}/${t} takım kesinleşti; son 3 bilet 26 Şubat 2027'de Rabat'taki play-off finallerinde belli olacak.`,
   spotProgressLabel: "Kesinleşen Takımlar",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Takım (%${pct})`,
   spotCtaHub: "2027 Brezilya Rehberi",
@@ -541,7 +541,7 @@ const TR: WwcCopy = {
   hubFormatBody:
     "Brezilya 2027, 8 grupta 4'er takımlı klasik 32 takım ve 64 maç formatını koruyor. Her gruptan ilk iki takım doğrudan Son 16'ya yükselir; Son 32 turu veya en iyi üçüncüler hesaplaması yok.",
   hubConfirmedHeading: (c, t) => `Kesinleşen Takımlar (${c} / ${t})`,
-  hubConfirmedSub: "11 Aralık 2026 itibarıyla: MAM Rio kurasıyla resmi A–H grupları belirlendi; yalnızca 3 kıtalararası play-off bileti kaldı.",
+  hubConfirmedSub: "11 Aralık 2026 itibarıyla: MAM Rio kurasıyla resmi A–H grupları belirlendi; son 3 bilet 26 Şubat 2027'de Rabat'ta oynanacak.",
   hubConfirmedLink: "29 Takımı & 5 Aralık Sonuçlarını Gör →",
   hubMilestonesHeading: "Brezilya 2027: Kritik Tarihler",
   hubStadiumsHeading: "8 Resmi Ev Sahibi Şehir ve Stadyum",
@@ -593,7 +593,7 @@ const TR: WwcCopy = {
     { title: "Ev sahibi ayrıcalığı:", body: "Brezilya otomatik olarak 1. Torba ve A Grubu A1 pozisyonuna yerleştirildi; 24 Haziran 2027'de Maracanã'da açılış maçını oynayacak." },
     { title: "Torba çekim sırası:", body: "11 Aralık kurasında önce 1. Torba çekildi (diğer 7 seri başı B–H gruplarına yerleşti), ardından sırasıyla 2., 3. ve 4. torbalar dağıtıldı." },
     { title: "Aynı konfederasyondan en fazla 1 takım (UEFA hariç):", body: "Aynı grupta aynı kıtadan iki takım yer alamadı; yalnızca Avrupa (UEFA) temsilcilerinden bir grupta en fazla 2 takım bulunabiliyor." },
-    { title: "4. Torba kıtalararası play-off kontenjanları:", body: "Şubat–Mart 2027 kıtalararası play-off'larından gelecek 3 kazanan, 11 Aralık kurasında 4. Torba'dan kıta kısıtlamalarına uygun şekilde A, D ve E gruplarına çekildi." },
+    { title: "4. Torba kıtalararası play-off kontenjanları:", body: "26 Şubat 2027'de Rabat'ta oynanacak kıtalararası play-off'ların 3 galibi, 11 Aralık kurasında 4. Torba'dan kıta kısıtlamalarına uygun şekilde A, D ve E gruplarına çekildi." },
   ],
   drawPotsHeading: "4 Seri Başı Torbası Nasıl Oluşuyor?",
   drawPotsLead:
@@ -602,7 +602,7 @@ const TR: WwcCopy = {
     { pot: "1. Torba (8 Takım)", rule: "Ev sahibi Brezilya (#7, A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6) ve Kanada (#8)." },
     { pot: "2. Torba (8 Takım)", rule: "Hollanda (#9), İsveç (#10), Danimarka (#11), Kuzey Kore (#12), Norveç (#13), İtalya (#14), Avustralya (#15) ve İzlanda (#16)." },
     { pot: "3. Torba (8 Takım)", rule: "İrlanda (#17), Çin (#19), Güney Kore (#20), Kolombiya (#22), Meksika (#28), Arjantin (#29), Yeni Zelanda (#33) ve Jamaika (#35)." },
-    { pot: "4. Torba (8 Takım)", rule: "Filipinler (#39), Kamerun (#60), Fas (#65), Cezayir (#73), Malavi (#99) + Şubat–Mart 2027 kıtalararası play-off'larının 3 galibi." },
+    { pot: "4. Torba (8 Takım)", rule: "Filipinler (#39), Kamerun (#60), Fas (#65), Cezayir (#73), Malavi (#99) + 26 Şubat 2027 Rabat kıtalararası play-off'larının 3 galibi." },
   ],
   drawProjectedHeading: "Kesinleşen 1. Torba (7 Aralık Sıralaması)",
   drawProjectedBadge: "Kesinleşti · 7 Aralık FIFA Sıralaması",
@@ -612,9 +612,9 @@ const TR: WwcCopy = {
     "Yukarıdaki 32 sıra (A1–H4), 24 Haziran Brezilya – Yeni Zelanda Maracanã açılışı ve 8 Temmuz İsveç – ABD Brasília maçı dahil 11 Aralık MAM Rio resmi kura sonuçlarını yansıtır.",
   drawGroupLabel: (g) => `${g} Grubu`,
   drawSlotPending: "Play-Off Yolu",
-  drawPlayoffHeading: "Kıtalararası Play-Off Yollarının Grupları Belli Oldu (A, D ve E)",
+  drawPlayoffHeading: "Rabat Kıtalararası Play-Off Finalleri (26 Şub 2027) · A, D ve E Grupları",
   drawPlayoffBody:
-    "23 Şubat – 6 Mart 2027 tek maçlık kıtalararası play-off finallerinin Dünya Kupası grupları 11 Aralık kurasıyla netleşti: Yol 1 Avusturya (#23) – El Salvador (#77) galibi A Grubu'na (A4, 4 Temmuz Brasília'da Brezilya rakibi) · Yol 2 Venezuela (#42) – Güney Afrika (#49) galibi D Grubu'na (D4; Kanada, Çin ve İtalya ile) · Yol 3 Haiti (#45) – Gana (#55) galibi E Grubu'na (E2; Almanya, Güney Kore ve Norveç ile) yerleşti.",
+    "FIFA üç tek maçlık finalin 26 Şubat 2027 Cuma günü Rabat'taki Mohammed VI Futbol Kompleksi'nde (Fas; yerel / UTC) arka arkaya oynanacağını duyurdu: 13:00 (16:00 TSİ, Saha 3) Yol 2 Venezuela (#42) – Güney Afrika (#49) → D Grubu (D4; Kanada, Çin ve İtalya ile) · 16:30 (19:30 TSİ, Saha 2) Yol 1 Avusturya (#23) – El Salvador (#77) → A Grubu (A4, 4 Temmuz Brasília'da Brezilya rakibi) · 20:00 (23:00 TSİ, Saha 3) Yol 3 Haiti (#45) – Gana (#55) → E Grubu (E2; Almanya, Güney Kore ve Norveç ile).",
   drawCtaTeams: (c) => `Kesinleşen ${c} Takımı Gör`,
   drawCtaStadiums: "8 Stadyumun Tamamı",
   drawCtaTickets: "Bilet ve Seyahat Rehberi",
@@ -625,7 +625,7 @@ const TR: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `11 Aralık 2026 itibarıyla ev sahibi Brezilya (A1), son şampiyon İspanya (C1) ve 11 doğrudan Avrupa temsilcisi (İngiltere, Hollanda, İsveç, İtalya, Norveç, İzlanda, İrlanda, Almanya, Fransa, Danimarka) dahil ${c} ülke kesinleşti ve `,
   teamsLeadLink: "11 Aralık Final Kurası",
-  teamsLeadAfterLink: " ile tüm takımların resmi grupları belli oldu. Son 3 bilet (A Grubu A4, D Grubu D4 ve E Grubu E2) 23 Şubat – 6 Mart 2027 kıtalararası play-off finallerinde (Avusturya, El Salvador, Gana, Haiti, Güney Afrika, Venezuela) sahibini bulacak.",
+  teamsLeadAfterLink: " ile tüm takımların resmi grupları belli oldu. Son 3 bilet (A Grubu A4, D Grubu D4 ve E Grubu E2) 26 Şubat 2027 Cuma günü Fas'ın Rabat kentindeki Mohammed VI Futbol Kompleksi'nde oynanacak play-off finallerinde (Avusturya, El Salvador, Gana, Haiti, Güney Afrika, Venezuela) sahibini bulacak.",
   filterHeading: "Ülke Durumunu Kontrol Et",
   filterSub: "Kesinleşen 29 ülkeyi veya 6 kıtalararası play-off finalistini arayın.",
   filterPlaceholder: "örn. İngiltere, ABD, İsveç, İspanya...",
@@ -653,7 +653,7 @@ const TR: WwcCopy = {
   teamsAzHeading: (c, t) => `A'dan Z'ye Ülke Listesi (${c} / ${t} Kesinleşti)`,
   teamsAzSub: "Brezilya 2027'ye katılmayı garantileyen 29 ülkenin alfabetik hızlı listesi, 11 Aralık resmi grup konumları ve FIFA torbaları.",
   teamsAzPlayoffNote:
-    "Kıtalararası Play-Off Finalleri (23 Şubat – 6 Mart 2027) grup yerleşimleri: Yol 1 Avusturya (#23) – El Salvador (#77) → A Grubu (A4) · Yol 2 Venezuela (#42) – Güney Afrika (#49) → D Grubu (D4) · Yol 3 Haiti (#45) – Gana (#55) → E Grubu (E2).",
+    "Kıtalararası Play-Off Finalleri (26 Şub 2027 Cuma · Mohammed VI Futbol Kompleksi, Rabat; yerel / UTC): 13:00 Yol 2 Venezuela (#42) – Güney Afrika (#49, Saha 3) → D Grubu (D4) · 16:30 Yol 1 Avusturya (#23) – El Salvador (#77, Saha 2) → A Grubu (A4) · 20:00 Yol 3 Haiti (#45) – Gana (#55, Saha 3) → E Grubu (E2).",
   teamsCtaTickets: "Bilet ve Brezilya Seyahat Rehberi →",
   teamsFaqHeading: "2027 Katılan Takımlar, Ülke Listesi ve Play-Off SSS",
   teamsFaqs: [
@@ -666,8 +666,8 @@ const TR: WwcCopy = {
       a: "ABD (1. Torba, FIFA #4) H Grubu'nda İsveç, İrlanda ve Filipinler ile; İngiltere (1. Torba, FIFA #2) B Grubu'nda Danimarka, Kolombiya ve Fas ile; 2. Torba'dan çekilen Avustralya (FIFA #15) ise C Grubu'nda son şampiyon İspanya, Arjantin ve Malavi ile eşleşti.",
     },
     {
-      q: "Son 3 kontenjanı belirleyecek Şubat–Mart 2027 play-off finalleri hangi gruplara gidiyor?",
-      a: "23 Şubat – 6 Mart 2027 tek maçlık kıtalararası play-off finallerinde Yol 1 Avusturya – El Salvador galibi A Grubu'na (A4, Brezilya'nın grubu), Yol 2 Venezuela – Güney Afrika galibi D Grubu'na (D4), Yol 3 Haiti – Gana galibi ise E Grubu'na (E2) yerleşecek.",
+      q: "Son 3 kontenjanı belirleyecek 26 Şubat 2027 Rabat play-off finalleri hangi gruplara gidiyor?",
+      a: "26 Şubat 2027 Cuma günü Rabat'taki Mohammed VI Futbol Kompleksi'nde (Fas; yerel / UTC) arka arkaya üç tek maçlık final oynanacak: 13:00 (16:00 TSİ, Saha 3) Yol 2 Venezuela – Güney Afrika galibi D Grubu'na (D4), 16:30 (19:30 TSİ, Saha 2) Yol 1 Avusturya – El Salvador galibi A Grubu'na (A4, Brezilya'nın grubu) ve 20:00 (23:00 TSİ, Saha 3) Yol 3 Haiti – Gana galibi E Grubu'na (E2) yerleşecek.",
     },
     {
       q: "Brezilya 2027'de ilk kez Kadınlar Dünya Kupası oynayacak ülkeler hangileri?",
@@ -740,7 +740,7 @@ const PT: WwcCopy = {
   spotMeta: "Brasil · 24 de junho – 25 de julho de 2027",
   spotTitle: "Copa do Mundo Feminina da FIFA 2027 Brasil",
   spotDesc: (c, t) =>
-    `O Sorteio Final de 11 de dezembro no MAM Rio definiu todos os Grupos A–H: o Brasil estreia contra a Nova Zelândia em 24 de junho no Maracanã, a Espanha lidera o Grupo C, a Inglaterra encabeça o B e EUA x Suécia se enfrentam no Grupo H (8 jul, Brasília). ${c} de ${t} seleções já estão garantidas, restando 3 vagas na repescagem de fev–mar 2027.`,
+    `O Sorteio Final de 11 de dezembro no MAM Rio definiu todos os Grupos A–H: o Brasil estreia contra a Nova Zelândia em 24 de junho no Maracanã, a Espanha lidera o Grupo C, a Inglaterra encabeça o B e EUA x Suécia se enfrentam no Grupo H (8 jul, Brasília). ${c} de ${t} seleções já estão garantidas, restando 3 vagas na repescagem de 26 fev 2027 em Rabat.`,
   spotProgressLabel: "Seleções Garantidas",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Seleções (${pct}%)`,
   spotCtaHub: "Guia Brasil 2027",
@@ -771,7 +771,7 @@ const PT: WwcCopy = {
   hubFormatBody:
     "O Brasil 2027 mantém 32 seleções em 8 grupos de 4 e 64 partidas no total. As duas melhores de cada grupo avançam direto às oitavas de final — sem fase de 32 nem repescagem de terceiros colocados.",
   hubConfirmedHeading: (c, t) => `Seleções Confirmadas (${c} de ${t})`,
-  hubConfirmedSub: "Atualizado em 11 de dezembro de 2026: Grupos A–H definidos no MAM Rio; restam apenas 3 vagas na repescagem mundial (fev–mar 2027).",
+  hubConfirmedSub: "Atualizado em 11 de dezembro de 2026: Grupos A–H definidos no MAM Rio; as 3 vagas finais serão decididas em 26 fev 2027 em Rabat.",
   hubConfirmedLink: "Buscar 29 Seleções e Resultados de 5 Dez →",
   hubMilestonesHeading: "Caminho para o Brasil 2027: Datas-Chave",
   hubStadiumsHeading: "8 Cidades-Sede e Estádios Oficiais",
@@ -821,7 +821,7 @@ const PT: WwcCopy = {
     { title: "Cabeça de chave anfitriã:", body: "O Brasil ocupa automaticamente o Pote 1, Grupo A (posição A1) para abrir o torneio no Maracanã em 24 de junho de 2027." },
     { title: "Ordem dos potes:", body: "Em 11 de dezembro, a FIFA sorteou primeiro o Pote 1 (colocando as outras 7 cabeças de chave nos Grupos B–H) e depois os Potes 2, 3 e 4 em sequência." },
     { title: "Separação geográfica (máx. 2 da UEFA):", body: "Nenhum grupo pôde ter mais de uma seleção da mesma confederação — exceto a Europa (UEFA), com até duas seleções por grupo." },
-    { title: "Vagas da repescagem no Pote 4:", body: "As três rotas da repescagem mundial (fev–mar 2027) foram sorteadas do Pote 4 em 11 de dezembro para os Grupos A, D e E, respeitando as restrições geográficas." },
+    { title: "Vagas da repescagem no Pote 4:", body: "As três rotas da repescagem mundial (26 fev 2027, Rabat) foram sorteadas do Pote 4 em 11 de dezembro para os Grupos A, D e E, respeitando as restrições geográficas." },
   ],
   drawPotsHeading: "Como Funcionam os 4 Potes",
   drawPotsLead: "Definidos pelo Ranking Mundial Feminino da FIFA de 7 de dezembro de 2026 (29/32 seleções confirmadas). As quatro primeiras (Espanha #1, Inglaterra #2, Alemanha #3 e EUA #4) ficam em caminhos separados no mata-mata se vencerem seus grupos.",
@@ -829,7 +829,7 @@ const PT: WwcCopy = {
     { pot: "Pote 1 (8 Seleções)", rule: "Brasil (#7, sede em A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8)." },
     { pot: "Pote 2 (8 Seleções)", rule: "Países Baixos (#9), Suécia (#10), Dinamarca (#11), Coreia do Norte (#12), Noruega (#13), Itália (#14), Austrália (#15) e Islândia (#16)." },
     { pot: "Pote 3 (8 Seleções)", rule: "Irlanda (#17), China (#19), Coreia do Sul (#20), Colômbia (#22), México (#28), Argentina (#29), Nova Zelândia (#33) e Jamaica (#35)." },
-    { pot: "Pote 4 (8 Seleções)", rule: "Filipinas (#39), Camarões (#60), Marrocos (#65), Argélia (#73), Malawi (#99) + 3 vencedoras da repescagem mundial (fev–mar 2027)." },
+    { pot: "Pote 4 (8 Seleções)", rule: "Filipinas (#39), Camarões (#60), Marrocos (#65), Argélia (#73), Malawi (#99) + 3 vencedoras da repescagem mundial (26 fev 2027, Rabat)." },
   ],
   drawProjectedHeading: "Pote 1 Confirmado (Ranking 7 Dez)",
   drawProjectedBadge: "Confirmado · Ranking FIFA 7 Dez",
@@ -839,9 +839,9 @@ const PT: WwcCopy = {
     "Todas as 32 posições (A1–H4) acima refletem o sorteio oficial de 11 de dezembro no MAM Rio, incluindo a abertura Brasil x Nova Zelândia no Maracanã (24 jun) e Suécia x EUA em Brasília (8 jul).",
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Chave Repescagem",
-  drawPlayoffHeading: "Chaves da Repescagem Mundial Sorteados nos Grupos A, D e E",
+  drawPlayoffHeading: "Finais da Repescagem em Rabat (26 fev 2027) · Grupos A, D e E",
   drawPlayoffBody:
-    "Os três confrontos únicos da repescagem mundial (23 fev – 6 mar 2027) já têm seus grupos definidos pelo sorteio de 11 dez: Chave 1 Áustria (#23) x El Salvador (#77) entra no Grupo A (A4, contra o Brasil em 4 jul em Brasília) · Chave 2 Venezuela (#42) x África do Sul (#49) entra no Grupo D (D4, com Canadá, China e Itália) · Chave 3 Haiti (#45) x Gana (#55) entra no Grupo E (E2, com Alemanha, Coreia do Sul e Noruega).",
+    "A FIFA confirmou rodada tripla em jogo único na sexta, 26 de fevereiro de 2027, no Complexo de Futebol Mohammed VI em Rabat, Marrocos (hora local / UTC): 13:00 (10h00 BRT, Campo 3) Chave 2 Venezuela (#42) x África do Sul (#49) → Grupo D (D4, com Canadá, China e Itália) · 16:30 (13h30 BRT, Campo 2) Chave 1 Áustria (#23) x El Salvador (#77) → Grupo A (A4, contra o Brasil em 4 jul em Brasília) · 20:00 (17h00 BRT, Campo 3) Chave 3 Haiti (#45) x Gana (#55) → Grupo E (E2, com Alemanha, Coreia do Sul e Noruega).",
   drawCtaTeams: (c) => `Ver Todas as ${c} Seleções`,
   drawCtaStadiums: "Explorar 8 Estádios",
   drawCtaTickets: "Ingressos e Viagem",
@@ -851,7 +851,7 @@ const PT: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `Atualizado em 11 de dezembro de 2026: ${c} seleções garantiram vaga direta e já conhecem seus grupos oficiais após o `,
   teamsLeadLink: "Sorteio Final de 11 de dezembro",
-  teamsLeadAfterLink: " no MAM Rio. As últimas 3 vagas (Grupo A A4, Grupo D D4 e Grupo E E2) serão decididas na repescagem mundial em 23 fev – 6 mar 2027 (Áustria, El Salvador, Gana, Haiti, África do Sul e Venezuela).",
+  teamsLeadAfterLink: " no MAM Rio. As últimas 3 vagas (Grupo A A4, Grupo D D4 e Grupo E E2) serão decididas na rodada tripla de sexta, 26 de fevereiro de 2027, no Complexo de Futebol Mohammed VI em Rabat, Marrocos (Áustria, El Salvador, Gana, Haiti, África do Sul e Venezuela).",
   filterHeading: "Consulte a Situação do Seu País",
   filterSub: "Busque entre as 29 seleções classificadas ou as 6 finalistas da repescagem mundial.",
   filterPlaceholder: "ex.: Brasil, Inglaterra, EUA, Espanha...",
@@ -878,7 +878,7 @@ const PT: WwcCopy = {
   teamsAzHeading: (c, t) => `Lista de Países de A a Z (${c} de ${t})`,
   teamsAzSub: "Lista alfabética rápida de todas as 29 seleções classificadas para o Brasil 2027 com posições oficiais nos grupos e potes FIFA.",
   teamsAzPlayoffNote:
-    "Repescagem mundial (23 fev – 6 mar 2027) posicionada em 11 dez: Chave 1 Áustria (#23) x El Salvador (#77) → Grupo A (A4) · Chave 2 Venezuela (#42) x África do Sul (#49) → Grupo D (D4) · Chave 3 Haiti (#45) x Gana (#55) → Grupo E (E2).",
+    "Repescagem mundial (Sex, 26 fev 2027 · Complexo Mohammed VI, Rabat; hora local / UTC): 13:00 Chave 2 Venezuela (#42) x África do Sul (#49, Campo 3) → Grupo D (D4) · 16:30 Chave 1 Áustria (#23) x El Salvador (#77, Campo 2) → Grupo A (A4) · 20:00 Chave 3 Haiti (#45) x Gana (#55, Campo 3) → Grupo E (E2).",
   teamsCtaTickets: "Guia de Ingressos e Viagem →",
   teamsFaqHeading: "Perguntas Frequentes: Seleções Classificadas e Repescagem 2027",
   teamsFaqs: [
@@ -892,7 +892,7 @@ const PT: WwcCopy = {
     },
     {
       q: "Como funcionam as 3 vagas restantes da repescagem mundial em fevereiro de 2027?",
-      a: "Três finais em jogo único (23 fev – 6 mar 2027) definem as últimas classificadas já posicionadas nos grupos: Chave 1 Áustria x El Salvador entra no Grupo A (A4, contra o Brasil em 4 jul em Brasília), Chave 2 Venezuela x África do Sul no Grupo D (D4) e Chave 3 Haiti x Gana no Grupo E (E2).",
+      a: "Três finais em jogo único na sexta, 26 de fevereiro de 2027, no Complexo de Futebol Mohammed VI em Rabat, Marrocos (hora local / UTC), definem as últimas vagas: 13:00 (10h00 BRT, Campo 3) Chave 2 Venezuela x África do Sul entra no Grupo D (D4); 16:30 (13h30 BRT, Campo 2) Chave 1 Áustria x El Salvador no Grupo A (A4, contra o Brasil em 4 jul em Brasília); e 20:00 (17h00 BRT, Campo 3) Chave 3 Haiti x Gana no Grupo E (E2).",
     },
     {
       q: "Quais seleções estreiam na Copa do Mundo Feminina em 2027?",
@@ -999,7 +999,7 @@ const ES: WwcCopy = {
   hubFormatBody:
     "Brasil 2027 mantiene 32 selecciones en 8 grupos de 4 y 64 partidos. Las dos primeras de cada grupo pasan directo a octavos de final — sin ronda de 32 ni tabla de mejores terceros.",
   hubConfirmedHeading: (c, t) => `Selecciones Confirmadas (${c} de ${t})`,
-  hubConfirmedSub: "Actualizado el 11 de diciembre de 2026: Grupos A–H sorteados en el MAM Río; solo quedan 3 plazas del repechaje (feb–mar 2027).",
+  hubConfirmedSub: "Actualizado el 11 de diciembre de 2026: Grupos A–H sorteados en el MAM Río; las 3 plazas finales se deciden el 26 feb 2027 en Rabat.",
   hubConfirmedLink: "Ver 29 Selecciones y Resultados 5 Dic →",
   hubMilestonesHeading: "Camino a Brasil 2027: Fechas Clave",
   hubStadiumsHeading: "8 Ciudades y Estadios Oficiales",
@@ -1048,7 +1048,7 @@ const ES: WwcCopy = {
     { title: "Cabeza de serie anfitriona:", body: "Brasil ocupa automáticamente el Bombo 1, Grupo A (posición A1) para inaugurar el torneo en el Maracaná el 24 de junio de 2027." },
     { title: "Orden de los bombos:", body: "El 11 de diciembre, la FIFA vació primero el Bombo 1 (Grupos B–H) y luego los Bombos 2, 3 y 4 en orden." },
     { title: "Separación por confederación (máx. 2 UEFA):", body: "Ningún grupo pudo reunir dos selecciones de la misma confederación — salvo Europa (UEFA), con hasta dos equipos por grupo." },
-    { title: "Plazas del repechaje en el Bombo 4:", body: "Las tres rutas del repechaje mundial (feb–mar 2027) fueron sorteadas desde el Bombo 4 el 11 de diciembre hacia los Grupos A, D y E respetando las reglas geográficas." },
+    { title: "Plazas del repechaje en el Bombo 4:", body: "Las tres rutas del repechaje mundial (26 feb 2027 en Rabat) fueron sorteadas desde el Bombo 4 el 11 de diciembre hacia los Grupos A, D y E respetando las reglas geográficas." },
   ],
   drawPotsHeading: "Cómo Funcionan los 4 Bombos",
   drawPotsLead: "Definidos con el Ranking Femenino FIFA del 7 de diciembre de 2026 (29/32 selecciones confirmadas). España (#1), Inglaterra (#2), Alemania (#3) y EE. UU. (#4) irán por cuadros separados hasta semifinales si ganan sus grupos.",
@@ -1056,7 +1056,7 @@ const ES: WwcCopy = {
     { pot: "Bombo 1 (8 Equipos)", rule: "Brasil (#7, anfitriona A1), España (#1), Inglaterra (#2), Alemania (#3), EE. UU. (#4), Japón (#5), Francia (#6) y Canadá (#8)." },
     { pot: "Bombo 2 (8 Equipos)", rule: "Países Bajos (#9), Suecia (#10), Dinamarca (#11), Corea del Norte (#12), Noruega (#13), Italia (#14), Australia (#15) e Islandia (#16)." },
     { pot: "Bombo 3 (8 Equipos)", rule: "Irlanda (#17), China (#19), Corea del Sur (#20), Colombia (#22), México (#28), Argentina (#29), Nueva Zelanda (#33) y Jamaica (#35)." },
-    { pot: "Bombo 4 (8 Equipos)", rule: "Filipinas (#39), Camerún (#60), Marruecos (#65), Argelia (#73), Malaui (#99) + 3 ganadoras del repechaje mundial (feb–mar 2027)." },
+    { pot: "Bombo 4 (8 Equipos)", rule: "Filipinas (#39), Camerún (#60), Marruecos (#65), Argelia (#73), Malaui (#99) + 3 ganadoras del repechaje mundial (26 feb 2027, Rabat)." },
   ],
   drawProjectedHeading: "Bombo 1 Confirmado (Ranking 7 Dic)",
   drawProjectedBadge: "Confirmado · Ranking FIFA 7 Dic",
@@ -1066,9 +1066,9 @@ const ES: WwcCopy = {
     "Las 32 posiciones (A1–H4) reflejan el sorteo oficial del 11 de diciembre en el MAM Río, incluido el debut Brasil vs. Nueva Zelanda en el Maracaná (24 jun) y Suecia vs. EE. UU. en Brasilia (8 jul).",
   drawGroupLabel: (g) => `Grupo ${g}`,
   drawSlotPending: "Ruta Repechaje",
-  drawPlayoffHeading: "Repechaje Mundial Femenino 2027: Llaves en los Grupos A, D y E",
+  drawPlayoffHeading: "Repechaje Mundial en Rabat (26 feb 2027): Grupos A, D y E",
   drawPlayoffBody:
-    "Las tres finales a partido único del repechaje mundial (23 feb – 6 mar 2027) ya conocen su grupo tras el sorteo del 11 dic: Ruta 1 Austria (#23) vs. El Salvador (#77) va al Grupo A (A4, contra Brasil el 4 jul en Brasilia) · Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) va al Grupo D (D4 con Canadá, China e Italia) · Ruta 3 Haití (#45) vs. Ghana (#55) va al Grupo E (E2 con Alemania, Corea del Sur y Noruega).",
+    "La FIFA confirmó triple jornada a partido único el viernes 26 de febrero de 2027 en el Complejo de Fútbol Mohammed VI de Rabat, Marruecos (hora local / UTC): 13:00 (08:00 ET, Cancha 3) Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) → Grupo D (D4 con Canadá, China e Italia) · 16:30 (11:30 ET, Cancha 2) Ruta 1 Austria (#23) vs. El Salvador (#77) → Grupo A (A4, contra Brasil el 4 jul en Brasilia) · 20:00 (15:00 ET, Cancha 3) Ruta 3 Haití (#45) vs. Ghana (#55) → Grupo E (E2 con Alemania, Corea del Sur y Noruega).",
   drawCtaTeams: (c) => `Ver las ${c} Clasificadas`,
   drawCtaStadiums: "Explorar los 8 Estadios",
   drawCtaTickets: "Entradas y Viaje",
@@ -1077,7 +1077,7 @@ const ES: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `Actualizado el 11 de diciembre de 2026: ${c} selecciones clasificadas de forma directa ya conocen sus grupos oficiales tras el `,
   teamsLeadLink: "Sorteo Final del 11 de diciembre",
-  teamsLeadAfterLink: " en el MAM Río. Las últimas 3 plazas (Grupo A A4, Grupo D D4 y Grupo E E2) se definen en el repechaje mundial del 23 feb – 6 mar 2027 (Austria, El Salvador, Ghana, Haití, Sudáfrica y Venezuela).",
+  teamsLeadAfterLink: " en el MAM Río. Las últimas 3 plazas (Grupo A A4, Grupo D D4 y Grupo E E2) se definen en la triple jornada del viernes 26 de febrero de 2027 en el Complejo de Fútbol Mohammed VI de Rabat, Marruecos (Austria, El Salvador, Ghana, Haití, Sudáfrica y Venezuela).",
   filterHeading: "Consulta el Estado de tu País",
   filterSub: "Busca entre las 29 selecciones confirmadas o las 6 finalistas del repechaje mundial.",
   filterPlaceholder: "ej. España, EE. UU., Inglaterra, Brasil...",
@@ -1104,7 +1104,7 @@ const ES: WwcCopy = {
   teamsAzHeading: (c, t) => `Lista de Países A–Z (${c} de ${t})`,
   teamsAzSub: "Directorio alfabético rápido de las 29 selecciones clasificadas a Brasil 2027 con su grupo oficial del 11 dic y bombo FIFA.",
   teamsAzPlayoffNote:
-    "Repechaje mundial (23 feb – 6 mar 2027) ubicado el 11 dic: Ruta 1 Austria (#23) vs. El Salvador (#77) → Grupo A (A4) · Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) → Grupo D (D4) · Ruta 3 Haití (#45) vs. Ghana (#55) → Grupo E (E2).",
+    "Repechaje mundial (Vie 26 feb 2027 · Complejo Mohammed VI, Rabat; hora local / UTC): 13:00 Ruta 2 Venezuela (#42) vs. Sudáfrica (#49, Cancha 3) → Grupo D (D4) · 16:30 Ruta 1 Austria (#23) vs. El Salvador (#77, Cancha 2) → Grupo A (A4) · 20:00 Ruta 3 Haití (#45) vs. Ghana (#55, Cancha 3) → Grupo E (E2).",
   teamsCtaTickets: "Guía de Entradas y Viaje →",
   teamsFaqHeading: "Preguntas Frecuentes: Clasificadas y Repechaje Mundial Femenino 2027",
   teamsFaqs: [
@@ -1118,7 +1118,7 @@ const ES: WwcCopy = {
     },
     {
       q: "¿Cuándo se juega el Repechaje Mundial Femenino 2027 y cómo se definen las últimas 3 plazas?",
-      a: "El Repechaje Mundial Femenino 2027 (Torneo de Repechaje Intercontinental de la FIFA) se juega del 23 de febrero al 6 de marzo de 2027 con tres finales a partido único cuyos ganadores ya tienen grupo asignado desde el sorteo del 11 de diciembre: Ruta 1 El Salvador (#77) vs. Austria (#23) va al Grupo A (posición A4, enfrentando a Brasil el 4 de julio en Brasilia); Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) entra al Grupo D (D4, junto a Canadá, China e Italia); y Ruta 3 Haití (#45) vs. Ghana (#55) va al Grupo E (E2, con Alemania, Corea del Sur y Noruega).",
+      a: "El Repechaje Mundial Femenino 2027 (Torneo de Repechaje Intercontinental de la FIFA) se disputa el viernes 26 de febrero de 2027 en el Complejo de Fútbol Mohammed VI de Rabat, Marruecos (hora local / UTC), con tres finales consecutivas a partido único: 13:00 (08:00 ET, Cancha 3) Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) entra al Grupo D (D4, con Canadá, China e Italia); 16:30 (11:30 ET, Cancha 2) Ruta 1 El Salvador (#77) vs. Austria (#23) va al Grupo A (A4, ante Brasil el 4 de julio en Brasilia); y 20:00 (15:00 ET, Cancha 3) Ruta 3 Haití (#45) vs. Ghana (#55) entra al Grupo E (E2, con Alemania, Corea del Sur y Noruega).",
     },
     {
       q: "¿Qué selecciones debutan en la Copa Mundial Femenina en Brasil 2027?",
@@ -1220,7 +1220,7 @@ const FR: WwcCopy = {
   hubFormatLink: "Groupes Officiels A–H & Simulateur →",
   hubFormatBody: "Brésil 2027 conserve 32 nations en 8 groupes de 4 et 64 matchs. Les deux premières de chaque groupe accèdent directement aux huitièmes de finale.",
   hubConfirmedHeading: (c, t) => `Équipes Qualifiées (${c} sur ${t})`,
-  hubConfirmedSub: "Mis à jour le 11 décembre 2026 : Groupes A–H tirés au MAM Rio ; il ne reste que 3 billets de barrages mondiaux (fév–mars 2027).",
+  hubConfirmedSub: "Mis à jour le 11 décembre 2026 : Groupes A–H tirés au MAM Rio ; les 3 derniers billets se jouent le 26 fév. 2027 à Rabat.",
   hubConfirmedLink: "Voir les 29 Qualifiées & Résultats 5 Déc →",
   hubMilestonesHeading: "En Route vers Brésil 2027 : Dates Clés",
   hubStadiumsHeading: "8 Villes Hôtes et Stades Officiels",
@@ -1269,7 +1269,7 @@ const FR: WwcCopy = {
     { title: "Pays hôte en A1 :", body: "Le Brésil est automatiquement placé dans le Chapeau 1, Groupe A (position A1) pour ouvrir le tournoi au Maracanã le 24 juin 2027." },
     { title: "Tirage chapeau par chapeau :", body: "Le 11 décembre, la FIFA a d'abord tiré le Chapeau 1 (Groupes B–H), puis les Chapeaux 2, 3 et 4 dans l'ordre." },
     { title: "Séparation géographique (max. 2 UEFA) :", body: "Aucun groupe ne pouvait compter deux équipes de la même confédération, sauf l'Europe (UEFA) jusqu'à deux équipes par groupe." },
-    { title: "Barragistes dans le Chapeau 4 :", body: "Les trois voies des barrages intercontinentaux (fév–mars 2027) ont été tirées au sort depuis le Chapeau 4 le 11 décembre dans les Groupes A, D et E." },
+    { title: "Barragistes dans le Chapeau 4 :", body: "Les trois voies des barrages intercontinentaux (26 fév. 2027 à Rabat) ont été tirées au sort depuis le Chapeau 4 le 11 décembre dans les Groupes A, D et E." },
   ],
   drawPotsHeading: "Fonctionnement des 4 Chapeaux",
   drawPotsLead: "Fixés par le classement mondial féminin FIFA du 7 décembre 2026 (29/32 équipes qualifiées). Le top 4 (Espagne #1, Angleterre #2, Allemagne #3, États-Unis #4) est réparti sur des voies distinctes jusqu'en demi-finales.",
@@ -1277,7 +1277,7 @@ const FR: WwcCopy = {
     { pot: "Chapeau 1 (8 Équipes)", rule: "Brésil (#7, hôte A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8)." },
     { pot: "Chapeau 2 (8 Équipes)", rule: "Pays-Bas (#9), Suède (#10), Danemark (#11), Corée du Nord (#12), Norvège (#13), Italie (#14), Australie (#15) et Islande (#16)." },
     { pot: "Chapeau 3 (8 Équipes)", rule: "Irlande (#17), Chine (#19), Corée du Sud (#20), Colombie (#22), Mexique (#28), Argentine (#29), Nouvelle-Zélande (#33) et Jamaïque (#35)." },
-    { pot: "Chapeau 4 (8 Équipes)", rule: "Philippines (#39), Cameroun (#60), Maroc (#65), Algérie (#73), Malawi (#99) + 3 vainqueurs des barrages mondiaux (fév–mars 2027)." },
+    { pot: "Chapeau 4 (8 Équipes)", rule: "Philippines (#39), Cameroun (#60), Maroc (#65), Algérie (#73), Malawi (#99) + 3 vainqueurs des barrages mondiaux (26 fév. 2027, Rabat)." },
   ],
   drawProjectedHeading: "Chapeau 1 Confirmé (Classement 7 Déc.)",
   drawProjectedBadge: "Confirmé · Classement FIFA 7 Déc.",
@@ -1286,9 +1286,9 @@ const FR: WwcCopy = {
   drawBoardLead: "Les 32 positions (A1–H4) reflètent le tirage officiel du 11 décembre au MAM Rio, dont le match d'ouverture Brésil – Nouvelle-Zélande au Maracanã (24 juin) et Suède – États-Unis à Brasília (8 juil.).",
   drawGroupLabel: (g) => `Groupe ${g}`,
   drawSlotPending: "Voie Barrage",
-  drawPlayoffHeading: "Voies des Barrages Mondiaux Placées dans les Groupes A, D et E",
+  drawPlayoffHeading: "Barrages Mondiaux à Rabat (26 fév. 2027) · Groupes A, D et E",
   drawPlayoffBody:
-    "Les trois finales à match unique des barrages mondiaux (23 fév – 6 mars 2027) connaissent désormais leur groupe : Voie 1 Autriche (#23) – Salvador (#77) dans le Groupe A (A4, face au Brésil le 4 juil. à Brasília) · Voie 2 Venezuela (#42) – Afrique du Sud (#49) dans le Groupe D (D4 avec Canada, Chine, Italie) · Voie 3 Haïti (#45) – Ghana (#55) dans le Groupe E (E2 avec Allemagne, Corée du Sud, Norvège).",
+    "La FIFA a confirmé trois finales consécutives à match unique le vendredi 26 février 2027 au Complexe Mohammed VI de Football à Rabat, Maroc (heure locale / UTC) : 13:00 (14h00 CET, Terrain 3) Voie 2 Venezuela (#42) – Afrique du Sud (#49) → Groupe D (D4 avec Canada, Chine, Italie) · 16:30 (17h30 CET, Terrain 2) Voie 1 Autriche (#23) – Salvador (#77) → Groupe A (A4, face au Brésil le 4 juil. à Brasília) · 20:00 (21h00 CET, Terrain 3) Voie 3 Haïti (#45) – Ghana (#55) → Groupe E (E2 avec Allemagne, Corée du Sud, Norvège).",
   drawCtaTeams: (c) => `Voir les ${c} Qualifiées`,
   drawCtaStadiums: "Explorer les 8 Stades",
   drawCtaTickets: "Billets & Voyage",
@@ -1298,7 +1298,7 @@ const FR: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `Mis à jour le 11 décembre 2026 : ${c} nations directement qualifiées connaissent désormais leur groupe officiel après le `,
   teamsLeadLink: "Tirage Final du 11 décembre",
-  teamsLeadAfterLink: " au MAM Rio. Les 3 dernières places (Groupe A A4, Groupe D D4 et Groupe E E2) seront attribuées aux barrages mondiaux du 23 fév – 6 mars 2027 (Autriche, Salvador, Ghana, Haïti, Afrique du Sud, Venezuela).",
+  teamsLeadAfterLink: " au MAM Rio. Les 3 dernières places (Groupe A A4, Groupe D D4 et Groupe E E2) seront attribuées lors des barrages mondiaux le vendredi 26 février 2027 au Complexe Mohammed VI de Football à Rabat, Maroc (Autriche, Salvador, Ghana, Haïti, Afrique du Sud, Venezuela).",
   filterHeading: "Vérifier le Statut de Votre Pays",
   filterSub: "Recherchez parmi les 29 équipes qualifiées ou les 6 finalistes des barrages mondiaux.",
   filterPlaceholder: "ex. France, Angleterre, États-Unis, Brésil...",
@@ -1325,7 +1325,7 @@ const FR: WwcCopy = {
   teamsAzHeading: (c, t) => `Liste des Pays A–Z (${c} sur ${t})`,
   teamsAzSub: "Liste alphabétique complète des 29 nations qualifiées pour Brésil 2027 avec leur groupe officiel du 11 déc. et chapeau FIFA.",
   teamsAzPlayoffNote:
-    "Barrages mondiaux (23 fév – 6 mars 2027) placés le 11 déc. : Voie 1 Autriche (#23) – Salvador (#77) → Groupe A (A4) · Voie 2 Venezuela (#42) – Afrique du Sud (#49) → Groupe D (D4) · Voie 3 Haïti (#45) – Ghana (#55) → Groupe E (E2).",
+    "Barrages mondiaux (Ven. 26 fév. 2027 · Complexe Mohammed VI, Rabat ; heure locale / UTC) : 13:00 Voie 2 Venezuela (#42) – Afrique du Sud (#49, Terrain 3) → Groupe D (D4) · 16:30 Voie 1 Autriche (#23) – Salvador (#77, Terrain 2) → Groupe A (A4) · 20:00 Voie 3 Haïti (#45) – Ghana (#55, Terrain 3) → Groupe E (E2).",
   teamsCtaTickets: "Billets & Guide Voyage →",
   teamsFaqHeading: "FAQ Équipes Qualifiées, Liste des Pays & Barrages 2027",
   teamsFaqs: [
@@ -1338,8 +1338,8 @@ const FR: WwcCopy = {
       a: "La France est tête de série du Groupe F avec l'Islande, le Cameroun et la Jamaïque ; l'Angleterre mène le Groupe B (Danemark, Colombie, Maroc) ; l'Espagne domine le Groupe C (Australie, Argentine, Malawi) ; et les États-Unis affrontent la Suède, l'Irlande et les Philippines dans le Groupe H.",
     },
     {
-      q: "Comment sont attribuées les 3 dernières places lors des barrages de février–mars 2027 ?",
-      a: "Trois finales à match unique (23 fév – 6 mars 2027) complètent les groupes déjà tirés : Voie 1 Autriche – Salvador rejoint le Groupe A (A4, face au Brésil le 4 juil. à Brasília), Voie 2 Venezuela – Afrique du Sud le Groupe D (D4) et Voie 3 Haïti – Ghana le Groupe E (E2).",
+      q: "Comment sont attribuées les 3 dernières places lors des barrages du 26 février 2027 à Rabat ?",
+      a: "Trois finales consécutives à match unique le vendredi 26 février 2027 au Complexe Mohammed VI de Football à Rabat, Maroc (heure locale / UTC), complètent les groupes : 13:00 (14h00 CET, Terrain 3) Voie 2 Venezuela – Afrique du Sud dans le Groupe D (D4), 16:30 (17h30 CET, Terrain 2) Voie 1 Autriche – Salvador dans le Groupe A (A4, face au Brésil le 4 juil. à Brasília) et 20:00 (21h00 CET, Terrain 3) Voie 3 Haïti – Ghana dans le Groupe E (E2).",
     },
     {
       q: "Quelles nations disputent leur toute première Coupe du Monde Féminine en 2027 ?",
@@ -1411,7 +1411,7 @@ const DE: WwcCopy = {
   spotMeta: "Brasilien · 24. Juni – 25. Juli 2027",
   spotTitle: "FIFA Frauen-Weltmeisterschaft 2027 Brasilien",
   spotDesc: (c, t) =>
-    `Die Auslosung am 11. Dezember im MAM Rio hat alle Gruppen A–H festgelegt: Brasilien eröffnet am 24. Juni im Maracanã gegen Neuseeland, Deutschland trifft in Gruppe E auf Norwegen, Südkorea & Pfad 3, Spanien führt Gruppe C an und die USA spielen in Gruppe H gegen Schweden (8. Juli, Brasília). ${c} von ${t} Teams stehen fest; 3 Plätze folgen in den Playoffs (Feb–März 2027).`,
+    `Die Auslosung am 11. Dezember im MAM Rio hat alle Gruppen A–H festgelegt: Brasilien eröffnet am 24. Juni im Maracanã gegen Neuseeland, Deutschland trifft in Gruppe E auf Norwegen, Südkorea & Pfad 3, Spanien führt Gruppe C an und die USA spielen in Gruppe H gegen Schweden (8. Juli, Brasília). ${c} von ${t} Teams stehen fest; 3 Plätze folgen am 26. Feb. 2027 in Rabat.`,
   spotProgressLabel: "Qualifiziertes Teilnehmerfeld",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Teams (${pct}%)`,
   spotCtaHub: "Brasilien 2027 Hub",
@@ -1441,7 +1441,7 @@ const DE: WwcCopy = {
   hubFormatLink: "Offizielle Gruppen A–H & Simulator →",
   hubFormatBody: "Brasilien 2027 bleibt bei 32 Nationen in 8 Vierergruppen und 64 Spielen. Die besten zwei jeder Gruppe erreichen direkt das Achtelfinale.",
   hubConfirmedHeading: (c, t) => `Qualifizierte Teams (${c} von ${t})`,
-  hubConfirmedSub: "Stand 11. Dezember 2026: Offizielle Gruppen A–H im MAM Rio gelost; nur noch 3 globale Playoff-Plätze (Feb–März 2027) offen.",
+  hubConfirmedSub: "Stand 11. Dezember 2026: Offizielle Gruppen A–H im MAM Rio gelost; die letzten 3 Plätze fallen am 26. Feb. 2027 in Rabat.",
   hubConfirmedLink: "Alle 29 Teams & 5.-Dez-Ergebnisse →",
   hubMilestonesHeading: "Weg nach Brasilien 2027: Wichtige Termine",
   hubStadiumsHeading: "8 Offizielle Spielorte & Stadien",
@@ -1490,7 +1490,7 @@ const DE: WwcCopy = {
     { title: "Gastgeber gesetzt:", body: "Brasilien ist automatisch in Topf 1, Gruppe A (Position A1) gesetzt und bestreitet am 24. Juni 2027 das Eröffnungsspiel im Maracanã." },
     { title: "Topf-Reihenfolge:", body: "Am 11. Dezember wurde zuerst Topf 1 geleert (Gruppen B–H), danach folgten nacheinander die Töpfe 2, 3 und 4." },
     { title: "Maximal 1 Team pro Kontinent (UEFA max. 2):", body: "Keine Gruppe durfte zwei Teams derselben Konföderation enthalten — Ausnahme ist Europa (UEFA) mit maximal zwei Teams pro Gruppe." },
-    { title: "Playoff-Platzhalter in Topf 4:", body: "Die drei Wege der interkontinentalen Playoffs (Feb–März 2027) wurden am 11. Dezember aus Topf 4 in die Gruppen A, D und E gelost." },
+    { title: "Playoff-Platzhalter in Topf 4:", body: "Die drei Wege der interkontinentalen Playoffs (26. Feb. 2027 in Rabat) wurden am 11. Dezember aus Topf 4 in die Gruppen A, D und E gelost." },
   ],
   drawPotsHeading: "So funktionieren die 4 Lostöpfe",
   drawPotsLead: "Festgelegt durch die FIFA-Frauen-Weltrangliste vom 7. Dezember 2026 (29/32 Teams qualifiziert). Die Top 4 (Spanien #1, England #2, Deutschland #3, USA #4) landen auf getrennten Turnierbaum-Pfaden bis ins Halbfinale.",
@@ -1498,7 +1498,7 @@ const DE: WwcCopy = {
     { pot: "Topf 1 (8 Teams)", rule: "Gastgeber Brasilien (#7, A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8)." },
     { pot: "Topf 2 (8 Teams)", rule: "Niederlande (#9), Schweden (#10), Dänemark (#11), Nordkorea (#12), Norwegen (#13), Italien (#14), Australien (#15) und Island (#16)." },
     { pot: "Topf 3 (8 Teams)", rule: "Irland (#17), China (#19), Südkorea (#20), Kolumbien (#22), Mexiko (#28), Argentinien (#29), Neuseeland (#33) und Jamaika (#35)." },
-    { pot: "Topf 4 (8 Teams)", rule: "Philippinen (#39), Kamerun (#60), Marokko (#65), Algerien (#73), Malawi (#99) + 3 Gewinner der globalen Playoffs (Feb–März 2027)." },
+    { pot: "Topf 4 (8 Teams)", rule: "Philippinen (#39), Kamerun (#60), Marokko (#65), Algerien (#73), Malawi (#99) + 3 Gewinner der globalen Playoffs (26. Feb. 2027, Rabat)." },
   ],
   drawProjectedHeading: "Bestätigter Topf 1 (Rangliste 7. Dez.)",
   drawProjectedBadge: "Bestätigt · FIFA-Rangliste 7. Dez.",
@@ -1507,9 +1507,9 @@ const DE: WwcCopy = {
   drawBoardLead: "Alle 32 Positionen (A1–H4) oben zeigen das offizielle Ergebnis vom 11. Dezember im MAM Rio, inkl. Eröffnung Brasilien – Neuseeland (24. Juni, Maracanã) und Schweden – USA (8. Juli, Brasília).",
   drawGroupLabel: (g) => `Gruppe ${g}`,
   drawSlotPending: "Playoff-Pfad",
-  drawPlayoffHeading: "Globale Playoff-Pfade in die Gruppen A, D & E gelost",
+  drawPlayoffHeading: "Globale Playoff-Endspiele in Rabat (26. Feb. 2027) · Gruppen A, D & E",
   drawPlayoffBody:
-    "Die drei Einzel-Endspiele der globalen Playoffs (23. Feb – 6. März 2027) wurden am 11. Dez. festen WM-Gruppen zugeteilt: Pfad 1 Österreich (#23) – El Salvador (#77) geht in Gruppe A (A4, am 4. Juli in Brasília gegen Brasilien) · Pfad 2 Venezuela (#42) – Südafrika (#49) in Gruppe D (D4 mit Kanada, China, Italien) · Pfad 3 Haiti (#45) – Ghana (#55) in Gruppe E (E2 mit Deutschland, Südkorea, Norwegen).",
+    "Die FIFA bestätigte alle drei Einzel-Endspiele für Freitag, 26. Februar 2027, im Mohammed-VI.-Fußballkomplex in Rabat, Marokko (Ortszeit / UTC): 13:00 (14:00 MEZ, Platz 3) Pfad 2 Venezuela (#42) – Südafrika (#49) → Gruppe D (D4 mit Kanada, China, Italien) · 16:30 (17:30 MEZ, Platz 2) Pfad 1 Österreich (#23) – El Salvador (#77) → Gruppe A (A4, am 4. Juli in Brasília gegen Brasilien) · 20:00 (21:00 MEZ, Platz 3) Pfad 3 Haiti (#45) – Ghana (#55) → Gruppe E (E2 mit Deutschland, Südkorea, Norwegen).",
   drawCtaTeams: (c) => `Alle ${c} Qualifizierten ansehen`,
   drawCtaStadiums: "8 WM-Stadien entdecken",
   drawCtaTickets: "Tickets & Reise",
@@ -1519,7 +1519,7 @@ const DE: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `Stand 11. Dezember 2026: ${c} direkt qualifizierte Nationen kennen nach der `,
   teamsLeadLink: "Gruppenauslosung am 11. Dezember",
-  teamsLeadAfterLink: " im MAM Rio ihre offiziellen WM-Gruppen. Die letzten 3 Plätze (Gruppe A A4, Gruppe D D4, Gruppe E E2) fallen in den globalen Playoffs vom 23. Feb – 6. März 2027 (Österreich, El Salvador, Ghana, Haiti, Südafrika, Venezuela).",
+  teamsLeadAfterLink: " im MAM Rio ihre offiziellen WM-Gruppen. Die letzten 3 Plätze (Gruppe A A4, Gruppe D D4, Gruppe E E2) fallen am Freitag, 26. Februar 2027 im Mohammed-VI.-Fußballkomplex in Rabat, Marokko (Österreich, El Salvador, Ghana, Haiti, Südafrika, Venezuela).",
   filterHeading: "Status deines Landes prüfen",
   filterSub: "Suche unter allen 29 qualifizierten Teams oder den 6 globalen Playoff-Finalisten.",
   filterPlaceholder: "z. B. Deutschland, England, USA, Spanien...",
@@ -1546,7 +1546,7 @@ const DE: WwcCopy = {
   teamsAzHeading: (c, t) => `Länderliste A–Z (${c} von ${t} Fix)`,
   teamsAzSub: "Alphabetische Übersicht aller 29 für Brasilien 2027 qualifizierten Nationen inklusive offizieller Gruppe vom 11. Dez. und Lostopf.",
   teamsAzPlayoffNote:
-    "Globale Playoffs (23. Feb – 6. März 2027) am 11. Dez. zugelost: Pfad 1 Österreich (#23) – El Salvador (#77) → Gruppe A (A4) · Pfad 2 Venezuela (#42) – Südafrika (#49) → Gruppe D (D4) · Pfad 3 Haiti (#45) – Ghana (#55) → Gruppe E (E2).",
+    "Globale Playoffs (Fr., 26. Feb. 2027 · Mohammed-VI.-Fußballkomplex, Rabat; Ortszeit / UTC): 13:00 Pfad 2 Venezuela (#42) – Südafrika (#49, Platz 3) → Gruppe D (D4) · 16:30 Pfad 1 Österreich (#23) – El Salvador (#77, Platz 2) → Gruppe A (A4) · 20:00 Pfad 3 Haiti (#45) – Ghana (#55, Platz 3) → Gruppe E (E2).",
   teamsCtaTickets: "Tickets & Brasilien-Guide →",
   teamsFaqHeading: "FAQ: Qualifizierte Teams, Länderliste & WM-Playoffs 2027",
   teamsFaqs: [
@@ -1559,8 +1559,8 @@ const DE: WwcCopy = {
       a: "Deutschland führt Gruppe E gegen Norwegen, Südkorea und Playoff-Pfad 3 an; Österreich trifft bei einem Sieg in Pfad 1 (gegen El Salvador) in Gruppe A auf Gastgeber Brasilien; England steht in Gruppe B, Spanien mit Australien in Gruppe C und die USA mit Schweden in Gruppe H.",
     },
     {
-      q: "Wie werden die letzten 3 WM-Plätze in den Playoffs im Februar/März 2027 vergeben?",
-      a: "Drei Einzel-Endspiele (23. Feb – 6. März 2027) füllen die bereits zugelosten Plätze: Pfad 1 Österreich – El Salvador geht in Gruppe A (A4), Pfad 2 Venezuela – Südafrika in Gruppe D (D4) und Pfad 3 Haiti – Ghana in Gruppe E (E2).",
+      q: "Wie werden die letzten 3 WM-Plätze am 26. Februar 2027 in Rabat vergeben?",
+      a: "Drei aufeinanderfolgende Einzel-Endspiele am Freitag, 26. Februar 2027 im Mohammed-VI.-Fußballkomplex in Rabat, Marokko (Ortszeit / UTC): 13:00 (14:00 MEZ, Platz 3) Pfad 2 Venezuela – Südafrika geht in Gruppe D (D4), 16:30 (17:30 MEZ, Platz 2) Pfad 1 Österreich – El Salvador in Gruppe A (A4) und 20:00 (21:00 MEZ, Platz 3) Pfad 3 Haiti – Ghana in Gruppe E (E2).",
     },
     {
       q: "Welche Nationen feiern 2027 in Brasilien ihr Frauen-WM-Debüt?",
@@ -1632,7 +1632,7 @@ const AR: WwcCopy = {
   spotMeta: "البرازيل · 24 يونيو – 25 يوليو 2027",
   spotTitle: "كأس العالم للسيدات 2027 في البرازيل",
   spotDesc: (c, t) =>
-    `اكتملت قرعة 11 ديسمبر 2026 في ريو دي جانيرو واعُتمدت المجموعات الرسمية A–H: تفتتح البرازيل البطولة أمام نيوزيلندا يوم 24 يونيو في ماراكانا، وجاء المغرب مع إنجلترا في B، والجزائر مع اليابان وهولندا في G، وأمريكا مع السويد في H (8 يوليو، برازيليا). تأهل ${c} من ${t} منتخباً وتُحسم المقاعد الـ3 الأخيرة في ملحق فبراير–مارس 2027.`,
+    `اكتملت قرعة 11 ديسمبر 2026 في ريو دي جانيرو واعُتمدت المجموعات الرسمية A–H: تفتتح البرازيل البطولة أمام نيوزيلندا يوم 24 يونيو في ماراكانا، وجاء المغرب مع إنجلترا في B، والجزائر مع اليابان وهولندا في G، وأمريكا مع السويد في H (8 يوليو، برازيليا). تأهل ${c} من ${t} منتخباً وتُحسم المقاعد الـ3 الأخيرة في الرباط يوم 26 فبراير 2027.`,
   spotProgressLabel: "المنتخبات المتأهلة",
   spotProgressCount: (c, t, pct) => `${c} / ${t} منتخباً (${pct}%)`,
   spotCtaHub: "دليل البرازيل 2027",
@@ -1663,7 +1663,7 @@ const AR: WwcCopy = {
   hubFormatBody:
     "تحتفظ البرازيل 2027 بنظام 32 منتخباً في 8 مجموعات من 4 فرق و64 مباراة؛ يتأهل الأول والثاني مباشرة إلى دور الـ16 دون دور الـ32 أو حسابات أفضل ثوالث.",
   hubConfirmedHeading: (c, t) => `المنتخبات المؤكدة (${c} من ${t})`,
-  hubConfirmedSub: "تحديث 11 ديسمبر 2026: اكتملت قرعة المجموعات الرسمية A–H في ريو؛ تتبقى 3 مقاعد فقط عبر ملحق فبراير–مارس 2027.",
+  hubConfirmedSub: "تحديث 11 ديسمبر 2026: اكتملت قرعة المجموعات الرسمية A–H في ريو؛ وتُحسم المقاعد الـ3 الأخيرة يوم 26 فبراير 2027 في الرباط.",
   hubConfirmedLink: "عرض 29 منتخباً ونتائج 5 ديسمبر ←",
   hubMilestonesHeading: "الطريق إلى البرازيل 2027: المواعيد الرئيسية",
   hubStadiumsHeading: "8 مدن وملاعب رسمية في البرازيل",
@@ -1712,7 +1712,7 @@ const AR: WwcCopy = {
     { title: "تثبيت الدولة المستضيفة:", body: "توضع البرازيل تلقائياً في الوعاء الأول، المجموعة A (المركز A1) لخوض مباراة الافتتاح في ماراكانا يوم 24 يونيو 2027." },
     { title: "السحب المتسلسل للأوعية:", body: "في 11 ديسمبر أفرغت الفيفا الوعاء 1 أولاً (المجموعات B–H)، ثم الأوعية 2 و3 و4 بالترتيب." },
     { title: "منتخب واحد لكل قارة (بحد أقصى 2 لأوروبا):", body: "لم يُسمح بوجود منتخبين من نفس الاتحاد القاري في مجموعة واحدة باستثناء أوروبا (UEFA) بحد أقصى منتخبين." },
-    { title: "مقاعد الملحق في الوعاء الرابع:", body: "سُحبت مسارات الملحق العالمي الثلاثة (فبراير–مارس 2027) من الوعاء الرابع يوم 11 ديسمبر إلى المجموعات A وD وE." },
+    { title: "مقاعد الملحق في الوعاء الرابع:", body: "سُحبت مسارات الملحق العالمي الثلاثة (26 فبراير 2027 في الرباط) من الوعاء الرابع يوم 11 ديسمبر إلى المجموعات A وD وE." },
   ],
   drawPotsHeading: "كيف تتوزع الأوعية الأربعة",
   drawPotsLead: "حُدِّدت الأوعية الأربعة رسمياً وفق تصنيف الفيفا للسيدات الصادر في 7 ديسمبر 2026 (29 من 32 منتخباً). وتُوزَّع المنتخبات الأربعة الأولى (إسبانيا #1، إنجلترا #2، ألمانيا #3، أمريكا #4) على مسارات منفصلة حتى نصف النهائي عند تصدّر مجموعاتها.",
@@ -1720,7 +1720,7 @@ const AR: WwcCopy = {
     { pot: "الوعاء 1 (8 منتخبات)", rule: "البرازيل المستضيفة (#7، A1)، إسبانيا (#1)، إنجلترا (#2)، ألمانيا (#3)، الولايات المتحدة (#4)، اليابان (#5)، فرنسا (#6) وكندا (#8)." },
     { pot: "الوعاء 2 (8 منتخبات)", rule: "هولندا (#9)، السويد (#10)، الدنمارك (#11)، كوريا الشمالية (#12)، النرويج (#13)، إيطاليا (#14)، أستراليا (#15) وآيسلندا (#16)." },
     { pot: "الوعاء 3 (8 منتخبات)", rule: "أيرلندا (#17)، الصين (#19)، كوريا الجنوبية (#20)، كولومبيا (#22)، المكسيك (#28)، الأرجنتين (#29)، نيوزيلندا (#33) وجامايكا (#35)." },
-    { pot: "الوعاء 4 (8 منتخبات)", rule: "الفلبين (#39)، الكاميرون (#60)، المغرب (#65)، الجزائر (#73)، مالاوي (#99) + 3 مقاعد للفائزين بالملحق العالمي (فبراير–مارس 2027)." },
+    { pot: "الوعاء 4 (8 منتخبات)", rule: "الفلبين (#39)، الكاميرون (#60)، المغرب (#65)، الجزائر (#73)، مالاوي (#99) + 3 مقاعد للفائزين بملحق الرباط يوم 26 فبراير 2027." },
   ],
   drawProjectedHeading: "منتخبات الوعاء الأول المعتمدة (تصنيف 7 ديسمبر)",
   drawProjectedBadge: "معتمد · تصنيف الفيفا 7 ديسمبر",
@@ -1729,9 +1729,9 @@ const AR: WwcCopy = {
   drawBoardLead: "تعكس جميع المراكز الـ32 (A1–H4) أعلاه نتائج قرعة 11 ديسمبر الرسمية في ريو، بما فيها افتتاح البرازيل ونيوزيلندا في ماراكانا (24 يونيو) وقمة السويد وأمريكا في برازيليا (8 يوليو).",
   drawGroupLabel: (g) => `المجموعة ${g}`,
   drawSlotPending: "مسار الملحق",
-  drawPlayoffHeading: "توزيع مسارات الملحق العالمي على المجموعات A وD وE",
+  drawPlayoffHeading: "نهائيات الملحق العالمي في الرباط (26 فبراير 2027) · المجموعات A وD وE",
   drawPlayoffBody:
-    "تحددت مجموعات المباريات الفاصلة للملحق العالمي (23 فبراير – 6 مارس 2027) في قرعة 11 ديسمبر: المسار 1 النمسا (#23) ضد السلفادور (#77) يدخل المجموعة A (A4، أمام البرازيل يوم 4 يوليو في برازيليا) · المسار 2 فنزويلا (#42) ضد جنوب أفريقيا (#49) في المجموعة D (D4 مع كندا والصين وإيطاليا) · المسار 3 هايتي (#45) ضد غانا (#55) في المجموعة E (E2 مع ألمانيا وكوريا الجنوبية والنرويج).",
+    "أكد الفيفا إقامة النهائيات الثلاثة الفاصلة في يوم واحد الجمعة 26 فبراير 2027 بمركب محمد السادس لكرة القدم في الرباط، المغرب (التوقيت المحلي / UTC): \u206613:00\u2069 (الملعب 3) المسار 2 فنزويلا (#42) ضد جنوب أفريقيا (#49) ← المجموعة D (D4 مع كندا والصين وإيطاليا) · \u206616:30\u2069 (الملعب 2) المسار 1 النمسا (#23) ضد السلفادور (#77) ← المجموعة A (A4، أمام البرازيل يوم 4 يوليو في برازيليا) · \u206620:00\u2069 (الملعب 3) المسار 3 هايتي (#45) ضد غانا (#55) ← المجموعة E (E2 مع ألمانيا وكوريا الجنوبية والنرويج).",
   drawCtaTeams: (c) => `عرض المنتخبات الـ ${c} المتأهلة`,
   drawCtaStadiums: "استكشف الملاعب الثمانية",
   drawCtaTickets: "التذاكر والسفر",
@@ -1741,7 +1741,7 @@ const AR: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `تحديث 11 ديسمبر 2026: تأهل ${c} منتخباً بشكل مباشر وتحددت مجموعاتها الرسمية بعد `,
   teamsLeadLink: "قرعة 11 ديسمبر النهائية",
-  teamsLeadAfterLink: " في ريو دي جانيرو. وتُحسم المقاعد الثلاثة الأخيرة (المجموعة A المركز A4، والمجموعة D المركز D4، والمجموعة E المركز E2) عبر الملحق العالمي في 23 فبراير – 6 مارس 2027 (النمسا، السلفادور، غانا، هايتي، جنوب أفريقيا، فنزويلا).",
+  teamsLeadAfterLink: " في ريو دي جانيرو. وتُحسم المقاعد الثلاثة الأخيرة (المجموعة A المركز A4، والمجموعة D المركز D4، والمجموعة E المركز E2) يوم الجمعة 26 فبراير 2027 في مركب محمد السادس لكرة القدم بالرباط، المغرب (النمسا، السلفادور، غانا، هايتي، جنوب أفريقيا، فنزويلا).",
   filterHeading: "تحقق من حالة منتخبك",
   filterSub: "ابحث بين المنتخبات الـ29 المتأهلة أو المنتخبات الـ6 في نهائيات الملحق العالمي.",
   filterPlaceholder: "مثل: المغرب، البرازيل، إسبانيا، أمريكا...",
@@ -1768,7 +1768,7 @@ const AR: WwcCopy = {
   teamsAzHeading: (c, t) => `القائمة الأبجدية للمنتخبات (${c} من ${t})`,
   teamsAzSub: "قائمة سريعة مرتبة أبجدياً لجميع المنتخبات الـ29 المتأهلة إلى البرازيل 2027 مع مجموعتها الرسمية وأوعية التصنيف.",
   teamsAzPlayoffNote:
-    "توزيع الملحق العالمي (23 فبراير – 6 مارس 2027) في قرعة 11 ديسمبر: المسار 1 النمسا (#23) ضد السلفادور (#77) ← المجموعة A (A4) · المسار 2 فنزويلا (#42) ضد جنوب أفريقيا (#49) ← المجموعة D (D4) · المسار 3 هايتي (#45) ضد غانا (#55) ← المجموعة E (E2).",
+    "نهائيات الملحق العالمي (الجمعة 26 فبراير 2027 · مركب محمد السادس، الرباط؛ التوقيت المحلي / UTC): \u206613:00\u2069 المسار 2 فنزويلا (#42) ضد جنوب أفريقيا (#49، الملعب 3) ← المجموعة D (D4) · \u206616:30\u2069 المسار 1 النمسا (#23) ضد السلفادور (#77، الملعب 2) ← المجموعة A (A4) · \u206620:00\u2069 المسار 3 هايتي (#45) ضد غانا (#55، الملعب 3) ← المجموعة E (E2).",
   teamsCtaTickets: "دليل التذاكر والسفر ←",
   teamsFaqHeading: "الأسئلة الشائعة: المنتخبات المتأهلة والملحق العالمي 2027",
   teamsFaqs: [
@@ -1781,8 +1781,8 @@ const AR: WwcCopy = {
       a: "جاء المغرب في المجموعة B مع إنجلترا والدنمارك وكولومبيا؛ والجزائر في المجموعة G مع اليابان وهولندا والمكسيك؛ وتتصدر إسبانيا المجموعة C مع أستراليا والأرجنتين ومالاوي؛ بينما تقود الولايات المتحدة المجموعة H مع السويد وأيرلندا والفلبين.",
     },
     {
-      q: "كيف تُحسم المقاعد الثلاثة المتبقية في ملحق فبراير ومارس 2027؟",
-      a: "تُقام ثلاث مباريات نهائية فاصلة (23 فبراير – 6 مارس 2027) لتحديد المتأهلين إلى المجموعات المرسومة سلفاً: المسار 1 النمسا ضد السلفادور إلى المجموعة A (A4)، والمسار 2 فنزويلا ضد جنوب أفريقيا إلى المجموعة D (D4)، والمسار 3 هايتي ضد غانا إلى المجموعة E (E2).",
+      q: "كيف تُحسم المقاعد الثلاثة المتبقية في ملحق الرباط يوم 26 فبراير 2027؟",
+      a: "تُقام ثلاث مباريات نهائية فاصلة متتالية يوم الجمعة 26 فبراير 2027 في مركب محمد السادس لكرة القدم بالرباط، المغرب (التوقيت المحلي / UTC): \u206613:00\u2069 (الملعب 3) المسار 2 فنزويلا ضد جنوب أفريقيا إلى المجموعة D (D4)، و\u206616:30\u2069 (الملعب 2) المسار 1 النمسا ضد السلفادور إلى المجموعة A (A4)، و\u206620:00\u2069 (الملعب 3) المسار 3 هايتي ضد غانا إلى المجموعة E (E2).",
     },
     {
       q: "ما المنتخبات التي تشارك لأول مرة في تاريخها بكأس العالم للسيدات 2027؟",
@@ -1854,7 +1854,7 @@ const JA: WwcCopy = {
   spotMeta: "ブラジル · 2027年6月24日 – 7月25日",
   spotTitle: "2027 FIFA 女子ワールドカップ ブラジル",
   spotDesc: (c, t) =>
-    `2026年12月11日にリオのMAM Rioで公式グループA〜Hが決定：開幕戦は6月24日マラカナンでブラジル対ニュージーランド、日本（なでしこジャパン）はG組（メキシコ・オランダ・アルジェリア）、H組ではアメリカ対スウェーデン（7月8日ブラジリア）が実現。${t}枠中${c}カ国が確定し、残り3枠は2〜3月の大陸間POで決まります。`,
+    `2026年12月11日にリオのMAM Rioで公式グループA〜Hが決定：開幕戦は6月24日マラカナンでブラジル対ニュージーランド、日本（なでしこジャパン）はG組（メキシコ・オランダ・アルジェリア）、H組ではアメリカ対スウェーデン（7月8日ブラジリア）が実現。${t}枠中${c}カ国が確定し、残り3枠は2027年2月26日ラバトの大陸間POで決まります。`,
   spotProgressLabel: "出場決定状況",
   spotProgressCount: (c, t, pct) => `${c} / ${t} チーム (${pct}%)`,
   spotCtaHub: "2027 ブラジル特集",
@@ -1884,7 +1884,7 @@ const JA: WwcCopy = {
   hubFormatLink: "公式グループA–H＆予測ツール →",
   hubFormatBody: "ブラジル2027は4チーム×8組の計32カ国・全64試合。各組上位2チームが直接ラウンド16へ進出し、複雑な3位突破計算はありません。",
   hubConfirmedHeading: (c, t) => `出場決定チーム (${c} / ${t})`,
-  hubConfirmedSub: "2026年12月11日更新：MAM Rioで公式グループA〜Hが確定。残り3枠は2027年2〜3月の大陸間プレーオフで決定。",
+  hubConfirmedSub: "2026年12月11日更新：MAM Rioで公式グループA〜Hが確定。残り3枠は2027年2月26日にモロッコ・ラバトの大陸間プレーオフで決定。",
   hubConfirmedLink: "確定29カ国＆12/5結果を見る →",
   hubMilestonesHeading: "ブラジル2027への道：重要日程",
   hubStadiumsHeading: "8つの公式開催都市・スタジアム",
@@ -1933,7 +1933,7 @@ const JA: WwcCopy = {
     { title: "開催国枠の固定:", body: "開催国ブラジルはポット1・グループA（A1）に自動配置され、2027年6月24日にマラカナンで開幕戦を戦います。" },
     { title: "ポット順の抽選:", body: "12月11日の抽選ではまずポット1（グループB〜H）をすべて引き終え、続いてポット2・3・4を順に抽選しました。" },
     { title: "同大陸の回避（UEFAのみ最大2）:", body: "欧州（UEFA、同組最大2カ国）を除き、同じ大陸連盟の国は同じグループに入らないルールで組み分けされました。" },
-    { title: "ポット4の大陸間PO枠:", body: "2027年2〜3月の大陸間プレーオフ勝者3枠は12月11日の抽選でポット4からグループA・D・Eへ振り分けられました。" },
+    { title: "ポット4の大陸間PO枠:", body: "2027年2月26日にラバトで決まる大陸間プレーオフ勝者3枠は12月11日の抽選でポット4からグループA・D・Eへ振り分けられました。" },
   ],
   drawPotsHeading: "4つのシードポットの仕組み",
   drawPotsLead: "2026年12月7日発表のFIFA女子世界ランキングにより公式ポット1〜4が確定しました（29/32カ国決定）。上位4カ国（スペイン1位、イングランド2位、ドイツ3位、アメリカ4位）は各組首位通過時に準決勝まで当たらない別山に配置されます。",
@@ -1941,7 +1941,7 @@ const JA: WwcCopy = {
     { pot: "ポット1（8チーム）", rule: "ブラジル（開催国・7位・A1固定）、スペイン（1位）、イングランド（2位）、ドイツ（3位）、アメリカ（4位）、日本（5位）、フランス（6位）、カナダ（8位）。" },
     { pot: "ポット2（8チーム）", rule: "オランダ（9位）、スウェーデン（10位）、デンマーク（11位）、北朝鮮（12位）、ノルウェー（13位）、イタリア（14位）、オーストラリア（15位）、アイスランド（16位）。" },
     { pot: "ポット3（8チーム）", rule: "アイルランド（17位）、中国（19位）、韓国（20位）、コロンビア（22位）、メキシコ（28位）、アルゼンチン（29位）、ニュージーランド（33位）、ジャマイカ（35位）。" },
-    { pot: "ポット4（8チーム）", rule: "フィリピン（39位）、カメルーン（60位）、モロッコ（65位）、アルジェリア（73位）、マラウイ（99位）＋大陸間PO勝者3枠（2027年2〜3月）。" },
+    { pot: "ポット4（8チーム）", rule: "フィリピン（39位）、カメルーン（60位）、モロッコ（65位）、アルジェリア（73位）、マラウイ（99位）＋大陸間PO勝者3枠（2027年2月26日・ラバト）。" },
   ],
   drawProjectedHeading: "確定ポット1シード国（12月7日ランキング）",
   drawProjectedBadge: "確定 · 12月7日FIFAランキング",
@@ -1950,9 +1950,9 @@ const JA: WwcCopy = {
   drawBoardLead: "上記32枠（A1〜H4）は12月11日MAM Rio抽選会の公式結果（6/24マラカナン開幕戦ブラジル対NZ、7/8ブラジリアのスウェーデン対アメリカ含む）を反映しています。",
   drawGroupLabel: (g) => `グループ ${g}`,
   drawSlotPending: "大陸間PO枠",
-  drawPlayoffHeading: "大陸間プレーオフ3枠はグループA・D・Eに配置",
+  drawPlayoffHeading: "ラバト大陸間プレーオフ決勝（2027年2月26日）・グループA/D/E配置",
   drawPlayoffBody:
-    "一発勝負の大陸間プレーオフ決勝（2027年2月23日〜3月6日）の本大会グループが12月11日抽選で決定：パス1 オーストリア（23位）vs エルサルバドル（77位）はグループA（A4、7/4ブラジリアでブラジル戦）・パス2 ベネズエラ（42位）vs 南アフリカ（49位）はグループD（D4、カナダ・中国・イタリアと同組）・パス3 ハイチ（45位）vs ガーナ（55位）はグループE（E2、ドイツ・韓国・ノルウェーと同組）。",
+    "FIFAは2027年2月26日（金）にモロッコ・ラバトのモハメド6世フットボールコンプレックスで3試合連続の一発勝負決勝を開催すると発表（現地 / UTC）：13:00（22:00 JST・ピッチ3）パス2 ベネズエラ（42位）vs 南アフリカ（49位）→ グループD（D4）・16:30（翌01:30 JST・ピッチ2）パス1 オーストリア（23位）vs エルサルバドル（77位）→ グループA（A4、7/4ブラジリアでブラジル戦）・20:00（翌05:00 JST・ピッチ3）パス3 ハイチ（45位）vs ガーナ（55位）→ グループE（E2）。",
   drawCtaTeams: (c) => `決定済み${c}カ国を見る`,
   drawCtaStadiums: "8スタジアムを見る",
   drawCtaTickets: "チケット＆旅行ガイド",
@@ -1962,7 +1962,7 @@ const JA: WwcCopy = {
   teamsLeadBeforeLink: (c, _r) =>
     `2026年12月11日更新：直接出場確定${c}カ国の全グループが`,
   teamsLeadLink: "12月11日の組み合わせ抽選会",
-  teamsLeadAfterLink: "（MAM Rio）で確定しました。残り3枠（A組A4・D組D4・E組E2）は2027年2月23日〜3月6日の大陸間PO（オーストリア、エルサルバドル、ガーナ、ハイチ、南アフリカ、ベネズエラ）で決定します。",
+  teamsLeadAfterLink: "（MAM Rio）で確定しました。残り3枠（A組A4・D組D4・E組E2）は2027年2月26日（金）モロッコ・ラバト（モハメド6世フットボールコンプレックス）の大陸間PO3連戦で決定します。",
   filterHeading: "国の出場状況をチェック",
   filterSub: "出場確定29カ国および大陸間プレーオフ最終6カ国を検索できます。",
   filterPlaceholder: "例: 日本、アメリカ、イングランド、ブラジル...",
@@ -1989,7 +1989,7 @@ const JA: WwcCopy = {
   teamsAzHeading: (c, t) => `出場決定国一覧リスト（${c} / ${t} 確定）`,
   teamsAzSub: "ブラジル2027出場が確定した全29カ国のクイック一覧（12月11日確定の公式グループ枠＆シードポット付き）。",
   teamsAzPlayoffNote:
-    "大陸間PO最終ラウンド（2027年2月23日〜3月6日）配置先：パス1 オーストリア（23位）vs エルサルバドル（77位）→ A組（A4）・パス2 ベネズエラ（42位）vs 南アフリカ（49位）→ D組（D4）・パス3 ハイチ（45位）vs ガーナ（55位）→ E組（E2）。",
+    "大陸間PO最終ラウンド（2027年2月26日（金）・モハメド6世フットボールコンプレックス／ラバト；現地 / UTC）：13:00 パス2 ベネズエラ（42位）vs 南アフリカ（49位・ピッチ3）→ D組（D4）・16:30 パス1 オーストリア（23位）vs エルサルバドル（77位・ピッチ2）→ A組（A4）・20:00 パス3 ハイチ（45位）vs ガーナ（55位・ピッチ3）→ E組（E2）。",
   teamsCtaTickets: "チケット＆ブラジル旅行ガイド →",
   teamsFaqHeading: "2027年 出場決定国リスト＆大陸間プレーオフ FAQ",
   teamsFaqs: [
@@ -2002,8 +2002,8 @@ const JA: WwcCopy = {
       a: "ポット1の日本はグループG（メキシコ・オランダ・アルジェリア）、アメリカはグループH（スウェーデン・アイルランド・フィリピン）、イングランドはグループB（デンマーク・コロンビア・モロッコ）、ポット2のオーストラリアはグループC（スペイン・マラウイ・アルゼンチン）に入りました。",
     },
     {
-      q: "残り3枠を決める2027年2〜3月の大陸間プレーオフはどこに配置されますか？",
-      a: "一発勝負の決勝3カード（2027年2月23日〜3月6日）はすでに組が確定しており、パス1 オーストリア対エルサルバドル勝者はA組（A4）、パス2 ベネズエラ対南アフリカ勝者はD組（D4）、パス3 ハイチ対ガーナ勝者はE組（E2）に入ります。",
+      q: "残り3枠を決める2027年2月26日ラバトの大陸間プレーオフ日程は？",
+      a: "2027年2月26日（金）にモロッコ・ラバトのモハメド6世フットボールコンプレックスで3試合連続開催されます（現地 / UTC）：13:00（22:00 JST・ピッチ3）パス2 ベネズエラ対南アフリカ勝者はD組（D4）、16:30（翌01:30 JST・ピッチ2）パス1 オーストリア対エルサルバドル勝者はA組（A4）、20:00（翌05:00 JST・ピッチ3）パス3 ハイチ対ガーナ勝者はE組（E2）に入ります。",
     },
     {
       q: "2027年ブラジル大会で女子W杯に初出場する国はどこですか？",

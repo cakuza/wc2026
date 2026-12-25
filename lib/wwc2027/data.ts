@@ -1,7 +1,7 @@
 /**
  * Verified official facts for the 2027 FIFA Women's World Cup (Brazil),
- * accurate as of December 21, 2026 (Final Draw & 64-match schedule confirmed Dec 11 at MAM Rio;
- * 29 of 32 teams confirmed + 3 Feb–Mar 2027 global play-off finals; 1,097,053 seats sold across
+ * accurate as of December 23, 2026 (Final Draw & 64-match schedule confirmed Dec 11 at MAM Rio;
+ * 29 of 32 teams confirmed + 3 Feb 26, 2027 Rabat global play-off finals; 1,097,053 seats sold across
  * Phase 1, Visa Presale & Hospitality; Phase 3 General Public Sales Dec 21, 2026 – Mar 23, 2027 &
  * PMA Supporter Tickets Dec 21, 2026 – Jan 27, 2027 open on FIFA.com/tickets).
  *
@@ -140,7 +140,7 @@ export const WWC2027_META = {
 
 /**
  * 29 teams officially confirmed into Groups A–H following the December 11, 2026 Final Draw
- * (only 3 slots remaining: Inter-Confederation Play-Off Tournament, Feb 23 – Mar 6, 2027).
+ * (only 3 slots remaining: Inter-Confederation Play-Off Tournament, Feb 26, 2027 in Rabat, Morocco).
  */
 export const WWC2027_QUALIFIED_TEAMS: WwcQualifiedTeam[] = [
   // Host (1)
@@ -457,7 +457,7 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     status: "completed",
     decisionDateLabel: "Completed",
     details:
-      "Argentina and Colombia secured South America's two direct spots alongside host nation Brazil. Venezuela advanced to the Feb–Mar 2027 global play-off finals (Ecuador were eliminated in Rabat).",
+      "Argentina and Colombia secured South America's two direct spots alongside host nation Brazil. Venezuela advanced to the Feb 26, 2027 global play-off final in Rabat (Ecuador were eliminated in the Dec preliminary round).",
   },
   {
     id: "OFC",
@@ -479,9 +479,9 @@ export const WWC2027_CONFEDERATIONS: WwcConfederationAllocation[] = [
     confirmedCount: 0,
     pendingCount: 3,
     status: "scheduled",
-    decisionDateLabel: "Feb 23 – Mar 6, 2027",
+    decisionDateLabel: "Feb 26, 2027 · Rabat",
     details:
-      "Feb 23 – Mar 6, 2027 single-match finals placed into official groups on Dec 11: Path 1 (Austria vs. El Salvador) → Group A (A4) · Path 2 (Venezuela vs. South Africa) → Group D (D4) · Path 3 (Haiti vs. Ghana) → Group E (E2).",
+      "Triple-header on Friday, Feb 26, 2027 at Mohammed VI Football Complex in Rabat, Morocco (local / UTC): 13:00 Path 2 (Venezuela vs. South Africa, Pitch 3) → Group D (D4) · 16:30 Path 1 (Austria vs. El Salvador, Pitch 2) → Group A (A4) · 20:00 Path 3 (Haiti vs. Ghana, Pitch 3) → Group E (E2).",
     activeContenders: [
       "Austria",
       "El Salvador",
@@ -936,7 +936,7 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
     title: "Global Play-Off Tournament Draw Completed",
     location: "Rio de Janeiro, Brazil",
     summary:
-      "Drawn Dec 10 in Rio: Path 1 Austria vs. El Salvador · Path 2 Venezuela vs. South Africa · Path 3 Haiti vs. Ghana (single-match finals Feb 23 – Mar 6, 2027; dual-confederation limits locked for Pot 4).",
+      "Drawn Dec 10 in Rio: Path 1 Austria vs. El Salvador · Path 2 Venezuela vs. South Africa · Path 3 Haiti vs. Ghana (single-match triple-header on Friday, Feb 26, 2027 in Rabat, Morocco; dual-confederation limits locked for Pot 4).",
     status: "completed",
   },
   {
@@ -974,12 +974,12 @@ export const WWC2027_MILESTONES: WwcMilestone[] = [
   },
   {
     id: "playoff-tournament",
-    dateIso: "2027-02-23",
-    displayDate: "February 23 – March 6, 2027",
-    title: "Global Play-Off Finals (Final 3 Spots)",
-    location: "Host venues announced by FIFA",
+    dateIso: "2027-02-26",
+    displayDate: "Friday, February 26, 2027",
+    title: "Global Play-Off Finals in Rabat (Final 3 Spots)",
+    location: "Mohammed VI Football Complex, Rabat, Morocco",
     summary:
-      "Single-match finals decide the final 3 spots: Path 1 (Austria vs. El Salvador → Group A, A4), Path 2 (Venezuela vs. South Africa → Group D, D4), and Path 3 (Haiti vs. Ghana → Group E, E2).",
+      "Back-to-back single-match finals on Friday, Feb 26, 2027 in Rabat (local / UTC): 13:00 Path 2 (Venezuela vs. South Africa, Pitch 3 → Group D, D4), 16:30 Path 1 (Austria vs. El Salvador, Pitch 2 → Group A, A4), and 20:00 Path 3 (Haiti vs. Ghana, Pitch 3 → Group E, E2).",
     status: "upcoming",
   },
   {

@@ -6,9 +6,11 @@
  * - All English & localized WWC metadata titles are <= 50 chars and globally unique
  */
 import assert from "node:assert/strict";
-import { WWC2027_STADIUMS } from "../lib/wwc2027/data";
+import { WWC2027_CONFEDERATIONS, WWC2027_MILESTONES, WWC2027_STADIUMS } from "../lib/wwc2027/data";
 import { WWC2027_GROUP_FIXTURES, WWC2027_KNOCKOUT_FIXTURES } from "../lib/wwc2027/groupsScheduleData";
+import { getWwcCopy } from "../lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "../lib/wwc2027/interactiveI18n";
+import { getLocalizedConfederation, getLocalizedMilestone } from "../lib/wwc2027/localizedData";
 import { LOCALIZED_LANGS, LOCALIZED_WWC_SEO, WWC_SECTION_PATHS } from "../lib/wwc2027/multilingualSeo";
 import { getWwcTicketsCopy } from "../lib/wwc2027/ticketsData";
 import { LANGUAGES } from "../lib/i18n";
@@ -105,6 +107,43 @@ const EXPECTED_DRAW_TITLES: Record<string, string> = {
 };
 for (const [lang, expected] of Object.entries(EXPECTED_DRAW_TITLES)) {
   check(LOCALIZED_WWC_SEO[lang as (typeof LOCALIZED_LANGS)[number]]["/womens-world-cup-2027/draw"].title === expected, `${lang}/draw title preserved`);
+}
+
+// 5. Dec 23 FIFA Play-Off Final Phase announcement (Feb 26, 2027, Rabat) across all 8 locales
+const playoffMs = WWC2027_MILESTONES.find((m) => m.id === "playoff-tournament");
+const playoffConf = WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF");
+check(playoffMs !== undefined && playoffConf !== undefined, "playoff-tournament milestone and PLAYOFF confed exist");
+check(playoffMs!.dateIso === "2027-02-26", "playoff-tournament dateIso is 2027-02-26");
+check(
+  playoffMs!.location.includes("Mohammed VI") &&
+    playoffMs!.location.includes("Rabat") &&
+    !playoffMs!.location.includes("Host venues announced"),
+  "EN playoff-tournament location confirms Mohammed VI Football Complex, Rabat",
+);
+
+const STALE_VENUE_RE =
+  /announced by FIFA|açıklanacak saha|anunciadas pela FIFA|anunciadas por FIFA|annoncés par la FIFA|folgen durch FIFA|يعلنها الفيفا|FIFAより発表/;
+const RABAT_RE = /Rabat|الرباط|ラバト/;
+
+for (const { code } of LANGUAGES) {
+  const locMs = getLocalizedMilestone(playoffMs!, code);
+  const locConf = getLocalizedConfederation(playoffConf!, code);
+  const msText = `${locMs.displayDate} ${locMs.location} ${locMs.title} ${locMs.summary}`;
+  const confText = `${locConf.decisionDateLabel} ${locConf.details}`;
+  check(RABAT_RE.test(msText) && msText.includes("26"), `${code}: milestone mentions Rabat and 26`);
+  check(!STALE_VENUE_RE.test(msText), `${code}: milestone omits stale TBD venue wording`);
+  check(RABAT_RE.test(confText) && confText.includes("26"), `${code}: PLAYOFF confed mentions Rabat and 26`);
+
+  const wwc = getWwcCopy(code);
+  const copyText = [
+    wwc.drawPlayoffBody,
+    wwc.teamsAzPlayoffNote,
+    ...wwc.teamsFaqs.map((f) => f.a),
+  ].join(" ");
+  check(RABAT_RE.test(copyText), `${code}: i18n copy mentions Rabat`);
+  for (const t of ["13:00", "16:30", "20:00"]) {
+    check(copyText.includes(t), `${code}: i18n copy includes kickoff time ${t}`);
+  }
 }
 
 console.log(`PHASE 1 UPGRADES PASS: ${passed} checks verified.`);
