@@ -103,7 +103,7 @@ export const NAMING_STARS: NamingStar[] = [
     deepLink: {
       prefix: " (see the full ",
       anchor: "Kylian name meaning and U.S. trend",
-      href: "https://www.babynamescore.com/name/kylian",
+      href: "https://www.babynamescore.com/baby-names-after-athletes#kylian",
       suffix: ").",
     },
     domesticRegistryPill:
