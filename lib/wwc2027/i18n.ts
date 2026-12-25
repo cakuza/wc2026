@@ -1190,7 +1190,7 @@ const FR: WwcCopy = {
   spotMeta: "Brésil · 24 juin – 25 juillet 2027",
   spotTitle: "Coupe du Monde Féminine de la FIFA 2027 Brésil",
   spotDesc: (c, t) =>
-    `Le tirage au sort du 11 décembre au MAM Rio a fixé les Groupes A–H officiels : le Brésil ouvre face à la Nouvelle-Zélande le 24 juin au Maracanã, la France hérite du Groupe F (Islande, Cameroun, Jamaïque), l'Espagne mène le Groupe C et États-Unis – Suède s'affrontent dans le Groupe H (8 juil., Brasília). ${c} équipes sur ${t} sont qualifiées avant les 3 barrages de fév–mars 2027.`,
+    `Le tirage au sort du 11 décembre au MAM Rio a fixé les Groupes A–H officiels : le Brésil ouvre face à la Nouvelle-Zélande le 24 juin au Maracanã, la France hérite du Groupe F (Islande, Cameroun, Jamaïque), l'Espagne mène le Groupe C et États-Unis – Suède s'affrontent dans le Groupe H (8 juil., Brasília). ${c} équipes sur ${t} sont qualifiées avant les 3 barrages du 26 fév. 2027 à Rabat.`,
   spotProgressLabel: "Équipes Qualifiées",
   spotProgressCount: (c, t, pct) => `${c} / ${t} Équipes (${pct}%)`,
   spotCtaHub: "Guide Brésil 2027",

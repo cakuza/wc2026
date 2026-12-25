@@ -111,7 +111,7 @@ const EN: WwcTicketsCopy = {
       timing: "Spring 2027 through July 25, 2027",
       access: "FIFA.com/tickets & FIFA Official Resale Platform",
       details:
-        "Dedicated Last Qualifiers Sales Phase for the 3 Feb–Mar play-off winners, final seat releases, and verified face-value fan-to-fan mobile ticket transfers right up to matchdays.",
+        "Dedicated Last Qualifiers Sales Phase for the 3 Feb 26 Rabat play-off winners, final seat releases, and verified face-value fan-to-fan mobile ticket transfers right up to matchdays.",
       status: "upcoming",
     },
   ],
@@ -280,7 +280,7 @@ const TR: WwcTicketsCopy = {
       timing: "İlkbahar 2027 – 25 Temmuz 2027",
       access: "FIFA.com/tickets ve FIFA Resmi Yeniden Satış Platformu",
       details:
-        "Şubat–Mart play-off'larından gelecek son 3 takım için özel satış, kalan koltuklar ve doğrulanmış taraftardan taraftara resmi mobil bilet devri.",
+        "26 Şubat Rabat play-off'larından gelecek son 3 takım için özel satış, kalan koltuklar ve doğrulanmış taraftardan taraftara resmi mobil bilet devri.",
       status: "upcoming",
     },
   ],
@@ -449,7 +449,7 @@ const PT: WwcTicketsCopy = {
       timing: "Outono de 2027 até 25 de julho de 2027",
       access: "FIFA.com/tickets e Plataforma Oficial de Revenda FIFA",
       details:
-        "Janela dedicada às 3 seleções da repescagem (fev–mar), assentos remanescentes e transferência oficial verificada pelo app até os dias de jogo.",
+        "Janela dedicada às 3 seleções da repescagem em Rabat (26 fev), assentos remanescentes e transferência oficial verificada pelo app até os dias de jogo.",
       status: "upcoming",
     },
   ],
@@ -618,7 +618,7 @@ const ES: WwcTicketsCopy = {
       timing: "Primavera boreal 2027 hasta el 25 jul 2027",
       access: "FIFA.com/tickets y Plataforma Oficial de Reventa FIFA",
       details:
-        "Venta dedicada a las 3 ganadoras del repechaje (feb–mar), últimos cupos e intercambio oficial verificado mediante la app móvil.",
+        "Venta dedicada a las 3 ganadoras del repechaje en Rabat (26 feb), últimos cupos e intercambio oficial verificado mediante la app móvil.",
       status: "upcoming",
     },
   ],
@@ -787,7 +787,7 @@ const FR: WwcTicketsCopy = {
       timing: "Printemps 2027 jusqu'au 25 juillet 2027",
       access: "FIFA.com/tickets et plateforme officielle de revente FIFA",
       details:
-        "Vente dédiée aux 3 vainqueures des barrages (fév–mars), derniers contingents et revente officielle vérifiée via l'application mobile.",
+        "Vente dédiée aux 3 vainqueures des barrages à Rabat (26 fév.), derniers contingents et revente officielle vérifiée via l'application mobile.",
       status: "upcoming",
     },
   ],
@@ -956,7 +956,7 @@ const DE: WwcTicketsCopy = {
       timing: "Frühjahr 2027 bis 25. Juli 2027",
       access: "FIFA.com/tickets & Offizielle FIFA-Wiederverkaufsplattform",
       details:
-        "Eigene Phase für die 3 Playoff-Gewinner (Feb–März), Restkontingente und verifizierter Weiterverkauf über die offizielle Ticket-App.",
+        "Eigene Phase für die 3 Playoff-Gewinner aus Rabat (26. Feb.), Restkontingente und verifizierter Weiterverkauf über die offizielle Ticket-App.",
       status: "upcoming",
     },
   ],
@@ -1125,7 +1125,7 @@ const AR: WwcTicketsCopy = {
       timing: "ربيع 2027 حتى 25 يوليو 2027",
       access: "\u2066FIFA.com/tickets\u2069 ومنصة إعادة البيع الرسمية للفيفا",
       details:
-        "مرحلة مخصصة لمنتخبات الملحق الثلاثة (فبراير–مارس)، المقاعد المتبقية وإعادة البيع الرسمية عبر التطبيق الرقمي.",
+        "مرحلة مخصصة لمنتخبات الملحق الثلاثة المتأهلة من الرباط (26 فبراير)، المقاعد المتبقية وإعادة البيع الرسمية عبر التطبيق الرقمي.",
       status: "upcoming",
     },
   ],
@@ -1294,7 +1294,7 @@ const JA: WwcTicketsCopy = {
       timing: "2027年春〜7月25日",
       access: "FIFA.com/tickets・FIFA公式リセールプラットフォーム",
       details:
-        "2〜3月のプレーオフ勝者3カ国向け専用販売、直前残席放出、公式アプリ経由の定価公式リセール。",
+        "2月26日ラバトの大陸間プレーオフ勝者3カ国向け専用販売、直前残席放出、公式アプリ経由の定価公式リセール。",
       status: "upcoming",
     },
   ],

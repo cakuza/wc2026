@@ -68,7 +68,7 @@ export function WwcTeamQuickFilter() {
 
     const rawPlayoffConf = WWC2027_CONFEDERATIONS.find((c) => c.id === "PLAYOFF");
     const localizedPlayoffConf = rawPlayoffConf ? getLocalizedConfederation(rawPlayoffConf, lang) : null;
-    const playoffDateLabel = localizedPlayoffConf?.decisionDateLabel ?? "Feb 23 – Mar 6, 2027";
+    const playoffDateLabel = localizedPlayoffConf?.decisionDateLabel ?? "Feb 26, 2027 · Rabat";
 
     const globalPo = (rawPlayoffConf?.activeContenders ?? [])
       .map((name) => {
@@ -81,7 +81,7 @@ export function WwcTeamQuickFilter() {
           status: "global_playoff" as const,
           statusLabel: wwc.statusGlobalPlayoff,
           detail: meta ? `${meta.confed} · ${playoffDateLabel}` : playoffDateLabel,
-          searchText: normalizeSearch(`${name} ${localized} ${meta?.confed ?? ""} playoff global inter-confederation`),
+          searchText: normalizeSearch(`${name} ${localized} ${meta?.confed ?? ""} playoff global inter-confederation rabat morocco`),
         };
       });
 
