@@ -716,7 +716,7 @@ const GROUPS_PAGE_COPY: Record<Lang, WwcGroupsPageCopy> = {
       },
       {
         q: "In welche Gruppe kommt Österreich bei einem Playoff-Sieg gegen El Salvador?",
-        a: "Gewinnt Österreich das Playoff-Finale von Pfad 1 (23. Feb – 6. März 2027) gegen El Salvador, rückt das ÖFB-Team auf Position A4 in Gruppe A: am 25. Juni (20:00 BRT) in Salvador gegen Nordkorea, am 29. Juni (13:00 BRT) in Recife gegen Neuseeland und am 4. Juli (19:00 BRT) in Brasília gegen Gastgeber Brasilien.",
+        a: "Gewinnt Österreich das Playoff-Finale von Pfad 1 am Freitag, 26. Februar 2027 (16:30 Uhr Ortszeit / 17:30 Uhr MEZ im Mohammed-VI.-Fußballkomplex in Rabat, Marokko) gegen El Salvador, rückt das ÖFB-Team auf Position A4 in Gruppe A: am 25. Juni (20:00 BRT) in Salvador gegen Nordkorea, am 29. Juni (13:00 BRT) in Recife gegen Neuseeland und am 4. Juli (19:00 BRT) in Brasília gegen Gastgeber Brasilien.",
       },
       {
         q: "Wann finden Achtelfinale, Halbfinale und Finale statt?",

@@ -582,9 +582,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w} won ${agg} on aggregate (Dec 5 2nd leg: ${sl}) and qualified directly for Brazil 2027.`
-        : `${w} won ${agg} on aggregate (Dec 5 2nd leg: ${sl}) and entered the Feb–Mar 2027 inter-confederation play-offs as UEFA's 8th-ranked winner.`,
+        : `${w} won ${agg} on aggregate (Dec 5 2nd leg: ${sl}) and entered the Feb 26, 2027 Rabat inter-confederation play-off final as UEFA's 8th-ranked winner.`,
     uefaRuleNote:
-      "Top 7 UEFA play-off winners qualified directly for Brazil 2027; 8th-ranked winner Austria advanced to the Feb–Mar 2027 global play-offs.",
+      "Top 7 UEFA play-off winners qualified directly for Brazil 2027; 8th-ranked winner Austria advanced to the Feb 26, 2027 global play-off final in Rabat.",
     uefaTestSimCta: "Official Groups & Knockout Sim →",
     stadiumMatchesHeading: (count) => `${count} Official Matches at This Stadium`,
     stadiumMatchesHint: "All confirmed 2027 fixtures with Brasília (BRT) & local kickoff times",
@@ -613,7 +613,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       {
         badge: "Groups D, E & F · Historic Debuts & Play-Offs",
         title: "First-Timers Algeria, Iceland & Malawi Join France & Germany",
-        body: "CONCACAF winners Canada (#8) lead Group D alongside China and Italy; Germany (#3) and Norway meet in Group E; while Algeria, Iceland, and Malawi debut and three Play-Off winners arrive by March 6.",
+        body: "CONCACAF winners Canada (#8) lead Group D alongside China and Italy; Germany (#3) and Norway meet in Group E; while Algeria, Iceland, and Malawi debut and three Play-Off winners arrive from Rabat on February 26.",
         anchorGroup: "F",
       },
     ],
@@ -697,9 +697,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w}, toplamda ${agg} kazanarak (5 Aralık rövanşı: ${sl}) doğrudan Brezilya 2027 biletini aldı.`
-        : `${w}, toplamda ${agg} kazanarak (5 Aralık rövanşı: ${sl}) 8. sıradaki UEFA galibi olarak Şubat–Mart 2027 kıtalararası play-off'a yükseldi.`,
+        : `${w}, toplamda ${agg} kazanarak (5 Aralık rövanşı: ${sl}) 8. sıradaki UEFA galibi olarak 26 Şubat 2027 Rabat kıtalararası play-off finaline yükseldi.`,
     uefaRuleNote:
-      "En yüksek sıradaki 7 UEFA galibi doğrudan Brezilya 2027'ye gitti; 8. sıradaki Avusturya Şubat–Mart 2027 kıtalararası play-off'a kaldı.",
+      "En yüksek sıradaki 7 UEFA galibi doğrudan Brezilya 2027'ye gitti; 8. sıradaki Avusturya 26 Şubat 2027'de Rabat'ta oynanacak kıtalararası play-off finaline kaldı.",
     uefaTestSimCta: "Resmi A–H Grupları ve Simülatör →",
     stadiumMatchesHeading: (count) => `Bu Stadyumda ${count} Resmi Maç`,
     stadiumMatchesHint: "Brezilya (BRT) ve yerel saatinizle kesinleşen tüm 2027 maçları",
@@ -812,9 +812,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w} ganó ${agg} en el global (vuelta 5 dic: ${sl}) y clasificó directo a Brasil 2027.`
-        : `${w} ganó ${agg} en el global (vuelta 5 dic: ${sl}) y pasa al repechaje intercontinental de feb–mar 2027 como 8ª ganadora UEFA.`,
+        : `${w} ganó ${agg} en el global (vuelta 5 dic: ${sl}) y pasa al repechaje intercontinental del 26 feb 2027 en Rabat como 8ª ganadora UEFA.`,
     uefaRuleNote:
-      "Las 7 ganadoras mejor ubicadas clasificaron directo a Brasil 2027; Austria (8ª) avanzó al repechaje intercontinental de feb–mar 2027.",
+      "Las 7 ganadoras mejor ubicadas clasificaron directo a Brasil 2027; Austria (8ª) avanzó al repechaje intercontinental del 26 feb 2027 en Rabat.",
     uefaTestSimCta: "Grupos Oficiales y Simulador →",
     stadiumMatchesHeading: (count) => `${count} Partidos Oficiales en Este Estadio`,
     stadiumMatchesHint: "Todos los encuentros confirmados con hora de Brasilia (BRT) y tu hora local",
@@ -843,7 +843,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       {
         badge: "Grupos D, E y F · Estrenos Históricos y Repechaje",
         title: "Argelia, Islandia y Malaui Debutarán Mientras Faltan 3 Plazas",
-        body: "Canadá lidera el Grupo D ante China e Italia, Alemania y Noruega chocan en el E, Francia encabeza el F y tres plazas del repechaje se definen del 23 feb al 6 mar.",
+        body: "Canadá lidera el Grupo D ante China e Italia, Alemania y Noruega chocan en el E, Francia encabeza el F y tres plazas del repechaje se definen el 26 feb en Rabat.",
         anchorGroup: "F",
       },
     ],
@@ -927,9 +927,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w} s'impose ${agg} sur l'ensemble des deux matchs (retour 5 déc. : ${sl}) et se qualifie directement pour Brésil 2027.`
-        : `${w} s'impose ${agg} au cumul (retour 5 déc. : ${sl}) et accède aux barrages intercontinentaux de fév–mars 2027 en tant que 8e vainqueur UEFA.`,
+        : `${w} s'impose ${agg} au cumul (retour 5 déc. : ${sl}) et accède aux barrages intercontinentaux du 26 fév. 2027 à Rabat en tant que 8e vainqueur UEFA.`,
     uefaRuleNote:
-      "Les 7 vainqueurs les mieux classés sont qualifiés directement pour Brésil 2027 ; l'Autriche (8e) rejoint les barrages intercontinentaux.",
+      "Les 7 vainqueurs les mieux classés sont qualifiés directement pour Brésil 2027 ; l'Autriche (8e) dispute la finale des barrages le 26 fév. 2027 à Rabat.",
     uefaTestSimCta: "Groupes Officiels & Simulateur →",
     stadiumMatchesHeading: (count) => `${count} Matchs Officiels dans Ce Stade`,
     stadiumMatchesHint: "Toutes les affiches 2027 confirmées en heure de Brasília (BRT) et heure locale",
@@ -958,7 +958,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       {
         badge: "Groupes D, E & F · Bleues, Débutantes & Barrages",
         title: "La France avec l'Islande, le Cameroun et la Jamaïque",
-        body: "La France ouvre le 27 juin à Salvador face à l'Islande néophyte ; l'Algérie et le Malawi vivent aussi leur 1re phase finale, et 3 places se jouent en fév–mars.",
+        body: "La France ouvre le 27 juin à Salvador face à l'Islande néophyte ; l'Algérie et le Malawi vivent aussi leur 1re phase finale, et 3 places se jouent le 26 fév. à Rabat.",
         anchorGroup: "F",
       },
     ],
@@ -1042,9 +1042,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w} gewann insgesamt ${agg} (Rückspiel 5. Dez.: ${sl}) und qualifizierte sich direkt für Brasilien 2027.`
-        : `${w} gewann insgesamt ${agg} (Rückspiel 5. Dez.: ${sl}) und zieht als 8. UEFA-Sieger in die globalen Playoffs (Feb–März 2027) ein.`,
+        : `${w} gewann insgesamt ${agg} (Rückspiel 5. Dez.: ${sl}) und zieht als 8. UEFA-Sieger ins globale Playoff-Finale am 26. Feb. 2027 in Rabat ein.`,
     uefaRuleNote:
-      "Die 7 bestplatzierten UEFA-Sieger qualifizierten sich direkt für Brasilien 2027; Österreich (8.) spielt in den globalen Playoffs.",
+      "Die 7 bestplatzierten UEFA-Sieger qualifizierten sich direkt für Brasilien 2027; Österreich (8.) spielt im globalen Playoff-Finale am 26. Feb. 2027 in Rabat.",
     uefaTestSimCta: "Offizielle Gruppen & K.-o.-Sim →",
     stadiumMatchesHeading: (count) => `${count} Offizielle Spiele in diesem Stadion`,
     stadiumMatchesHint: "Alle bestätigten Partien 2027 in Brasília-Zeit (BRT) & Deiner Ortszeit",
@@ -1073,7 +1073,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       {
         badge: "Gruppen A & G · Gastgeber & Debütanten",
         title: "Brasilien eröffnet im Maracanã; Algerien, Island & Malawi erstmals dabei",
-        body: "Brasilien empfängt am 24. Juni Neuseeland im Maracanã. Algerien, Island und Malawi feiern ihre WM-Premiere; die letzten 3 Teams stehen am 6. März fest.",
+        body: "Brasilien empfängt am 24. Juni Neuseeland im Maracanã. Algerien, Island und Malawi feiern ihre WM-Premiere; die letzten 3 Teams stehen am 26. Feb. in Rabat fest.",
         anchorGroup: "A",
       },
     ],
@@ -1157,9 +1157,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w} venceu por ${agg} no agregado (volta 5 dez: ${sl}) e garantiu vaga direta no Brasil 2027.`
-        : `${w} venceu por ${agg} no agregado (volta 5 dez: ${sl}) e avançou à repescagem mundial (fev–mar 2027) como 8ª vencedora UEFA.`,
+        : `${w} venceu por ${agg} no agregado (volta 5 dez: ${sl}) e avançou à repescagem mundial de 26 fev 2027 em Rabat como 8ª vencedora UEFA.`,
     uefaRuleNote:
-      "As 7 vencedoras mais bem ranqueadas garantiram vaga direta no Brasil 2027; a Áustria (8ª) disputa a repescagem mundial.",
+      "As 7 vencedoras mais bem ranqueadas garantiram vaga direta no Brasil 2027; a Áustria (8ª) disputa a repescagem mundial em 26 fev 2027 em Rabat.",
     uefaTestSimCta: "Grupos Oficiais e Mata-Mata →",
     stadiumMatchesHeading: (count) => `${count} Jogos Oficiais neste Estádio`,
     stadiumMatchesHint: "Todas as partidas confirmadas de 2027 no Horário de Brasília (BRT) e local",
@@ -1188,7 +1188,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       {
         badge: "Grupos D, F e G · Estreias Históricas",
         title: "Argélia, Islândia e Malaui Fazem Sua 1ª Copa; 3 Vagas na Repescagem",
-        body: "A Seleção Japonesa enfrenta México, Holanda e a estreante Argélia no G; França encara a estreante Islândia no F; e as 3 últimas vagas saem em fev–mar de 2027.",
+        body: "A Seleção Japonesa enfrenta México, Holanda e a estreante Argélia no G; França encara a estreante Islândia no F; e as 3 últimas vagas saem em 26 fev 2027 em Rabat.",
         anchorGroup: "G",
       },
     ],
@@ -1272,9 +1272,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `تأهل منتخب ${w} مباشرة إلى البرازيل 2027 بعد الفوز بمجموع ${agg} (إياب 5 ديسمبر: ${sl}).`
-        : `تأهل منتخب ${w} بمجموع ${agg} (إياب 5 ديسمبر: ${sl}) ليخوض الملحق العالمي في فبراير–مارس 2027 بصفته ثامن الفائزين أوروبياً.`,
+        : `تأهل منتخب ${w} بمجموع ${agg} (إياب 5 ديسمبر: ${sl}) ليخوض نهائي الملحق العالمي في الرباط يوم 26 فبراير 2027 بصفته ثامن الفائزين أوروبياً.`,
     uefaRuleNote:
-      "تأهل أفضل 7 فائزين أوروبيين مباشرة إلى البرازيل 2027، بينما انتقلت النمسا (الثامنة) إلى الملحق العالمي.",
+      "تأهل أفضل 7 فائزين أوروبيين مباشرة إلى البرازيل 2027، بينما انتقلت النمسا (الثامنة) إلى نهائي الملحق العالمي بالرباط يوم 26 فبراير 2027.",
     uefaTestSimCta: "المجموعات الرسمية ومحاكي الإقصائيات ←",
     stadiumMatchesHeading: (count) => `${count} مباريات رسمية في هذا الملعب`,
     stadiumMatchesHint: "جميع مباريات 2027 المؤكدة بتوقيت البرازيل (BRT) وتوقيتك المحلي",
@@ -1387,9 +1387,9 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     uefaEqSentence: (w, _l, agg, sl, direct) =>
       direct
         ? `${w}が2戦合計${agg}で勝利（12/5第2戦：${sl}）し、ブラジル2027本大会への直接出場を確定。`
-        : `${w}が2戦合計${agg}で勝利（12/5第2戦：${sl}）し、UEFA8番目の勝者として2027年2〜3月の大陸間プレーオフへ進出。`,
+        : `${w}が2戦合計${agg}で勝利（12/5第2戦：${sl}）し、UEFA8番目の勝者として2027年2月26日ラバト開催の大陸間プレーオフへ進出。`,
     uefaRuleNote:
-      "上位7勝者がブラジル2027本大会へ直接出場確定。8番目の勝者オーストリアは2027年2〜3月の大陸間プレーオフへ進みました。",
+      "上位7勝者がブラジル2027本大会へ直接出場確定。8番目の勝者オーストリアは2027年2月26日ラバト開催の大陸間プレーオフへ進みました。",
     uefaTestSimCta: "公式グループ＆決勝T予測 →",
     stadiumMatchesHeading: (count) => `このスタジアムの公式戦 ${count}試合`,
     stadiumMatchesHint: "ブラジル時間（BRT）および日本時間（JST等）の確定全日程",
@@ -1418,7 +1418,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       {
         badge: "グループA & D/E/F · 開幕戦＆3カ国初出場",
         title: "開催国ブラジルはマラカナン開幕、アルジェリア・アイスランド・マラウイ初参戦",
-        body: "6月24日の開幕戦でブラジルがニュージーランドと対戦。アルジェリア、アイスランド、マラウイが初出場を決め、残り3枠は2027年2〜3月のPOで決まります。",
+        body: "6月24日の開幕戦でブラジルがニュージーランドと対戦。アルジェリア、アイスランド、マラウイが初出場を決め、残り3枠は2027年2月26日ラバトの大陸間POで決まります。",
         anchorGroup: "A",
       },
     ],

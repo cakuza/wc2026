@@ -149,7 +149,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "2027 Kadınlar Dünya Kupası Katılan Takımlar 29/32",
       description:
-        "Brezilya 2027'ye katılan 29/32 ülke listesi (Brezilya, İspanya, İngiltere, ABD, Almanya, Fransa, Japonya, Kanada), resmi torbalar ve play-off yolu.",
+        "Brezilya 2027'ye katılan 29/32 ülke listesi (Brezilya, İspanya, İngiltere, ABD, Almanya, Fransa, Japonya), torbalar ve 26 Şub Rabat play-off finalleri.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "2027 Kadınlar Dünya Kupası: 8 Stadyum & Maçları",
@@ -196,7 +196,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "Seleções Classificadas Copa Feminina 2027 (29/32)",
       description:
-        "Lista completa das 29/32 seleções classificadas ao Brasil 2027 (Brasil, Espanha, Inglaterra, EUA, Alemanha, França, Japão, Canadá), potes oficiais e repescagem.",
+        "Lista das 29/32 seleções no Brasil 2027 (Brasil, Espanha, Inglaterra, EUA, Alemanha, França, Japão, Canadá), potes e repescagem de 26 fev em Rabat.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Estádios da Copa Feminina 2027 e Todos Jogos",
@@ -243,7 +243,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "Clasificadas y Repechaje Mundial Femenino 2027",
       description:
-        "29/32 clasificadas a Brasil 2027 y llaves del Repechaje Mundial Femenino 2027: Venezuela vs Sudáfrica, El Salvador vs Austria y Haití vs Ghana (feb–mar).",
+        "29/32 clasificadas y Repechaje Mundial Femenino 2027 en Rabat (26 feb): Venezuela–Sudáfrica, El Salvador–Austria y Haití–Ghana.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Estadios Mundial Femenino 2027 y Partidos",
@@ -290,7 +290,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "Équipes Qualifiées Mondial Féminin 2027 (29/32)",
       description:
-        "Liste complète des 29/32 nations qualifiées pour Brésil 2027 (France, Espagne, Angleterre, Brésil, États-Unis, Canada), chapeaux officiels et barrages de février.",
+        "Liste des 29/32 nations qualifiées pour Brésil 2027 (France, Espagne, Angleterre, Brésil, USA, Canada), chapeaux et barrages du 26 fév. à Rabat.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Stades Mondial Féminin 2027 et Calendrier",
@@ -337,7 +337,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "Qualifizierte Teams Frauen-WM 2027 (29/32 Fix)",
       description:
-        "Alle 29/32 qualifizierten Teams für Brasilien 2027 (Deutschland, Spanien, England, Brasilien, USA, Frankreich, Japan, Kanada), Lostöpfe & Februar-Playoffs.",
+        "Alle 29/32 Teams für Brasilien 2027 (Deutschland, Spanien, England, Brasilien, USA, Frankreich, Japan), Lostöpfe & Playoff-Finale am 26. Feb. in Rabat.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 Stadien der Frauen-WM 2027 & Spielplan",
@@ -384,7 +384,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "منتخبات كأس العالم للسيدات 2027 المتأهلة (29/32)",
       description:
-        "القائمة الكاملة لـ29/32 منتخباً متأهلاً إلى البرازيل 2027 (البرازيل والمغرب والجزائر وإسبانيا وإنجلترا وأمريكا)، مع أوعية القرعة ومواجهات ملحق فبراير.",
+        "القائمة الكاملة لـ29/32 منتخباً متأهلاً إلى البرازيل 2027 (البرازيل والمغرب والجزائر وإسبانيا وإنجلترا وأمريكا)، والأوعية وملحق 26 فبراير في الرباط.",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "8 ملاعب لكأس العالم للسيدات 2027 وجدولها",
@@ -431,7 +431,7 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/teams": {
       title: "2027女子W杯 出場決定国一覧（29/32確定）",
       description:
-        "2027年FIFA女子ワールドカップ出場決定国一覧（29/32カ国確定）：なでしこジャパン、開催国ブラジル、前回女王スペイン、イングランド、アメリカなど大陸別予選突破国・FIFAランキング公式ポット分けと2027年2月プレーオフ3枠。",
+        "2027年FIFA女子W杯出場決定国一覧（29/32カ国確定）：なでしこジャパン、ブラジル、スペイン、イングランド、アメリカなど大陸別予選突破国・FIFAランキング公式ポット分けと2027年2月26日ラバト開催の大陸間プレーオフ3枠の日程。",
     },
     "/womens-world-cup-2027/stadiums": {
       title: "2027女子W杯 全8スタジアム別の試合日程・会場",
@@ -608,6 +608,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "7 Aralık FIFA sıralamasına göre 4 resmi torba nasıldı ve biletler nasıl alınır?",
       a: "1. Torba: Brezilya (A1), İspanya (#1), İngiltere (#2), Almanya (#3), ABD (#4), Japonya (#5), Fransa (#6), Kanada (#8). Hollanda (#9) ve İsveç (#10) 2. Torbada, 3 kıtalararası play-off yolu ise 4. Torbada yer aldı. Toplam 1.097.053 bilet satışı sonrası 3. Aşama Genel Satış (23 Mart'a dek) ve PMA Taraftar Biletleri (27 Ocak'a dek) FIFA.com/tickets üzerinde 30 BRL (~5 $) başlangıçla açık.",
     },
+    {
+      q: "Rabat'taki 26 Şubat 2027 kıtalararası play-off takvimi nasıl?",
+      a: "FIFA üç tek maçlık finalin 26 Şubat 2027 Cuma günü Fas'ın Rabat kentindeki Mohammed VI Futbol Kompleksi'nde (yerel / UTC) arka arkaya oynanacağını doğruladı: 13:00 (16:00 TSİ, Saha 3) Venezuela – Güney Afrika (D Grubu, D4); 16:30 (19:30 TSİ, Saha 2) Avusturya – El Salvador (A Grubu, A4); ve 20:00 (23:00 TSİ, Saha 3) Haiti – Gana (E Grubu, E2).",
+    },
   ],
   pt: [
     {
@@ -625,6 +629,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "Quais seleções estavam nos 4 potes oficiais e como comprar ingressos na Fase 3?",
       a: "Pelo Ranking FIFA de 7 dez 2026, o Pote 1 reuniu Brasil (A1), Espanha (#1), Inglaterra (#2), Alemanha (#3), EUA (#4), Japão (#5), França (#6) e Canadá (#8), com Países Baixos e Suécia no Pote 2. Após 1.097.053 bilhetes vendidos, a Fase 3 geral (até 23 mar 2027) e os Ingressos PMA (até 27 jan) estão abertos em FIFA.com/tickets desde R$ 30 (meia DNE/CIE R$ 15).",
+    },
+    {
+      q: "Qual é a programação da repescagem mundial em Rabat (26 fev 2027)?",
+      a: "A FIFA confirmou rodada tripla em jogo único na sexta, 26 de fevereiro de 2027, no Complexo de Futebol Mohammed VI em Rabat, Marrocos (hora local / UTC): 13:00 (10h00 BRT, Campo 3) Venezuela x África do Sul (Grupo D, D4); 16:30 (13h30 BRT, Campo 2) Áustria x El Salvador (Grupo A, A4); e 20:00 (17h00 BRT, Campo 3) Haiti x Gana (Grupo E, E2).",
     },
   ],
   es: [
@@ -646,7 +654,7 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     },
     {
       q: "¿Cuándo se juega el Repechaje Mundial Femenino 2027 y qué rivales tienen Venezuela, El Salvador y Haití?",
-      a: "El Torneo de Repechaje Intercontinental del Mundial Femenino 2027 se disputa del 23 de febrero al 6 de marzo de 2027 con tres finales a partido único ya ubicadas en los grupos oficiales: Ruta 1 El Salvador (#77) vs. Austria (#23) entra al Grupo A (A4, ante Brasil el 4 de julio en Brasilia); Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) va al Grupo D (D4, con Canadá, China e Italia); y Ruta 3 Haití (#45) vs. Ghana (#55) entra al Grupo E (E2, con Alemania, Corea del Sur y Noruega).",
+      a: "El Torneo de Repechaje Intercontinental del Mundial Femenino 2027 se disputa como triple jornada el viernes 26 de febrero de 2027 en el Complejo de Fútbol Mohammed VI de Rabat, Marruecos (hora local / UTC): 13:00 (08:00 ET, Cancha 3) Ruta 2 Venezuela (#42) vs. Sudáfrica (#49) entra al Grupo D (D4, con Canadá, China e Italia); 16:30 (11:30 ET, Cancha 2) Ruta 1 El Salvador (#77) vs. Austria (#23) entra al Grupo A (A4, ante Brasil el 4 de julio en Brasilia); y 20:00 (15:00 ET, Cancha 3) Ruta 3 Haití (#45) vs. Ghana (#55) entra al Grupo E (E2, con Alemania, Corea del Sur y Noruega).",
     },
   ],
   fr: [
@@ -666,6 +674,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "Quelle était la composition des 4 chapeaux et comment acheter en Phase 3 ?",
       a: "Fixés au classement FIFA du 7 déc. 2026 : Chapeau 1 avec Brésil (A1), Espagne (#1), Angleterre (#2), Allemagne (#3), États-Unis (#4), Japon (#5), France (#6) et Canada (#8). Après 1 097 053 billets vendus, la Phase 3 grand public (jusqu'au 23 mars 2027) et les billets PMA (jusqu'au 27 janv.) sont ouverts sur FIFA.com/tickets dès 30 BRL (~5 $).",
     },
+    {
+      q: "Quel est le programme des barrages mondiaux à Rabat le 26 février 2027 ?",
+      a: "La FIFA a confirmé trois finales consécutives le vendredi 26 février 2027 au Complexe Mohammed VI de Football à Rabat, Maroc (heure locale / UTC) : 13:00 (14h00 CET, Terrain 3) Venezuela – Afrique du Sud (Groupe D, D4) ; 16:30 (17h30 CET, Terrain 2) Autriche – Salvador (Groupe A, A4) ; et 20:00 (21h00 CET, Terrain 3) Haïti – Ghana (Groupe E, E2).",
+    },
   ],
   de: [
     {
@@ -683,6 +695,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "Wie sahen die 4 offiziellen Lostöpfe aus und wie läuft Phase 3?",
       a: "Nach FIFA-Weltrangliste vom 7. Dez. 2026 bildeten Brasilien (A1), Spanien (#1), England (#2), Deutschland (#3), USA (#4), Japan (#5), Frankreich (#6) und Kanada (#8) Topf 1. Nach 1.097.053 verkauften Tickets sind Phase 3 (bis 23. März 2027) und PMA-Fan-Tickets (bis 27. Jan.) auf FIFA.com/tickets ab 30 BRL (~5 $) offen.",
+    },
+    {
+      q: "Wie lautet der Playoff-Spielplan am 26. Februar 2027 in Rabat?",
+      a: "Die FIFA bestätigte alle drei Einzel-Endspiele für Freitag, 26. Februar 2027 im Mohammed-VI.-Fußballkomplex in Rabat, Marokko (Ortszeit / UTC): 13:00 (14:00 MEZ, Platz 3) Venezuela – Südafrika (Gruppe D, D4); 16:30 (17:30 MEZ, Platz 2) Österreich – El Salvador (Gruppe A, A4); und 20:00 (21:00 MEZ, Platz 3) Haiti – Ghana (Gruppe E, E2).",
     },
   ],
   ar: [
@@ -702,6 +718,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
       q: "كيف توزعت الأوعية الأربعة ومتى تُباع تذاكر المرحلة 3؟",
       a: "وفق تصنيف الفيفا في 7 ديسمبر 2026 ضم الوعاء الأول البرازيل (A1) وإسبانيا وإنجلترا وألمانيا وأمريكا واليابان وفرنسا وكندا. وبعد بيع 1,097,053 تذكرة، فُتحت المرحلة 3 العامة (حتى 23 مارس 2027) وتذاكر مشجعي PMA (حتى 27 يناير) عبر \u2066FIFA.com/tickets\u2069 بدءاً من 30 ريالاً برازيلياً.",
     },
+    {
+      q: "ما هو جدول نهائيات الملحق العالمي في الرباط يوم 26 فبراير 2027؟",
+      a: "أكد الفيفا إقامة النهائيات الثلاثة متتالية يوم الجمعة 26 فبراير 2027 في مركب محمد السادس لكرة القدم بالرباط، المغرب (التوقيت المحلي / UTC): \u206613:00\u2069 (الملعب 3) فنزويلا ضد جنوب أفريقيا (المجموعة D، D4)، و\u206616:30\u2069 (الملعب 2) النمسا ضد السلفادور (المجموعة A، A4)، و\u206620:00\u2069 (الملعب 3) هايتي ضد غانا (المجموعة E، E2).",
+    },
   ],
   ja: [
     {
@@ -719,6 +739,10 @@ export const LOCALIZED_DRAW_FAQS: Record<LocalizedLang, WwcFaqItem[]> = {
     {
       q: "公式ポット分けと第3期一般販売・PMA枠の購入方法は？",
       a: "12月7日FIFAランキングによりポット1はブラジル、スペイン、イングランド、ドイツ、アメリカ、日本、フランス、カナダ。累計1,097,053枚販売後、第3期一般販売（2027年3月23日まで）とPMAサポーターチケット（2027年1月27日まで）がFIFA.com/ticketsで販売中（30レアル〜）。",
+    },
+    {
+      q: "2027年2月26日ラバトの大陸間プレーオフ試合日程は？",
+      a: "FIFAは2027年2月26日（金）にモロッコ・ラバトのモハメド6世フットボールコンプレックスで3試合連続開催すると確定しました（現地 / UTC）：13:00（22:00 JST・ピッチ3）ベネズエラ対南アフリカ（D組D4）、16:30（翌01:30 JST・ピッチ2）オーストリア対エルサルバドル（A組A4）、20:00（翌05:00 JST・ピッチ3）ハイチ対ガーナ（E組E2）。",
     },
   ],
 };

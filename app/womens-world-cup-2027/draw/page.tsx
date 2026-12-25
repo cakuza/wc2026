@@ -63,7 +63,11 @@ const DRAW_FAQS = [
   },
   {
     q: "Which teams were in the four official seeding pots and when do ticket sales reopen?",
-    a: "Seeded by the December 7, 2026 FIFA Women's World Ranking: Pot 1 held Brazil (#7, A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8); Pot 2 held Netherlands, Sweden, Denmark, North Korea, Norway, Italy, Australia, and Iceland; Pot 3 held Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica; Pot 4 held Philippines, Cameroon, Morocco, Algeria, Malawi, plus the 3 Feb 23 – Mar 6, 2027 global play-off paths. Following 1,097,053 seats sold, Phase 3 General Public Sales (through March 23, 2027) and PMA Supporter Tickets (through January 27, 2027) are open on FIFA.com/tickets starting at BRL 30 (~$5 USD).",
+    a: "Seeded by the December 7, 2026 FIFA Women's World Ranking: Pot 1 held Brazil (#7, A1), Spain (#1), England (#2), Germany (#3), USA (#4), Japan (#5), France (#6), and Canada (#8); Pot 2 held Netherlands, Sweden, Denmark, North Korea, Norway, Italy, Australia, and Iceland; Pot 3 held Republic of Ireland, China PR, South Korea, Colombia, Mexico, Argentina, New Zealand, and Jamaica; Pot 4 held Philippines, Cameroon, Morocco, Algeria, Malawi, plus the 3 global play-off paths decided on Friday, February 26, 2027 at the Mohammed VI Football Complex in Rabat, Morocco. Following 1,097,053 seats sold, Phase 3 General Public Sales (through March 23, 2027) and PMA Supporter Tickets (through January 27, 2027) are open on FIFA.com/tickets starting at BRL 30 (~$5 USD).",
+  },
+  {
+    q: "What is the 2027 Women's World Cup Inter-Confederation Play-Off schedule in Rabat?",
+    a: "FIFA confirmed that all three single-leg final play-offs take place as a triple-header on Friday, February 26, 2027 at the Mohammed VI Football Complex in Rabat, Morocco (Rabat is on UTC+0): Venezuela vs. South Africa at 13:00 local / 08:00 ET on Pitch 3 (winner enters Group D, D4); Austria vs. El Salvador at 16:30 local / 11:30 ET on Pitch 2 (winner enters Group A, A4); and Haiti vs. Ghana at 20:00 local / 15:00 ET on Pitch 3 (winner enters Group E, E2).",
   },
 ];
 
