@@ -520,7 +520,7 @@ export interface BracketPredictorCopy {
   eyebrow: string;
   heading: string;
   lead: string;
-  // Play-off sub-bar (explains why 3 teams are decided Feb 23 – Mar 6, 2027)
+  // Play-off sub-bar (explains why 3 teams are decided Feb 26, 2027 in Rabat)
   playoffTitle: string;
   playoffHint: string;
   playoffWindowBadge: string;
@@ -580,10 +580,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "Interactive Path-to-Final Tool · Official Matches 49–64",
     heading: "2027 Knockout Bracket & Champion Predictor",
     lead:
-      "Pick 1st and 2nd place in Groups A–H (plus the 3 Feb–Mar 2027 Play-Off winners). Then tap your winners through the July 25 Maracanã Final and download a high-resolution bracket poster.",
-    playoffTitle: "Final 3 Spots · Pick Play-Off Winners (Feb 23 – Mar 6, 2027)",
+      "Pick 1st and 2nd place in Groups A–H (plus the 3 Feb 26, 2027 Rabat Play-Off winners). Then tap your winners through the July 25 Maracanã Final and download a high-resolution bracket poster.",
+    playoffTitle: "Final 3 Spots · Pick Play-Off Winners (Feb 26, 2027 · Rabat)",
     playoffHint: "29 of 32 teams are confirmed. Choose who you think wins the 3 unplayed play-off finals to fill the final spot in Groups A, D & E:",
-    playoffWindowBadge: "Feb 23 – Mar 6, 2027",
+    playoffWindowBadge: "Feb 26, 2027 · Rabat",
     playoffBerthLabel: (g) => `Group ${g} · Final Spot`,
     tagPlayoffBadge: "Play-Off",
     step1Title: "Step 1 · Pick 1st & 2nd Place in Groups A–H",
@@ -634,10 +634,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "İnteraktif Şampiyonluk Yolu Aracı · Resmi 49–64. Maçlar",
     heading: "2027 Eleme Ağacı ve Şampiyonluk Tahmin Aracı",
     lead:
-      "A–H gruplarında ilk ikiye girecek takımları ve Şubat 2027 Play-Off galiplerini seç. Ardından Son 16'dan Maracanã Finali'ne kadar kazananlara tıklayıp yüksek çözünürlüklü tahmin görselini indir.",
-    playoffTitle: "Son 3 Bilet · Play-Off Kazananlarını Seç (23 Şub – 6 Mar 2027)",
+      "A–H gruplarında ilk ikiye girecek takımları ve 26 Şubat 2027 Rabat Play-Off galiplerini seç. Ardından Son 16'dan Maracanã Finali'ne kadar kazananlara tıklayıp yüksek çözünürlüklü tahmin görselini indir.",
+    playoffTitle: "Son 3 Bilet · Play-Off Kazananlarını Seç (26 Şub 2027 · Rabat)",
     playoffHint: "32 takımın 29'u kesinleşti. Henüz oynanmayan 3 kıtalararası Play-Off finalinde sence kim kazanıp A, D ve E gruplarındaki son bileti alır?",
-    playoffWindowBadge: "23 Şub – 6 Mar 2027",
+    playoffWindowBadge: "26 Şub 2027 · Rabat",
     playoffBerthLabel: (g) => `${g} Grubu · Son Bilet`,
     tagPlayoffBadge: "Play-Off",
     step1Title: "1. Adım · A–H Gruplarında 1. ve 2. Takımları Seç",
@@ -688,10 +688,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "Simulador Interativo do Mata-Mata · Jogos Oficiais 49 a 64",
     heading: "Simulador do Chaveamento da Copa Feminina 2027",
     lead:
-      "Escolha o 1º e o 2º de cada grupo (e as 3 vagas da repescagem de fev–mar 2027). Depois toque nas vencedoras até a Final no Maracanã e baixe o pôster em alta resolução.",
-    playoffTitle: "Últimas 3 Vagas · Escolha as Vencedoras da Repescagem (23 fev – 6 mar 2027)",
+      "Escolha o 1º e o 2º de cada grupo (e as 3 vagas da repescagem de 26 fev 2027 em Rabat). Depois toque nas vencedoras até a Final no Maracanã e baixe o pôster em alta resolução.",
+    playoffTitle: "Últimas 3 Vagas · Escolha as Vencedoras da Repescagem (26 fev 2027 · Rabat)",
     playoffHint: "29 de 32 seleções já estão garantidas; escolha quem vence cada final da repescagem para completar os Grupos A, D e E:",
-    playoffWindowBadge: "23 fev – 6 mar 2027",
+    playoffWindowBadge: "26 fev 2027 · Rabat",
     playoffBerthLabel: (g) => `Grupo ${g} · Vaga Final`,
     tagPlayoffBadge: "Repescagem",
     step1Title: "Passo 1 · Escolha 1º e 2º Colocados nos Grupos A–H",
@@ -742,10 +742,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "Simulador Interactivo de Eliminatorias · Partidos 49 al 64",
     heading: "Simulador de Llaves y Campeón Mundial Femenino / Femenil 2027",
     lead:
-      "Elige el 1.º y 2.º puesto de los Grupos A–H (y las 3 ganadoras del repechaje de feb–mar 2027). Luego pulsa tus ganadoras hasta la Final en el Maracaná y descarga tu póster en alta resolución.",
-    playoffTitle: "Últimas 3 Plazas · Elige Ganadoras del Repechaje (23 feb – 6 mar 2027)",
+      "Elige el 1.º y 2.º puesto de los Grupos A–H (y las 3 ganadoras del repechaje del 26 feb 2027 en Rabat). Luego pulsa tus ganadoras hasta la Final en el Maracaná y descarga tu póster en alta resolución.",
+    playoffTitle: "Últimas 3 Plazas · Elige Ganadoras del Repechaje (26 feb 2027 · Rabat)",
     playoffHint: "29 de 32 selecciones están confirmadas; elige quién gana cada final del repechaje para completar los Grupos A, D y E:",
-    playoffWindowBadge: "23 feb – 6 mar 2027",
+    playoffWindowBadge: "26 feb 2027 · Rabat",
     playoffBerthLabel: (g) => `Grupo ${g} · Última Plaza`,
     tagPlayoffBadge: "Repechaje",
     step1Title: "Paso 1 · Elige 1.º y 2.º Lugar de los Grupos A–H",
@@ -796,10 +796,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "Simulateur Interactif Phase Finale · Matchs Officiels 49 à 64",
     heading: "Simulateur du Tableau Final Coupe du Monde Féminine 2027",
     lead:
-      "Choisissez les 1res et 2es des Groupes A–H (et les 3 barragistes de fév–mars 2027). Cliquez ensuite sur vos vainqueurs jusqu'à la Finale au Maracanã et téléchargez votre affiche HD.",
-    playoffTitle: "3 Derniers Billets · Choisissez les Vainqueurs des Barrages (23 fév – 6 mars 2027)",
+      "Choisissez les 1res et 2es des Groupes A–H (et les 3 barragistes du 26 fév. 2027 à Rabat). Cliquez ensuite sur vos vainqueurs jusqu'à la Finale au Maracanã et téléchargez votre affiche HD.",
+    playoffTitle: "3 Derniers Billets · Choisissez les Vainqueurs des Barrages (26 fév. 2027 · Rabat)",
     playoffHint: "29 nations sur 32 sont connues ; choisissez les gagnantes des 3 finales de barrages pour compléter les Groupes A, D et E :",
-    playoffWindowBadge: "23 fév – 6 mars 2027",
+    playoffWindowBadge: "26 fév. 2027 · Rabat",
     playoffBerthLabel: (g) => `Groupe ${g} · Dernier Billet`,
     tagPlayoffBadge: "Barrage",
     step1Title: "Étape 1 · Choisissez 1re et 2e des Groupes A–H",
@@ -850,10 +850,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "Interaktiver K.-o.-Turnierbaum · Offizielle Spiele 49 bis 64",
     heading: "Frauen-WM 2027 K.-o.-Turnierbaum & Weltmeister-Rechner",
     lead:
-      "Wähle Platz 1 und 2 der Gruppen A–H (sowie die 3 Playoff-Sieger im Feb/März 2027). Tippe anschließend alle K.-o.-Spiele bis zum Maracanã-Finale und lade dein HD-Poster herunter.",
-    playoffTitle: "Letzte 3 WM-Tickets · Wähle die Playoff-Sieger (23. Feb – 6. März 2027)",
+      "Wähle Platz 1 und 2 der Gruppen A–H (sowie die 3 Playoff-Sieger vom 26. Feb. 2027 in Rabat). Tippe anschließend alle K.-o.-Spiele bis zum Maracanã-Finale und lade dein HD-Poster herunter.",
+    playoffTitle: "Letzte 3 WM-Tickets · Wähle die Playoff-Sieger (26. Feb. 2027 · Rabat)",
     playoffHint: "29 von 32 Teams stehen fest; tippe die Sieger der drei Playoff-Endspiele für die Gruppen A, D und E:",
-    playoffWindowBadge: "23. Feb – 6. März 2027",
+    playoffWindowBadge: "26. Feb. 2027 · Rabat",
     playoffBerthLabel: (g) => `Gruppe ${g} · Letztes Ticket`,
     tagPlayoffBadge: "Playoff",
     step1Title: "Schritt 1 · Platz 1 & 2 in den Gruppen A–H wählen",
@@ -904,10 +904,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "أداة توقع الطريق إلى النهائي · المباريات الرسمية 49 إلى 64",
     heading: "محاكي الأدوار الإقصائية وبطل كأس العالم للسيدات 2027",
     lead:
-      "اختر أول وثاني المجموعات A–H (والفائزين الـ3 في ملحق فبراير–مارس 2027). ثم اضغط على الفائزين حتى نهائي ماراكانا وحمّل بطاقة الشجرة عالية الدقة.",
-    playoffTitle: "المقاعد الـ3 الأخيرة · اختر الفائزين في ملحق 23 فبراير – 6 مارس 2027",
+      "اختر أول وثاني المجموعات A–H (والفائزين الـ3 في ملحق 26 فبراير 2027 بالرباط). ثم اضغط على الفائزين حتى نهائي ماراكانا وحمّل بطاقة الشجرة عالية الدقة.",
+    playoffTitle: "المقاعد الـ3 الأخيرة · اختر الفائزين في ملحق 26 فبراير 2027 · الرباط",
     playoffHint: "تأكد تأهل 29 من 32 منتخباً؛ اختر الفائز في كل نهائي ملحق لإكمال المجموعات A وD وE:",
-    playoffWindowBadge: "23 فبراير – 6 مارس 2027",
+    playoffWindowBadge: "26 فبراير 2027 · الرباط",
     playoffBerthLabel: (g) => `المجموعة ${g} · المقعد الأخير`,
     tagPlayoffBadge: "ملحق",
     step1Title: "الخطوة 1 · اختر المركزين الأول والثاني في المجموعات A–H",
@@ -958,10 +958,10 @@ const COPY: Record<Lang, BracketPredictorCopy> = {
     eyebrow: "決勝トーナメント勝ち上がり予想ツール · 公式第49〜64試合",
     heading: "2027女子W杯 決勝トーナメント表＆優勝予想シミュレーター",
     lead:
-      "グループA〜Hの1位・2位（および2027年2〜3月の大陸間PO残り3枠）を選び、マラカナン決勝までの勝者をタップして高画質トーナメント画像を保存できます。",
-    playoffTitle: "残り3枠の予想 · 大陸間プレーオフ勝者を選択（2027年2月23日〜3月6日）",
+      "グループA〜Hの1位・2位（および2027年2月26日ラバトの大陸間PO残り3枠）を選び、マラカナン決勝までの勝者をタップして高画質トーナメント画像を保存できます。",
+    playoffTitle: "残り3枠の予想 · 大陸間プレーオフ勝者を選択（2027年2月26日・ラバト）",
     playoffHint: "32枠中29カ国が確定済み。残り3つの一発勝負プレーオフ勝者をタップしてA・D・E組を完成させましょう：",
-    playoffWindowBadge: "2027/2/23〜3/6",
+    playoffWindowBadge: "2027/2/26 · ラバト",
     playoffBerthLabel: (g) => `グループ${g} · 大陸間PO枠`,
     tagPlayoffBadge: "PO枠",
     step1Title: "ステップ1 · グループA〜Hの1位・2位を選択",
