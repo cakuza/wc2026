@@ -56,7 +56,7 @@ const FAQS = [
   },
   {
     q: "How many teams have qualified for Brazil 2027 so far?",
-    a: "Following the December 11, 2026 Final Draw, 29 of 32 teams are confirmed across Groups A–H: host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots (A4, D4, and E2) are decided in the Feb 23 – Mar 6, 2027 global play-offs (Austria vs. El Salvador, Venezuela vs. South Africa, and Haiti vs. Ghana).",
+    a: "Following the December 11, 2026 Final Draw, 29 of 32 teams are confirmed across Groups A–H: host Brazil, 11 from Europe (Spain, Germany, France, Denmark, England, Netherlands, Sweden, Italy, Norway, debutants Iceland, Republic of Ireland), 4 from CONCACAF (United States, Canada, Jamaica, Mexico), 6 from Asia (AFC), 4 from Africa (CAF), 2 more from South America (CONMEBOL), and 1 from Oceania (OFC). The final 3 spots (A4, D4, and E2) are decided in a single-day triple-header on Friday, February 26, 2027 at the Mohammed VI Football Complex in Rabat, Morocco: 13:00 UTC Venezuela vs. South Africa (D4), 16:30 UTC Austria vs. El Salvador (A4), and 20:00 UTC Haiti vs. Ghana (E2).",
   },
   {
     q: "Who is the official mascot of the 2027 FIFA Women's World Cup?",

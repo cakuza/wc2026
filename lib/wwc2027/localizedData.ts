@@ -502,7 +502,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "10 Aralık 2026 · Tamamlandı",
       location: "Rio de Janeiro, Brezilya",
       title: "Kıtalararası Play-Off Kurası Çekildi",
-      summary: "Eşleşmeler kesinleşti (23 Şub – 6 Mar 2027): Yol 1 Avusturya – El Salvador · Yol 2 Venezuela – Güney Afrika · Yol 3 Haiti – Gana.",
+      summary: "Eşleşmeler kesinleşti (26 Şub 2027, Rabat): Yol 1 Avusturya – El Salvador · Yol 2 Venezuela – Güney Afrika · Yol 3 Haiti – Gana.",
     },
     "final-draw": {
       displayDate: "11 Aralık 2026 · Tamamlandı",
@@ -523,10 +523,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "21 Aralık (10:00 BRT / TSİ 16:00) itibarıyla tüm geçerli kartlara (+ Brezilya'da PIX) açık: Maracanã Açılış ve Final dahil 64 maçın tamamında ek stoklar 30 BRL'den (~5 $) satışta. PMA Milli Takım Taraftar Biletleri ise 27 Ocak 2027'ye kadar açık.",
     },
     "playoff-tournament": {
-      displayDate: "23 Şubat – 6 Mart 2027",
-      location: "FIFA tarafından açıklanacak sahalar",
-      title: "Kıtalararası Play-Off Finalleri (Son 3 Bilet)",
-      summary: "Tek maçlık finaller son 3 takımı belirler: Yol 1 (Avusturya – El Salvador → A Grubu, A4), Yol 2 (Venezuela – Güney Afrika → D Grubu, D4) ve Yol 3 (Haiti – Gana → E Grubu, E2).",
+      displayDate: "26 Şubat 2027 Cuma",
+      location: "Mohammed VI Futbol Kompleksi, Rabat, Fas",
+      title: "Rabat'ta Kıtalararası Play-Off Finalleri (Son 3 Bilet)",
+      summary: "26 Şubat 2027 Cuma günü Rabat'ta arka arkaya üç tek maçlık final (yerel saat / UTC): 13:00 (16:00 TSİ) Yol 2 Venezuela – Güney Afrika (D Grubu, D4), 16:30 (19:30 TSİ) Yol 1 Avusturya – El Salvador (A Grubu, A4) ve 20:00 (23:00 TSİ) Yol 3 Haiti – Gana (E Grubu, E2).",
     },
     "opening-match": {
       displayDate: "24 Haziran 2027",
@@ -558,7 +558,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "10 de dezembro de 2026 · Concluído",
       location: "Rio de Janeiro, Brasil",
       title: "Sorteio da Repescagem Mundial Concluído",
-      summary: "Confrontos definidos (23 fev – 6 mar 2027): Chave 1 Áustria x El Salvador · Chave 2 Venezuela x África do Sul · Chave 3 Haiti x Gana.",
+      summary: "Confrontos definidos (26 fev 2027, Rabat): Chave 1 Áustria x El Salvador · Chave 2 Venezuela x África do Sul · Chave 3 Haiti x Gana.",
     },
     "final-draw": {
       displayDate: "11 de dezembro de 2026 · Concluído",
@@ -579,10 +579,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Aberta desde 21 dez (10h00 BRT) para todos os cartões e PIX, com novos lotes para os 64 jogos incluindo Abertura e Final no Maracanã (desde R$ 30; meia-entrada DNE/CIE R$ 15). Ingressos PMA de torcida vão até 27 jan 2027.",
     },
     "playoff-tournament": {
-      displayDate: "23 de fevereiro – 6 de março de 2027",
-      location: "Sedes anunciadas pela FIFA",
-      title: "Fase Final da Repescagem Mundial (Últimas 3 Vagas)",
-      summary: "Finais em jogo único decidem as 3 últimas vagas: Chave 1 (Áustria x El Salvador → Grupo A, A4), Chave 2 (Venezuela x África do Sul → Grupo D, D4) e Chave 3 (Haiti x Gana → Grupo E, E2).",
+      displayDate: "Sexta-feira, 26 de fevereiro de 2027",
+      location: "Complexo de Futebol Mohammed VI, Rabat, Marrocos",
+      title: "Fase Final da Repescagem em Rabat (Últimas 3 Vagas)",
+      summary: "Rodada tripla em jogo único na sexta, 26 fev 2027 em Rabat (hora local / UTC): 13:00 (10h00 BRT) Chave 2 Venezuela x África do Sul (Grupo D, D4), 16:30 (13h30 BRT) Chave 1 Áustria x El Salvador (Grupo A, A4) e 20:00 (17h00 BRT) Chave 3 Haiti x Gana (Grupo E, E2).",
     },
     "opening-match": {
       displayDate: "24 de junho de 2027",
@@ -614,7 +614,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "10 de diciembre de 2026 · Completado",
       location: "Río de Janeiro, Brasil",
       title: "Sorteo del Repechaje Mundial Completado",
-      summary: "Cruces definidos (23 feb – 6 mar 2027): Ruta 1 Austria vs. El Salvador · Ruta 2 Venezuela vs. Sudáfrica · Ruta 3 Haití vs. Ghana.",
+      summary: "Cruces definidos (26 feb 2027, Rabat): Ruta 1 Austria vs. El Salvador · Ruta 2 Venezuela vs. Sudáfrica · Ruta 3 Haití vs. Ghana.",
     },
     "final-draw": {
       displayDate: "11 de diciembre de 2026 · Completado",
@@ -635,10 +635,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Activa desde el 21 dic (10:00 BRT) para todas las tarjetas (+ PIX en Brasil) con nuevos cupos para los 64 partidos, incluidos Inauguración y Final en Maracaná (desde R$ 30 / ~US$ 5). Entradas PMA hasta el 27 ene 2027.",
     },
     "playoff-tournament": {
-      displayDate: "23 de febrero – 6 de marzo de 2027",
-      location: "Sedes anunciadas por FIFA",
-      title: "Fase Final del Repechaje (Últimos 3 Cupos)",
-      summary: "Finales a partido único definen las últimas 3 plazas: Ruta 1 (Austria vs. El Salvador → Grupo A, A4), Ruta 2 (Venezuela vs. Sudáfrica → Grupo D, D4) y Ruta 3 (Haití vs. Ghana → Grupo E, E2).",
+      displayDate: "Viernes, 26 de febrero de 2027",
+      location: "Complejo de Fútbol Mohammed VI, Rabat, Marruecos",
+      title: "Fase Final del Repechaje en Rabat (Últimos 3 Cupos)",
+      summary: "Triple jornada a partido único el viernes 26 feb 2027 en Rabat (hora local / UTC): 13:00 (08:00 ET) Ruta 2 Venezuela vs. Sudáfrica (Grupo D, D4), 16:30 (11:30 ET) Ruta 1 Austria vs. El Salvador (Grupo A, A4) y 20:00 (15:00 ET) Ruta 3 Haití vs. Ghana (Grupo E, E2).",
     },
     "opening-match": {
       displayDate: "24 de junio de 2027",
@@ -670,7 +670,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "10 décembre 2026 · Terminé",
       location: "Rio de Janeiro, Brésil",
       title: "Tirage des barrages intercontinentaux terminé",
-      summary: "Affiches tirées au sort (23 fév – 6 mars 2027) : Voie 1 Autriche – Salvador · Voie 2 Venezuela – Afrique du Sud · Voie 3 Haïti – Ghana.",
+      summary: "Affiches tirées au sort (26 fév. 2027, Rabat) : Voie 1 Autriche – Salvador · Voie 2 Venezuela – Afrique du Sud · Voie 3 Haïti – Ghana.",
     },
     "final-draw": {
       displayDate: "11 décembre 2026 · Terminé",
@@ -691,10 +691,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Ouverte dès le 21 déc. (10h00 BRT / 14h00 CET) pour toutes cartes (+ PIX au Brésil) avec de nouveaux contingents sur les 64 matchs, dont l'Ouverture et la Finale au Maracanã (dès 30 BRL / ~5 $). Billets PMA jusqu'au 27 janv. 2027.",
     },
     "playoff-tournament": {
-      displayDate: "23 février – 6 mars 2027",
-      location: "Stades annoncés par la FIFA",
-      title: "Phase finale des barrages mondiaux (3 derniers billets)",
-      summary: "Finales à match unique pour les 3 dernières places : Voie 1 (Autriche – Salvador → Groupe A, A4), Voie 2 (Venezuela – Afrique du Sud → Groupe D, D4) et Voie 3 (Haïti – Ghana → Groupe E, E2).",
+      displayDate: "Vendredi 26 février 2027",
+      location: "Complexe Mohammed VI de Football, Rabat, Maroc",
+      title: "Phase finale des barrages à Rabat (3 derniers billets)",
+      summary: "Trois finales consécutives à match unique le vendredi 26 fév. 2027 à Rabat (heure locale / UTC) : 13:00 (14h00 CET) Voie 2 Venezuela – Afrique du Sud (Groupe D, D4), 16:30 (17h30 CET) Voie 1 Autriche – Salvador (Groupe A, A4) et 20:00 (21h00 CET) Voie 3 Haïti – Ghana (Groupe E, E2).",
     },
     "opening-match": {
       displayDate: "24 juin 2027",
@@ -726,7 +726,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "10. Dezember 2026 · Abgeschlossen",
       location: "Rio de Janeiro, Brasilien",
       title: "Auslosung der Interkontinental-Playoffs beendet",
-      summary: "Paarungen ausgelost (23. Feb – 6. März 2027): Pfad 1 Österreich – El Salvador · Pfad 2 Venezuela – Südafrika · Pfad 3 Haiti – Ghana.",
+      summary: "Paarungen ausgelost (26. Feb. 2027, Rabat): Pfad 1 Österreich – El Salvador · Pfad 2 Venezuela – Südafrika · Pfad 3 Haiti – Ghana.",
     },
     "final-draw": {
       displayDate: "11. Dezember 2026 · Abgeschlossen",
@@ -747,10 +747,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "Seit 21. Dez. (10:00 BRT / 14:00 MEZ) für alle Karten (+ PIX in Brasilien) mit neuen Kontingenten für alle 64 Spiele inkl. Eröffnung und Finale im Maracanã (ab 30 BRL / ~5 $). PMA-Tickets laufen bis 27. Jan. 2027.",
     },
     "playoff-tournament": {
-      displayDate: "23. Februar – 6. März 2027",
-      location: "Spielorte folgen durch FIFA",
-      title: "Endrunde Interkontinental-Playoffs (Letzte 3 Plätze)",
-      summary: "Einzel-Endspiele um die letzten 3 Startplätze: Pfad 1 (Österreich – El Salvador → Gruppe A, A4), Pfad 2 (Venezuela – Südafrika → Gruppe D, D4) und Pfad 3 (Haiti – Ghana → Gruppe E, E2).",
+      displayDate: "Freitag, 26. Februar 2027",
+      location: "Mohammed-VI.-Fußballkomplex, Rabat, Marokko",
+      title: "Endrunde Interkontinental-Playoffs in Rabat (Letzte 3 Plätze)",
+      summary: "Drei Einzel-Endspiele am Freitag, 26. Feb. 2027 in Rabat (Ortszeit / UTC): 13:00 (14:00 MEZ) Pfad 2 Venezuela – Südafrika (Gruppe D, D4), 16:30 (17:30 MEZ) Pfad 1 Österreich – El Salvador (Gruppe A, A4) und 20:00 (21:00 MEZ) Pfad 3 Haiti – Ghana (Gruppe E, E2).",
     },
     "opening-match": {
       displayDate: "24. Juni 2027",
@@ -782,7 +782,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "10 ديسمبر 2026 · مكتمل",
       location: "ريو دي جانيرو، البرازيل",
       title: "اكتمال قرعة الملحق العالمي",
-      summary: "المواجهات الفاصلة (23 فبراير – 6 مارس 2027): النمسا ضد السلفادور · فنزويلا ضد جنوب أفريقيا · هايتي ضد غانا.",
+      summary: "المواجهات الفاصلة (26 فبراير 2027 في الرباط): النمسا ضد السلفادور · فنزويلا ضد جنوب أفريقيا · هايتي ضد غانا.",
     },
     "final-draw": {
       displayDate: "11 ديسمبر 2026 · مكتمل",
@@ -803,10 +803,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "مفتوحة منذ 21 ديسمبر (10:00 BRT / 16:00 مكة) لجميع البطاقات (+ PIX بالبرازيل) مع دفعات إضافية لجميع الـ64 مباراة بما فيها الافتتاح والنهائي (من 30 ريالاً / ~5$). وتستمر تذاكر PMA حتى 27 يناير 2027.",
     },
     "playoff-tournament": {
-      displayDate: "23 فبراير – 6 مارس 2027",
-      location: "ملاعب يعلنها الفيفا",
-      title: "نهائيات الملحق العالمي (آخر 3 بطاقات)",
-      summary: "تحسم المباريات الفاصلة المقاعد الثلاثة الأخيرة: المسار 1 (النمسا ضد السلفادور ← المجموعة A، A4)، المسار 2 (فنزويلا ضد جنوب أفريقيا ← المجموعة D، D4)، المسار 3 (هايتي ضد غانا ← المجموعة E، E2).",
+      displayDate: "الجمعة 26 فبراير 2027",
+      location: "مركب محمد السادس لكرة القدم، الرباط، المغرب",
+      title: "نهائيات الملحق العالمي في الرباط (آخر 3 بطاقات)",
+      summary: "ثلاث مباريات فاصلة متتالية يوم الجمعة 26 فبراير 2027 في الرباط (التوقيت المحلي / UTC): \u206613:00\u2069 المسار 2 فنزويلا ضد جنوب أفريقيا (المجموعة D، D4)، و\u206616:30\u2069 المسار 1 النمسا ضد السلفادور (المجموعة A، A4)، و\u206620:00\u2069 المسار 3 هايتي ضد غانا (المجموعة E، E2).",
     },
     "opening-match": {
       displayDate: "24 يونيو 2027",
@@ -838,7 +838,7 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       displayDate: "2026年12月10日 · 完了",
       location: "リオデジャネイロ（ブラジル）",
       title: "大陸間プレーオフ抽選会 完了",
-      summary: "決勝3カード確定（2027年2月23日〜3月6日）：パス1 オーストリア vs エルサルバドル・パス2 ベネズエラ vs 南アフリカ・パス3 ハイチ vs ガーナ。",
+      summary: "決勝3カード確定（2027年2月26日・ラバト）：パス1 オーストリア vs エルサルバドル・パス2 ベネズエラ vs 南アフリカ・パス3 ハイチ vs ガーナ。",
     },
     "final-draw": {
       displayDate: "2026年12月11日 · 完了",
@@ -859,10 +859,10 @@ const MILESTONES_COPY: Record<LocalizedLang, Record<string, LocalizedMilestoneCo
       summary: "12月21日（10:00 BRT / 22:00 JST）より全カード対応（ブラジルはPIX可）で販売中。開幕戦・マラカナン決勝含む全64試合の追加枠が30レアル（約5ドル）〜。PMA枠は2027年1月27日まで受付。",
     },
     "playoff-tournament": {
-      displayDate: "2027年2月23日〜3月6日",
-      location: "開催地はFIFAより発表",
-      title: "大陸間プレーオフ最終ラウンド（残り3枠）",
-      summary: "一発勝負の決勝で残り3枠を決定：パス1（オーストリア対エルサルバドル → A組A4）、パス2（ベネズエラ対南アフリカ → D組D4）、パス3（ハイチ対ガーナ → E組E2）。",
+      displayDate: "2027年2月26日（金）",
+      location: "モハメド6世フットボールコンプレックス（モロッコ・ラバト）",
+      title: "ラバト大陸間プレーオフ最終ラウンド（残り3枠）",
+      summary: "2027年2月26日（金）にモロッコ・ラバトで一発勝負の決勝3試合を連続開催（現地時間 / UTC）：13:00（日本時間22:00）パス2 ベネズエラ対南アフリカ（D組D4）、16:30（翌01:30 JST）パス1 オーストリア対エルサルバドル（A組A4）、20:00（翌05:00 JST）パス3 ハイチ対ガーナ（E組E2）。",
     },
     "opening-match": {
       displayDate: "2027年6月24日",
@@ -939,8 +939,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "Kıtalararası Play-Off",
       region: "Kıtalararası Turnuva",
-      decisionDateLabel: "23 Şub – 6 Mar 2027",
-      details: "11 Aralık kurasıyla play-off yollarının grupları kesinleşti: Yol 1 (Avusturya – El Salvador) → A Grubu (A4) · Yol 2 (Venezuela – Güney Afrika) → D Grubu (D4) · Yol 3 (Haiti – Gana) → E Grubu (E2).",
+      decisionDateLabel: "26 Şub 2027 · Rabat",
+      details: "26 Şubat 2027 Cuma günü Mohammed VI Futbol Kompleksi'nde (Rabat, Fas; yerel / UTC) arka arkaya üç final: 13:00 (16:00 TSİ) Yol 2 Venezuela – Güney Afrika → D Grubu (D4) · 16:30 (19:30 TSİ) Yol 1 Avusturya – El Salvador → A Grubu (A4) · 20:00 (23:00 TSİ) Yol 3 Haiti – Gana → E Grubu (E2).",
     },
   },
   pt: {
@@ -989,8 +989,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "Repescagem Mundial",
       region: "Torneio Intercontinental",
-      decisionDateLabel: "23 fev – 6 mar 2027",
-      details: "Grupos definidos no sorteio de 11 dez: Chave 1 (Áustria x El Salvador) → Grupo A (A4) · Chave 2 (Venezuela x África do Sul) → Grupo D (D4) · Chave 3 (Haiti x Gana) → Grupo E (E2).",
+      decisionDateLabel: "26 fev 2027 · Rabat",
+      details: "Rodada tripla na sexta, 26 fev 2027 no Complexo de Futebol Mohammed VI (Rabat, Marrocos; hora local / UTC): 13:00 (10h00 BRT) Chave 2 Venezuela x África do Sul → Grupo D (D4) · 16:30 (13h30 BRT) Chave 1 Áustria x El Salvador → Grupo A (A4) · 20:00 (17h00 BRT) Chave 3 Haiti x Gana → Grupo E (E2).",
     },
   },
   es: {
@@ -1039,8 +1039,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "Repechaje Mundial",
       region: "Torneo Intercontinental",
-      decisionDateLabel: "23 feb – 6 mar 2027",
-      details: "Ubicados en grupos oficiales el 11 dic: Ruta 1 (Austria vs. El Salvador) → Grupo A (A4) · Ruta 2 (Venezuela vs. Sudáfrica) → Grupo D (D4) · Ruta 3 (Haití vs. Ghana) → Grupo E (E2).",
+      decisionDateLabel: "26 feb 2027 · Rabat",
+      details: "Triple jornada el viernes 26 feb 2027 en el Complejo de Fútbol Mohammed VI (Rabat, Marruecos; hora local / UTC): 13:00 (08:00 ET) Ruta 2 Venezuela vs. Sudáfrica → Grupo D (D4) · 16:30 (11:30 ET) Ruta 1 Austria vs. El Salvador → Grupo A (A4) · 20:00 (15:00 ET) Ruta 3 Haití vs. Ghana → Grupo E (E2).",
     },
   },
   fr: {
@@ -1089,8 +1089,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "Barrages Mondiaux",
       region: "Tournoi Intercontinental",
-      decisionDateLabel: "23 fév – 6 mars 2027",
-      details: "Placés dans les groupes officiels le 11 déc. : Voie 1 (Autriche – Salvador) → Groupe A (A4) · Voie 2 (Venezuela – Afrique du Sud) → Groupe D (D4) · Voie 3 (Haïti – Ghana) → Groupe E (E2).",
+      decisionDateLabel: "26 fév. 2027 · Rabat",
+      details: "Trois finales le vendredi 26 fév. 2027 au Complexe Mohammed VI de Football (Rabat, Maroc ; heure locale / UTC) : 13:00 (14h00 CET) Voie 2 Venezuela – Afrique du Sud → Groupe D (D4) · 16:30 (17h30 CET) Voie 1 Autriche – Salvador → Groupe A (A4) · 20:00 (21h00 CET) Voie 3 Haïti – Ghana → Groupe E (E2).",
     },
   },
   de: {
@@ -1139,8 +1139,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "Globale Playoffs",
       region: "Interkontinental-Turnier",
-      decisionDateLabel: "23. Feb – 6. Mär 2027",
-      details: "Am 11. Dez. den offiziellen Gruppen zugelost: Pfad 1 (Österreich – El Salvador) → Gruppe A (A4) · Pfad 2 (Venezuela – Südafrika) → Gruppe D (D4) · Pfad 3 (Haiti – Ghana) → Gruppe E (E2).",
+      decisionDateLabel: "26. Feb. 2027 · Rabat",
+      details: "Drei Endspiele am Freitag, 26. Feb. 2027 im Mohammed-VI.-Fußballkomplex (Rabat, Marokko; Ortszeit / UTC): 13:00 (14:00 MEZ) Pfad 2 Venezuela – Südafrika → Gruppe D (D4) · 16:30 (17:30 MEZ) Pfad 1 Österreich – El Salvador → Gruppe A (A4) · 20:00 (21:00 MEZ) Pfad 3 Haiti – Ghana → Gruppe E (E2).",
     },
   },
   ar: {
@@ -1189,8 +1189,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "الملحق العالمي",
       region: "بطولة بين القارات",
-      decisionDateLabel: "23 فبر – 6 مارس 2027",
-      details: "توزعت مسارات الملحق في قرعة 11 ديسمبر كالتالي: المسار 1 (النمسا ضد السلفادور) ← المجموعة A (A4) · المسار 2 (فنزويلا ضد جنوب أفريقيا) ← المجموعة D (D4) · المسار 3 (هايتي ضد غانا) ← المجموعة E (E2).",
+      decisionDateLabel: "26 فبراير 2027 · الرباط",
+      details: "ثلاث نهائيات يوم الجمعة 26 فبراير 2027 في مركب محمد السادس لكرة القدم بالرباط (التوقيت المحلي / UTC): \u206613:00\u2069 المسار 2 (فنزويلا ضد جنوب أفريقيا) ← المجموعة D (D4) · \u206616:30\u2069 المسار 1 (النمسا ضد السلفادور) ← المجموعة A (A4) · \u206620:00\u2069 المسار 3 (هايتي ضد غانا) ← المجموعة E (E2).",
     },
   },
   ja: {
@@ -1239,8 +1239,8 @@ const CONFEDS_COPY: Record<LocalizedLang, Record<WwcConfederation, LocalizedConf
     PLAYOFF: {
       label: "大陸間PO",
       region: "大陸間プレーオフ大会",
-      decisionDateLabel: "2027年2月23日〜3月6日",
-      details: "12月11日本大会抽選で配置確定：パス1（オーストリア対エルサルバドル）→ A組（A4）・パス2（ベネズエラ対南アフリカ）→ D組（D4）・パス3（ハイチ対ガーナ）→ E組（E2）。",
+      decisionDateLabel: "2027年2月26日 · ラバト",
+      details: "2027年2月26日（金）モハメド6世フットボールコンプレックス（ラバト）で3試合連続開催（現地 / UTC）：13:00（22:00 JST）パス2（ベネズエラ対南アフリカ）→ D組（D4）・16:30（翌01:30 JST）パス1（オーストリア対エルサルバドル）→ A組（A4）・20:00（翌05:00 JST）パス3（ハイチ対ガーナ）→ E組（E2）。",
     },
   },
 };
