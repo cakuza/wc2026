@@ -34,13 +34,13 @@ export function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded border border-line bg-surface-subtle px-3 py-2 text-sm font-semibold text-ink transition hover:bg-hover"
+        className="flex h-9 items-center gap-1 rounded border border-line bg-surface-subtle px-2 py-1.5 text-xs font-semibold text-ink transition hover:bg-hover sm:h-11 sm:gap-2 sm:px-3 sm:py-2 sm:text-sm"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <Flag code={current.flag} name={current.name} width={22} height={16} className="rounded-sm" />
+        <Flag code={current.flag} name={current.name} width={22} height={16} className="shrink-0 rounded-sm" />
         <span>{current.label}</span>
-        <span className="text-xs opacity-60">▾</span>
+        <span className="hidden text-xs opacity-60 sm:inline">▾</span>
       </button>
 
       {open ? (

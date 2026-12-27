@@ -26,7 +26,7 @@ export function ThemeToggle() {
       aria-label={label}
       aria-pressed={isLight}
       title={label}
-      className="group relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-hover hover:border-lineStrong focus:outline-none focus:ring-2 focus:ring-accent"
+      className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-hover hover:border-lineStrong focus:outline-none focus:ring-2 focus:ring-accent sm:h-11 sm:w-11"
     >
       <span className="sr-only">{label}</span>
       {/* Sun icon for light mode / switching to dark mode */}
@@ -57,7 +57,7 @@ export function ThemeToggle() {
         strokeLinecap="round"
         strokeLinejoin="round"
         className={`h-5 w-5 transition-transform duration-300 ${
-          !isLight ? "rotate-0 scale-100 text-slate-200" : "-rotate-90 scale-0 text-white/0"
+          !isLight ? "rotate-0 scale-100 text-ink" : "-rotate-90 scale-0 text-white/0"
         } absolute`}
         aria-hidden="true"
       >

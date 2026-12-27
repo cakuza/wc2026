@@ -76,6 +76,30 @@ export function formatTimeZoneLabel(tz: string): string {
   return tz.replace(/_/g, " ");
 }
 
+const FRIENDLY_TZ_OPTIONS: Record<string, string> = {
+  "America/New_York": "New York · US Eastern (ET)",
+  "America/Chicago": "Chicago · US Central (CT)",
+  "America/Denver": "Denver · US Mountain (MT)",
+  "America/Los_Angeles": "Los Angeles · US Pacific (PT)",
+  "America/Mexico_City": "Mexico City (CST)",
+  "America/Sao_Paulo": "Brasília · São Paulo (BRT · UTC-3)",
+  "Europe/London": "London · UK (GMT/BST)",
+  "Europe/Paris": "Paris · Central Europe (CET)",
+  "Europe/Berlin": "Berlin · Central Europe (CET)",
+  "Europe/Istanbul": "İstanbul (TRT · UTC+3)",
+  "Africa/Johannesburg": "Johannesburg (SAST · UTC+2)",
+  "Asia/Dubai": "Dubai (GST · UTC+4)",
+  "Asia/Tokyo": "Tokyo (JST · UTC+9)",
+  "Asia/Seoul": "Seoul (KST · UTC+9)",
+  "Australia/Sydney": "Sydney (AEST · UTC+10)",
+  UTC: "UTC (Rabat · UTC+0)",
+};
+
+/** Friendly human-readable option label for timezone dropdowns. */
+export function formatFriendlyTimeZoneOption(tz: string): string {
+  return FRIENDLY_TZ_OPTIONS[tz] ?? formatTimeZoneLabel(tz);
+}
+
 /** Kickoff time in the given timezone, 24h, e.g. "22:00" */
 export function formatKickoffTime(date: Date, tz: string): string {
   return new Intl.DateTimeFormat("en-GB", {

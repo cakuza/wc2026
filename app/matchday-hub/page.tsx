@@ -47,8 +47,8 @@ export default function MatchdayHubPage() {
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
             For upcoming FIFA tournament planning, switch to our 2027 Brazil hub — featuring
             official Groups A–H and the complete 64-match schedule from the December 11 Final Draw,
-            an interactive knockout bracket predictor, all 29 confirmed teams plus the 3 Feb–Mar
-            2027 play-off paths, an 8-city Brazilian host stadium &amp; June–July climate matrix,
+            an interactive knockout bracket predictor, all 29 confirmed teams plus the 3 February 26,
+            2027 Rabat play-off finals, an 8-city Brazilian host stadium &amp; June–July climate matrix,
             and an official FIFA.com/tickets (Phase 3 General Sale &amp; PMA Supporter Tickets — 1,097,053 sold)
             &amp; Brazilian Real (BRL) travel guide in eight languages.
           </p>

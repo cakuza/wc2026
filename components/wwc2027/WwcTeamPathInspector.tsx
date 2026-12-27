@@ -7,7 +7,7 @@ import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import type { Lang } from "@/lib/i18n";
-import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
+import { COMMON_TIMEZONES, formatFriendlyTimeZoneOption } from "@/lib/timezone";
 import { getTeamTournamentPath } from "@/lib/wwc2027/calendarIcs";
 import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import type { SimTeam } from "@/lib/wwc2027/drawSimulator";
@@ -262,10 +262,10 @@ export function WwcTeamPathInspector() {
       timeZone !== BRAZIL_HOST_TIMEZONE &&
       !COMMON_TIMEZONES.includes(timeZone)
     ) {
-      list.push({ value: timeZone, label: formatTimeZoneLabel(timeZone) });
+      list.push({ value: timeZone, label: formatFriendlyTimeZoneOption(timeZone) });
     }
     for (const tz of COMMON_TIMEZONES) {
-      list.push({ value: tz, label: formatTimeZoneLabel(tz) });
+      list.push({ value: tz, label: formatFriendlyTimeZoneOption(tz) });
     }
     return list;
   }, [gp.tzBrazilOption, mounted, timeZone]);

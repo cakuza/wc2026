@@ -513,6 +513,8 @@ export function MatchDetail({
                 </ul>
               ) : missingGoalText ? (
                 <p className="text-[13px] text-faint">{missingGoalText}</p>
+              ) : isConfirmedFinished && homeScore === 0 && awayScore === 0 ? (
+                <p className="text-[13px] text-faint">No goals scored</p>
               ) : (
                 <p className="text-[13px] text-faint">Match events unavailable</p>
               )}

@@ -175,7 +175,10 @@ export function TeamDetail({
       </Link>
 
       {/* ── COUNTRY ROAD HERO ───────────────────────────────────────────── */}
-      <div className="relative mt-4 h-[380px] overflow-hidden rounded-2xl sm:h-[420px]">
+      <div
+        data-dark-surface="true"
+        className="relative mt-4 h-[380px] overflow-hidden rounded-2xl sm:h-[420px]"
+      >
         {/* Flag background — slightly zoomed so it fills edge-to-edge */}
         <div
           className="absolute inset-0"
@@ -265,7 +268,7 @@ export function TeamDetail({
            );
          })() : <p className="mt-1 font-heading text-sm font-extrabold text-ink">—</p>}</div>
          <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Next match</p>{nextListedMatch ? <Link href={`/matches/${matchSlug(nextListedMatch)}`} className="mt-1 block font-heading text-sm font-extrabold text-accentText hover:text-ink">{fixtureStage(nextListedMatch)}: {nextFixtureLabel}</Link> : <p className="mt-1 font-heading text-sm font-extrabold text-ink">{noNextMatchLabel}</p>}</div>
-         <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Tournament record</p><p className="mt-1 font-heading text-sm font-extrabold text-ink">{form.wins}-{form.draws}-{form.losses}{form.shootoutWins > 0 ? ` (${form.shootoutWins} pen W)` : ""}{form.shootoutLosses > 0 ? ` (${form.shootoutLosses} pen L)` : ""} <span className="text-faint">GF {form.goalsFor} GA {form.goalsAgainst} CS {form.cleanSheets}</span></p></div>
+         <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Tournament record</p><p className="mt-1 font-heading text-sm font-extrabold text-ink">{form.wins}-{form.draws}-{form.losses}{form.shootoutWins > 0 ? ` (${form.shootoutWins} pen W)` : ""}{form.shootoutLosses > 0 ? ` (${form.shootoutLosses} pen L)` : ""} <span className="text-faint"><abbr title="Goals For" className="no-underline">GF</abbr> {form.goalsFor} <abbr title="Goals Against" className="no-underline">GA</abbr> {form.goalsAgainst} <abbr title="Clean Sheets" className="no-underline">CS</abbr> {form.cleanSheets}</span></p></div>
        </section> : null}
        {hasKnockoutJourney && leadingScorers.length > 0 ? <section className="mt-3 rounded-xl border border-line bg-surface px-4 py-3"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Leading scorers</p><p className="mt-1 text-sm text-ink">{leadingScorers.map(([player, goals]) => `${player} (${goals})`).join(" · ")}</p></section> : null}
 

@@ -505,7 +505,20 @@ export function MatchCenterContent({
           */}
 
           <section>
-            <h2 className="mb-3 font-heading text-[11px] font-bold uppercase tracking-widest text-faint">Quarterfinal Results</h2>
+            <h2 className="mb-3 font-heading text-[11px] font-bold uppercase tracking-widest text-faint">
+              {(
+                {
+                  en: "Quarterfinal Results",
+                  tr: "Çeyrek Final Sonuçları",
+                  es: "Resultados de Cuartos de Final",
+                  fr: "Résultats des Quarts de Finale",
+                  de: "Viertelfinal-Ergebnisse",
+                  pt: "Resultados das Quartas de Final",
+                  ar: "نتائج ربع النهائي",
+                  ja: "準々決勝 結果",
+                } as Record<string, string>
+              )[lang] ?? "Quarterfinal Results"}
+            </h2>
             <div className="flex flex-col gap-1">
               {phaseSnapshot.completedPreviousRound.map(renderRow)}
             </div>

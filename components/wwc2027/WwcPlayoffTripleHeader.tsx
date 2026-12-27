@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
+import { useTimezone } from "@/components/TimezoneProvider";
 import type { Lang } from "@/lib/i18n";
 import { PLAYOFF_PATHS, type PlayoffPathId } from "@/lib/wwc2027/bracketPredictor";
 import { getOfficialWwcDraw, type SimGroupLetter } from "@/lib/wwc2027/drawSimulator";
@@ -362,6 +363,7 @@ function formatUtcInZone(utcIso: string, timeZone: string, lang: Lang): string {
 
 export function WwcPlayoffTripleHeader() {
   const { lang } = useLang();
+  const { timeZone: sharedTz, setTimeZone: setSharedTz } = useTimezone();
   const pathname = usePathname();
   const routeLang = extractLangFromPathname(pathname);
   const groupsHref = routeLang
@@ -389,7 +391,7 @@ export function WwcPlayoffTripleHeader() {
   }, []);
 
   const officialDraw = useMemo(() => getOfficialWwcDraw(), []);
-  const activeTimeZone = selectedTz === "VIEWER" ? viewerTz : selectedTz;
+  const activeTimeZone = selectedTz === "VIEWER" ? (sharedTz || viewerTz) : selectedTz;
 
   return (
     <section
@@ -431,11 +433,17 @@ export function WwcPlayoffTripleHeader() {
             <select
               id="rabat-tz-select"
               value={selectedTz}
-              onChange={(e) => setSelectedTz(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSelectedTz(val);
+                if (val !== "VIEWER") {
+                  setSharedTz(val);
+                }
+              }}
               className="rounded-md border border-lineStrong bg-surface px-3 py-2 text-xs font-semibold text-ink focus:border-accent focus:outline-none"
             >
               <option value="VIEWER">
-                {copy.tzViewer} {mounted ? `(${viewerTz})` : "(UTC)"}
+                {copy.tzViewer} {mounted ? `(${sharedTz || viewerTz})` : "(UTC)"}
               </option>
               <option value="UTC">{TZ_PRESET_LABELS[lang].utc}</option>
               <option value="America/Sao_Paulo">{TZ_PRESET_LABELS[lang].brasilia}</option>
@@ -542,28 +550,28 @@ export function WwcPlayoffTripleHeader() {
                       >
                         <div className="flex w-full items-center justify-between gap-1.5">
                           <Flag code={opt.code} name={optName} width={28} height={19} />
-                          <span dir="ltr" className="rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-[9.5px] font-bold uppercase text-faint tabular-nums">
-                            #{opt.rank}
-                          </span>
+                          <div className="flex items-center gap-1">
+                            <span className="font-heading text-[9px] font-bold uppercase tracking-wider text-faint">
+                              {opt.confed}
+                            </span>
+                            <span dir="ltr" className="rounded bg-surfaceRaised px-1.5 py-0.5 font-heading text-[9.5px] font-bold uppercase text-faint tabular-nums">
+                              #{opt.rank}
+                            </span>
+                          </div>
                         </div>
                         <div className="mt-2 min-w-0 w-full">
                           <p className="truncate font-heading text-xs font-black uppercase tracking-wide text-ink">
                             {optName}
                           </p>
-                          <div className="mt-1.5 flex items-center justify-between gap-1">
-                            <span className="font-heading text-[9.5px] font-bold uppercase tracking-wider text-faint">
-                              {opt.confed}
-                            </span>
-                            <span
-                              className={`rounded px-1.5 py-0.5 font-heading text-[9.5px] font-extrabold uppercase tracking-wider ${
-                                isSelected
-                                  ? "bg-accent text-onAccent"
-                                  : "border border-lineStrong bg-surfaceRaised text-muted"
-                              }`}
-                            >
-                              {isSelected ? copy.selectedPill : copy.previewPill}
-                            </span>
-                          </div>
+                          <span
+                            className={`mt-1.5 block w-full truncate whitespace-nowrap rounded px-1.5 py-0.5 text-center font-heading text-[9.5px] font-extrabold uppercase tracking-wider ${
+                              isSelected
+                                ? "bg-accent text-onAccent"
+                                : "border border-lineStrong bg-surfaceRaised text-muted"
+                            }`}
+                          >
+                            {isSelected ? copy.selectedPill : copy.previewPill}
+                          </span>
                         </div>
                       </button>
                     );

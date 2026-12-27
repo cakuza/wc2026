@@ -8,6 +8,16 @@ import type { StandingRow } from "@/lib/groupStandings";
 
 const COLS = ["P", "W", "D", "L", "GF", "GA", "GD"] as const;
 
+const COL_TITLES: Record<(typeof COLS)[number], string> = {
+  P: "Played",
+  W: "Won",
+  D: "Drawn",
+  L: "Lost",
+  GF: "Goals For",
+  GA: "Goals Against",
+  GD: "Goal Difference",
+};
+
 type ColKey = (typeof COLS)[number];
 
 function colValue(col: ColKey, row: StandingRow): number {
@@ -74,12 +84,20 @@ export function StandingsTable({
               <th className="px-3 py-3 text-start font-semibold">#</th>
               <th className="px-2 py-3 text-start font-semibold" />
               {COLS.map((c) => (
-                <th key={c} className="px-2 py-3 text-center font-semibold">
-                  {c}
+                <th
+                  key={c}
+                  title={COL_TITLES[c]}
+                  className="px-2 py-3 text-center font-semibold"
+                >
+                  <abbr title={COL_TITLES[c]} className="no-underline">
+                    {c}
+                  </abbr>
                 </th>
               ))}
-              <th className="px-3 py-3 text-center font-semibold text-muted">
-                {t("lbl_pts")}
+              <th title="Points" className="px-3 py-3 text-center font-semibold text-muted">
+                <abbr title="Points" className="no-underline">
+                  {t("lbl_pts")}
+                </abbr>
               </th>
             </tr>
           </thead>
@@ -153,6 +171,11 @@ export function StandingsTable({
           </tbody>
         </table>
       </div>
+
+      {/* ── Table abbreviation key ───────────────────────────────────────── */}
+      <p className="border-t border-line bg-canvas/40 px-4 py-2 text-[11px] leading-relaxed text-faint">
+        P = Played · W = Won · D = Drawn · L = Lost · GF = Goals For · GA = Goals Against · GD = Goal Difference · Pts = Points
+      </p>
 
       {/* ── Qualification legend ─────────────────────────────────────────── */}
       {showQualInfo && (
