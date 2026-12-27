@@ -355,7 +355,7 @@ function formatCompactRemaining(
   lang: Lang,
 ): string {
   const diff = Math.max(0, new Date(targetIso).getTime() - nowMs);
-  if (diff <= 0) return wwc.spotCdExpired;
+  if (diff <= 0) return wwc.hubCdOpenerExpired;
   const totalMin = Math.floor(diff / 60000);
   const days = Math.floor(totalMin / 1440);
   const hrs = Math.floor((totalMin % 1440) / 60);

@@ -19,7 +19,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How many teams have qualified for the 2027 Women's World Cup?",
-    a: "Following the 11 December 2026 Final Draw, 29 of the 32 teams are confirmed across Groups A–H — including host Brazil, defending champions Spain, USA, England, Germany, Japan, France, Canada, and debutants Iceland, Algeria, and Malawi. The final 3 spots (A4, D4, and E2) are decided in the 23 February – 6 March 2027 Inter-Confederation Play-Offs (Austria vs. El Salvador, Venezuela vs. South Africa, and Haiti vs. Ghana).",
+    a: "Following the 11 December 2026 Final Draw, 29 of the 32 teams are confirmed across Groups A–H — including host Brazil, defending champions Spain, USA, England, Germany, Japan, France, Canada, and debutants Iceland, Algeria, and Malawi. The final 3 spots (A4, D4, and E2) are decided in the single-day FIFA Play-Off Tournament finals on Friday, 26 February 2027 at the Mohammed VI Football Complex in Rabat, Morocco (Venezuela vs. South Africa at 13:00 UTC, Austria vs. El Salvador at 16:30 UTC, and Haiti vs. Ghana at 20:00 UTC).",
   },
   {
     q: "How many teams competed in the 2026 Men's World Cup?",

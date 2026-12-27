@@ -68,6 +68,13 @@ html[data-theme="light"] {
   --color-wwc-gold: 161 98 7;
 }
 
+[data-dark-surface="true"] {
+  --color-ink: 255 255 255;
+  --color-muted: 214 224 238;
+  --color-faint: 186 200 222;
+  --color-accent-text: 255 148 164;
+}
+
 html {
   scroll-padding-top: 6.5rem;
 }

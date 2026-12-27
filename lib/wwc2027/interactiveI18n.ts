@@ -535,7 +535,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `Pot ${p}`,
     simAdvOddsLabel: "Adv%",
     simFootnote:
-      "Uses the official Dec 7, 2026 FIFA Women's World Ranking pots (29 confirmed teams + 3 Pot 4 play-off spots). Each % is a team's Elo chance to finish in the top 2 of its group (sum = 200%).",
+      "Uses the official Dec 7, 2026 FIFA Women's World Ranking pots (29 confirmed teams + 3 Pot 4 play-off spots). Each % is a team's Elo rating probability of finishing in the top 2 of its 4-team group (two qualifiers advance per group, so the four odds total 200%).",
     simPlayoffWinnerPrefix: "Play-Off Winner",
 
     koBtnRun: "Simulate Knockout Bracket →",
@@ -650,7 +650,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     simPotSlot: (p) => `${p}. Torba`,
     simAdvOddsLabel: "Tur%",
     simFootnote:
-      "7 Aralık 2026 resmi FIFA Kadınlar Dünya Sıralaması torbalarıyla çalışır (29 kesinleşen takım + 4. Torba'da 3 play-off kontenjanı). Tur % oranı grupta ilk 2 şansını gösterir (toplam %200).",
+      "7 Aralık 2026 resmi FIFA Kadınlar Dünya Sıralaması torbalarıyla çalışır (29 kesinleşen takım + 4. Torba'da 3 play-off kontenjanı). Her % oranı takımın Elo güç puanına göre 4'lü grupta ilk 2'ye girme olasılığını gösterir (her gruptan 2 takım çıktığı için dört oranın toplamı %200 eder).",
     simPlayoffWinnerPrefix: "Play-Off Galibi",
 
     koBtnRun: "Bu Kuradan Eleme Ağacını Simüle Et →",

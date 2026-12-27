@@ -109,8 +109,8 @@ export default function WomensWorldCup2027HubPage() {
       url: "https://www.fifa.com/tickets",
       price: 30,
       priceCurrency: "BRL",
-      availability: "https://schema.org/PreOrder",
-      validFrom: "2026-12-14T10:00:00-03:00",
+      availability: "https://schema.org/InStock",
+      validFrom: "2026-12-21T10:00:00-03:00",
     },
     organizer: {
       "@type": "Organization",

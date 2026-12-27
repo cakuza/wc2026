@@ -164,7 +164,7 @@ function EditionToggle({
         title={label2027}
         onClick={() => onSelect("2027")}
         className={`whitespace-nowrap rounded font-heading font-extrabold uppercase tracking-wider transition ${
-          compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
+          compact ? "px-1.5 py-0.5 text-[9.5px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
         } ${
           edition === "2027"
             ? "bg-accent text-onAccent shadow-sm"
@@ -179,7 +179,7 @@ function EditionToggle({
         title={label2026}
         onClick={() => onSelect("2026")}
         className={`whitespace-nowrap rounded font-heading font-extrabold uppercase tracking-wider transition ${
-          compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
+          compact ? "px-1.5 py-0.5 text-[9.5px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
         } ${
           edition === "2026"
             ? "bg-accent text-onAccent shadow-sm"
@@ -414,22 +414,34 @@ function MobileDrawer({
               </Link>
             </>
           ) : (
-            drawer2026Links.map((l) => {
-              const active = isActive(pathname, l.href);
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  onClick={onClose}
-                  aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide transition ${
-                    active ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              );
-            })
+            <>
+              {drawer2026Links.map((l) => {
+                const active = isActive(pathname, l.href);
+                return (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={onClose}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide transition ${
+                      active ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/faq"
+                onClick={onClose}
+                aria-current={isActive(pathname, "/faq") ? "page" : undefined}
+                className={`flex min-h-[44px] items-center rounded-lg px-4 font-heading text-sm font-bold uppercase tracking-wide transition ${
+                  isActive(pathname, "/faq") ? "bg-accent text-onAccent" : "text-muted hover:bg-hover hover:text-ink"
+                }`}
+              >
+                FAQ
+              </Link>
+            </>
           )}
         </nav>
       </div>
@@ -496,12 +508,10 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
 
   const isMoreActive =
     edition === "2027"
-      ? strippedPathname === "/womens-world-cup-2027/tickets" ||
-        strippedPathname === "/womens-world-cup-2027/stadiums" ||
+      ? strippedPathname === "/womens-world-cup-2027/stadiums" ||
         strippedPathname === "/womens-world-cup-2027/draw" ||
         strippedPathname === "/womens-world-cup-2027/winners-history"
-      : isActive(pathname, "/today") ||
-        isActive(pathname, "/schedule") ||
+      : isActive(pathname, "/schedule") ||
         isActive(pathname, "/world-cup-schedule-local-time") ||
         isActive(pathname, "/matchday-hub") ||
         isActive(pathname, "/quiz") ||
@@ -519,8 +529,8 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
 
   return (
     <header className="sticky top-0 z-40 border-b-[3px] border-accent bg-header">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-4">
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 lg:gap-3.5 xl:gap-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-1 px-2 sm:gap-4 sm:px-4">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-3 lg:gap-3.5 xl:gap-4">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-1.5"
@@ -531,7 +541,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
               }
             }}
           >
-            <span className="whitespace-nowrap font-heading text-[13.5px] font-extrabold tracking-tight text-ink sm:text-lg xl:text-xl">
+            <span className="whitespace-nowrap font-heading text-[12.5px] font-extrabold tracking-tight text-ink sm:text-lg xl:text-xl">
               WorldCupMatchDay
             </span>
           </Link>
@@ -570,9 +580,9 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                   const visClass =
                     idx < 4
                       ? "inline-flex "
-                      : idx < 6
+                      : idx < 7
                         ? "hidden xl:inline-flex "
-                        : "hidden ";
+                        : "hidden 2xl:inline-flex ";
                   return (
                     <Link
                       key={l.href}
@@ -595,9 +605,9 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
                   const visClass =
                     idx < 4
                       ? "inline-flex "
-                      : idx < 6
+                      : idx < 7
                         ? "hidden xl:inline-flex "
-                        : "hidden ";
+                        : "hidden 2xl:inline-flex ";
                   return (
                     <Link
                       key={l.href}
@@ -632,7 +642,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
           </nav>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <div className="hidden sm:block">
             <QuickSearch />
           </div>
@@ -645,7 +655,7 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
             aria-haspopup="dialog"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
-            className="flex h-10 w-10 items-center justify-center rounded border border-line bg-hover text-ink transition hover:border-lineStrong lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded border border-line bg-hover text-ink transition hover:border-lineStrong sm:h-10 sm:w-10 lg:hidden"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden>
               <path d="M4 6h16M4 12h16M4 18h16" />

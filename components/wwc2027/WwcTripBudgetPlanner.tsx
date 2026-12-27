@@ -115,13 +115,13 @@ const COPY: Record<Lang, RouteExplorerCopy> = {
     party1to4: "1–4 Supporters",
     party5to10: "5–10 Supporters",
     pmaRule1to4:
-      "1–4 Fans: Eligible for both PMA National Supporter Sections (capped at 4 tickets/match, open until Jan 27, 2027) and Phase 3 General Public Sales (open until Mar 23, 2027).",
+      "1–4 Fans: Eligible for both PMA (Participating Member Association) National Supporter Sections (capped at 4 tickets/match, open until Jan 27, 2027) and Phase 3 General Public Sales (open until Mar 23, 2027).",
     pmaRule5to10:
       "5–10 Fans: PMA Supporter quotas cap orders at 4 tickets/match — families or groups of 5–10 should book together via Phase 3 General Public Sales (up to 10 tickets/match, 100/household).",
     routeMapTitle: (team, grp) => `${team} · Group ${grp} Host-City Route`,
     totalDistLabel: "Inter-City Air Distance",
     hopsCountLabel: (h) => (h === 1 ? "1 domestic flight" : `${h} domestic flights`),
-    matchdayBadge: (md) => `MD${md}`,
+    matchdayBadge: (md) => `Match ${md}`,
     vsPrefix: (opp) => `vs. ${opp}`,
     sameCityStay: "Same host city (0 km hop)",
     rioSpShuttleNote: (km) =>
@@ -155,7 +155,7 @@ const COPY: Record<Lang, RouteExplorerCopy> = {
     party1to4: "1–4 Taraftar",
     party5to10: "5–10 Taraftar",
     pmaRule1to4:
-      "1–4 Kişi: Hem PMA Milli Takım Tribünü kotasına (maç başı en fazla 4 bilet, 27 Ocak 2027'ye kadar açık) hem de 3. Aşama Genel Satış'a (23 Mart'a kadar) uygundur.",
+      "1–4 Kişi: Hem PMA (Katılımcı Futbol Federasyonu) Milli Takım Tribünü kotasına (maç başı en fazla 4 bilet, 27 Ocak 2027'ye kadar açık) hem de 3. Aşama Genel Satış'a (23 Mart'a kadar) uygundur.",
     pmaRule5to10:
       "5–10 Kişi: PMA Milli Takım kotası maç başı 4 biletle sınırlıdır — 5–10 kişilik aile ve gruplar maç başı 10 bilet (hane başı 100) hakkı veren 3. Aşama Genel Satış'tan birlikte almalıdır.",
     routeMapTitle: (team, grp) => `${team} · ${grp} Grubu Resmi Şehir Rotası`,
@@ -241,7 +241,7 @@ const COPY: Record<Lang, RouteExplorerCopy> = {
     routeMapTitle: (team, grp) => `${team} · Ruta Oficial en el Grupo ${grp}`,
     totalDistLabel: "Distancia Aérea entre Sedes",
     hopsCountLabel: (h) => (h === 1 ? "1 vuelo interno" : `${h} vuelos internos`),
-    matchdayBadge: (md) => `J${md}`,
+    matchdayBadge: (md) => `Partido ${md}`,
     vsPrefix: (opp) => `vs. ${opp}`,
     sameCityStay: "Misma ciudad sede (0 km)",
     rioSpShuttleNote: (km) =>
@@ -281,7 +281,7 @@ const COPY: Record<Lang, RouteExplorerCopy> = {
     routeMapTitle: (team, grp) => `${team} · Parcours Officiel Groupe ${grp}`,
     totalDistLabel: "Distance Aérienne Interne",
     hopsCountLabel: (h) => (h === 1 ? "1 vol domestique" : `${h} vols domestiques`),
-    matchdayBadge: (md) => `J${md}`,
+    matchdayBadge: (md) => `Match ${md}`,
     vsPrefix: (opp) => `contre ${opp}`,
     sameCityStay: "Même ville hôte (0 km)",
     rioSpShuttleNote: (km) =>
@@ -321,7 +321,7 @@ const COPY: Record<Lang, RouteExplorerCopy> = {
     routeMapTitle: (team, grp) => `${team} · Spielort-Route Gruppe ${grp}`,
     totalDistLabel: "Inlands-Flugdistanz",
     hopsCountLabel: (h) => (h === 1 ? "1 Inlandsflug" : `${h} Inlandsflüge`),
-    matchdayBadge: (md) => `ST${md}`,
+    matchdayBadge: (md) => `Spiel ${md}`,
     vsPrefix: (opp) => `gg. ${opp}`,
     sameCityStay: "Gleicher Spielort (0 km)",
     rioSpShuttleNote: (km) =>

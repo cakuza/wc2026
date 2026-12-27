@@ -49,7 +49,7 @@ export function TeamsDirectory({
   const explanationCopy = (() => {
     switch (filter) {
       case "FINALISTS":
-        return "The two finalist teams competing for the World Cup trophy.";
+        return "The two finalist teams that contested the 2026 World Cup Final.";
       case "ACTIVE_KNOCKOUT":
         return "Active teams that still have a match remaining in the tournament.";
       case "ELIMINATED_KNOCKOUT":
