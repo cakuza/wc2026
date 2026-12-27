@@ -16,6 +16,7 @@ import {
   BRAZIL_HOST_TIMEZONE,
   WWC2027_GROUP_FIXTURES,
   WWC2027_KNOCKOUT_FIXTURES,
+  formatKnockoutSeedCode,
   formatScheduleDate,
   formatViewerLocalKickoff,
   getWwcGroupsPageCopy,
@@ -138,8 +139,8 @@ export function WwcScheduleView() {
         dateIso: kf.dateIso,
         kickoffBrt: kf.kickoffBrt,
         badge: gp.roundLabels[kf.round],
-        homeFallback: kf.homeCode,
-        awayFallback: kf.awayCode,
+        homeFallback: formatKnockoutSeedCode(kf.homeCode, lang),
+        awayFallback: formatKnockoutSeedCode(kf.awayCode, lang),
         stadium: kf.stadium,
         city: kf.city,
         stadiumSlug: kf.stadiumSlug,
@@ -151,7 +152,7 @@ export function WwcScheduleView() {
       return cmp !== 0 ? cmp : a.matchNumber - b.matchNumber;
     });
     return rows;
-  }, [officialDraw, gp, ui, stadiumSlugByCity, formatSimTeam]);
+  }, [officialDraw, gp, ui, stadiumSlugByCity, formatSimTeam, lang]);
 
   const sortedTeams = useMemo(() => {
     return [...WWC2027_QUALIFIED_TEAMS].sort((a, b) =>

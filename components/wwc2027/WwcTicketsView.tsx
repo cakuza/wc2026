@@ -7,6 +7,7 @@ import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
+import { WwcTripBudgetPlanner } from "@/components/wwc2027/WwcTripBudgetPlanner";
 import type { Lang } from "@/lib/i18n";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcTicketsCopy } from "@/lib/wwc2027/ticketsData";
@@ -43,12 +44,12 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPriceLabel: "Category 3 Start",
     kpiPriceVal: "BRL 30 (~$5)",
     kpiPriceSub: "Half-price meia-entrada BRL 15+",
-    kpiPhase3Label: "Phase 3 & PMA Sale",
+    kpiPhase3Label: "Phase 3 & Fan Sections",
     kpiPhase3Val: "Open Now",
     kpiPhase3Sub: "Till Mar 23 (PMA Jan 27) · All cards",
-    kpiPayLabel: "Order Cap & Methods",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "Max/match & household · Visa/MC/PIX",
+    kpiPayLabel: "Order Limit & Cards",
+    kpiPayVal: "Max 10",
+    kpiPaySub: "10/match · 100/home · Visa/MC/PIX",
   },
   tr: {
     stadiumAlt: "2027 Brezilya Açılış ve Final stadyumu Rio de Janeiro Maracanã",
@@ -61,12 +62,12 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPriceLabel: "3. Kategori Başlangıç",
     kpiPriceVal: "R$ 30 (~5 $)",
     kpiPriceSub: "Yarı fiyat meia-entrada R$ 15+",
-    kpiPhase3Label: "3. Aşama & PMA",
+    kpiPhase3Label: "3. Aşama & Milli Tribün",
     kpiPhase3Val: "Şu An Açık",
     kpiPhase3Sub: "23 Mar'a dek (PMA 27 Oca) · Tüm kartlar",
     kpiPayLabel: "Bilet Sınırı ve Ödeme",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "Maç / hane limiti · Visa/MC/PIX",
+    kpiPayVal: "Maks. 10",
+    kpiPaySub: "10/maç · 100/hane · Visa/MC/PIX",
   },
   pt: {
     stadiumAlt: "Estádio do Maracanã no Rio de Janeiro, palco da Abertura e Final de 2027",
@@ -83,8 +84,8 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPhase3Val: "Aberta Agora",
     kpiPhase3Sub: "Até 23 Mar (PMA 27 Jan) · Cartões/PIX",
     kpiPayLabel: "Limite e Pagamento",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "Por jogo / família · Visa/MC/PIX",
+    kpiPayVal: "Até 10",
+    kpiPaySub: "10/jogo · 100/família · Visa/MC/PIX",
   },
   es: {
     stadiumAlt: "Estádio do Maracanã en Río de Janeiro, sede del debut y la Final 2027",
@@ -101,8 +102,8 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPhase3Val: "Abierta",
     kpiPhase3Sub: "Hasta 23 Mar (PMA 27 Ene) · Todas",
     kpiPayLabel: "Límite y Pagos",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "Por partido / hogar · Visa/MC/PIX",
+    kpiPayVal: "Máx. 10",
+    kpiPaySub: "10/partido · 100/hogar · Visa/MC/PIX",
   },
   fr: {
     stadiumAlt: "Estádio do Maracanã à Rio de Janeiro, stade d'ouverture et de la finale 2027",
@@ -119,8 +120,8 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPhase3Val: "Ouverte",
     kpiPhase3Sub: "Jusqu'au 23 mars (PMA 27 janv.)",
     kpiPayLabel: "Plafond & Paiements",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "Par match / foyer · Visa/MC/PIX",
+    kpiPayVal: "Max 10",
+    kpiPaySub: "10/match · 100/foyer · Visa/MC/PIX",
   },
   de: {
     stadiumAlt: "Estádio do Maracanã in Rio de Janeiro, Stadion für Eröffnung und Finale 2027",
@@ -137,8 +138,8 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPhase3Val: "Jetzt Offen",
     kpiPhase3Sub: "Bis 23. Mär (PMA 27. Jan) · Alle Karten",
     kpiPayLabel: "Limit & Zahlung",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "Pro Spiel / Haushalt · Visa/MC/PIX",
+    kpiPayVal: "Max. 10",
+    kpiPaySub: "10/Spiel · 100/Haushalt · Visa/MC/PIX",
   },
   ar: {
     stadiumAlt: "ملعب ماراكانا في ريو دي جانيرو، مستضيف الافتتاح ونهائي 2027",
@@ -155,8 +156,8 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPhase3Val: "مفتوح الآن",
     kpiPhase3Sub: "حتى 23 مارس (PMA 27 يناير)",
     kpiPayLabel: "الحد الأقصى والدفع",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "للمباراة / الأسرة · Visa/MC/PIX",
+    kpiPayVal: "10 تذاكر",
+    kpiPaySub: "10 للمباراة / 100 للأسرة · Visa/MC",
   },
   ja: {
     stadiumAlt: "2027年女子W杯の開幕戦・決勝会場エスタジオ・ド・マラカナン",
@@ -173,8 +174,8 @@ const TICKETS_VISUAL_META: Record<Lang, TicketsVisualMeta> = {
     kpiPhase3Val: "販売中",
     kpiPhase3Sub: "3/23まで（PMA 1/27）全カード対応",
     kpiPayLabel: "購入上限・決済",
-    kpiPayVal: "10 / 100",
-    kpiPaySub: "1試合/1世帯上限 · Visa/MC/PIX",
+    kpiPayVal: "最大10枚",
+    kpiPaySub: "1試合10枚・1世帯100枚 · Visa/MC",
   },
 };
 
@@ -494,6 +495,9 @@ export function WwcTicketsView() {
           ))}
         </div>
       </section>
+
+      {/* Interactive 100% Factual Brazil 3-City Team Flight Route, Distance & Climate Map (placed BELOW Official Sales Phases & Buyer Rules) */}
+      <WwcTripBudgetPlanner />
 
       {/* Brazil Currency (BRL) & Travel Essentials */}
       <section aria-labelledby="wwc-tickets-travel-heading" className="mt-9">

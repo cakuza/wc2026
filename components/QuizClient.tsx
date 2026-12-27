@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/LanguageProvider";
+import type { Lang } from "@/lib/i18n";
 import type { QuizQuestion } from "@/lib/quiz";
 import { QUIZ_I18N } from "@/lib/quizI18n";
 
@@ -20,13 +21,81 @@ function buildDeck(questions: QuizQuestion[]): QuizQuestion[] {
   return questions.map((q) => ({ ...q, options: shuffle(q.options) }));
 }
 
-// Result tiers by score (playful, English copy as specified).
-function resultTier(score: number): { emoji: string; title: string; sub: string } {
-  if (score >= 10) return { emoji: "🏆", title: "World Cup Mastermind", sub: "You know everything about the beautiful game" };
-  if (score >= 8) return { emoji: "⚽", title: "Cup Historian", sub: "Impressive football knowledge" };
-  if (score >= 6) return { emoji: "🎯", title: "Group Stage Regular", sub: "Solid but room to grow" };
-  if (score >= 4) return { emoji: "📺", title: "Casual Fan", sub: "You watch but don’t deep dive" };
-  return { emoji: "🌍", title: "First Timer", sub: "Time to study up!" };
+const QUIZ_TIERS: Record<
+  Lang,
+  readonly [
+    { title: string; sub: string },
+    { title: string; sub: string },
+    { title: string; sub: string },
+    { title: string; sub: string },
+    { title: string; sub: string },
+  ]
+> = {
+  en: [
+    { title: "World Cup Mastermind", sub: "You know everything about the beautiful game" },
+    { title: "Cup Historian", sub: "Impressive football knowledge" },
+    { title: "Group Stage Regular", sub: "Solid — with room to grow" },
+    { title: "Casual Fan", sub: "You follow the highlights" },
+    { title: "First Timer", sub: "Time to explore the tournament archives!" },
+  ],
+  tr: [
+    { title: "Dünya Kupası Dehası", sub: "Turnuva tarihine tamamen hâkimsin" },
+    { title: "Kupa Tarihçisi", sub: "Çok etkileyici bir futbol bilgisi" },
+    { title: "Grup Aşaması Müdavimi", sub: "Gayet sağlam bir performans" },
+    { title: "Turnuva Takipçisi", sub: "Önemli anları kaçırmıyorsun" },
+    { title: "Yeni Başlayan", sub: "Turnuva arşivini keşfetme zamanı!" },
+  ],
+  es: [
+    { title: "Maestro del Mundial", sub: "Lo sabes todo sobre la Copa del Mundo" },
+    { title: "Historiador Mundialista", sub: "Conocimiento futbolístico impresionante" },
+    { title: "Habitual de Fase de Grupos", sub: "Buen nivel con margen para subir" },
+    { title: "Aficionado Casual", sub: "Sigues los grandes momentos" },
+    { title: "Debutante", sub: "¡Hora de explorar el archivo del Mundial!" },
+  ],
+  fr: [
+    { title: "Maître de la Coupe du Monde", sub: "Vous connaissez tout du tournoi" },
+    { title: "Historien du Mondial", sub: "Culture footballistique impressionnante" },
+    { title: "Habitué des Poules", sub: "Solide score avec une belle marge" },
+    { title: "Supporter Occasionnel", sub: "Vous suivez les grands rendez-vous" },
+    { title: "Première Sélection", sub: "Explorez les archives pour progresser !" },
+  ],
+  de: [
+    { title: "WM-Meisterstratege", sub: "Überragendes Weltmeisterschafts-Wissen" },
+    { title: "WM-Historiker", sub: "Beeindruckende Fußballkenntnisse" },
+    { title: "Gruppenphasen-Stammgast", sub: "Solide Basis mit Luft nach oben" },
+    { title: "Gelegenheitsfan", sub: "Die großen Spiele kennst du" },
+    { title: "WM-Debütant", sub: "Zeit für einen Blick ins Turnierarchiv!" },
+  ],
+  pt: [
+    { title: "Mestre das Copas", sub: "Você domina a história do Mundial" },
+    { title: "Historiador da Copa", sub: "Conhecimento impressionante de futebol" },
+    { title: "Presença na Fase de Grupos", sub: "Bom resultado, quase no mata-mata" },
+    { title: "Torcedor Casual", sub: "Acompanha os principais jogos" },
+    { title: "Estreante", sub: "Hora de explorar o arquivo da Copa!" },
+  ],
+  ar: [
+    { title: "خبير كأس العالم", sub: "معرفة استثنائية بتاريخ البطولة" },
+    { title: "مؤرخ المونديال", sub: "ثقافة كروية رائعة" },
+    { title: "منافس دور المجموعات", sub: "نتيجة جيدة مع فرصة للتقدم" },
+    { title: "متابع للمباريات الكبرى", sub: "تتابع أبرز اللحظات" },
+    { title: "بداية المشوار", sub: "استكشف أرشيف البطولة لترفع نتيجتك!" },
+  ],
+  ja: [
+    { title: "W杯マスター", sub: "ワールドカップの歴史を完全制覇" },
+    { title: "W杯ヒストリアン", sub: "見事なサッカー知識です" },
+    { title: "グループステージ常連", sub: "堅実なスコア！さらに上を目指せます" },
+    { title: "カジュアルファン", sub: "名場面をしっかり押さえています" },
+    { title: "W杯ルーキー", sub: "大会アーカイブで記録をチェックしよう！" },
+  ],
+};
+
+function resultTier(score: number, lang: Lang): { emoji: string; title: string; sub: string } {
+  const list = QUIZ_TIERS[lang] ?? QUIZ_TIERS.en;
+  if (score >= 10) return { emoji: "🏆", ...list[0] };
+  if (score >= 8) return { emoji: "⚽", ...list[1] };
+  if (score >= 6) return { emoji: "🎯", ...list[2] };
+  if (score >= 4) return { emoji: "📺", ...list[3] };
+  return { emoji: "🌍", ...list[4] };
 }
 
 export function QuizClient() {
@@ -74,7 +143,7 @@ export function QuizClient() {
   }
 
   if (finished) {
-    const tier = resultTier(score);
+    const tier = resultTier(score, lang);
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-line bg-surface p-8 text-center">
         <div className="text-6xl">{tier.emoji}</div>

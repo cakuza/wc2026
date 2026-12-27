@@ -242,6 +242,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
       snapshotFirstMatch?.status === "FINISHED" &&
       snapshotFirstMatch.homeScore !== null &&
       snapshotFirstMatch.awayScore !== null;
+    const isFirstMatchHome = teamFirstMatch.homeKey === team.key;
     const resultText = played
       ? firstMatchResultSentence({
           teamName: name,
@@ -249,6 +250,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
           date: dateStr,
           homeScore: snapshotFirstMatch.homeScore ?? 0,
           awayScore: snapshotFirstMatch.awayScore ?? 0,
+          isHome: isFirstMatchHome,
         })
       : `${withArticle(name, true)} play ${opponentName} on ${dateStr}${venueStr}${timeStr}.`;
     faqEntities.push({
@@ -344,6 +346,15 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
     if (!oppKey || oppKey === "tbd") continue;
     const gf = isHome ? snap.homeScore : snap.awayScore;
     const ga = isHome ? snap.awayScore : snap.homeScore;
+    const shootout = snap.live?.penaltyShootoutScore;
+    const penGf =
+      shootout && shootout.home !== null && shootout.away !== null
+        ? (isHome ? shootout.home : shootout.away)
+        : null;
+    const penGa =
+      shootout && shootout.home !== null && shootout.away !== null
+        ? (isHome ? shootout.away : shootout.home)
+        : null;
     totalPlayed++;
     totalGf += gf;
     totalGa += ga;
@@ -352,7 +363,9 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
     else if (gf < ga) totalLosses++;
     else totalDraws++;
     const oppName = countryName(oppKey, "en");
-    resultSnippets.push(`${gf}–${ga} vs ${oppName}`);
+    const penNote =
+      penGf !== null && penGa !== null ? ` (${penGf}–${penGa} pens)` : "";
+    resultSnippets.push(`${gf}–${ga}${penNote} vs ${oppName}`);
   }
 
   const finishSentence =

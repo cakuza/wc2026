@@ -5,6 +5,7 @@ import { Flag } from "@/components/Flag";
 import { MatchTime } from "@/components/MatchTime";
 import { TimezoneLabel } from "@/components/TimezoneLabel";
 import { useLang } from "@/components/LanguageProvider";
+import { countryName } from "@/lib/i18n";
 import { slugFor, withArticle, TEAMS, type Team } from "@/lib/teams";
 import type { Match } from "@/lib/matches";
 import { ARCHIVE_DEFAULT_DATE, matchSlug } from "@/lib/matches";
@@ -79,7 +80,7 @@ export function TeamDetail({
     const key = side === "home" ? getResolvedHomeTeam(m, resolvedParticipants) : getResolvedAwayTeam(m, resolvedParticipants);
     if (key) return country(key);
     if (!("matchNumber" in m)) return country(side === "home" ? m.homeKey : m.awayKey);
-    return knockoutSlotLabel(side === "home" ? m.homeSlot : m.awaySlot, "en", resolvedParticipants);
+    return knockoutSlotLabel(side === "home" ? m.homeSlot : m.awaySlot, lang, resolvedParticipants);
   };
 
   const nextFixtureLabel = nextListedMatch
@@ -141,13 +142,24 @@ export function TeamDetail({
     const isHome = (getResolvedHomeTeam(match, resolvedParticipants) ?? match.homeKey) === team.key;
     const ours = isHome ? snap.homeScore : snap.awayScore;
     const theirs = isHome ? snap.awayScore : snap.homeScore;
-    if (ours > theirs) acc.wins++; else if (ours === theirs) acc.draws++; else acc.losses++;
+    const shootout = snap.live?.penaltyShootoutScore;
+    const penOurs = shootout && shootout.home !== null && shootout.away !== null ? (isHome ? shootout.home : shootout.away) : null;
+    const penTheirs = shootout && shootout.home !== null && shootout.away !== null ? (isHome ? shootout.away : shootout.home) : null;
+    if (ours > theirs) acc.wins++;
+    else if (ours < theirs) acc.losses++;
+    else {
+      acc.draws++;
+      if (penOurs !== null && penTheirs !== null && penOurs !== penTheirs) {
+        if (penOurs > penTheirs) acc.shootoutWins++;
+        else acc.shootoutLosses++;
+      }
+    }
     acc.goalsFor += ours;
     acc.goalsAgainst += theirs;
     if (theirs === 0) acc.cleanSheets++;
     return acc;
-  }, { wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, cleanSheets: 0 });
-  const normalizedTeamName = normalizeTeamName(teamDisplayName);
+  }, { wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, cleanSheets: 0, shootoutWins: 0, shootoutLosses: 0 });
+  const normalizedTeamName = normalizeTeamName(countryName(team.key, "en"));
   const leadingScorers = Object.entries(completedMatches.flatMap((match) => getCanonicalArchiveEventsForMatch(eventsArchive, matchSlug(match)))
     .filter((event) => (event.eventType === "goal" || event.eventType === "penalty_goal") && event.teamKey && normalizeTeamName(event.teamKey) === normalizedTeamName)
     .reduce<Record<string, number>>((totals, event) => ({ ...totals, [event.playerName]: (totals[event.playerName] ?? 0) + 1 }), {}))
@@ -238,17 +250,22 @@ export function TeamDetail({
            const home = country(homeKey);
            const away = country(awayKey);
            const snap = snapshotMatches[matchSlug(m)];
+           const latestShootout = snap?.live?.penaltyShootoutScore;
+           const latestPenStr =
+             latestShootout && latestShootout.home !== null && latestShootout.away !== null
+               ? ` (${latestShootout.home}–${latestShootout.away} pen)`
+               : "";
            const statusLabel = snap ? getMatchStatusLabel(getMatchPresentation({ match: m, liveData: snap.live ?? undefined, timeZone: "UTC", now: new Date(ARCHIVE_DEFAULT_DATE) })) : "FT";
            return (
              <Link href={`/matches/${matchSlug(m)}`} className="mt-1 block transition-opacity hover:opacity-80">
                <span className="font-heading text-xs font-extrabold text-accentText">{fixtureStage(m)}</span><br/>
-               <span className="font-heading text-sm font-extrabold text-ink">{home} {scoreOrVs(m)} {away}</span><br/>
+               <span className="font-heading text-sm font-extrabold text-ink">{home} {scoreOrVs(m)}{latestPenStr} {away}</span><br/>
                <span className="font-heading text-[10px] font-bold uppercase tracking-widest text-faint">{formatDate(m.date)} · {statusLabel}</span>
              </Link>
            );
          })() : <p className="mt-1 font-heading text-sm font-extrabold text-ink">—</p>}</div>
          <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Next match</p>{nextListedMatch ? <Link href={`/matches/${matchSlug(nextListedMatch)}`} className="mt-1 block font-heading text-sm font-extrabold text-accentText hover:text-ink">{fixtureStage(nextListedMatch)}: {nextFixtureLabel}</Link> : <p className="mt-1 font-heading text-sm font-extrabold text-ink">{noNextMatchLabel}</p>}</div>
-         <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Tournament record</p><p className="mt-1 font-heading text-sm font-extrabold text-ink">{form.wins}-{form.draws}-{form.losses} <span className="text-faint">GF {form.goalsFor} GA {form.goalsAgainst} CS {form.cleanSheets}</span></p></div>
+         <div className="rounded-xl border border-line bg-surface p-4"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Tournament record</p><p className="mt-1 font-heading text-sm font-extrabold text-ink">{form.wins}-{form.draws}-{form.losses}{form.shootoutWins > 0 ? ` (${form.shootoutWins} pen W)` : ""}{form.shootoutLosses > 0 ? ` (${form.shootoutLosses} pen L)` : ""} <span className="text-faint">GF {form.goalsFor} GA {form.goalsAgainst} CS {form.cleanSheets}</span></p></div>
        </section> : null}
        {hasKnockoutJourney && leadingScorers.length > 0 ? <section className="mt-3 rounded-xl border border-line bg-surface px-4 py-3"><p className="text-[10px] font-bold uppercase tracking-widest text-faint">Leading scorers</p><p className="mt-1 text-sm text-ink">{leadingScorers.map(([player, goals]) => `${player} (${goals})`).join(" · ")}</p></section> : null}
 
@@ -261,75 +278,208 @@ export function TeamDetail({
           {nextListedMatch && nextFixtureLabel ? <span className="rounded bg-accent/15 px-2 py-1 font-heading text-[10px] font-extrabold uppercase tracking-wider text-accentText">Next: {nextFixtureLabel}</span> : null}
         </div>
       {listedMatches.length > 0 && (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {listedMatches.map((m, idx) => {
             const resolvedHome = getResolvedHomeTeam(m, resolvedParticipants);
             const resolvedAway = getResolvedAwayTeam(m, resolvedParticipants);
-            const isHome = (resolvedHome ?? m.homeKey) === team.key;
-            let opponentKey = isHome ? resolvedAway : resolvedHome;
-            let opponentName = opponentKey ? country(opponentKey) : undefined;
-            if (!opponentName) {
-              opponentName = "matchNumber" in m
-                ? knockoutSlotLabel(isHome ? m.awaySlot : m.homeSlot, "en", resolvedParticipants)
-                : country(isHome ? m.awayKey : m.homeKey);
-            }
-            const opponentCode = opponentKey ? (TEAMS.find((candidate) => candidate.key === opponentKey)?.code ?? (isHome ? m.awayCode : m.homeCode)) : "tbd";
+            const homeKey = resolvedHome ?? ("matchNumber" in m ? undefined : m.homeKey);
+            const awayKey = resolvedAway ?? ("matchNumber" in m ? undefined : m.awayKey);
+            const isHome = (homeKey ?? m.homeKey) === team.key;
+
+            const homeName = getParticipantName(m, "home");
+            const awayName = getParticipantName(m, "away");
+            const homeCode = homeKey
+              ? (TEAMS.find((candidate) => candidate.key === homeKey)?.code ?? m.homeCode)
+              : m.homeCode;
+            const awayCode = awayKey
+              ? (TEAMS.find((candidate) => candidate.key === awayKey)?.code ?? m.awayCode)
+              : m.awayCode;
+
+            const snap = snapshotMatches[matchSlug(m)];
+            const hasScores = Boolean(snap && snap.homeScore !== null && snap.awayScore !== null);
+            const homeScore = snap?.homeScore ?? null;
+            const awayScore = snap?.awayScore ?? null;
+            const teamScore = hasScores ? (isHome ? homeScore! : awayScore!) : null;
+            const oppScore = hasScores ? (isHome ? awayScore! : homeScore!) : null;
+            const shootout = snap?.live?.penaltyShootoutScore;
+            const hasShootout = Boolean(
+              shootout && shootout.home !== null && shootout.away !== null,
+            );
+            const penHome = hasShootout ? shootout!.home! : null;
+            const penAway = hasShootout ? shootout!.away! : null;
+            const teamPen = hasShootout ? (isHome ? penHome! : penAway!) : null;
+            const oppPen = hasShootout ? (isHome ? penAway! : penHome!) : null;
+            const outcome: "W" | "D" | "L" | null =
+              teamScore === null || oppScore === null
+                ? null
+                : teamScore > oppScore
+                  ? "W"
+                  : teamScore < oppScore
+                    ? "L"
+                    : teamPen !== null && oppPen !== null && teamPen !== oppPen
+                      ? teamPen > oppPen
+                        ? "W"
+                        : "L"
+                      : "D";
+            const outcomeBadgeClass =
+              outcome === "W"
+                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-400"
+                : outcome === "L"
+                  ? "border-accent/40 bg-accent/15 text-accentText"
+                  : "border-amber-500/40 bg-amber-500/15 text-amber-400";
+
+            const linkAriaLabel = hasScores
+              ? `${fixtureStage(m)}: ${homeName} ${homeScore}–${awayScore}${
+                  hasShootout ? ` (${penHome}–${penAway} pen)` : ""
+                } ${awayName}`
+              : `${fixtureStage(m)}: ${homeName} vs ${awayName}`;
+
             return (
               <Link
                 key={idx}
                 href={`/matches/${matchSlug(m)}`}
-                className="group flex flex-col rounded-xl border border-line bg-surface p-3 transition hover:border-lineStrong hover:bg-hover"
+                aria-label={linkAriaLabel}
+                className="group flex flex-col justify-between rounded-xl border border-line bg-surface p-3 transition hover:border-lineStrong hover:bg-hover"
                 style={{
                   borderLeftColor: team.accentColor,
                   borderLeftWidth: "3px",
                 }}
               >
-                {/* MD badge + H/A */}
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="rounded bg-accent/20 px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase tracking-wider text-accentText">
-                    {fixtureStage(m)}
-                  </span>
-                  <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-faint">
-                    {isHome ? "H" : "A"}
-                  </span>
-                </div>
-
-                {/* Opponent */}
-                <div className="flex items-center gap-2">
-                  {opponentCode !== "tbd" && (
-                    <Flag
-                      code={opponentCode}
-                      name={opponentName}
-                      width={26}
-                      height={18}
-                      className="shrink-0 rounded-sm"
-                    />
-                  )}
-                  <span className="truncate font-heading text-xs font-extrabold uppercase leading-tight tracking-wide text-ink transition group-hover:text-accentText">
-                    {opponentName}
-                  </span>
-                </div>
-
-                {/* Date + time */}
-                <div className="mt-2 text-[11px] leading-snug text-faint">
-                  <span className="font-heading font-extrabold text-muted">{scoreOrVs(m)}</span>
-                  {statusText(m) ? (
-                    <span className="ml-1 font-heading font-bold uppercase text-muted">{statusText(m)}</span>
-                  ) : (
-                    <MatchTime match={m} className="ml-1 font-semibold text-muted" />
-                  )}
-                </div>
-                {scorerText(m) ? (
-                  <div className="mt-1 truncate text-[10px] text-faint">
-                    Goals: {scorerText(m)}
+                <div>
+                  {/* Stage badge + H/A + W/D/L outcome */}
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="rounded bg-accent/20 px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase tracking-wider text-accentText">
+                        {fixtureStage(m)}
+                      </span>
+                      <span className="font-heading text-[10px] font-bold uppercase tracking-wider text-faint">
+                        {isHome ? "H" : "A"}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {outcome ? (
+                        <span
+                          className={`rounded border px-1.5 py-0.5 font-heading text-[10px] font-extrabold uppercase tracking-wider ${outcomeBadgeClass}`}
+                          title={outcome === "W" ? "Win" : outcome === "L" ? "Loss" : "Draw"}
+                        >
+                          {outcome}
+                        </span>
+                      ) : null}
+                      {statusText(m) ? (
+                        <span className="font-heading text-[10px] font-bold uppercase text-muted">
+                          {statusText(m)}
+                        </span>
+                      ) : (
+                        <MatchTime match={m} className="font-heading text-[11px] font-semibold text-muted" />
+                      )}
+                    </div>
                   </div>
-                ) : null}
+
+                  {/* Two-row unambiguous Home vs Away scoreboard */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        {homeCode && homeCode !== "tbd" ? (
+                          <Flag
+                            code={homeCode}
+                            name={homeName}
+                            width={22}
+                            height={15}
+                            className="shrink-0 rounded-sm"
+                          />
+                        ) : null}
+                        <span
+                          className={`truncate font-heading text-xs uppercase leading-tight tracking-wide transition ${
+                            isHome
+                              ? "font-black text-ink group-hover:text-accentText"
+                              : "font-bold text-muted"
+                          }`}
+                        >
+                          {homeName}
+                        </span>
+                      </div>
+                      {hasScores ? (
+                        <span
+                          className={`shrink-0 font-heading text-sm tabular-nums ${
+                            isHome ? "font-black text-ink" : "font-extrabold text-muted"
+                          }`}
+                        >
+                          {homeScore}
+                          {penHome !== null ? (
+                            <span className="ml-1 text-[11px] font-bold text-faint">
+                              ({penHome})
+                            </span>
+                          ) : null}
+                        </span>
+                      ) : null}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        {awayCode && awayCode !== "tbd" ? (
+                          <Flag
+                            code={awayCode}
+                            name={awayName}
+                            width={22}
+                            height={15}
+                            className="shrink-0 rounded-sm"
+                          />
+                        ) : null}
+                        <span
+                          className={`truncate font-heading text-xs uppercase leading-tight tracking-wide transition ${
+                            !isHome
+                              ? "font-black text-ink group-hover:text-accentText"
+                              : "font-bold text-muted"
+                          }`}
+                        >
+                          {awayName}
+                        </span>
+                      </div>
+                      {hasScores ? (
+                        <span
+                          className={`shrink-0 font-heading text-sm tabular-nums ${
+                            !isHome ? "font-black text-ink" : "font-extrabold text-muted"
+                          }`}
+                        >
+                          {awayScore}
+                          {penAway !== null ? (
+                            <span className="ml-1 text-[11px] font-bold text-faint">
+                              ({penAway})
+                            </span>
+                          ) : null}
+                        </span>
+                      ) : (
+                        <span className="shrink-0 font-heading text-[10px] font-bold uppercase text-faint">
+                          {scoreOrVs(m)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Date + perspective scoreline + scorers */}
+                <div className="mt-2.5 border-t border-line/60 pt-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[10.5px] leading-snug text-faint">
+                    <span>{formatDate(m.date)}</span>
+                    {hasScores && teamScore !== null && oppScore !== null ? (
+                      <span className="font-heading font-bold tabular-nums text-muted">
+                        {teamDisplayName} {teamScore}–{oppScore}
+                        {teamPen !== null && oppPen !== null ? ` (${teamPen}–${oppPen} pen)` : ""}
+                      </span>
+                    ) : null}
+                  </div>
+                  {scorerText(m) ? (
+                    <div className="mt-1 truncate text-[10px] text-faint">
+                      Goals: {scorerText(m)}
+                    </div>
+                  ) : null}
+                </div>
               </Link>
             );
           })}
         </div>
       )}
-      {listedMatches.length > 0 && <TimezoneLabel className="mt-2 text-[11px] text-faint" />}
+      {listedMatches.some((m) => !statusText(m)) && <TimezoneLabel className="mt-2 text-[11px] text-faint" />}
       </section>
 
       {hasPlayed ? (
@@ -341,7 +491,7 @@ export function TeamDetail({
             : "Group order is provisional when teams are level on available criteria."}
         </div>
       ) : nextListedMatch && (() => {
-        const isHome = nextListedMatch.homeKey === team.key;
+        const isHome = (getResolvedHomeTeam(nextListedMatch, resolvedParticipants) ?? nextListedMatch.homeKey) === team.key;
         const opponentName = getParticipantName(nextListedMatch, isHome ? "away" : "home");
         return (
           <div className="mt-3 rounded-lg border border-line bg-surface/70 px-4 py-3 text-sm text-muted">
@@ -387,6 +537,7 @@ export function TeamDetail({
                         date: dateStr,
                         homeScore: snap.homeScore ?? 0,
                         awayScore: snap.awayScore ?? 0,
+                        isHome,
                       })
                     : fill(t("qa_first_match_a"), {
                         team: withArticle(teamName, true),

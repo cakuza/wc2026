@@ -31,7 +31,7 @@ const HOST_CODE_NAMES: Record<string, string> = {
 export const metadata: Metadata = {
   title: "Women's World Cup Winners & Finals (1991–2027)",
   description:
-    "Complete FIFA Women's World Cup winners list (1991–2023), all 9 final scores & awards, Brazil's 2007 runner-up run, Marta's 17-goal record & 2027 groups.",
+    "FIFA Women's World Cup winners (1991–2023): USA (4×), Germany (2×), Spain, Japan & Norway — all 9 final scores, Brazil's 2007 final, Marta's 17 goals & 2027 groups.",
   keywords: [
     "Women's World Cup winners",
     "FIFA Women's World Cup past winners 1991 2023",

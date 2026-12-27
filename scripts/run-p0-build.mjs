@@ -1,12 +1,12 @@
 import { spawn } from "node:child_process";
 
+const isWindows = process.platform === "win32";
 const prior = process.env.NODE_OPTIONS || "";
-const heap = "--max-old-space-size=8192";
+const heap = isWindows ? "--max-old-space-size=3072" : "--max-old-space-size=8192";
 const env = {
   ...process.env,
   NODE_OPTIONS: prior.includes(heap) ? prior : `${prior} ${heap}`.trim(),
 };
-const isWindows = process.platform === "win32";
 const child = spawn(
   isWindows ? (process.env.ComSpec || "cmd.exe") : "npm",
   isWindows ? ["/d", "/s", "/c", "npm.cmd run build"] : ["run", "build"],

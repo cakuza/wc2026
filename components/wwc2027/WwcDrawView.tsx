@@ -5,17 +5,14 @@ import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
-import { WwcCountdown } from "@/components/wwc2027/WwcCountdown";
 import { WwcDrawSimulator } from "@/components/wwc2027/WwcDrawSimulator";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import {
-  WWC2027_META,
   WWC2027_PROJECTED_POT1,
   WWC2027_QUALIFIED_TEAMS,
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import {
-  getLocalizedDrawTimeZones,
   getLocalizedPot1Note,
   getLocalizedUiMisc,
 } from "@/lib/wwc2027/localizedData";
@@ -40,7 +37,6 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
   const wwcHref = (path: WwcSectionPath) => (routeLang ? localizedWwcHref(path, routeLang) : path);
   const wwc = getWwcCopy(lang);
   const misc = getLocalizedUiMisc(lang);
-  const drawTimeZones = getLocalizedDrawTimeZones(lang);
 
   const breadcrumbs = [
     { label: wwc.crumbHome, href: "/" },
@@ -67,47 +63,16 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
       {/* Interactive FIFA-Rule Draw Simulator */}
       <WwcDrawSimulator />
 
-      {/* Countdown + Watch + Global Start Times */}
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <div className="min-w-0 space-y-4">
-          <WwcCountdown
-            dateIso={WWC2027_META.drawDateIso}
-            timeLocal={WWC2027_META.drawTimeBrt}
-            eventTimeZone={WWC2027_META.hostTimeZone}
-            utcIso={WWC2027_META.drawUtcIso}
-            fallbackDateLabel={misc.cdDrawFallback}
-            label={wwc.drawCdLabel}
-            expiredLabel={wwc.drawCdExpired}
-          />
-          <div className="rounded-lg border border-line bg-surface p-5">
-            <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.2em]">
-              {wwc.drawWatchHeading}
-            </p>
-            <p className="mt-2 text-sm leading-[1.65] text-muted">{wwc.drawWatchBody}</p>
-            <ul className="mt-3 space-y-1.5 border-t border-line/70 pt-3 text-xs leading-[1.6] text-muted">
-              <li>{wwc.drawWatchBroadcasts}</li>
-              <li>{wwc.drawWatchCeremony}</li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="min-w-0 rounded-lg border border-line bg-surface p-5">
-          <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-accentText">
-            {wwc.drawTimesHeading}
-          </p>
-          <p className="mt-1 text-xs text-faint">{wwc.drawTimesNote}</p>
-          <dl className="mt-4 space-y-2.5 text-sm">
-            {drawTimeZones.map((row) => (
-              <div
-                key={row.zone}
-                className="flex items-center justify-between border-b border-line/60 pb-2 last:border-0 last:pb-0"
-              >
-                <dt className="text-muted">{row.zone}</dt>
-                <dd className="font-heading font-extrabold text-ink tabular-nums">{row.time}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      {/* Official MAM Rio Draw Summary (Expired Dec 11 Countdown & Past Broadcast Times Removed) */}
+      <div className="mt-8 rounded-lg border border-line bg-surface p-5">
+        <p className="wwc-emerald-text font-heading text-xs font-extrabold uppercase tracking-[0.2em]">
+          {wwc.drawWatchHeading}
+        </p>
+        <p className="mt-2 text-sm leading-[1.65] text-muted">{wwc.drawWatchBody}</p>
+        <ul className="mt-3 space-y-1.5 border-t border-line/70 pt-3 text-xs leading-[1.6] text-muted">
+          <li>{wwc.drawWatchBroadcasts}</li>
+          <li>{wwc.drawWatchCeremony}</li>
+        </ul>
       </div>
 
       {/* Draw Rules & Confederation Separation */}

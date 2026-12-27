@@ -27,8 +27,49 @@ const czechiaFirst = firstMatchResultSentence({
   date: "11 June 2026",
   homeScore: 2,
   awayScore: 1,
+  isHome: false,
 });
 assert(czechiaFirst.startsWith("Czechia's first match"), "Czechia first-match sentence uses possessive");
+assert(
+  czechiaFirst.includes("2–1 defeat") && czechiaFirst.includes("South Korea 2–1 Czechia"),
+  "Away loss clearly states defeat and exact Home–Away scoreline instead of reversing winner",
+);
+
+const turkeyAwayLoss = firstMatchResultSentence({
+  teamName: "Turkey",
+  opponentName: "Australia",
+  date: "13 June 2026",
+  homeScore: 2,
+  awayScore: 0,
+  isHome: false,
+});
+assert(
+  turkeyAwayLoss.includes("2–0 defeat (Australia 2–0 Turkey)") && !turkeyAwayLoss.includes("victory"),
+  "Turkey away match at Australia (Australia 2-0 Turkey) never reads as a Turkey 2-0 win",
+);
+
+const awayWinSentence = firstMatchResultSentence({
+  teamName: "Spain",
+  opponentName: "Uruguay",
+  date: "15 June 2026",
+  homeScore: 0,
+  awayScore: 2,
+  isHome: false,
+});
+assert(
+  awayWinSentence.includes("2–0 victory (Uruguay 0–2 Spain)"),
+  "Away win states team victory with exact Home–Away scoreline",
+);
+
+const drawSentence = firstMatchResultSentence({
+  teamName: "Brazil",
+  opponentName: "Morocco",
+  date: "13 June 2026",
+  homeScore: 1,
+  awayScore: 1,
+  isHome: true,
+});
+assert(drawSentence.includes("1–1 draw"), "Draw sentence states draw clearly");
 
 const unitedStatesFirst = firstMatchResultSentence({
   teamName: "United States",
@@ -36,8 +77,10 @@ const unitedStatesFirst = firstMatchResultSentence({
   date: "12 June 2026",
   homeScore: 4,
   awayScore: 1,
+  isHome: true,
 });
 assert(unitedStatesFirst.startsWith("United States' first match"), "United States first-match sentence is possessive-safe");
+assert(unitedStatesFirst.includes("4–1 victory"), "Home win states team victory");
 
 const summary = playedGroupSummary({
   teamName: "Czechia",

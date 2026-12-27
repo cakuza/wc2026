@@ -7,10 +7,9 @@ import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { Flag } from "@/components/Flag";
 import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
-import { triggerIcsDownload } from "@/components/wwc2027/WwcCalendarWallchartBar";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
-import { buildWwcIcsCalendar, getTeamTournamentPath } from "@/lib/wwc2027/calendarIcs";
+import { getTeamTournamentPath } from "@/lib/wwc2027/calendarIcs";
 import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import {
   BRAZIL_HOST_TIMEZONE,
@@ -289,25 +288,11 @@ export function WwcHowToWatchView() {
               <article key={p.team.key} className="rounded-lg border border-line bg-surface p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 pb-3">
                   <div className="flex items-center gap-2.5">
-                    {p.team.code ? <Flag code={p.team.code} width={24} height={16} /> : null}
+                    {p.team.code ? <Flag code={p.team.code} name={teamName} width={24} height={16} /> : null}
                     <h3 className="font-heading text-base font-black uppercase text-ink">
                       {teamName} · {ui.simGroupLabel(p.group)} ({p.slotCode})
                     </h3>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const { filename, icsContent } = buildWwcIcsCalendar({
-                        filter: { type: "team", teamKey: p.team.key },
-                        lang,
-                      });
-                      triggerIcsDownload(filename, icsContent);
-                    }}
-                    className="rounded border border-lineStrong bg-surfaceRaised px-2.5 py-1 font-heading text-[11px] font-extrabold uppercase tracking-wider text-accentText transition hover:border-accent"
-                  >
-                    .ics (3)
-                  </button>
                 </div>
 
                 <ul className="mt-3 space-y-2 text-xs">

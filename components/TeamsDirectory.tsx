@@ -30,6 +30,17 @@ export function TeamsDirectory({
   const { country } = useLang();
   const [filter, setFilter] = useState<Filter>("ALL");
   const [confederation, setConfederation] = useState("ALL");
+  const hasActiveTeams = useMemo(
+    () => TEAMS.some((tm) => classifications[tm.key] === "ACTIVE_KNOCKOUT"),
+    [classifications],
+  );
+  const visibleFilters = useMemo(
+    () =>
+      hasActiveTeams
+        ? FILTERS
+        : FILTERS.filter((item) => item.key !== "ACTIVE_KNOCKOUT"),
+    [hasActiveTeams],
+  );
   const teams = useMemo(() => TEAMS.filter((team) => (
     (filter === "ALL" || (filter === "FINALISTS" ? finalists.includes(team.key) : classifications[team.key] === filter))
     && (confederation === "ALL" || CONFEDERATION_BY_TEAM[team.key] === confederation)
@@ -53,7 +64,7 @@ export function TeamsDirectory({
   return <>
     <div className="mb-5 space-y-3 rounded-xl border border-line bg-surface p-4">
       <div className="flex flex-wrap gap-2">
-        {FILTERS.map(({ key, label }) => <button key={key} type="button" onClick={() => setFilter(key)} className={`rounded-full px-3 py-1.5 font-heading text-[10px] font-extrabold uppercase tracking-wider ${filter === key ? "bg-accent text-onAccent" : "bg-surface-subtle text-muted hover:text-ink"}`}>{label}</button>)}
+        {visibleFilters.map(({ key, label }) => <button key={key} type="button" onClick={() => setFilter(key)} className={`rounded-full px-3 py-1.5 font-heading text-[10px] font-extrabold uppercase tracking-wider ${filter === key ? "bg-accent text-onAccent" : "bg-surface-subtle text-muted hover:text-ink"}`}>{label}</button>)}
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => setConfederation("ALL")} className={`text-xs ${confederation === "ALL" ? "text-accentText" : "text-faint hover:text-ink"}`}>All confederations</button>

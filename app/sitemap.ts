@@ -11,19 +11,19 @@ const BASE = "https://www.worldcupmatchday.com";
 const SITEMAP_DATES = {
   ARCHIVE_DATA_CLOSEOUT: new Date("2026-07-20T00:00:00Z"),
   SERVER_PARITY_CLOSEOUT: new Date("2026-07-21T00:00:00Z"),
+  TEAM_PAGES_DEC_2026_FIX: new Date("2026-12-26T00:00:00Z"),
   WWC2027_PHASE1_LAUNCH: new Date("2026-12-04T00:00:00Z"),
   WWC2027_TICKETS_LAUNCH: new Date("2026-12-09T00:00:00Z"),
   WWC2027_FINAL_DRAW_UPDATE: new Date("2026-12-11T00:00:00Z"),
-  WWC2027_WINNERS_HISTORY_LAUNCH: new Date("2026-12-18T00:00:00Z"),
+  WWC2027_WINNERS_HISTORY_LAUNCH: new Date("2026-12-26T00:00:00Z"),
+  WWC2027_DEC_2026_UPDATE: new Date("2026-12-26T00:00:00Z"),
   CULTURE_GUIDE_LAUNCH: new Date("2026-12-10T00:00:00Z"),
   PRIVACY_EFFECTIVE_DATE: new Date("2026-12-09T00:00:00Z"),
   TERMS_EFFECTIVE_DATE: new Date("2026-12-10T00:00:00Z"),
 } as const;
 
-function teamLastModified(teamKey: string): Date {
-  return teamKey === "spain" || teamKey === "argentina"
-    ? SITEMAP_DATES.SERVER_PARITY_CLOSEOUT
-    : SITEMAP_DATES.ARCHIVE_DATA_CLOSEOUT;
+function teamLastModified(_teamKey: string): Date {
+  return SITEMAP_DATES.TEAM_PAGES_DEC_2026_FIX;
 }
 
 export const dynamic = "force-static";
@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const localizedWwcPages: MetadataRoute.Sitemap = LOCALIZED_LANGS.flatMap((lang) =>
     WWC_SECTION_PATHS.map((sectionPath) => ({
       url: `${BASE}/${lang}${sectionPath}`,
-      lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE,
+      lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE,
       changeFrequency: "weekly" as const,
       priority:
         sectionPath === "/womens-world-cup-2027" ||
@@ -74,16 +74,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     // Verified PR #38 / PR #39 closeout routes + WWC 2027 Official Dec 11 Final Draw & Groups/Schedule routes
-    { url: BASE,                                     lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 1.0 },
-    { url: `${BASE}/womens-world-cup-2027`,          lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
-    { url: `${BASE}/womens-world-cup-2027/schedule`, lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
-    { url: `${BASE}/womens-world-cup-2027/groups`,   lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
-    { url: `${BASE}/womens-world-cup-2027/bracket`,  lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${BASE}/womens-world-cup-2027/draw`,     lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${BASE}/womens-world-cup-2027/teams`,    lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${BASE}/womens-world-cup-2027/stadiums`, lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.85 },
-    { url: `${BASE}/womens-world-cup-2027/tickets`,         lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${BASE}/womens-world-cup-2027/how-to-watch`,    lastModified: SITEMAP_DATES.WWC2027_FINAL_DRAW_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
+    { url: BASE,                                     lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 1.0 },
+    { url: `${BASE}/womens-world-cup-2027`,          lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
+    { url: `${BASE}/womens-world-cup-2027/schedule`, lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
+    { url: `${BASE}/womens-world-cup-2027/groups`,   lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
+    { url: `${BASE}/womens-world-cup-2027/bracket`,  lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/womens-world-cup-2027/draw`,     lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/womens-world-cup-2027/teams`,    lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/womens-world-cup-2027/stadiums`, lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.85 },
+    { url: `${BASE}/womens-world-cup-2027/tickets`,         lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/womens-world-cup-2027/how-to-watch`,    lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/winners-history`, lastModified: SITEMAP_DATES.WWC2027_WINNERS_HISTORY_LAUNCH, changeFrequency: "monthly", priority: 0.85 },
     ...localizedWwcPages,
     { url: `${BASE}/world-cup-2026`,                  lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "weekly",  priority: 0.95 },

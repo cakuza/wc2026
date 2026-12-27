@@ -32,6 +32,7 @@ import { isCanonicalComplete } from "@/lib/liveRefreshPolicy";
 import type { GoalScorerEvent } from "@/lib/worldcup26Provider";
 import { slugFor } from "@/lib/teams";
 import { MATCH_EDITORIAL_REPORTS } from "@/lib/matchEditorialRegistry";
+import { applyCanonicalMatchResultFallback } from "@/lib/canonicalMatchResults";
 
 interface Props {
   match: Match;
@@ -836,7 +837,15 @@ export function MatchDetail({
                 )}
                 {groupThirdPlace && (
                   <p>
-                    Group {match.group}&apos;s third-place position is reflected in the third-place ranking table.
+                    Group {match.group}&apos;s third-place position is shown in the{" "}
+                    <Link
+                      href="/world-cup-third-place-qualification"
+                      prefetch={false}
+                      className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+                    >
+                      third-place ranking table
+                    </Link>
+                    .
                   </p>
                 )}
               </div>
@@ -844,22 +853,62 @@ export function MatchDetail({
           )}
 
           {nextMatches.length > 0 && (
-            <EventSection title="Next matches" icon="🗓">
+            <EventSection
+              title={isConfirmedFinished ? "Following tournament fixtures" : "Next matches"}
+              icon="🗓"
+            >
               <div className="space-y-2">
-                {nextMatches.map(({ teamKey, match: next }) => (
-                  <Link
-                    key={`${teamKey}-${matchSlug(next)}`}
-                    href={`/matches/${matchSlug(next)}`}
-                    prefetch={false}
-                    className="block rounded-lg border border-line bg-canvas/50 px-3 py-2 text-sm text-muted transition hover:border-lineStrong hover:text-ink"
-                  >
-                    <span className="font-semibold text-ink">{country(teamKey)}</span>
-                    {" — "}
-                    {getParticipantName(next, "home")} {t("vs")} {getParticipantName(next, "away")}
-                    {" · "}
-                    <KickoffDateTime match={next} className="font-semibold text-ink" />
-                  </Link>
-                ))}
+                {nextMatches.map(({ teamKey, match: next }) => {
+                  const nextCanonical = applyCanonicalMatchResultFallback(
+                    next,
+                    undefined,
+                    "2026-07-20T00:00:00.000Z",
+                  );
+                  const nextDone =
+                    nextCanonical?.status === "FINISHED" &&
+                    nextCanonical.homeScore !== null &&
+                    nextCanonical.awayScore !== null;
+                  const nextPen = nextCanonical?.penaltyShootoutScore;
+                  const nextSuffix =
+                    nextDone &&
+                    nextPen &&
+                    nextPen.home !== null &&
+                    nextPen.away !== null
+                      ? ` (${nextPen.home}–${nextPen.away} pen)`
+                      : nextDone && nextCanonical?.scoreDuration === "EXTRA_TIME"
+                        ? " (AET)"
+                        : "";
+                  return (
+                    <Link
+                      key={`${teamKey}-${matchSlug(next)}`}
+                      href={`/matches/${matchSlug(next)}`}
+                      prefetch={false}
+                      className="block rounded-lg border border-line bg-canvas/50 px-3 py-2 text-sm text-muted transition hover:border-lineStrong hover:text-ink"
+                    >
+                      <span className="font-semibold text-ink">{country(teamKey)}</span>
+                      {" — "}
+                      <span className="text-faint">{matchStageLabel(next)}: </span>
+                      {nextDone ? (
+                        <>
+                          <span className="font-semibold text-ink">
+                            {getParticipantName(next, "home")} {nextCanonical!.homeScore}–
+                            {nextCanonical!.awayScore} {getParticipantName(next, "away")}
+                            {nextSuffix}
+                          </span>
+                          {" · "}
+                          <span>{formatDate(next.date)}</span>
+                        </>
+                      ) : (
+                        <>
+                          {getParticipantName(next, "home")} {t("vs")}{" "}
+                          {getParticipantName(next, "away")}
+                          {" · "}
+                          <KickoffDateTime match={next} className="font-semibold text-ink" />
+                        </>
+                      )}
+                    </Link>
+                  );
+                })}
               </div>
             </EventSection>
           )}

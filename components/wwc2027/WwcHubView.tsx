@@ -127,16 +127,55 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
         </div>
       </header>
 
-      {/* Dual Countdowns */}
+      {/* Dual Live Countdowns: Feb 26 Rabat Play-Off Finals & Jun 24 Maracanã Opener */}
       <section aria-label="Tournament Countdowns" className="mb-8 grid gap-4 md:grid-cols-2">
         <WwcCountdown
-          dateIso={WWC2027_META.drawDateIso}
-          timeLocal={WWC2027_META.drawTimeBrt}
+          dateIso="2027-02-26"
+          timeLocal="10:00:00"
           eventTimeZone={WWC2027_META.hostTimeZone}
-          utcIso={WWC2027_META.drawUtcIso}
-          fallbackDateLabel={misc.cdDrawFallback}
-          label={wwc.hubCdDrawLabel}
-          expiredLabel={wwc.hubCdDrawExpired}
+          utcIso="2027-02-26T13:00:00Z"
+          fallbackDateLabel={
+            (
+              {
+                en: "Fri, Feb 26, 2027 · Rabat (13:00 UTC)",
+                tr: "26 Şub 2027 Cuma · Rabat (13:00 UTC)",
+                pt: "Sex, 26 fev 2027 · Rabat (13:00 UTC)",
+                es: "Vie, 26 feb 2027 · Rabat (13:00 UTC)",
+                fr: "Ven. 26 fév. 2027 · Rabat (13:00 UTC)",
+                de: "Fr., 26. Feb. 2027 · Rabat (13:00 UTC)",
+                ar: "الجمعة 26 فبراير 2027 · الرباط (13:00 UTC)",
+                ja: "2027年2月26日(金) · ラバト (13:00 UTC)",
+              } as const
+            )[lang]
+          }
+          label={
+            (
+              {
+                en: "Rabat Play-Off Finals (Final 3 Spots)",
+                tr: "Rabat Play-Off Finalleri (Son 3 Bilet)",
+                pt: "Finais da Repescagem em Rabat (3 Vagas)",
+                es: "Finales del Repechaje en Rabat (3 Cupos)",
+                fr: "Finales des Barrages à Rabat (3 Places)",
+                de: "Rabat Playoff-Finals (Letzte 3 Plätze)",
+                ar: "نهائيات ملحق الرباط (المقاعد الـ3 الأخيرة)",
+                ja: "ラバト大陸間プレーオフ決勝（残り3枠）",
+              } as const
+            )[lang]
+          }
+          expiredLabel={
+            (
+              {
+                en: "All 32 Nations Confirmed",
+                tr: "32 Takımın Tamamı Kesinleşti",
+                pt: "As 32 Seleções Confirmadas",
+                es: "Las 32 Selecciones Confirmadas",
+                fr: "Les 32 Nations Confirmées",
+                de: "Alle 32 Teams bestätigt",
+                ar: "اكتمل عقد المنتخبات الـ32",
+                ja: "出場全32カ国確定",
+              } as const
+            )[lang]
+          }
         />
         <WwcCountdown
           dateIso={WWC2027_META.openerDateIso}
@@ -305,7 +344,7 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
             return (
               <Link
                 key={st.slug}
-                href={wwcHref("/womens-world-cup-2027/stadiums")}
+                href={`${wwcHref("/womens-world-cup-2027/stadiums")}#${st.slug}`}
                 className="group overflow-hidden rounded-lg border border-line bg-surface transition hover:border-lineStrong"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden border-b border-line bg-surfaceRaised">

@@ -3,6 +3,7 @@ import path from 'path';
 import { formatEventDisplayMinute, getCanonicalArchiveEventsForMatch, type CanonicalArchiveEvent } from './canonicalArchiveEvents';
 import type { LiveMatchData, LiveMatchEvent } from './liveMatchData';
 import { MATCHES, matchSlug } from './matches';
+import { applyVerifiedGoalCorrections } from './verifiedMatchEventCorrections';
 
 interface RawMatchStats {
   readonly matchId: string;
@@ -63,8 +64,46 @@ export function readStaticMatchEvents(): ReadonlyArray<CanonicalArchiveEvent> {
   } else {
     raw = [];
   }
+
+  // Reconcile repo_verified events whose original static serialization coerced
+  // `isOwnGoal` / `isPenalty` to generic `eventType: "goal"` because `ev.type === "GOAL"`.
+  const correctionsByMatch = new Map<string, ReturnType<typeof applyVerifiedGoalCorrections>>();
+  const hydrated = raw.map((e) => {
+    if (
+      e.sourceId !== 'repo_verified' ||
+      (e.eventType !== 'goal' && e.eventType !== 'penalty_goal' && e.eventType !== 'own_goal')
+    ) {
+      return e;
+    }
+    let corr = correctionsByMatch.get(e.matchId);
+    if (!corr) {
+      corr = applyVerifiedGoalCorrections(e.matchId, []);
+      correctionsByMatch.set(e.matchId, corr);
+    }
+    const matched = corr.find(
+      (c) => c.playerName === e.playerName && (c.minute ?? undefined) === e.minute,
+    );
+    if (!matched) return e;
+    const correctedType = matched.isOwnGoal
+      ? 'own_goal'
+      : matched.isPenalty
+        ? 'penalty_goal'
+        : e.eventType;
+    const stoppageMatch = matched.minuteLabel?.match(/^\d+\+(\d+)'?$/);
+    const correctedStoppage =
+      e.stoppageMinute ?? (stoppageMatch ? Number.parseInt(stoppageMatch[1], 10) : undefined);
+    if (correctedType === e.eventType && correctedStoppage === e.stoppageMinute) {
+      return e;
+    }
+    return {
+      ...e,
+      eventType: correctedType,
+      ...(correctedStoppage !== undefined ? { stoppageMinute: correctedStoppage } : {}),
+    };
+  });
+
   // Freeze each element recursively and the array so no caller can mutate shared objects.
-  cachedEventsArray = Object.freeze(raw.map(e => deepFreeze(e))) as ReadonlyArray<CanonicalArchiveEvent>;
+  cachedEventsArray = Object.freeze(hydrated.map(e => deepFreeze(e))) as ReadonlyArray<CanonicalArchiveEvent>;
   return cachedEventsArray;
 }
 

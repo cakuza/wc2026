@@ -15,6 +15,7 @@ import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import {
   BRAZIL_HOST_TIMEZONE,
   WWC2027_KNOCKOUT_FIXTURES,
+  formatKnockoutSeedCode,
   formatScheduleDate,
   formatViewerLocalKickoff,
   getWwcGroupsPageCopy,
@@ -259,7 +260,8 @@ export function WwcBracketView() {
                       ) : null}
                     </td>
                     <td className="px-3 py-2.5 font-heading font-extrabold text-ink">
-                      {kf.homeCode} vs {kf.awayCode}
+                      {formatKnockoutSeedCode(kf.homeCode, lang)} –{" "}
+                      {formatKnockoutSeedCode(kf.awayCode, lang)}
                     </td>
                     <td className="px-3 py-2.5 text-muted">
                       <Link
