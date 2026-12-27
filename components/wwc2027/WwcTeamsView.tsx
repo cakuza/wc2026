@@ -7,8 +7,8 @@ import { Flag } from "@/components/Flag";
 import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
+import { WwcPlayoffTripleHeader } from "@/components/wwc2027/WwcPlayoffTripleHeader";
 import { WwcTeamPathInspector } from "@/components/wwc2027/WwcTeamPathInspector";
-import { WwcTeamQuickFilter } from "@/components/wwc2027/WwcTeamQuickFilter";
 import {
   WWC2027_CONFEDERATIONS,
   WWC2027_META,
@@ -55,7 +55,7 @@ export function WwcTeamsView() {
   const wwc = getWwcCopy(lang);
   const ui = getWwcInteractiveCopy(lang);
   const predictorCta = getBracketPredictorCopy(lang).jumpCta.replace("↓", lang === "ar" ? "←" : "→");
-  const [expandedTieId, setExpandedTieId] = useState<string | null>("eng-ukr");
+  const [expandedTieId, setExpandedTieId] = useState<string | null>(null);
   const confirmed = WWC2027_QUALIFIED_TEAMS.length;
   const remaining = WWC2027_META.totalTeams - confirmed;
 
@@ -92,7 +92,7 @@ export function WwcTeamsView() {
         </p>
         <div className="mt-4 flex flex-wrap gap-2.5">
           <Link
-            href={`${wwcHref("/womens-world-cup-2027/groups")}#bracket-predictor`}
+            href={wwcHref("/womens-world-cup-2027/bracket")}
             className="rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
           >
             {predictorCta}
@@ -106,10 +106,7 @@ export function WwcTeamsView() {
         </div>
       </header>
 
-      {/* Instant country status lookup */}
-      <WwcTeamQuickFilter />
-
-      {/* Team-by-Team Schedule & Knockout Path Inspector */}
+      {/* Single Unified Team-by-Team Schedule & Knockout Path Inspector (duplicate QuickFilter removed) */}
       <WwcTeamPathInspector />
 
       {/* Semantic responsive confederation table — immediate slot overview */}
@@ -163,29 +160,26 @@ export function WwcTeamsView() {
         </div>
       </section>
 
-      {/* A–Z Alphabetical Country List (29/32 Confirmed) */}
-      <section aria-labelledby="wwc-teams-az-heading" className="mt-9 rounded-lg border border-line bg-surface p-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+      {/* A–Z Alphabetical Country List (29/32 Confirmed) — Collapsible to prevent repeating 29 teams twice */}
+      <details className="group mt-8 rounded-lg border border-line bg-surface p-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
           <div>
             <h2
               id="wwc-teams-az-heading"
-              className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
+              className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink sm:text-xl"
             >
               {wwc.teamsAzHeading(confirmed, WWC2027_META.totalTeams)}
             </h2>
-            <p className="mt-1 max-w-[70ch] text-xs leading-[1.6] text-muted sm:text-sm">
+            <p className="mt-1 max-w-[70ch] text-xs leading-[1.6] text-muted">
               {wwc.teamsAzSub}
             </p>
           </div>
-          <Link
-            href={wwcHref("/womens-world-cup-2027/tickets")}
-            className="font-heading text-xs font-bold uppercase tracking-wider text-accentText hover:underline"
-          >
-            {wwc.teamsCtaTickets}
-          </Link>
-        </div>
+          <span className="shrink-0 font-heading text-sm font-extrabold text-accentText transition group-open:rotate-180" aria-hidden="true">
+            ▾
+          </span>
+        </summary>
 
-        <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-4 grid grid-cols-1 gap-2 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-3">
           {[...WWC2027_QUALIFIED_TEAMS]
             .map((team) => {
               const sim = WWC2027_SIM_TEAMS.find((s) => s.key === team.key);
@@ -228,7 +222,10 @@ export function WwcTeamsView() {
         <p className="mt-4 border-t border-line pt-3 text-xs leading-[1.6] text-muted">
           {wwc.teamsAzPlayoffNote}
         </p>
-      </section>
+      </details>
+
+      {/* Broadcast-Grade Rabat Feb 26, 2027 Single-Day Triple-Header Match Center */}
+      <WwcPlayoffTripleHeader />
 
       {/* Confirmed Teams grouped by region — delivered immediately as promised by H1 */}
       <section className="mt-9">
@@ -304,24 +301,25 @@ export function WwcTeamsView() {
         </div>
       </section>
 
-      {/* Dec 5 UEFA Round 2 Play-Off Deciders — interactive expandable match sheets */}
-      <section
+      {/* Dec 5 UEFA Round 2 Play-Off Deciders — Completed 3 weeks ago, neatly collapsed by default */}
+      <details
         id="uefa-playoffs"
-        className="mt-9 overflow-hidden rounded-lg border border-lineStrong bg-surface"
+        className="group mt-9 overflow-hidden rounded-lg border border-line bg-surface"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line bg-surfaceRaised px-5 py-4">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 bg-surfaceRaised px-5 py-4">
           <div>
-            <h2 className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl">
+            <h2 className="font-heading text-lg font-extrabold uppercase tracking-wide text-ink sm:text-xl">
               {wwc.uefaHeading}
             </h2>
-            <p className="mt-1 max-w-[68ch] text-sm leading-[1.6] text-muted">{wwc.uefaLead}</p>
+            <p className="mt-1 max-w-[68ch] text-xs leading-[1.6] text-muted">{wwc.uefaLead}</p>
           </div>
-          <span className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
-            {wwc.uefaBadge}
+          <span className="inline-flex items-center gap-2 font-heading text-xs font-extrabold uppercase tracking-wider text-accentText">
+            <span>{wwc.uefaBadge}</span>
+            <span className="transition group-open:rotate-180" aria-hidden="true">▾</span>
           </span>
-        </div>
+        </summary>
 
-        <div className="grid gap-px bg-line sm:grid-cols-2">
+        <div className="grid gap-px border-t border-line bg-line sm:grid-cols-2">
           {WWC2027_UEFA_PLAYOFF_TIES.map((tie) => {
             const homeName = wwcCountryName(UEFA_KEY_MAP[tie.homeSecondLeg] ?? tie.homeSecondLeg, lang, tie.homeSecondLeg);
             const awayName = wwcCountryName(UEFA_KEY_MAP[tie.awaySecondLeg] ?? tie.awaySecondLeg, lang, tie.awaySecondLeg);
@@ -407,7 +405,7 @@ export function WwcTeamsView() {
             );
           })}
         </div>
-      </section>
+      </details>
 
       {/* FAQ — Collapsible native accordions matching FAQPage JSON-LD */}
       <section aria-labelledby="wwc-teams-faq-heading" className="mt-9">

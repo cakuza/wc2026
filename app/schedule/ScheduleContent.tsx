@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Flag } from "@/components/Flag";
 import { MatchTime } from "@/components/MatchTime";
+import { TimezonePicker } from "@/components/TimezoneLabel";
 import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import {
@@ -276,6 +277,9 @@ export function ScheduleContent({
           <p className="mt-1 text-sm text-muted">
             Browse all 104 completed matches with kickoff times converted to your selected timezone.
           </p>
+          {!fixedTimeZone && (
+            <TimezonePicker className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted" />
+          )}
         </div>
       )}
 

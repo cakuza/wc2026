@@ -68,6 +68,10 @@ html[data-theme="light"] {
   --color-wwc-gold: 161 98 7;
 }
 
+html {
+  scroll-padding-top: 6.5rem;
+}
+
 html,
 body {
   background-color: rgb(var(--color-canvas));

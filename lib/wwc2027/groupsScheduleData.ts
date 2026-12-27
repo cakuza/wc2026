@@ -31,6 +31,84 @@ export interface KnockoutFixtureSpec {
 }
 
 /**
+ * Translates raw FIFA bracket slot codes ("1A", "2B", "W49", "L61") into clear,
+ * everyday fan language across all 8 supported locales.
+ */
+export function formatKnockoutSeedCode(code: string, lang: Lang): string {
+  const grpMatch = code.match(/^([12])([A-H])$/);
+  if (grpMatch) {
+    const isFirst = grpMatch[1] === "1";
+    const g = grpMatch[2];
+    switch (lang) {
+      case "tr":
+        return isFirst ? `${g} Grubu 1.'si` : `${g} Grubu 2.'si`;
+      case "pt":
+        return isFirst ? `1º Grupo ${g}` : `2º Grupo ${g}`;
+      case "es":
+        return isFirst ? `1.ª Grupo ${g}` : `2.ª Grupo ${g}`;
+      case "fr":
+        return isFirst ? `1re Groupe ${g}` : `2e Groupe ${g}`;
+      case "de":
+        return isFirst ? `1. Gruppe ${g}` : `2. Gruppe ${g}`;
+      case "ar":
+        return isFirst ? `أول المجموعة ${g}` : `ثاني المجموعة ${g}`;
+      case "ja":
+        return isFirst ? `グループ${g} 1位` : `グループ${g} 2位`;
+      default:
+        return isFirst ? `1st Group ${g}` : `2nd Group ${g}`;
+    }
+  }
+
+  const winMatch = code.match(/^W(\d+)$/);
+  if (winMatch) {
+    const n = winMatch[1];
+    switch (lang) {
+      case "tr":
+        return `#${n} Galibi`;
+      case "pt":
+        return `Vencedor #${n}`;
+      case "es":
+        return `Ganadora #${n}`;
+      case "fr":
+        return `Vainqueure #${n}`;
+      case "de":
+        return `Sieger #${n}`;
+      case "ar":
+        return `الفائز #${n}`;
+      case "ja":
+        return `#${n} 勝者`;
+      default:
+        return `Winner #${n}`;
+    }
+  }
+
+  const loseMatch = code.match(/^L(\d+)$/);
+  if (loseMatch) {
+    const n = loseMatch[1];
+    switch (lang) {
+      case "tr":
+        return `#${n} Mağlubu`;
+      case "pt":
+        return `Perdedor #${n}`;
+      case "es":
+        return `Perdedora #${n}`;
+      case "fr":
+        return `Perdante #${n}`;
+      case "de":
+        return `Verlierer #${n}`;
+      case "ar":
+        return `الخاسر #${n}`;
+      case "ja":
+        return `#${n} 敗者`;
+      default:
+        return `Loser #${n}`;
+    }
+  }
+
+  return code;
+}
+
+/**
  * All 48 official Group Stage matchups (6 per group × 8 groups) with exact match numbers (#1–#48),
  * single stadium, single date, and official BRT (UTC-3) kickoff times verified against FIFA's
  * official post-draw Brazil 2027 Match Schedule (`FWWC27_Match_Schedule_11_12_2026.pdf`).

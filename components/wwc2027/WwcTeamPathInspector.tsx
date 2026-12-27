@@ -8,8 +8,7 @@ import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import type { Lang } from "@/lib/i18n";
 import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
-import { triggerIcsDownload } from "@/components/wwc2027/WwcCalendarWallchartBar";
-import { buildWwcIcsCalendar, getTeamTournamentPath } from "@/lib/wwc2027/calendarIcs";
+import { getTeamTournamentPath } from "@/lib/wwc2027/calendarIcs";
 import { WWC2027_QUALIFIED_TEAMS } from "@/lib/wwc2027/data";
 import type { SimTeam } from "@/lib/wwc2027/drawSimulator";
 import {
@@ -44,7 +43,6 @@ interface PathCopy {
   heading: string;
   sub: string;
   selectLabel: string;
-  downloadTeamIcs: (teamLabel: string) => string;
   metricGroupSlot: string;
   metricRank: string;
   metricDistance: string;
@@ -62,10 +60,9 @@ interface PathCopy {
 const PATH_COPY: Record<Lang, PathCopy> = {
   en: {
     eyebrow: "29 Confirmed Nations · Schedule, Flights & Knockout Route",
-    heading: "Team Path Inspector & 3-Match Calendar",
+    heading: "Team Path Inspector & 3-Match Schedule",
     sub: "Select any of the 29 qualified nations to view its exact 3 group-stage dates, Brazil domestic flight distance, temperature swing, and Round of 16 / Quarter-Final route.",
     selectLabel: "Select Qualified Country (29):",
-    downloadTeamIcs: (t) => `Download ${t} .ics Calendar (3 Matches)`,
     metricGroupSlot: "Group & Slot",
     metricRank: "FIFA Rank (Dec 7)",
     metricDistance: "Group Flight Distance",
@@ -81,10 +78,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   tr: {
     eyebrow: "29 Kesinleşen Ülke · Fikstür, Uçuş Mesafesi & Eleme Yolu",
-    heading: "Takım Yol Haritası & 3 Maçlık Takvim İndirici",
+    heading: "Takım Yol Haritası & 3 Maçlık Grup Fikstürü",
     sub: "Katılımı kesinleşen 29 ülkeden birini seçin; 3 grup maçı tarihini, Brezilya içi uçuş kilometresini, sıcaklık farkını ve gruptan 1. veya 2. çıkarsa Son 16 / Çeyrek Final rotasını görün.",
     selectLabel: "Katılan Ülke Seç (29):",
-    downloadTeamIcs: (t) => `${t} .ics Takvimini İndir (3 Maç)`,
     metricGroupSlot: "Grup & Sıra",
     metricRank: "FIFA Sırası (7 Ara)",
     metricDistance: "Grup Uçuş Mesafesi",
@@ -100,10 +96,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   pt: {
     eyebrow: "29 Seleções Confirmadas · Agenda, Voos & Caminho no Mata-Mata",
-    heading: "Caminho da Seleção: Jogos, Distância e Calendário (.ics)",
+    heading: "Caminho da Seleção: 3 Jogos, Distância e Mata-Mata",
     sub: "Escolha uma das 29 seleções classificadas (Brasil, EUA, Espanha, Inglaterra...) para ver os 3 jogos na fase de grupos, quilometragem aérea, clima e rotas até as quartas.",
     selectLabel: "Selecionar País Classificado (29):",
-    downloadTeamIcs: (t) => `Baixar Calendário .ics de ${t} (3 Jogos)`,
     metricGroupSlot: "Grupo e Posição",
     metricRank: "Ranking FIFA (7 Dez)",
     metricDistance: "Distância Aérea na Fase",
@@ -119,10 +114,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   es: {
     eyebrow: "29 Selecciones Confirmadas · Partidos, Vuelos y Cuadro",
-    heading: "Ruta de Cada Selección y Calendario de 3 Partidos (.ics)",
+    heading: "Ruta de Cada Selección y Calendario de 3 Partidos",
     sub: "Elige cualquier selección clasificada para ver sus 3 partidos de grupos, distancia aérea entre sedes, rango térmico y posibles rivales/estadios en octavos y cuartos.",
     selectLabel: "Seleccionar País Clasificado (29):",
-    downloadTeamIcs: (t) => `Descargar .ics de ${t} (3 Partidos)`,
     metricGroupSlot: "Grupo y Plaza",
     metricRank: "Ranking FIFA (7 Dic)",
     metricDistance: "Distancia Aérea en Grupos",
@@ -138,10 +132,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   fr: {
     eyebrow: "29 Nations Qualifiées · Calendrier, Vols & Tableau Final",
-    heading: "Parcours par Équipe & Calendrier (.ics)",
+    heading: "Parcours par Équipe & Calendrier des 3 Matchs",
     sub: "Sélectionnez l'une des 29 nations qualifiées pour consulter ses 3 matchs de poule, la distance aérienne au Brésil, les températures et son parcours en 8es/quarts.",
     selectLabel: "Choisir une Nation Qualifiée (29) :",
-    downloadTeamIcs: (t) => `Télécharger .ics ${t} (3 Matchs)`,
     metricGroupSlot: "Groupe & Place",
     metricRank: "Classement FIFA (7 Déc.)",
     metricDistance: "Distance Aérienne (Poules)",
@@ -157,10 +150,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   de: {
     eyebrow: "29 Qualifizierte Teams · Spielplan, Flugdistanz & K.-o.-Weg",
-    heading: "Team-Fahrplan & 3-Spiele-Kalender (.ics)",
+    heading: "Team-Fahrplan & 3-Spiele-Gruppenplan",
     sub: "Wähle eine der 29 qualifizierten Nationen (Deutschland, USA, Brasilien...) für alle 3 Gruppenspiele, Inlands-Flugkilometer, Klima und Achtel-/Viertelfinal-Route.",
     selectLabel: "Qualifiziertes Team wählen (29):",
-    downloadTeamIcs: (t) => `${t} .ics-Kalender laden (3 Spiele)`,
     metricGroupSlot: "Gruppe & Slot",
     metricRank: "FIFA-Rang (7. Dez.)",
     metricDistance: "Gruppen-Flugdistanz",
@@ -176,10 +168,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   ar: {
     eyebrow: "29 منتخباً متأهلاً · المواعيد، المسافات وطريق الإقصائيات",
-    heading: "خريطة طريق كل منتخب وتنزيل مواعيده (.ics)",
+    heading: "خريطة طريق كل منتخب وجدول مبارياته الـ3",
     sub: "اختر أي منتخب من المنتخبات الـ29 لمعرفة مبارياته الثلاث في المجموعات ومسافة الطيران الداخلي ونطاق الحرارة وطريقه المحتمل في دور الـ16 وربع النهائي.",
     selectLabel: "اختر منتخباً متأهلاً (29):",
-    downloadTeamIcs: (t) => `تحميل تقويم ${t} (.ics - 3 مباريات)`,
     metricGroupSlot: "المجموعة والمركز",
     metricRank: "تصنيف فيفا (7 ديسمبر)",
     metricDistance: "مسافة الطيران في المجموعات",
@@ -195,10 +186,9 @@ const PATH_COPY: Record<Lang, PathCopy> = {
   },
   ja: {
     eyebrow: "出場決定29カ国 · 日程・移動距離・決勝Tルート",
-    heading: "代表別ロードマップ＆3試合カレンダー登録 (.ics)",
+    heading: "代表別ロードマップ＆グループ3試合日程",
     sub: "出場確定29カ国からチームを選ぶと、グループ3戦の日時・ブラジル国内飛行距離・気温差・1位/2位通過時のラウンド16＆準々決勝ルートを即座に確認できます。",
     selectLabel: "出場決定国を選択 (29):",
-    downloadTeamIcs: (t) => `${t}の日程を .ics で保存 (3試合)`,
     metricGroupSlot: "グループ・枠",
     metricRank: "FIFA順位 (12/7)",
     metricDistance: "グループ移動距離",
@@ -298,15 +288,7 @@ export function WwcTeamPathInspector() {
   };
 
   const pathData = useMemo(() => getTeamTournamentPath(selectedKey), [selectedKey]);
-  const selectedLabel = formatSimTeam(pathData.team);
-
-  function handleDownloadTeamIcs() {
-    const { filename, icsContent } = buildWwcIcsCalendar({
-      filter: { type: "team", teamKey: selectedKey },
-      lang,
-    });
-    triggerIcsDownload(filename, icsContent);
-  }
+  const selectedLabel = wwcCountryName(pathData.team.key, lang, pathData.team.name);
 
   return (
     <section
@@ -315,29 +297,19 @@ export function WwcTeamPathInspector() {
       className="mt-8 overflow-hidden rounded-lg border border-lineStrong border-t-2 border-t-accent bg-surface"
     >
       <div className="border-b border-line bg-surfaceRaised px-5 py-4">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p className="wwc-emerald-text font-heading text-[10px] font-extrabold uppercase tracking-[0.18em]">
-              {copy.eyebrow}
-            </p>
-            <h2
-              id="wwc-team-path-heading"
-              className="mt-1 font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
-            >
-              {copy.heading}
-            </h2>
-            <p className="mt-1 max-w-[68ch] text-xs leading-[1.6] text-muted sm:text-sm">
-              {copy.sub}
-            </p>
-          </div>
-          <button
-            type="button"
-            data-testid="team-path-download-ics"
-            onClick={handleDownloadTeamIcs}
-            className="wwc-no-print shrink-0 rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+        <div>
+          <p className="wwc-emerald-text font-heading text-[10px] font-extrabold uppercase tracking-[0.18em]">
+            {copy.eyebrow}
+          </p>
+          <h2
+            id="wwc-team-path-heading"
+            className="mt-1 font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
           >
-            {copy.downloadTeamIcs(selectedLabel)}
-          </button>
+            {copy.heading}
+          </h2>
+          <p className="mt-1 max-w-[68ch] text-xs leading-[1.6] text-muted sm:text-sm">
+            {copy.sub}
+          </p>
         </div>
       </div>
 

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { countryName } from "@/lib/i18n";
+import { useLang } from "@/components/LanguageProvider";
 import type { TeamStatLeaderboards, TeamLeaderboard } from "@/lib/tournamentStats";
 
 interface Props {
@@ -68,6 +68,7 @@ export function TeamCompareShell({
   teamsList,
   teamStatLeaderboards,
 }: Props & { t1: string; t2: string; onSelect: (which: 1 | 2, val: string) => void }) {
+  const { country } = useLang();
   const getRow = (list: TeamLeaderboard[], team: string) => {
     return list.find((r) => r.teamKey === team);
   };
@@ -98,7 +99,7 @@ export function TeamCompareShell({
           >
             <option value="">Select Team...</option>
             {teamsList.map((t) => (
-              <option key={t.key} value={t.key} disabled={t.key === t2}>{t.name}</option>
+              <option key={t.key} value={t.key} disabled={t.key === t2}>{country(t.key) || t.name}</option>
             ))}
           </select>
         </div>
@@ -111,7 +112,7 @@ export function TeamCompareShell({
           >
             <option value="">Select Team...</option>
             {teamsList.map((t) => (
-              <option key={t.key} value={t.key} disabled={t.key === t1}>{t.name}</option>
+              <option key={t.key} value={t.key} disabled={t.key === t1}>{country(t.key) || t.name}</option>
             ))}
           </select>
         </div>
@@ -120,9 +121,9 @@ export function TeamCompareShell({
       {t1 && t2 ? (
         <div className="rounded-xl border border-line bg-surface overflow-hidden">
           <div className="grid grid-cols-3 border-b border-line bg-canvas/50 px-4 py-3 text-center items-center">
-            <p className="font-heading text-sm font-bold text-ink truncate px-2">{countryName(t1, "en") || t1}</p>
+            <p className="font-heading text-sm font-bold text-ink truncate px-2">{country(t1) || t1}</p>
             <p className="font-heading text-[10px] font-extrabold uppercase tracking-widest text-faint">VS</p>
-            <p className="font-heading text-sm font-bold text-ink truncate px-2">{countryName(t2, "en") || t2}</p>
+            <p className="font-heading text-sm font-bold text-ink truncate px-2">{country(t2) || t2}</p>
           </div>
           <ul className="divide-y divide-line">
             {metrics.map((m) => {
@@ -132,8 +133,6 @@ export function TeamCompareShell({
               const val1 = r1 ? r1.value : "—";
               const val2 = r2 ? r2.value : "—";
 
-              const isNum1 = typeof val1 === "number";
-              const isNum2 = typeof val2 === "number";
               const colors = comparisonColors({ left: r1, right: r2, label: m.label });
 
               const isPartial1 = r1?.coverageStatus === "PARTIAL";
@@ -154,12 +153,12 @@ export function TeamCompareShell({
                   </div>
                   {(isPartial1 || isPartial2) && (
                     <div className="grid grid-cols-3 text-center items-center mt-1">
-                      <span className="text-[10px] text-yellow-500/80">
-                        {isPartial1 ? comparisonCoverageLabel(r1) : (isNum1 ? "COMPLETE" : "")}
+                      <span className="text-[10px] text-faint">
+                        {isPartial1 ? comparisonCoverageLabel(r1) : ""}
                       </span>
                       <span></span>
-                      <span className="text-[10px] text-yellow-500/80">
-                        {isPartial2 ? comparisonCoverageLabel(r2) : (isNum2 ? "COMPLETE" : "")}
+                      <span className="text-[10px] text-faint">
+                        {isPartial2 ? comparisonCoverageLabel(r2) : ""}
                       </span>
                     </div>
                   )}

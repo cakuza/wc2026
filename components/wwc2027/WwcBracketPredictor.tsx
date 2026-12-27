@@ -172,7 +172,7 @@ export function WwcBracketPredictor() {
 
   const tree = useMemo(() => resolveBracketTree(state), [state]);
   const isModified = useMemo(() => isBracketModified(state), [state]);
-  const groupsPath = localizedWwcHref("/womens-world-cup-2027/groups", lang);
+  const bracketPath = localizedWwcHref("/womens-world-cup-2027/bracket", lang);
 
   // Sync URL query param purely inside useEffect whenever state changes post-hydration
   useEffect(() => {
@@ -283,7 +283,7 @@ export function WwcBracketPredictor() {
 
   const buildShareUrl = () => {
     const code = serializeBracketState(state);
-    return `https://www.worldcupmatchday.com${groupsPath}?bp=${code}#bracket-predictor`;
+    return `https://www.worldcupmatchday.com${bracketPath}?bp=${code}#bracket-predictor`;
   };
 
   const handleCopyLink = async () => {
@@ -752,7 +752,7 @@ export function WwcBracketPredictor() {
 
       ctx.fillStyle = "#34d399";
       ctx.font = "900 13.5px system-ui, -apple-system, sans-serif";
-      ctx.fillText(`worldcupmatchday.com${groupsPath}`, 20, 659);
+      ctx.fillText(`worldcupmatchday.com${bracketPath}`, 20, 659);
 
       ctx.fillStyle = "#e2e8f0";
       ctx.font = "700 12.5px system-ui, -apple-system, sans-serif";

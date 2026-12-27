@@ -161,6 +161,7 @@ function EditionToggle({
       <button
         type="button"
         aria-pressed={edition === "2027"}
+        title={label2027}
         onClick={() => onSelect("2027")}
         className={`whitespace-nowrap rounded font-heading font-extrabold uppercase tracking-wider transition ${
           compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
@@ -170,11 +171,12 @@ function EditionToggle({
             : "text-muted hover:text-ink"
         }`}
       >
-        {compact ? "2027" : label2027}
+        {compact ? "2027 W" : label2027}
       </button>
       <button
         type="button"
         aria-pressed={edition === "2026"}
+        title={label2026}
         onClick={() => onSelect("2026")}
         className={`whitespace-nowrap rounded font-heading font-extrabold uppercase tracking-wider transition ${
           compact ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px] xl:px-2.5 xl:text-[11px]"
@@ -184,7 +186,7 @@ function EditionToggle({
             : "text-muted hover:text-ink"
         }`}
       >
-        {compact ? "2026" : label2026}
+        {compact ? "2026 M" : label2026}
       </button>
     </div>
   );
@@ -452,8 +454,18 @@ export function Nav({ isTournamentComplete }: { isTournamentComplete: boolean })
   }, [pathname]);
 
   const confirmedCount = WWC2027_QUALIFIED_TEAMS.length;
-  const label2027 = navText({ key: "nav_wwc2027", label: "2027 Brazil" });
-  const label2026 = navText({ key: "nav_archive", label: "2026 Vault" });
+  const EDITION_LABELS: Record<string, { w2027: string; m2026: string }> = {
+    en: { w2027: "2027 Women's", m2026: "2026 Men's" },
+    tr: { w2027: "2027 Kadınlar", m2026: "2026 Erkekler" },
+    es: { w2027: "2027 Femenino", m2026: "2026 Masculino" },
+    fr: { w2027: "2027 Féminine", m2026: "2026 Masculine" },
+    de: { w2027: "2027 Frauen", m2026: "2026 Männer" },
+    pt: { w2027: "2027 Feminina", m2026: "2026 Masculina" },
+    ar: { w2027: "2027 سيدات", m2026: "2026 رجال" },
+    ja: { w2027: "2027女子", m2026: "2026男子" },
+  };
+  const label2027 = EDITION_LABELS[lang]?.w2027 ?? "2027 Women's";
+  const label2026 = EDITION_LABELS[lang]?.m2026 ?? "2026 Men's";
   const routeLang = extractLangFromPathname(pathname);
   const strippedPathname = stripLangPrefix(pathname);
 

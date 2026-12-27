@@ -72,7 +72,7 @@ function run() {
                     id: stableEventId(internalId, 'repo_verified', undefined, `${ev.type}:${ev.minute ?? ''}:${ev.stoppageTime ?? ''}:${ev.playerName}`),
                     matchId: internalId,
                     playerName: ev.playerName,
-                    eventType: ev.type?.toLowerCase() || (ev.isPenalty ? 'penalty_goal' : (ev.isOwnGoal ? 'own_goal' : 'goal')),
+                    eventType: ev.isPenalty ? 'penalty_goal' : (ev.isOwnGoal ? 'own_goal' : (ev.type?.toLowerCase() || 'goal')),
                     minute: ev.minute,
                     teamKey: ev.playerTeamName || ev.teamName,
                     sourceId: 'repo_verified',

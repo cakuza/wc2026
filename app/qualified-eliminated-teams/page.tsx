@@ -236,13 +236,15 @@ export default async function QualifiedEliminatedPage() {
           empty="No teams have confirmed qualification yet."
         />
 
-        <Section
-          title="Still Alive"
-          color="text-amber-400"
-          badge="Active"
-          teams={alive}
-          empty="No teams in this category yet."
-        />
+        {alive.length > 0 && (
+          <Section
+            title="Still Alive"
+            color="text-amber-400"
+            badge="Active"
+            teams={alive}
+            empty="No teams in this category yet."
+          />
+        )}
 
         <Section
           title="Eliminated"

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLang } from "@/components/LanguageProvider";
 import { Flag } from "@/components/Flag";
 import { FINAL_MATCH, QUARTER_FINAL_MATCHES, ROUND_OF_16_MATCHES, ROUND_OF_32_MATCHES, SEMI_FINAL_MATCHES, THIRD_PLACE_MATCH, slotLabel } from "@/lib/knockoutBracket2026";
@@ -74,12 +75,15 @@ function ParticipantRow({ slot, isFinal }: { slot: Slot; isFinal: boolean }) {
 }
 
 function MatchCard({ m, isFinal = false }: { m: BMatch; isFinal?: boolean }) {
+  const matchHref = `/matches/match-${m.id.slice(1)}`;
   return (
-    <div
-      className={`overflow-hidden rounded-lg border ${
+    <Link
+      href={matchHref}
+      prefetch={false}
+      className={`block overflow-hidden rounded-lg border transition hover:border-lineStrong ${
         isFinal
-          ? "border-accent/50 bg-gradient-to-b from-accent/15 to-navy shadow-lg shadow-accent/10"
-          : "border-line bg-surface"
+          ? "border-accent/50 bg-gradient-to-b from-accent/15 to-surface shadow-lg shadow-accent/10"
+          : "border-line bg-surface hover:bg-hover"
       }`}
       style={{ width: CARD_W, height: CARD_H }}
     >
@@ -95,7 +99,7 @@ function MatchCard({ m, isFinal = false }: { m: BMatch; isFinal?: boolean }) {
         </div>
         {m.score?.aet ? <span className="text-[8px] font-bold uppercase tracking-widest text-faint">AET</span> : null}
       </div>
-    </div>
+    </Link>
   );
 }
 

@@ -102,7 +102,7 @@ const EN: WwcTicketsCopy = {
       timing: "Dec 21, 2026 (10:00 BRT) – Jan 27, 2027 (10:00 BRT / 14:00 CET)",
       access: "Fans of the 29 qualified teams · FIFA.com/tickets ('PMA Supporter Tickets' card)",
       details:
-        "Group-stage seats grouped together with fans of the same nation (Categories 1–3). Knockout supporter tickets release only as teams qualify; the final 3 play-off winners enter a dedicated Last Qualifiers Sales Phase.",
+        "Group-stage seats grouped together with fans of the same nation (Categories 1–3; capped at 4 tickets/match per supporter — families or groups of 5–10 should book via Phase 3 General Public Sales' 10-ticket/match allowance). Knockout supporter tickets release only as teams qualify; the final 3 play-off winners enter a dedicated Last Qualifiers Sales Phase.",
       status: "next",
     },
     {
@@ -271,7 +271,7 @@ const TR: WwcTicketsCopy = {
       timing: "21 Aralık 2026 (10:00 BRT) – 27 Ocak 2027 (10:00 BRT / TSİ 16:00)",
       access: "Kesinleşen 29 ülke taraftarları · FIFA.com/tickets ('PMA Supporter Tickets')",
       details:
-        "Grup maçlarında aynı ülke taraftarlarını yan yana oturtan özel tribün biletleri (Kat. 1–3). Eleme turu biletleri takım tur atladıkça, son 3 play-off takımı ise Last Qualifiers Sales Phase ile açılır.",
+        "Grup maçlarında aynı ülke taraftarlarını yan yana oturtan özel tribün biletleri (Kat. 1–3; maç başı en fazla 4 bilet sınırı vardır — 5–10 kişilik aile ve gruplar 3. Aşama Genel Satış'taki maç başı 10 bilet hakkını kullanmalıdır). Eleme turu biletleri takım tur atladıkça, son 3 play-off takımı ise Last Qualifiers Sales Phase ile açılır.",
       status: "next",
     },
     {
@@ -440,7 +440,7 @@ const PT: WwcTicketsCopy = {
       timing: "21 dez 2026 (10h00 BRT) a 27 jan 2027 (10h00 BRT)",
       access: "Torcidas das 29 seleções classificadas · Card 'PMA Supporter Tickets'",
       details:
-        "Ingressos da fase de grupos que agrupam torcedores da mesma seleção (Categorias 1–3). O mata-mata abre conforme cada país avança; as 3 seleções da repescagem terão a Last Qualifiers Sales Phase.",
+        "Ingressos da fase de grupos que agrupam torcedores da mesma seleção (Categorias 1–3; limite de 4 ingressos/jogo na cota PMA — famílias ou grupos de 5 a 10 pessoas devem usar a Fase 3 Geral de até 10/jogo). O mata-mata abre conforme cada país avança; as 3 seleções da repescagem terão a Last Qualifiers Sales Phase.",
       status: "next",
     },
     {
@@ -609,7 +609,7 @@ const ES: WwcTicketsCopy = {
       timing: "21 dic 2026 (10:00 BRT) – 27 ene 2027 (10:00 BRT)",
       access: "Hinchas de las 29 clasificadas · Tarjeta 'PMA Supporter Tickets'",
       details:
-        "Asientos de fase de grupos junto a otros hinchas de tu misma selección (Cat. 1–3). Eliminatorias según clasificación; las 3 del repechaje tendrán la Last Qualifiers Sales Phase.",
+        "Asientos de fase de grupos junto a otros hinchas de tu misma selección (Cat. 1–3; tope de 4 entradas/partido en cupo PMA — familias o grupos de 5 a 10 personas pueden usar el cupo de 10/partido de la Fase 3 General). Eliminatorias según clasificación; las 3 del repechaje tendrán la Last Qualifiers Sales Phase.",
       status: "next",
     },
     {
@@ -778,7 +778,7 @@ const FR: WwcTicketsCopy = {
       timing: "21 déc. 2026 (10h00 BRT) – 27 janv. 2027 (10h00 BRT / 14h00 CET)",
       access: "Supporters des 29 qualifiées · Carte « PMA Supporter Tickets »",
       details:
-        "Places de phase de groupes réunies avec les fans de la même nation (Cat. 1–3). Phase finale au fil des qualifications ; les 3 barragistes auront la Last Qualifiers Sales Phase.",
+        "Places de phase de groupes réunies avec les fans de la même nation (Cat. 1–3 ; plafond de 4 billets/match en quota PMA — les familles de 5 à 10 personnes doivent privilégier la Phase 3 grand public jusqu'à 10/match). Phase finale au fil des qualifications ; les 3 barragistes auront la Last Qualifiers Sales Phase.",
       status: "next",
     },
     {
@@ -947,7 +947,7 @@ const DE: WwcTicketsCopy = {
       timing: "21. Dez. 2026 (10:00 BRT / 14:00 MEZ) – 27. Jan. 2027 (10:00 BRT / 14:00 MEZ)",
       access: "Fans der 29 qualifizierten Teams · Karte ‚PMA Supporter Tickets‘",
       details:
-        "Gruppenspiel-Plätze zusammen mit Fans der eigenen Nation (Kat. 1–3). K.-o.-Runde nach Qualifikation; die letzten 3 Playoff-Sieger erhalten die Last Qualifiers Sales Phase.",
+        "Gruppenspiel-Plätze zusammen mit Fans der eigenen Nation (Kat. 1–3; PMA-Limit max. 4 Tickets/Spiel — Familien/Gruppen mit 5–10 Personen nutzen das 10er-Kontingent in Phase 3). K.-o.-Runde nach Qualifikation; die letzten 3 Playoff-Sieger erhalten die Last Qualifiers Sales Phase.",
       status: "next",
     },
     {
@@ -1116,7 +1116,7 @@ const AR: WwcTicketsCopy = {
       timing: "21 ديسمبر 2026 (10:00 برازيليا) – 27 يناير 2027 (10:00 برازيليا)",
       access: "مشجعو المنتخبات الـ29 المتأهلة · بطاقة PMA Supporter Tickets",
       details:
-        "مقاعد دور المجموعات مجتمعة مع مشجعي نفس المنتخب (الفئات 1–3). الأدوار الإقصائية بعد التأهل، وللمتأهلات الثلاث من الملحق مرحلة Last Qualifiers.",
+        "مقاعد دور المجموعات مجتمعة مع مشجعي نفس المنتخب (الفئات 1–3؛ بحد أقصى 4 تذاكر للمباراة في حصة PMA — للعائلات من 5 إلى 10 أشخاص يُنصح بالمرحلة 3 العامة التي تتيح حتى 10 تذاكر للمباراة). الأدوار الإقصائية بعد التأهل، وللمتأهلات الثلاث من الملحق مرحلة Last Qualifiers.",
       status: "next",
     },
     {
@@ -1285,7 +1285,7 @@ const JA: WwcTicketsCopy = {
       timing: "2026年12月21日 10:00 BRT 〜 2027年1月27日 10:00 BRT",
       access: "出場決定29カ国のサポーター · 「PMA Supporter Tickets」カード",
       details:
-        "グループリーグを同じ国のファン同士でまとまって観戦できる専用枠（カテゴリー1〜3）。決勝T分は進出決定後、PO勝者3カ国はLast Qualifiers Sales Phaseで販売。",
+        "グループリーグを同じ国のファン同士でまとまって観戦できる専用枠（カテゴリー1〜3、PMA枠は1試合上限4枚。5〜10名の家族・グループは1試合10枚まで買えるフェーズ3一般販売が有利）。決勝T分は進出決定後、PO勝者3カ国はLast Qualifiers Sales Phaseで販売。",
       status: "next",
     },
     {

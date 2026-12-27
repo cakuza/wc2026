@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { countryName } from "@/lib/i18n";
+import { useLang } from "@/components/LanguageProvider";
 import type { TeamLeaderboard } from "@/lib/tournamentStats";
 
 interface StatList {
@@ -19,6 +19,7 @@ interface Props {
 }
 
 export function TeamsClient({ attackLists, controlLists, defenseLists, disciplineLists }: Props) {
+  const { country } = useLang();
   const [mode, setMode] = useState<"total" | "perMatch">("total");
 
   const processList = (list: StatList) => {
@@ -73,15 +74,10 @@ export function TeamsClient({ attackLists, controlLists, defenseLists, disciplin
                       <li key={stat.teamKey + i} className="flex items-center gap-3 px-4 py-3">
                         <span className="w-5 shrink-0 font-heading text-xs font-bold text-faint">{i + 1}</span>
                         <div className="flex-1 min-w-0">
-                          <p className="truncate font-semibold text-ink text-sm">{countryName(stat.teamKey, "en")}</p>
+                          <p className="truncate font-semibold text-ink text-sm">{country(stat.teamKey)}</p>
                           {isPartial ? (
                             <p className="text-[11px] text-faint">
-                              <span className="text-yellow-500/80 mr-1">PARTIAL:</span>
-                              {matchesCovered} of {completedMatches} completed matches covered
-                            </p>
-                          ) : coverageStatus === "COMPLETE" ? (
-                            <p className="text-[11px] text-faint">
-                              {matchesCovered} completed matches covered
+                              {matchesCovered} of {completedMatches} matches recorded
                             </p>
                           ) : null}
                         </div>

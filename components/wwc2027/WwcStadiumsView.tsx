@@ -17,6 +17,7 @@ import {
   BRAZIL_HOST_TIMEZONE,
   WWC2027_GROUP_FIXTURES,
   WWC2027_KNOCKOUT_FIXTURES,
+  formatKnockoutSeedCode,
   formatScheduleDate,
   formatViewerLocalKickoff,
   getWwcGroupsPageCopy,
@@ -178,12 +179,6 @@ export function WwcStadiumsView() {
     { label: wwc.crumbHub, href: wwcHref("/womens-world-cup-2027") },
     { label: wwc.crumbStadiums },
   ];
-
-  const stadiumTableVars = {
-    "--wwc-col-2": JSON.stringify(wwc.colCity),
-    "--wwc-col-3": JSON.stringify(wwc.colCapacity),
-    "--wwc-col-4": JSON.stringify(wwc.colRole),
-  } as CSSProperties;
 
   const climateTableVars = {
     "--wwc-col-2": JSON.stringify(ui.climateColRegion),
@@ -362,60 +357,6 @@ export function WwcStadiumsView() {
         </div>
       </section>
 
-      {/* Desktop quick comparison table — hidden on narrow mobile to avoid double-stacking */}
-      <section className="mt-8 hidden sm:block">
-        <div
-          tabIndex={0}
-          role="region"
-          aria-labelledby="wwc-stadiums-caption"
-          className="wwc-table-wrapper rounded-lg border border-line bg-surface"
-        >
-          <table
-            className="wwc-stadiums-table w-full text-start text-sm"
-            style={stadiumTableVars}
-          >
-            <caption
-              id="wwc-stadiums-caption"
-              className="border-b border-line bg-surfaceRaised px-4 py-3.5 text-start font-heading text-sm font-extrabold uppercase tracking-wider text-ink"
-            >
-              {wwc.stadiumsTableCaption}
-            </caption>
-            <thead>
-              <tr className="border-b border-line bg-surfaceRaised font-heading text-xs font-bold uppercase tracking-wider text-faint">
-                <th scope="col" className="px-4 py-3 text-start">{wwc.colStadium}</th>
-                <th scope="col" className="px-4 py-3 text-start">{wwc.colCity}</th>
-                <th scope="col" className="px-4 py-3 text-start">{wwc.colCapacity}</th>
-                <th scope="col" className="px-4 py-3 text-start">{wwc.colRole}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {WWC2027_STADIUMS.map((st) => {
-                const stCopy = getLocalizedStadiumCopy(st.slug, lang, {
-                  keyMatches: st.keyMatches,
-                  description: st.description,
-                  womensFootballNote: st.womensFootballNote,
-                  climateNote: st.climateNote,
-                });
-                return (
-                  <tr key={st.slug} className="border-b border-line/60 last:border-0">
-                    <th scope="row" className="px-4 py-3 text-start font-heading font-extrabold text-ink">
-                      {st.name}
-                    </th>
-                    <td className="px-4 py-3 text-muted">
-                      <span lang="pt-BR">{st.city}</span>, {st.state}
-                    </td>
-                    <td className="px-4 py-3 font-heading font-bold text-ink tabular-nums">
-                      {st.capacity.toLocaleString(locale)}
-                    </td>
-                    <td className="px-4 py-3 text-xs text-muted">{stCopy.keyMatches}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       {/* Editorial Venue Cards with Real Wikimedia Stadium Photographs & Confirmed Match Schedules */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface px-4 py-3 text-xs sm:mt-9">
         <label
@@ -577,8 +518,9 @@ export function WwcStadiumsView() {
                             </div>
                           ) : (
                             <div className="font-heading text-xs font-extrabold uppercase text-ink">
-                              <span dir="ltr" className="inline-block">
-                                {m.homeCode} – {m.awayCode}
+                              <span>
+                                {formatKnockoutSeedCode(m.homeCode, lang)} –{" "}
+                                {formatKnockoutSeedCode(m.awayCode, lang)}
                               </span>
                             </div>
                           )}
@@ -615,7 +557,7 @@ export function WwcStadiumsView() {
 
       <div className="mt-8 flex flex-wrap gap-2.5">
         <Link
-          href={`${wwcHref("/womens-world-cup-2027/groups")}#bracket-predictor`}
+          href={wwcHref("/womens-world-cup-2027/bracket")}
           className="rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
         >
           {predictorCta}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flag } from "@/components/Flag";
@@ -8,8 +8,6 @@ import { BreadcrumbNav } from "@/components/BreadcrumbNav";
 import { useLang } from "@/components/LanguageProvider";
 import { useTimezone } from "@/components/TimezoneProvider";
 import { COMMON_TIMEZONES, formatTimeZoneLabel } from "@/lib/timezone";
-import { WwcBracketPredictor } from "@/components/wwc2027/WwcBracketPredictor";
-import { WwcCalendarWallchartBar } from "@/components/wwc2027/WwcCalendarWallchartBar";
 import { WwcLanguageBar } from "@/components/wwc2027/WwcLanguageBar";
 import { getBracketPredictorCopy } from "@/lib/wwc2027/bracketPredictor";
 import {
@@ -21,7 +19,6 @@ import {
 import {
   BRAZIL_HOST_TIMEZONE,
   WWC2027_GROUP_FIXTURES,
-  WWC2027_KNOCKOUT_FIXTURES,
   formatScheduleDate,
   formatViewerLocalKickoff,
   getWwcGroupsPageCopy,
@@ -126,13 +123,6 @@ export function WwcGroupsView() {
     { label: gp.crumbGroups },
   ];
 
-  const koTableVars = {
-    "--wwc-col-2": JSON.stringify(gp.koColRound),
-    "--wwc-col-3": JSON.stringify(gp.koColDate),
-    "--wwc-col-4": JSON.stringify(gp.koColPairing),
-    "--wwc-col-5": JSON.stringify(gp.koColVenue),
-  } as CSSProperties;
-
   return (
     <div
       lang={lang}
@@ -154,23 +144,17 @@ export function WwcGroupsView() {
             {gp.lead}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-2.5">
-            <a
-              href="#bracket-predictor"
+            <Link
+              href={wwcHref("/womens-world-cup-2027/bracket")}
               className="rounded-md bg-accent px-3.5 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
             >
-              {bp.jumpCta}
-            </a>
+              {wwc.crumbBracket} →
+            </Link>
             <Link
               href={wwcHref("/womens-world-cup-2027/schedule")}
               className="rounded-md border border-lineStrong bg-surfaceRaised px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent"
             >
               {wwc.crumbSchedule} →
-            </Link>
-            <Link
-              href={wwcHref("/womens-world-cup-2027/bracket")}
-              className="rounded-md border border-lineStrong bg-surfaceRaised px-3.5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent"
-            >
-              {wwc.crumbBracket} →
             </Link>
             <Link
               href={wwcHref("/womens-world-cup-2027/tickets")}
@@ -464,119 +448,28 @@ export function WwcGroupsView() {
         {gp.venueAllocationNote}
       </p>
 
-      {/* 1-Click .ics Calendar Sync & Printable A4 Wallchart */}
-      <WwcCalendarWallchartBar />
-
-      {/* Interactive 16-Match Knockout Bracket & Champion Predictor */}
-      <WwcBracketPredictor />
-
-      {/* Complete 16-Match Knockout Stage Schedule (Matches 49–64) */}
-      <section aria-labelledby="wwc-ko-schedule-heading" className="mt-10">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2
-              id="wwc-ko-schedule-heading"
-              className="font-heading text-2xl font-extrabold uppercase tracking-wide text-ink sm:text-3xl"
-            >
-              {gp.koSectionHeading}
-            </h2>
-            <p className="mt-1 max-w-[70ch] text-sm leading-[1.6] text-muted">
-              {gp.koSectionLead}
-            </p>
-          </div>
-          <Link
-            href={`${wwcHref("/womens-world-cup-2027/draw")}#draw-simulator`}
-            className="rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+      {/* Dedicated Knockout Bracket & Matches 49–64 Callout (Deduplicated onto /bracket) */}
+      <section
+        aria-labelledby="wwc-ko-schedule-heading"
+        className="mt-8 flex flex-col justify-between gap-4 rounded-xl border border-lineStrong border-t-2 border-t-accent bg-surface p-5 sm:flex-row sm:items-center sm:p-6"
+      >
+        <div className="min-w-0">
+          <h2
+            id="wwc-ko-schedule-heading"
+            className="font-heading text-xl font-extrabold uppercase tracking-wide text-ink sm:text-2xl"
           >
-            {gp.ctaSimulator}
-          </Link>
+            {gp.koSectionHeading}
+          </h2>
+          <p className="mt-1 max-w-[68ch] text-sm leading-[1.6] text-muted">
+            {gp.koSectionLead}
+          </p>
         </div>
-
-        <div
-          tabIndex={0}
-          role="region"
-          aria-labelledby="wwc-ko-table-caption"
-          className="wwc-table-wrapper mt-4 rounded-lg border border-line bg-surface"
+        <Link
+          href={wwcHref("/womens-world-cup-2027/bracket")}
+          className="shrink-0 rounded-md bg-accent px-4 py-2.5 text-center font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
         >
-          <table
-            className="wwc-confed-table w-full text-start text-sm"
-            style={koTableVars}
-          >
-            <caption
-              id="wwc-ko-table-caption"
-              className="border-b border-line bg-surfaceRaised px-4 py-3 text-start font-heading text-xs font-extrabold uppercase tracking-wider text-ink"
-            >
-              {gp.koTableCaption}
-            </caption>
-            <thead>
-              <tr className="border-b border-line bg-surfaceRaised font-heading text-xs font-bold uppercase tracking-wider text-faint">
-                <th scope="col" className="px-4 py-3 text-start">{gp.koColMatch}</th>
-                <th scope="col" className="px-4 py-3 text-start">{gp.koColRound}</th>
-                <th scope="col" className="px-4 py-3 text-start">{gp.koColDate}</th>
-                <th scope="col" className="px-4 py-3 text-start">{gp.koColPairing}</th>
-                <th scope="col" className="px-4 py-3 text-start">{gp.koColVenue}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {WWC2027_KNOCKOUT_FIXTURES.map((km) => {
-                const isFinal = km.round === "final";
-                const koIso = toBrazilKickoffIso(km.dateIso, km.kickoffBrt);
-                const koLocal = mounted
-                  ? formatViewerLocalKickoff(km.dateIso, km.kickoffBrt, timeZone, lang)
-                  : null;
-                return (
-                  <tr
-                    key={km.matchNumber}
-                    className={`border-b border-line/60 last:border-0 ${
-                      isFinal ? "bg-accent/5" : ""
-                    }`}
-                  >
-                    <th
-                      scope="row"
-                      className="px-4 py-2.5 text-start font-heading font-extrabold text-ink tabular-nums"
-                    >
-                      #{km.matchNumber}
-                    </th>
-                    <td
-                      className={`px-4 py-2.5 font-heading text-xs font-extrabold uppercase ${
-                        isFinal ? "text-accentText" : "text-ink"
-                      }`}
-                    >
-                      {gp.roundLabels[km.round]}
-                    </td>
-                    <td className="px-4 py-2.5 font-heading text-xs font-bold text-ink tabular-nums">
-                      <time dateTime={koIso}>
-                        {formatScheduleDate(km.dateIso, undefined, lang)} · {km.kickoffBrt} BRT
-                      </time>
-                      {koLocal ? (
-                        <span
-                          dir="ltr"
-                          title={timeZone}
-                          className="ms-1.5 inline-block rounded border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 text-[10.5px] font-bold text-emerald-400 tabular-nums"
-                        >
-                          {koLocal}
-                        </span>
-                      ) : null}
-                    </td>
-                    <td className="px-4 py-2.5 font-heading text-xs font-extrabold uppercase text-accentText">
-                      <span dir="ltr" className="inline-block">
-                        {km.homeCode} – {km.awayCode}
-                      </span>
-                    </td>
-                    <td className="px-4 py-2.5 text-xs text-muted">
-                      <Link
-                        href={`${wwcHref("/womens-world-cup-2027/stadiums")}#${km.stadiumSlug}`}
-                        className="hover:text-ink hover:underline"
-                      >
-                        {km.stadium}, {localizeBrazilCity(km.city, lang)}
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+          {bp.jumpCta.replace("↓", lang === "ar" ? "←" : "→")}
+        </Link>
       </section>
 
       {/* Action Links Bar */}
