@@ -2,11 +2,12 @@
   {
     "matchId": "czechia-vs-south-africa-jun18",
     "playerName": "Michal Sadílek",
-    "eventType": "penalty_goal",
-    "minute": 54,
+    "eventType": "goal",
+    "minute": 6,
     "teamKey": "Czechia",
     "sourceId": "repo_verified",
-    "confidence": "verified"
+    "confidence": "verified",
+    "assistPlayerName": "Alexandr Sojka"
   },
   {
     "matchId": "czechia-vs-south-africa-jun18",
@@ -39,9 +40,9 @@
   },
   {
     "matchId": "switzerland-vs-bosnia-jun18",
-    "playerName": "Breel Embolo",
+    "playerName": "Johan Manzambi",
     "eventType": "goal",
-    "minute": 17,
+    "minute": 74,
     "teamKey": "Switzerland",
     "sourceId": "repo_verified",
     "confidence": "verified"
@@ -50,25 +51,28 @@
     "matchId": "switzerland-vs-bosnia-jun18",
     "playerName": "Rubén Vargas",
     "eventType": "goal",
-    "minute": 23,
+    "minute": 84,
     "teamKey": "Switzerland",
     "sourceId": "repo_verified",
-    "confidence": "verified"
+    "confidence": "verified",
+    "assistPlayerName": "Breel Embolo"
   },
   {
     "matchId": "switzerland-vs-bosnia-jun18",
     "playerName": "Johan Manzambi",
     "eventType": "goal",
-    "minute": 32,
+    "minute": 90,
     "teamKey": "Switzerland",
     "sourceId": "repo_verified",
-    "confidence": "verified"
+    "confidence": "verified",
+    "assistPlayerName": "Rubén Vargas"
   },
   {
     "matchId": "switzerland-vs-bosnia-jun18",
     "playerName": "Ermin Mahmić",
     "eventType": "goal",
-    "minute": 57,
+    "minute": 90,
+    "stoppageMinute": 3,
     "teamKey": "Bosnia & Herzegovina",
     "sourceId": "repo_verified",
     "confidence": "verified"
@@ -78,10 +82,10 @@
     "playerName": "Granit Xhaka",
     "eventType": "penalty_goal",
     "minute": 90,
+    "stoppageMinute": 7,
     "teamKey": "Switzerland",
     "sourceId": "repo_verified",
-    "confidence": "verified",
-    "assistPlayerName": "Rubén Vargas"
+    "confidence": "verified"
   },
   {
     "matchId": "bosnia-vs-qatar-jun24",
@@ -95,8 +99,8 @@
   },
   {
     "matchId": "bosnia-vs-qatar-jun24",
-    "playerName": "Sultan Al-Brake",
-    "eventType": "goal",
+    "playerName": "Mahmoud Abunada",
+    "eventType": "own_goal",
     "minute": 34,
     "teamKey": "Qatar",
     "sourceId": "repo_verified",
@@ -317,26 +321,28 @@
   },
   {
     "matchId": "austria-vs-jordan-jun16",
-    "playerName": "Marko Arnautović",
+    "playerName": "Romano Schmid",
     "eventType": "goal",
-    "minute": 10,
+    "minute": 21,
     "teamKey": "Austria",
     "sourceId": "repo_verified",
-    "confidence": "verified"
+    "confidence": "verified",
+    "assistPlayerName": "Xaver Schlager"
   },
   {
     "matchId": "austria-vs-jordan-jun16",
-    "playerName": "Christoph Baumgartner",
+    "playerName": "Ali Olwan",
     "eventType": "goal",
-    "minute": 34,
-    "teamKey": "Austria",
+    "minute": 50,
+    "teamKey": "Jordan",
     "sourceId": "repo_verified",
-    "confidence": "verified"
+    "confidence": "verified",
+    "assistPlayerName": "Noor Al-Rawabdeh"
   },
   {
     "matchId": "austria-vs-jordan-jun16",
     "playerName": "Yazan Al-Arab",
-    "eventType": "goal",
+    "eventType": "own_goal",
     "minute": 76,
     "teamKey": "Jordan",
     "sourceId": "repo_verified",
@@ -344,10 +350,11 @@
   },
   {
     "matchId": "austria-vs-jordan-jun16",
-    "playerName": "Ali Olwan",
-    "eventType": "goal",
-    "minute": 87,
-    "teamKey": "Jordan",
+    "playerName": "Marko Arnautovic",
+    "eventType": "penalty_goal",
+    "minute": 90,
+    "stoppageMinute": 12,
+    "teamKey": "Austria",
     "sourceId": "repo_verified",
     "confidence": "verified"
   },
@@ -1446,13 +1453,23 @@
   },
   {
     "matchId": "qatar-vs-switzerland-jun13",
+    "playerName": "Breel Embolo",
+    "eventType": "penalty_goal",
+    "minute": 17,
+    "teamKey": "Switzerland",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "qatar-vs-switzerland-jun13",
     "playerName": "Miro Muheim",
     "eventType": "own_goal",
     "minute": 90,
     "teamKey": "Switzerland",
     "assistPlayerName": "Homam Ahmed",
     "sourceId": "espn",
-    "confidence": "source_single"
+    "confidence": "source_single",
+    "stoppageMinute": 4
   },
   {
     "matchId": "switzerland-vs-bosnia-jun18",
@@ -3764,11 +3781,11 @@
   },
   {
     "matchId": "germany-vs-curacao-jun14",
-    "playerName": "Jeremy Antonisse",
-    "eventType": "substitution",
+    "playerName": "Kai Havertz",
+    "eventType": "penalty_goal",
     "minute": 45,
-    "teamKey": "Curaçao",
-    "relatedPlayerName": "Sontje Hansen",
+    "stoppageMinute": 5,
+    "teamKey": "Germany",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -3779,6 +3796,46 @@
     "minute": 47,
     "teamKey": "Germany",
     "assistPlayerName": "Joshua Kimmich",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "germany-vs-curacao-jun14",
+    "playerName": "Nathaniel Brown",
+    "eventType": "goal",
+    "minute": 68,
+    "teamKey": "Germany",
+    "assistPlayerName": "Deniz Undav",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "germany-vs-curacao-jun14",
+    "playerName": "Deniz Undav",
+    "eventType": "goal",
+    "minute": 78,
+    "teamKey": "Germany",
+    "assistPlayerName": "Joshua Kimmich",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "germany-vs-curacao-jun14",
+    "playerName": "Kai Havertz",
+    "eventType": "goal",
+    "minute": 88,
+    "teamKey": "Germany",
+    "assistPlayerName": "Deniz Undav",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "germany-vs-curacao-jun14",
+    "playerName": "Jeremy Antonisse",
+    "eventType": "substitution",
+    "minute": 45,
+    "teamKey": "Curaçao",
+    "relatedPlayerName": "Sontje Hansen",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -3799,16 +3856,6 @@
     "minute": 65,
     "teamKey": "Curaçao",
     "relatedPlayerName": "Jürgen Locadia",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "germany-vs-curacao-jun14",
-    "playerName": "Nathaniel Brown",
-    "eventType": "goal",
-    "minute": 68,
-    "teamKey": "Germany",
-    "assistPlayerName": "Deniz Undav",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -3844,16 +3891,6 @@
   },
   {
     "matchId": "germany-vs-curacao-jun14",
-    "playerName": "Deniz Undav",
-    "eventType": "goal",
-    "minute": 78,
-    "teamKey": "Germany",
-    "assistPlayerName": "Joshua Kimmich",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "germany-vs-curacao-jun14",
     "playerName": "Gervane Kastaneer",
     "eventType": "substitution",
     "minute": 83,
@@ -3869,16 +3906,6 @@
     "minute": 83,
     "teamKey": "Germany",
     "relatedPlayerName": "Joshua Kimmich",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "germany-vs-curacao-jun14",
-    "playerName": "Kai Havertz",
-    "eventType": "goal",
-    "minute": 88,
-    "teamKey": "Germany",
-    "assistPlayerName": "Deniz Undav",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -8869,6 +8896,34 @@
   },
   {
     "matchId": "jordan-vs-argentina-jun27",
+    "playerName": "Lautaro Martínez",
+    "eventType": "penalty_goal",
+    "minute": 31,
+    "teamKey": "Argentina",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "jordan-vs-argentina-jun27",
+    "playerName": "Mousa Al-Tamari",
+    "eventType": "goal",
+    "minute": 55,
+    "teamKey": "Jordan",
+    "assistPlayerName": "Ehsan Haddad",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "jordan-vs-argentina-jun27",
+    "playerName": "Lionel Messi",
+    "eventType": "goal",
+    "minute": 80,
+    "teamKey": "Argentina",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "jordan-vs-argentina-jun27",
     "playerName": "Mahmoud Al-Mardi",
     "eventType": "substitution",
     "minute": 45,
@@ -8884,16 +8939,6 @@
     "minute": 45,
     "teamKey": "Jordan",
     "relatedPlayerName": "Ali Azaizeh",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "jordan-vs-argentina-jun27",
-    "playerName": "Mousa Al-Tamari",
-    "eventType": "goal",
-    "minute": 55,
-    "teamKey": "Jordan",
-    "assistPlayerName": "Ehsan Haddad",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -8953,15 +8998,6 @@
     "minute": 76,
     "teamKey": "Jordan",
     "relatedPlayerName": "Nizar Al-Rashdan",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "jordan-vs-argentina-jun27",
-    "playerName": "Lionel Messi",
-    "eventType": "goal",
-    "minute": 80,
-    "teamKey": "Argentina",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -9663,6 +9699,35 @@
   },
   {
     "matchId": "dr-congo-vs-uzbekistan-jun27",
+    "playerName": "Yoane Wissa",
+    "eventType": "penalty_goal",
+    "minute": 68,
+    "teamKey": "Congo DR",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "dr-congo-vs-uzbekistan-jun27",
+    "playerName": "Fiston Mayele",
+    "eventType": "goal",
+    "minute": 78,
+    "teamKey": "Congo DR",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "dr-congo-vs-uzbekistan-jun27",
+    "playerName": "Yoane Wissa",
+    "eventType": "goal",
+    "minute": 90,
+    "teamKey": "Congo DR",
+    "assistPlayerName": "Meschack Elia",
+    "sourceId": "espn",
+    "confidence": "source_single",
+    "stoppageMinute": 1
+  },
+  {
+    "matchId": "dr-congo-vs-uzbekistan-jun27",
     "playerName": "Noah Sadiki",
     "eventType": "yellow_card",
     "minute": 21,
@@ -9778,15 +9843,6 @@
   },
   {
     "matchId": "dr-congo-vs-uzbekistan-jun27",
-    "playerName": "Fiston Mayele",
-    "eventType": "goal",
-    "minute": 78,
-    "teamKey": "Congo DR",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "dr-congo-vs-uzbekistan-jun27",
     "playerName": "Jamshid Iskanderov",
     "eventType": "substitution",
     "minute": 82,
@@ -9816,12 +9872,11 @@
     "confidence": "source_single"
   },
   {
-    "matchId": "dr-congo-vs-uzbekistan-jun27",
-    "playerName": "Yoane Wissa",
-    "eventType": "goal",
-    "minute": 90,
-    "teamKey": "Congo DR",
-    "assistPlayerName": "Meschack Elia",
+    "matchId": "england-vs-croatia-jun17",
+    "playerName": "Harry Kane",
+    "eventType": "penalty_goal",
+    "minute": 12,
+    "teamKey": "England",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -9853,7 +9908,8 @@
     "teamKey": "Croatia",
     "assistPlayerName": "Ivan Perisic",
     "sourceId": "espn",
-    "confidence": "source_single"
+    "confidence": "source_single",
+    "stoppageMinute": 5
   },
   {
     "matchId": "england-vs-croatia-jun17",
@@ -9862,6 +9918,16 @@
     "minute": 47,
     "teamKey": "England",
     "assistPlayerName": "Elliot Anderson",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "england-vs-croatia-jun17",
+    "playerName": "Marcus Rashford",
+    "eventType": "goal",
+    "minute": 85,
+    "teamKey": "England",
+    "assistPlayerName": "Bukayo Saka",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -9952,16 +10018,6 @@
     "minute": 80,
     "teamKey": "England",
     "relatedPlayerName": "Jude Bellingham",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "england-vs-croatia-jun17",
-    "playerName": "Marcus Rashford",
-    "eventType": "goal",
-    "minute": 85,
-    "teamKey": "England",
-    "assistPlayerName": "Bukayo Saka",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -12067,21 +12123,51 @@
   },
   {
     "matchId": "match-82",
-    "playerName": "Romelu Lukaku",
-    "eventType": "substitution",
-    "minute": 45,
-    "teamKey": "Belgium",
-    "relatedPlayerName": "Charles De Ketelaere",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "match-82",
     "playerName": "Ismaïla Sarr",
     "eventType": "goal",
     "minute": 51,
     "teamKey": "Senegal",
     "assistPlayerName": "Moussa Niakhaté",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-82",
+    "playerName": "Romelu Lukaku",
+    "eventType": "goal",
+    "minute": 86,
+    "teamKey": "Belgium",
+    "assistPlayerName": "Thomas Meunier",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-82",
+    "playerName": "Youri Tielemans",
+    "eventType": "goal",
+    "minute": 89,
+    "teamKey": "Belgium",
+    "assistPlayerName": "Leandro Trossard",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-82",
+    "playerName": "Youri Tielemans",
+    "eventType": "penalty_goal",
+    "minute": 120,
+    "stoppageMinute": 5,
+    "teamKey": "Belgium",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-82",
+    "playerName": "Romelu Lukaku",
+    "eventType": "substitution",
+    "minute": 45,
+    "teamKey": "Belgium",
+    "relatedPlayerName": "Charles De Ketelaere",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -12175,26 +12261,6 @@
   },
   {
     "matchId": "match-82",
-    "playerName": "Romelu Lukaku",
-    "eventType": "goal",
-    "minute": 86,
-    "teamKey": "Belgium",
-    "assistPlayerName": "Thomas Meunier",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "match-82",
-    "playerName": "Youri Tielemans",
-    "eventType": "goal",
-    "minute": 89,
-    "teamKey": "Belgium",
-    "assistPlayerName": "Leandro Trossard",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "match-82",
     "playerName": "Nicolas Jackson",
     "eventType": "substitution",
     "minute": 94,
@@ -12260,6 +12326,26 @@
     "teamKey": "Croatia",
     "sourceId": "espn",
     "confidence": "source_single"
+  },
+  {
+    "matchId": "match-83",
+    "playerName": "Cristiano Ronaldo",
+    "eventType": "penalty_goal",
+    "minute": 68,
+    "teamKey": "Portugal",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-83",
+    "playerName": "Gonçalo Ramos",
+    "eventType": "goal",
+    "minute": 90,
+    "teamKey": "Portugal",
+    "assistPlayerName": "Rafael Leão",
+    "sourceId": "espn",
+    "confidence": "source_single",
+    "stoppageMinute": 4
   },
   {
     "matchId": "match-83",
@@ -12337,16 +12423,6 @@
     "minute": 90,
     "teamKey": "Croatia",
     "relatedPlayerName": "Nikola Vlasic",
-    "sourceId": "espn",
-    "confidence": "source_single"
-  },
-  {
-    "matchId": "match-83",
-    "playerName": "Gonçalo Ramos",
-    "eventType": "goal",
-    "minute": 90,
-    "teamKey": "Portugal",
-    "assistPlayerName": "Rafael Leão",
     "sourceId": "espn",
     "confidence": "source_single"
   },
@@ -13480,6 +13556,16 @@
   },
   {
     "matchId": "match-91",
+    "playerName": "Neymar",
+    "eventType": "penalty_goal",
+    "minute": 90,
+    "stoppageMinute": 10,
+    "teamKey": "Brazil",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-91",
     "playerName": "Leo Østigard",
     "eventType": "substitution",
     "minute": 90,
@@ -13531,6 +13617,24 @@
     "playerName": "Julián Quiñones",
     "eventType": "goal",
     "minute": 42,
+    "teamKey": "Mexico",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-92",
+    "playerName": "Harry Kane",
+    "eventType": "penalty_goal",
+    "minute": 60,
+    "teamKey": "England",
+    "sourceId": "espn",
+    "confidence": "source_single"
+  },
+  {
+    "matchId": "match-92",
+    "playerName": "Raúl Jiménez",
+    "eventType": "penalty_goal",
+    "minute": 69,
     "teamKey": "Mexico",
     "sourceId": "espn",
     "confidence": "source_single"

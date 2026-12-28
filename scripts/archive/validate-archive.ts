@@ -1,6 +1,14 @@
 import fs from 'fs';
 import { TEAMS } from '../../lib/teams';
 import { COMPLETED_KNOCKOUT_RESULTS } from '../../lib/canonicalMatchResults';
+import { MATCHES, matchSlug } from '../../lib/matches';
+import { readStaticMatchEvents } from '../../lib/staticArchiveReader';
+import { getCanonicalArchiveEventsForMatch, getCanonicalGoalScoringTeam } from '../../lib/canonicalArchiveEvents';
+import { countryName } from '../../lib/i18n';
+import { getTournamentLiveSnapshot } from '../../lib/liveSnapshot';
+import { normalizeTeamName } from '../../lib/scoreReconciliation';
+import { getResolvedAwayTeam, getResolvedHomeTeam } from '../../lib/participant-resolution';
+import { buildKnockoutResolution } from '../../lib/knockoutResolution';
 
 const matchesData = JSON.parse(fs.readFileSync('data/archive/matches.json', 'utf8'));
 const sourcesData = JSON.parse(fs.readFileSync('data/archive/sources.json', 'utf8'));
@@ -204,25 +212,119 @@ matchesData.forEach((m: any) => {
 
 validateMatch101Package();
 
-import { execSync } from 'child_process';
-try {
-  const res = execSync('findstr /s /C:"fetchWorldCup26Games" app\\*.tsx app\\*.ts', { encoding: 'utf8' });
-  if (res.trim()) {
-    console.error('Found runtime provider fetch in app/ path!');
-    errors++;
-  }
-} catch (e) {}
-try {
-  const res2 = execSync('findstr /s /C:"fetchAllLiveData" app\\*.tsx app\\*.ts', { encoding: 'utf8' });
-  if (res2.trim()) {
-    console.error('Found runtime provider fetch in app/ path!');
-    errors++;
-  }
-} catch (e) {}
+async function validateAll104CanonicalMatchGoals() {
+  const snapshot = await getTournamentLiveSnapshot();
+  const resolvedParticipants = buildKnockoutResolution(snapshot.matches);
+  const allEvents = readStaticMatchEvents();
+  const GOAL_TYPES = new Set(['goal', 'own_goal', 'penalty_goal']);
 
-if (errors > 0) {
-  console.error('Validation failed with ' + errors + ' errors.');
-  process.exit(1);
-} else {
-  console.log('Archive validation passed.');
+  if (MATCHES.length !== 104) {
+    fail(`Expected 104 canonical matches, found ${MATCHES.length}.`);
+  }
+
+  for (const match of MATCHES) {
+    const slug = matchSlug(match);
+    const snap = snapshot.matches[slug];
+    if (!snap || snap.status !== 'FINISHED' || snap.homeScore === null || snap.awayScore === null) {
+      fail(`Match ${slug} must be FINISHED with non-null scores.`);
+      continue;
+    }
+    const expectedTotal = snap.homeScore + snap.awayScore;
+    if (!snap.goalEventCompleteness.isGoalEventDataComplete || snap.goalEventCompleteness.missingGoalEventCount !== 0) {
+      fail(`Match ${slug} goalEventCompleteness is incomplete: ${JSON.stringify(snap.goalEventCompleteness)}`);
+    }
+    if (snap.scorers.length !== expectedTotal) {
+      fail(`Match ${slug} scorers length (${snap.scorers.length}) !== expected total (${expectedTotal}).`);
+    }
+
+    const homeKey = 'matchNumber' in match ? getResolvedHomeTeam(match, resolvedParticipants) : match.homeKey;
+    const awayKey = 'matchNumber' in match ? getResolvedAwayTeam(match, resolvedParticipants) : match.awayKey;
+    const homeName = homeKey ? countryName(homeKey, 'en') : '';
+    const awayName = awayKey ? countryName(awayKey, 'en') : '';
+    const normHome = normalizeTeamName(homeName);
+    const normAway = normalizeTeamName(awayName);
+
+    const goalEvents = getCanonicalArchiveEventsForMatch(allEvents, slug).filter((e) => GOAL_TYPES.has(e.eventType));
+    let homeGoals = 0;
+    let awayGoals = 0;
+    for (const ev of goalEvents) {
+      const credited = getCanonicalGoalScoringTeam(ev, homeName, awayName);
+      if (!credited) {
+        fail(`Match ${slug} has uncredited goal event: ${JSON.stringify(ev)}`);
+        continue;
+      }
+      const normCredited = normalizeTeamName(credited);
+      if (normCredited === normHome) homeGoals++;
+      else if (normCredited === normAway) awayGoals++;
+      else fail(`Match ${slug} goal credited to unexpected team '${credited}' (expected '${homeName}' or '${awayName}'): ${JSON.stringify(ev)}`);
+    }
+    if (homeGoals !== snap.homeScore || awayGoals !== snap.awayScore) {
+      fail(`Match ${slug} credited archive goals (${homeGoals}-${awayGoals}) !== score (${snap.homeScore}-${snap.awayScore}).`);
+    }
+  }
+
+  if (!snapshot.tournamentStats.scorerTotalsComplete) {
+    fail('tournamentStats.scorerTotalsComplete must be true.');
+  }
+  if (snapshot.tournamentStats.unresolvedCompletedMatchGoals !== 0) {
+    fail(`tournamentStats.unresolvedCompletedMatchGoals must be 0, got ${snapshot.tournamentStats.unresolvedCompletedMatchGoals}.`);
+  }
+  if (snapshot.tournamentStats.completedMatchesWithUnresolvedScorers !== 0) {
+    fail(`tournamentStats.completedMatchesWithUnresolvedScorers must be 0, got ${snapshot.tournamentStats.completedMatchesWithUnresolvedScorers}.`);
+  }
+
+  const normPlayer = (name: string) =>
+    name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const findScorerGoals = (targetName: string) => {
+    const target = normPlayer(targetName);
+    return snapshot.topScorers
+      .filter((p) => normPlayer(p.playerName) === target)
+      .reduce((sum, p) => sum + p.goals, 0);
+  };
+
+  const expectedTotals: ReadonlyArray<[string, number]> = [
+    ['Harry Kane', 6],
+    ['Raúl Jiménez', 3],
+    ['Kai Havertz', 3],
+    ['Johan Manzambi', 3],
+    ['Lautaro Martínez', 3],
+    ['Cristiano Ronaldo', 3],
+    ['Yoane Wissa', 3],
+    ['Marko Arnautovic', 2],
+    ['Christoph Baumgartner', 0],
+  ];
+  for (const [player, expected] of expectedTotals) {
+    const actual = findScorerGoals(player);
+    if (actual !== expected) {
+      fail(`Top scorer check failed for ${player}: expected ${expected}, got ${actual}.`);
+    }
+  }
 }
+
+async function main() {
+  await validateAll104CanonicalMatchGoals();
+  const { execSync } = await import('child_process');
+  try {
+    const res = execSync('findstr /s /C:"fetchWorldCup26Games" app\\*.tsx app\\*.ts', { encoding: 'utf8' });
+    if (res.trim()) {
+      console.error('Found runtime provider fetch in app/ path!');
+      errors++;
+    }
+  } catch (e) {}
+  try {
+    const res2 = execSync('findstr /s /C:"fetchAllLiveData" app\\*.tsx app\\*.ts', { encoding: 'utf8' });
+    if (res2.trim()) {
+      console.error('Found runtime provider fetch in app/ path!');
+      errors++;
+    }
+  } catch (e) {}
+
+  if (errors > 0) {
+    console.error('Validation failed with ' + errors + ' errors.');
+    process.exit(1);
+  } else {
+    console.log('Archive validation passed.');
+  }
+}
+
+void main();

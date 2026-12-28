@@ -160,10 +160,22 @@ export function TeamDetail({
     return acc;
   }, { wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, cleanSheets: 0, shootoutWins: 0, shootoutLosses: 0 });
   const normalizedTeamName = normalizeTeamName(countryName(team.key, "en"));
-  const leadingScorers = Object.entries(completedMatches.flatMap((match) => getCanonicalArchiveEventsForMatch(eventsArchive, matchSlug(match)))
-    .filter((event) => (event.eventType === "goal" || event.eventType === "penalty_goal") && event.teamKey && normalizeTeamName(event.teamKey) === normalizedTeamName)
-    .reduce<Record<string, number>>((totals, event) => ({ ...totals, [event.playerName]: (totals[event.playerName] ?? 0) + 1 }), {}))
-    .sort(([, left], [, right]) => right - left).slice(0, 3);
+  const leadingScorers = Object.values(
+    completedMatches
+      .flatMap((match) => getCanonicalArchiveEventsForMatch(eventsArchive, matchSlug(match)))
+      .filter((event) => (event.eventType === "goal" || event.eventType === "penalty_goal") && event.teamKey && normalizeTeamName(event.teamKey) === normalizedTeamName)
+      .reduce<Record<string, { name: string; count: number }>>((totals, event) => {
+        const key = event.playerName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+        const existing = totals[key];
+        totals[key] = existing
+          ? { name: existing.name, count: existing.count + 1 }
+          : { name: event.playerName, count: 1 };
+        return totals;
+      }, {}),
+  )
+    .map(({ name, count }) => [name, count] as [string, number])
+    .sort(([, left], [, right]) => right - left)
+    .slice(0, 3);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
