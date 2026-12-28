@@ -29,9 +29,9 @@ const HOST_CODE_NAMES: Record<string, string> = {
 };
 
 export const metadata: Metadata = {
-  title: "Women's World Cup Winners & Finals (1991–2027)",
+  title: "Women's World Cup Winners List: All 9 Champions",
   description:
-    "FIFA Women's World Cup winners (1991–2023): USA (4×), Germany (2×), Spain, Japan & Norway — all 9 final scores, Brazil's 2007 final, Marta's 17 goals & 2027 groups.",
+    "Complete Women's World Cup winners list (1991–2023): USA (4×), Germany (2×), Spain, Japan & Norway — all 9 final scores, Brazil's 2007 final & 2027 group draw.",
   keywords: [
     "Women's World Cup winners",
     "FIFA Women's World Cup past winners 1991 2023",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "Women's World Cup Winners & Finals (1991–2027)",
+    title: "Women's World Cup Winners List: All 9 Champions",
     description:
       "All 9 FIFA Women's World Cup finals (1991–2023), nation honours, Brazil's 2007 final & home quest, and 2027 groups for every former champion.",
   },

@@ -97,13 +97,13 @@ for (const lang of LOCALIZED_LANGS) {
 }
 
 const EXPECTED_DRAW_TITLES: Record<string, string> = {
-  tr: "2027 Kadınlar Dünya Kupası Kurası: Resmi Torbalar",
-  pt: "Sorteio Copa Feminina 2027: Potes Oficiais 11 Dez",
-  es: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
-  fr: "Tirage Coupe du Monde Féminine 2027 : Groupes",
-  de: "Frauen-WM 2027 Auslosung: Offizielle Lostöpfe",
-  ar: "قرعة كأس العالم للسيدات 2027: الأوعية الرسمية",
-  ja: "2027女子W杯 抽選会：12月11日・公式ポット確定",
+  tr: "2027 Kadınlar Dünya Kupası Kura Sonuçları (A–H)",
+  pt: "Sorteio Copa Feminina 2027: Resultado e Simulador",
+  es: "Sorteo Mundial Femenino 2027: Grupos y Simulador",
+  fr: "Tirage Mondial Féminin 2027 : Résultat & Groupes",
+  de: "Frauen-WM 2027 Auslosung: Ergebnis & Simulator",
+  ar: "نتائج قرعة كأس العالم للسيدات 2027 والمحاكي",
+  ja: "2027女子W杯 抽選会結果：全グループA–H確定＆シミュレーター",
 };
 for (const [lang, expected] of Object.entries(EXPECTED_DRAW_TITLES)) {
   check(LOCALIZED_WWC_SEO[lang as (typeof LOCALIZED_LANGS)[number]]["/womens-world-cup-2027/draw"].title === expected, `${lang}/draw title preserved`);
