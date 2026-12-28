@@ -110,6 +110,15 @@ export default async function StatsPage() {
             teams with 20 goals each and Kylian Mbappé finished as Golden Boot winner with 10 goals.
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
+            The 48-team schedule split into 72 group-stage fixtures across 12 four-team groups
+            followed by a 32-match single-elimination bracket from the Round of 32 through the
+            July 19 Final at New York New Jersey Stadium. All regulation and extra-time goals —
+            including Ferran Torres&apos;s 106th-minute Final winner for Spain against Argentina —
+            count toward Golden Boot and team scoring totals, whereas post-match penalty shootout
+            kicks are tracked separately in dedicated shootout leaderboards. Tied players and
+            nations share identical rankings throughout every table.
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted">
             Every ranking on this hub is computed directly from our frozen, canonical 2026 match
             archive with recorded data provenance. Dive deeper into individual{" "}
             <Link href="/stats/players" className="font-semibold text-accentText underline underline-offset-2">

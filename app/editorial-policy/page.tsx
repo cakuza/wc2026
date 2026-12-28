@@ -1,15 +1,36 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
+
+const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Editorial Policy" },
+];
 
 export const metadata: Metadata = {
   title: "Editorial Policy — WorldCupMatchDay",
   description:
-    "Editorial policy for WorldCupMatchDay, outlining our standards for factual accuracy, verification, and independent coverage of the 2026 World Cup archive and 2027 Women's World Cup Brazil.",
-  alternates: { canonical: "https://www.worldcupmatchday.com/editorial-policy" },
+    "Editorial policy for WorldCupMatchDay: factual verification, data sources, and independent coverage of the 2026 World Cup Vault and 2027 Brazil WWC.",
+  alternates: { canonical: `${BASE_URL}/editorial-policy` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "Editorial Policy — WorldCupMatchDay",
+    description:
+      "Editorial policy for WorldCupMatchDay: factual verification, data sources, and independent coverage of the 2026 World Cup Vault and 2027 Brazil WWC.",
+    url: `${BASE_URL}/editorial-policy`,
+    type: "website",
+  },
 };
 
 export default function EditorialPolicyPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <BreadcrumbNav items={breadcrumbs} />
       <p className="mb-2 font-heading text-sm font-bold tracking-[0.3em] text-accentText">
         STANDARDS
       </p>
@@ -54,8 +75,37 @@ export default function EditorialPolicyPage() {
           </p>
         </section>
 
+        <section>
+          <h2 className="mb-2 font-heading text-sm font-extrabold tracking-widest text-ink uppercase">
+            Two-Edition Data Architecture
+          </h2>
+          <p>
+            Completed 2026 FIFA World Cup Vault records — including all 104 final scores, 308 goals,
+            final group standings, and knockout bracket progression — are locked inside
+            version-controlled canonical archive files so historical results never regress or disappear
+            during rebuilds. Active 2027 FIFA Women&apos;s World Cup Brazil information — including
+            Groups A–H from the December 11 Rio Final Draw, the 29 confirmed qualifiers, the
+            February 26 Rabat inter-confederation play-off fixtures, eight host stadiums, and
+            official ticketing milestones — is updated strictly when FIFA or confederation notices
+            confirm a change.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-2 font-heading text-sm font-extrabold tracking-widest text-ink uppercase">
+            Independence &amp; Non-Affiliation
+          </h2>
+          <p>
+            WorldCupMatchDay is not affiliated with, endorsed by, or sponsored by FIFA or any
+            national football association. We do not sell match tickets, operate wagering services,
+            or accept paid placements that alter match data, qualification statuses, or statistical
+            rankings. Any advertising shown on the site is strictly separated from factual records
+            and editorial copy.
+          </p>
+        </section>
+
         <p className="text-xs text-faint">
-          Last updated: 6 December 2026. For inquiries or feedback on our editorial standards, contact us at worldcupmatchday@proton.me.
+          Last updated: 28 December 2026. For inquiries or feedback on our editorial standards, contact us at worldcupmatchday@proton.me.
         </p>
       </div>
     </div>

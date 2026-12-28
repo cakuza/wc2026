@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
@@ -13,6 +14,13 @@ export const metadata: Metadata = {
   title: "World Cup 2026 Team Compare - Head to Head Stats",
   description: "Compare 2026 FIFA World Cup team statistics head-to-head: goals scored, shots, possession, clean sheets, saves and more.",
   alternates: { canonical: "https://www.worldcupmatchday.com/stats/compare" },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "World Cup 2026 Team Compare - Head to Head Stats",
+    description: "Compare 2026 FIFA World Cup team statistics head-to-head: goals scored, shots, possession, clean sheets, saves and more.",
+    url: "https://www.worldcupmatchday.com/stats/compare",
+    type: "website",
+  },
 };
 
 const breadcrumbs = [

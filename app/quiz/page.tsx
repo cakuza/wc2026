@@ -1,9 +1,14 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { QuizContent } from "@/components/QuizContent";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "World Cup Quiz" },
+];
 
 export const metadata: Metadata = {
   title: "World Cup Quiz — Test Your 2026 Knowledge",
@@ -23,6 +28,13 @@ export const metadata: Metadata = {
 export default function QuizPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <div className="mx-auto max-w-3xl px-4 pt-6">
+        <BreadcrumbNav items={breadcrumbs} />
+      </div>
       <QuizContent />
       <div className="mx-auto max-w-3xl px-4 pb-12">
         <section
@@ -61,9 +73,18 @@ export default function QuizPage() {
           <p className="mt-4 text-sm leading-relaxed text-muted">
             Each round grades your answers immediately with instant right-or-wrong feedback and
             tracks your running score across ten shuffled questions rather than leaving you guessing.
-            Whether you are revisiting the 104-match 2026 archive or brushing up on international
-            football history ahead of the 2027 FIFA Women&apos;s World Cup in Brazil, every fact in
-            this quiz connects directly to our permanent reference guides below.
+            Questions draw directly from verified 2026 benchmarks — including Kylian Mbappé&apos;s
+            10-goal Golden Boot haul, Spain conceding just one goal across eight matches on the way
+            to lifting the trophy across 16 North American venues, and England&apos;s 6–4 third-place
+            victory over France — alongside classic World Cup records. Whether you are revisiting
+            the 104-match 2026 archive or brushing up on international football history ahead of
+            the 2027 FIFA Women&apos;s World Cup in Brazil, every fact links back to our permanent
+            reference guides below.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Want to check an answer straight against the primary ledger? Jump to our archived final
+            match reports, compare individual player totals across all 308 goals scored in 2026, or
+            preview the official Groups A–H drawn in Rio for June 2027.
           </p>
           <div className="mt-5 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
             <Link href="/world-cup-2026" className="text-accentText hover:underline">

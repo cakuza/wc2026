@@ -1,15 +1,36 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
+
+const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Contact" },
+];
 
 export const metadata: Metadata = {
   title: "Contact WorldCupMatchDay",
   description:
     "Get in touch with WorldCupMatchDay — feedback, data corrections, or enquiries about our 2026 FIFA World Cup archive and 2027 Women's World Cup Brazil guide.",
-  alternates: { canonical: "https://www.worldcupmatchday.com/contact" },
+  alternates: { canonical: `${BASE_URL}/contact` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "Contact WorldCupMatchDay",
+    description:
+      "Get in touch with WorldCupMatchDay — feedback, data corrections, or enquiries about our 2026 FIFA World Cup archive and 2027 Women's World Cup Brazil guide.",
+    url: `${BASE_URL}/contact`,
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <BreadcrumbNav items={breadcrumbs} />
       <p className="mb-2 font-heading text-sm font-bold tracking-[0.3em] text-accentText">
         GET IN TOUCH
       </p>

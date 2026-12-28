@@ -16,7 +16,7 @@ import { buildKnockoutResolution } from "@/lib/knockoutResolution";
 import { getArchiveState } from "@/lib/archiveLifecycle";
 import { getResolvedAwayTeam, getResolvedHomeTeam } from "@/lib/participant-resolution";
 import { countryName } from "@/lib/i18n";
-import { websiteSchema } from "@/lib/schema";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
 
@@ -131,6 +131,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema()) }} />
       <Ticker items={tickerMatches} resolvedParticipants={resolvedParticipants} />
       {snapshot.isFallback ? <div className="mx-auto max-w-7xl px-4 pt-6"><LiveDataUnavailableNotice show /></div> : null}
       <Hero

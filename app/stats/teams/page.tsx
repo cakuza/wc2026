@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
@@ -13,6 +14,13 @@ export const metadata: Metadata = {
   title: "World Cup 2026 Team Stats: Attack & Defense",
   description: "Comprehensive team statistics for the 2026 World Cup including most goals, possession, clean sheets, and more.",
   alternates: { canonical: "https://www.worldcupmatchday.com/stats/teams" },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "World Cup 2026 Team Stats: Attack & Defense",
+    description: "Comprehensive team statistics for the 2026 World Cup including most goals, possession, clean sheets, and more.",
+    url: "https://www.worldcupmatchday.com/stats/teams",
+    type: "website",
+  },
 };
 
 const breadcrumbs = [

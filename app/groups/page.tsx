@@ -1,6 +1,7 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { LiveDataAutoRefresh } from "@/components/LiveDataAutoRefresh";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
 import { LiveDataUnavailableNotice } from "@/components/LiveDataUnavailableNotice";
@@ -12,6 +13,10 @@ export const revalidate = 60;
 // export const dynamic = "force-dynamic"; // removed for ISR
 
 const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Groups" },
+];
 
 export const metadata: Metadata = {
   title: "World Cup 2026 Groups — All 12 Groups & Standings",
@@ -33,6 +38,13 @@ export default async function GroupsPage() {
   const refreshPolicy = getLiveRefreshPolicy(Object.values(snapshot.matches));
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <div className="mx-auto max-w-5xl px-4 pt-6">
+        <BreadcrumbNav items={breadcrumbs} />
+      </div>
       <LiveDataAutoRefresh intervalMs={refreshPolicy.intervalMs} />
       <LiveSnapshotDebug snapshotId={snapshot.snapshotId} generatedAt={snapshot.generatedAt} />
       {snapshot.isFallback ? (

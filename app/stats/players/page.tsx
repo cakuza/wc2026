@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
   title: "World Cup 2026 Player Stats - Goals, Assists, Cards",
   description: "Comprehensive player statistics for the 2026 World Cup including top scorers, assists, yellow cards, red cards, and more.",
   alternates: { canonical: "https://www.worldcupmatchday.com/stats/players" },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "World Cup 2026 Player Stats - Goals, Assists, Cards",
+    description: "Comprehensive player statistics for the 2026 World Cup including top scorers, assists, yellow cards, red cards, and more.",
+    url: "https://www.worldcupmatchday.com/stats/players",
+    type: "website",
+  },
 };
 
 const breadcrumbs = [

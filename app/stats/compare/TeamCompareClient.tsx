@@ -91,8 +91,9 @@ export function TeamCompareShell({
     <div className="space-y-8">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-widest text-faint mb-2">Team 1</label>
+          <label htmlFor="compare-team-1" className="block text-xs font-bold uppercase tracking-widest text-faint mb-2">Team 1</label>
           <select
+            id="compare-team-1"
             className="w-full rounded-lg bg-surface border border-line px-4 py-3 text-ink focus:border-accent outline-none"
             value={t1}
             onChange={(e) => onSelect(1, e.target.value)}
@@ -104,8 +105,9 @@ export function TeamCompareShell({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-widest text-faint mb-2">Team 2</label>
+          <label htmlFor="compare-team-2" className="block text-xs font-bold uppercase tracking-widest text-faint mb-2">Team 2</label>
           <select
+            id="compare-team-2"
             className="w-full rounded-lg bg-surface border border-line px-4 py-3 text-ink focus:border-accent outline-none"
             value={t2}
             onChange={(e) => onSelect(2, e.target.value)}
