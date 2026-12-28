@@ -62,6 +62,7 @@ export default function Wwc2027TeamsPage() {
       "@type": "ListItem",
       position: idx + 1,
       name: t.name,
+      url: `${URL}#team-${t.key}`,
       description: t.note ? `${t.regionLabel} — ${t.note}` : `${t.regionLabel} (${t.confederation})`,
     })),
   };

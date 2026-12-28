@@ -17,15 +17,15 @@ const breadcrumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "All World Cup 2026 Teams by Confederation",
+  title: "All 48 World Cup 2026 Teams & How Far They Went",
   description:
-    "See all 48 World Cup 2026 teams grouped by confederation, with links to team fixtures, groups and match pages.",
+    "Browse all 48 FIFA World Cup 2026 teams by final tournament finish, knockout stage reached, and confederation, with full results, scorers, and squads.",
   alternates: { canonical: `${BASE_URL}/teams` },
   openGraph: {
     images: [DEFAULT_OG_IMAGE],
-    title: "All World Cup 2026 Teams by Confederation",
+    title: "All 48 World Cup 2026 Teams & How Far They Went",
     description:
-      "All 48 World Cup 2026 teams grouped by confederation, with links to each team's fixtures and group.",
+      "Browse all 48 FIFA World Cup 2026 teams by final tournament finish, knockout stage reached, and confederation, with full results, scorers, and squads.",
     url: `${BASE_URL}/teams`,
     type: "website",
   },

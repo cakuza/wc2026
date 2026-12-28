@@ -56,6 +56,7 @@ export default function Wwc2027HowToWatchPage() {
       "@type": "ListItem",
       position: idx + 1,
       name: `${b.territory.en}: ${b.broadcasters} — ${b.matchesScope.en}`,
+      url: `${URL}#broadcaster-${b.id}`,
     })),
   };
 

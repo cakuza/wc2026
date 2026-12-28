@@ -594,7 +594,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     groupStorylines: [
       {
         badge: "Group H · Rivalry Renewed",
-        title: "USA vs. Sweden Meet for a 7th World Cup",
+        title: "USA vs. Sweden Meet for an 8th World Cup",
         body: "Four-time champions USA face familiar foe Sweden on July 8 in Brasília (#47), following games against the Philippines (Jun 28, Porto Alegre) and Republic of Ireland (Jul 4, São Paulo).",
         anchorGroup: "H",
       },
@@ -709,7 +709,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     groupStorylines: [
       {
         badge: "H Grubu · Klasik Rekabet",
-        title: "ABD ve İsveç 7. Kez Dünya Kupası'nda Karşılaşacak",
+        title: "ABD ve İsveç 8. Kez Dünya Kupası'nda Karşılaşacak",
         body: "4 kez şampiyon ABD, Porto Alegre'de Filipinler (28 Haz) ve São Paulo'da İrlanda (4 Tem) maçlarının ardından 8 Temmuz'da Brasília'da (#47) yine İsveç ile karşılaşacak.",
         anchorGroup: "H",
       },
@@ -824,7 +824,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     groupStorylines: [
       {
         badge: "Grupo H · Duelo Histórico",
-        title: "EE. UU. y Suecia Se Miden por 7ª Vez en un Mundial",
+        title: "EE. UU. y Suecia Se Miden por 8ª Vez en un Mundial",
         body: "Tras debutar ante Filipinas (28 jun) e Irlanda (4 jul), EE. UU. cerrará ante Suecia el 8 de julio en Brasilia (#47) reeditando el duelo de octavos de 2023.",
         anchorGroup: "H",
       },
@@ -939,7 +939,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
     groupStorylines: [
       {
         badge: "Groupe H · Classique Mondial",
-        title: "États-Unis – Suède pour la 7e Fois en Coupe du Monde",
+        title: "États-Unis – Suède pour la 8e Fois en Coupe du Monde",
         body: "Après les Philippines (28 juin) et l'Irlande (4 juil.), l'USWNT retrouve la Suède le 8 juillet à Brasília (#47), trois ans après leur huitième de finale 2023.",
         anchorGroup: "H",
       },
@@ -1060,7 +1060,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       },
       {
         badge: "Gruppe H · WM-Dauerbrenner",
-        title: "USA vs. Schweden zum 7. Mal bei einer Frauen-WM",
+        title: "USA vs. Schweden zum 8. Mal bei einer Frauen-WM",
         body: "Rekordweltmeister USA trifft nach Spielen gegen die Philippinen und Irland am 8. Juli in Brasília (#47) erneut auf Achtelfinal-Bezwinger Schweden.",
         anchorGroup: "H",
       },
@@ -1175,7 +1175,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       },
       {
         badge: "Grupo H · Clássico Mundial",
-        title: "Estados Unidos x Suécia pela 7ª Vez na História das Copas",
+        title: "Estados Unidos x Suécia pela 8ª Vez na História das Copas",
         body: "Após encarar Filipinas (28 jun) e Irlanda (4 jul), as americanas encerram a fase em 8 jul no Mané Garrincha diante da Suécia em duelo direto pelo 1º lugar.",
         anchorGroup: "H",
       },
@@ -1296,7 +1296,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       },
       {
         badge: "المجموعة H · قمة تقليدية",
-        title: "أمريكا والسويد في مواجهة سابعة بتاريخ كأس العالم",
+        title: "أمريكا والسويد في مواجهة ثامنة بتاريخ كأس العالم",
         body: "تلتقي الولايات المتحدة مع السويد يوم 8 يوليو في برازيليا (#47) بعد مواجهتي الفلبين وأيرلندا في أقوى ختام لدور المجموعات.",
         anchorGroup: "H",
       },
@@ -1405,7 +1405,7 @@ const INTERACTIVE_COPY: Record<Lang, WwcInteractiveCopy> = {
       },
       {
         badge: "グループH · 因縁の再戦",
-        title: "アメリカ対スウェーデンがW杯7度目の顔合わせ",
+        title: "アメリカ対スウェーデンがW杯8度目の顔合わせ",
         body: "女王奪還を狙うアメリカはフィリピン、アイルランド戦を経て、7月8日ブラジリア最終戦（第47試合）で2023年R16敗戦相手のスウェーデンと対戦します。",
         anchorGroup: "H",
       },

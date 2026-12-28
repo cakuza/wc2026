@@ -1,5 +1,6 @@
 import type { TournamentLiveSnapshot } from "./liveSnapshot";
 import type { PlayerRankingRecord } from "./tournamentStats";
+import { slugFor } from "./teams";
 
 const BASE = "https://www.worldcupmatchday.com";
 
@@ -98,6 +99,7 @@ export function buildTopScorersItemListLd(topScorers: PlayerRankingRecord[]) {
       "@type": "ListItem",
       position: s.rank,
       name: s.playerName,
+      url: s.teamKey ? `${BASE}/teams/${slugFor(s.teamKey)}` : `${BASE}/stats/top-scorers`,
       description: `${s.goals} goal${s.goals !== 1 ? "s" : ""}${s.teamName ? ` - ${s.teamName}` : ""}`,
     })),
   };
