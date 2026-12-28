@@ -85,6 +85,7 @@ export default async function LocalizedWwc2027HowToWatchPage({
       "@type": "ListItem",
       position: idx + 1,
       name: `${b.territory[lang] ?? b.territory.en}: ${b.broadcasters}`,
+      url: `${url}#broadcaster-${b.id}`,
     })),
   };
 

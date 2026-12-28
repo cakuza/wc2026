@@ -86,6 +86,7 @@ export default async function LocalizedWwc2027SchedulePage({
       "@type": "ListItem",
       position: idx + 1,
       name: `${row.stage}: ${row.dates} (${row.matches})`,
+      url: `${url}#phase-${idx + 1}`,
     })),
   };
 

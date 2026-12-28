@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LiveSnapshotDebug } from "@/components/LiveSnapshotDebug";
 import type { GoalScorerEvent } from "@/lib/worldcup26Provider";
+import type { LiveMatchData } from "@/lib/liveMatchData";
 import type { MatchCenterLiveSnapshot } from "@/components/MatchCenterContent";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { buildKnockoutResolution } from "@/lib/knockoutResolution";
@@ -70,6 +71,28 @@ export default async function TodayPage() {
   const resolvedParticipants = buildKnockoutResolution(snapshot.matches);
   const isFallbackSnapshot = snapshot.isFallback === true;
   const liveData = snapshot.liveDataByProviderId;
+  // Build slim server-side liveDataByProviderId so Next.js does not serialize
+  // unused raw provider arrays (bookings, substitutions, standings) into /today HTML.
+  const slimLiveDataByProviderId: Record<string, LiveMatchData> = {};
+  for (const [pid, d] of Object.entries(liveData)) {
+    slimLiveDataByProviderId[pid] = {
+      provider: d.provider,
+      providerMatchId: d.providerMatchId,
+      status: d.status,
+      homeScore: d.homeScore,
+      awayScore: d.awayScore,
+      winner: d.winner,
+      stage: d.stage,
+      scoreDuration: d.scoreDuration,
+      regularTimeScore: d.regularTimeScore,
+      extraTimeScore: d.extraTimeScore,
+      penaltyShootoutScore: d.penaltyShootoutScore,
+      utcDate: d.utcDate,
+      lastSyncedAt: d.lastSyncedAt,
+      eventDataAvailable: d.eventDataAvailable,
+      goalEventCompleteness: d.goalEventCompleteness,
+    };
+  }
   const scorerLines: Record<string, GoalScorerEvent[]> = {};
   for (const [id, entry] of Object.entries(snapshot.matches)) {
     if (entry.scorers.length > 0) scorerLines[id] = entry.scorers;
@@ -77,7 +100,7 @@ export default async function TodayPage() {
   const matchCenterSnapshot: MatchCenterLiveSnapshot = {
     snapshotId: snapshot.snapshotId,
     generatedAt: snapshot.generatedAt,
-    liveDataByProviderId: liveData,
+    liveDataByProviderId: slimLiveDataByProviderId,
     scorersByMatchId: scorerLines,
     resolvedParticipants,
     primaryProviderFetchedAt: snapshot.primaryProviderFetchedAt,

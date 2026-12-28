@@ -92,6 +92,7 @@ export default async function LocalizedWwc2027TeamsPage({
         "@type": "ListItem",
         position: idx + 1,
         name: wwcCountryName(t.key, lang, t.name),
+        url: `${url}#team-${t.key}`,
         description: localNote ? `${localRegion} — ${localNote}` : `${localRegion} (${t.confederation})`,
       };
     }),

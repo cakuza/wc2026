@@ -57,6 +57,7 @@ export default function Wwc2027SchedulePage() {
       "@type": "ListItem",
       position: idx + 1,
       name: `${row.stage}: ${row.dates} (${row.matches})`,
+      url: `${URL}#phase-${idx + 1}`,
     })),
   };
 

@@ -58,6 +58,7 @@ export default function Wwc2027BracketPage() {
       "@type": "ListItem",
       position: idx + 1,
       name: `Match #${kf.matchNumber} (${gp.roundLabels[kf.round]}): ${kf.homeCode} vs ${kf.awayCode} at ${kf.stadium}, ${kf.city}`,
+      url: `${URL}#match-${kf.matchNumber}`,
     })),
   };
 

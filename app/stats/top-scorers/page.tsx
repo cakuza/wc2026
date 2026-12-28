@@ -10,6 +10,7 @@ import { TopScorersTable } from "@/components/TopScorersTable";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
 import { getLiveRefreshPolicy } from "@/lib/liveRefreshPolicy";
 import { hasTrustedTopScorerData, topScorerRows } from "@/lib/topScorersPageData";
+import { slugFor } from "@/lib/teams";
 
 const BASE = "https://www.worldcupmatchday.com";
 
@@ -49,7 +50,7 @@ export default async function TopScorersPage() {
     description: "Leading goal scorers at the 2026 FIFA World Cup.",
     url: `${BASE}/stats/top-scorers`,
     numberOfItems: topScorers.length,
-    itemListElement: topScorers.slice(0, 10).map((scorer) => ({ "@type": "ListItem", position: scorer.rank, name: scorer.playerName, description: `${scorer.goals} goal${scorer.goals !== 1 ? "s" : ""}${scorer.teamName ? ` — ${scorer.teamName}` : ""}` })),
+    itemListElement: topScorers.slice(0, 10).map((scorer) => ({ "@type": "ListItem", position: scorer.rank, name: scorer.playerName, url: scorer.teamKey ? `${BASE}/teams/${slugFor(scorer.teamKey)}` : `${BASE}/stats/top-scorers`, description: `${scorer.goals} goal${scorer.goals !== 1 ? "s" : ""}${scorer.teamName ? ` — ${scorer.teamName}` : ""}` })),
   } : null;
 
   return <>

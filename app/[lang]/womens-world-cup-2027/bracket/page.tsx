@@ -75,17 +75,19 @@ export default async function LocalizedWwc2027BracketPage({
     { label: wwc.crumbBracket },
   ];
 
+  const pageUrl = `${BASE}${localizedWwcHref(SECTION_PATH, lang)}`;
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     inLanguage: lang,
     name: bc.h1,
-    url: `${BASE}${localizedWwcHref(SECTION_PATH, lang)}`,
+    url: pageUrl,
     numberOfItems: WWC2027_KNOCKOUT_FIXTURES.length,
     itemListElement: WWC2027_KNOCKOUT_FIXTURES.map((kf, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: `#${kf.matchNumber} (${gp.roundLabels[kf.round]}): ${kf.homeCode} vs ${kf.awayCode}`,
+      url: `${pageUrl}#match-${kf.matchNumber}`,
     })),
   };
 
