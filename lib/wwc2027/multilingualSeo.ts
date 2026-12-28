@@ -137,12 +137,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2027 FIFA Kadınlar Dünya Kupası Brezilya (24 Haz–25 Tem 2027): 11 Aralık resmi A–H grupları, 24 Haz Brezilya–Yeni Zelanda açılışı, 8 stadyum ve bilet rehberi.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "2027 Kadınlar Dünya Kupası Grupları & 64 Maç",
+      title: "2027 Kadınlar Dünya Kupası Resmi A–H Grupları",
       description:
-        "2027 FIFA Kadınlar Dünya Kupası resmi A–H grupları, kura sonrası dev eşleşmeler, yerel saatli 64 maç fikstürü ve eleme ağacı tahmincisi.",
+        "2027 FIFA Kadınlar Dünya Kupası resmi A–H grupları: Rio Kurası sonrası tüm 32 grup koltuğu, grup aşaması maç tarihleri, yerel saatler ve ölüm grubu analizi.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "2027 Kadınlar Dünya Kupası Kurası: Resmi Torbalar",
+      title: "2027 Kadınlar Dünya Kupası Kura Sonuçları (A–H)",
       description:
         "11 Aralık Rio Kurası sonuçları: Resmi A–H grupları kesinleşti (Brezilya–Yeni Zelanda açılışı, İspanya C, İngiltere B, ABD–İsveç H Grubu) ve eleme simülatörü.",
     },
@@ -186,10 +186,10 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
     "/womens-world-cup-2027/groups": {
       title: "Grupos A–H e Tabela Copa Feminina 2027 Brasil",
       description:
-        "Grupos oficiais A–H, destaques pós-sorteio, tabela completa dos 64 jogos da Copa Feminina 2027 no Brasil e simulador interativo do mata-mata.",
+        "Grupos oficiais A–H da Copa do Mundo Feminina 2027 no Brasil: as 32 vagas definidas no Rio, datas da fase de grupos, horários de Brasília e grupo da morte.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Sorteio Copa Feminina 2027: Potes Oficiais 11 Dez",
+      title: "Sorteio Copa Feminina 2027: Resultado e Simulador",
       description:
         "Resultado oficial do Sorteio de 11 dez no MAM Rio: Grupos A–H definidos (Brasil x Nova Zelândia na estreia, Espanha no C, EUA x Suécia no H) e simulador.",
     },
@@ -231,12 +231,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Mundial Femenino / Mundial Femenil 2027 en Brasil (24 jun–25 jul 2027): Grupos A–H oficiales, fechas de México y España, 8 ciudades sede y entradas Visa.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Grupos y 64 Partidos Mundial Femenino 2027",
+      title: "Grupos A–H Mundial Femenino 2027: Sorteo Oficial",
       description:
-        "Grupos oficiales A–H, duelos clave y calendario de 64 partidos con tu hora local para el Mundial Femenino / Femenil 2027 y simulador de llaves.",
+        "Grupos oficiales A–H del Mundial Femenino / Femenil 2027 en Brasil: las 32 plazas del sorteo en Río, fechas de fase de grupos, tu hora local y duelos clave.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Sorteo Mundial Femenino 2027: Bombos Oficiales",
+      title: "Sorteo Mundial Femenino 2027: Grupos y Simulador",
       description:
         "Grupos A–H oficiales del Sorteo en Río y cruces del Repechaje Mundial Femenino 2027: Venezuela–Sudáfrica (D), El Salvador–Austria (A) y Haití–Ghana (E).",
     },
@@ -278,12 +278,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "Coupe du Monde Féminine FIFA 2027 au Brésil (24 juin–25 juil. 2027) : Groupes A–H officiels, ouverture Brésil–Nouvelle-Zélande, 8 villes hôtes et billets.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Groupes A–H Mondial Féminin 2027 & 64 Matchs",
+      title: "Groupes A–H Coupe du Monde Féminine 2027 Brésil",
       description:
-        "Groupes officiels A–H, grandes affiches et calendrier complet des 64 matchs (France en F) en heure locale avec simulateur interactif de phase finale.",
+        "Groupes officiels A–H du Mondial Féminin 2027 au Brésil (France dans le Groupe F) : les 32 places du tirage de Rio, journées de poules, heures locales et chocs.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Tirage Coupe du Monde Féminine 2027 : Groupes",
+      title: "Tirage Mondial Féminin 2027 : Résultat & Groupes",
       description:
         "Résultat officiel du tirage du 11 déc. à Rio : Groupes A–H confirmés (France en F avec Islande, Cameroun et Jamaïque ; Brésil–Nouvelle-Zélande en ouverture).",
     },
@@ -325,12 +325,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "FIFA Frauen-Weltmeisterschaft 2027 in Brasilien (24. Jun–25. Jul 2027): offizielle Gruppen A–H, Eröffnung Brasilien–Neuseeland, 8 Stadien und Ticket-Infos.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "Frauen-WM 2027 Gruppen A–H & Alle 64 Spiele",
+      title: "Frauen-WM 2027 Gruppen A–H: Offizielle Übersicht",
       description:
-        "Offizielle Gruppen A–H, DFB-Highlights, kompletter 64-Spiele-Plan in Deiner Ortszeit (Deutschland in E) und interaktiver K.-o.-Turnierbaum-Rechner.",
+        "Offizielle Gruppen A–H der Frauen-WM 2027 in Brasilien (Deutschland in Gruppe E): alle 32 Gruppenplätze aus Rio, Gruppenspieltage, Ortszeiten & Top-Duelle.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "Frauen-WM 2027 Auslosung: Offizielle Lostöpfe",
+      title: "Frauen-WM 2027 Auslosung: Ergebnis & Simulator",
       description:
         "Offizielles Ergebnis der Auslosung vom 11. Dez. in Rio: Gruppen A–H bestätigt (Deutschland in E mit Norwegen & Südkorea, USA–Schweden in H) + K.-o.-Simulator.",
     },
@@ -372,12 +372,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "كأس العالم للسيدات FIFA 2027 في البرازيل (24 يونيو–25 يوليو 2027): المجموعات الرسمية A–H، افتتاح البرازيل ونيوزيلندا، الملاعب الثمانية ودليل التذاكر.",
     },
     "/womens-world-cup-2027/groups": {
-      title: "مجموعات كأس العالم للسيدات 2027 والـ64 مباراة",
+      title: "مجموعات كأس العالم للسيدات 2027 الرسمية (A–H)",
       description:
-        "المجموعات الرسمية A–H، أبرز مواجهات المغرب والجزائر، جدول المباريات الـ64 بتوقيتك المحلي، ومحاكي شجرة الإقصائيات التفاعلي حتى نهائي ماراكانا.",
+        "المجموعات الرسمية A–H لكأس العالم للسيدات 2027 في البرازيل: المقاعد الـ32 المعتمدة في قرعة ريو، مواجهات المغرب والجزائر، مواعيد دور المجموعات ومجموعة الموت.",
     },
     "/womens-world-cup-2027/draw": {
-      title: "قرعة كأس العالم للسيدات 2027: الأوعية الرسمية",
+      title: "نتائج قرعة كأس العالم للسيدات 2027 والمحاكي",
       description:
         "نتائج قرعة ريو الرسمية في 11 ديسمبر: اعتماد المجموعات A–H كاملة (المغرب مع إنجلترا في B، الجزائر مع اليابان في G، البرازيل ونيوزيلندا في A) ومحاكي الإقصائيات.",
     },
@@ -419,12 +419,12 @@ export const LOCALIZED_WWC_SEO: Record<LocalizedLang, Record<WwcSectionPath, Loc
         "2027年FIFA女子ワールドカップ・ブラジル大会（6月24日〜7月25日）総合ガイド：公式グループA〜H確定、マラカナン開幕戦ブラジル対ニュージーランド、なでしこジャパン（G組）の対戦日程・公式8会場・チケット販売情報まとめ。",
     },
     "/womens-world-cup-2027/groups": {
-      title: "2027女子W杯 グループA–H一覧＆全64試合日程",
+      title: "2027女子W杯 公式グループA–H組み合わせ一覧",
       description:
-        "2027年FIFA女子ワールドカップ公式グループA〜H組み合わせ一覧：G組なでしこジャパン（メキシコ・オランダ・アルジェリア戦）の日本時間キックオフ、全64試合日程、カレンダー登録（.ics）＆決勝トーナメント予想ツール。",
+        "2027年FIFA女子ワールドカップ・ブラジル大会の公式グループA〜H組み合わせ一覧：G組なでしこジャパン（メキシコ・オランダ・アルジェリアと同組）のグループステージ対戦日程・日本時間キックオフ、全32枠と注目カード解説。",
     },
     "/womens-world-cup-2027/draw": {
-      title: "2027女子W杯 抽選会：12月11日・公式ポット確定",
+      title: "2027女子W杯 抽選会結果：全グループA–H確定＆シミュレーター",
       description:
         "2026年12月11日リオ本大会抽選会の公式結果まとめ：全グループA〜H確定（なでしこジャパンはG組でメキシコ・オランダ・アルジェリアと同組、開幕戦ブラジル対NZ）、公式ポット分け・大陸間プレーオフ＆決勝トーナメントシミュレーター。",
     },

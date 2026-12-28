@@ -8,9 +8,9 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/draw`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Draw: Official Pots & Time",
+  title: "2027 Women's World Cup Draw Results & Simulator",
   description:
-    "Official Dec 11 MAM Rio Draw results: Groups A–H confirmed (Brazil vs New Zealand Jun 24 opener, Spain in C, England in B, USA vs Sweden in H) + knockout simulator.",
+    "Official Dec 11 MAM Rio Draw results: Groups A–H confirmed (Brazil vs New Zealand Jun 24 opener, Spain in C, England in B, USA vs Sweden in H) + draw simulator.",
   keywords: [
     "2027 Women's World Cup draw",
     "2027 Women's World Cup groups",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "2027 Women's World Cup Draw: Official Pots & Time",
+    title: "2027 Women's World Cup Draw Results & Simulator",
     description:
       "Official Groups A–H confirmed in Rio on Dec 11: Brazil open vs New Zealand (Jun 24), USA meet Sweden in Group H (Jul 8), Spain lead Group C. Run the knockout simulator.",
   },

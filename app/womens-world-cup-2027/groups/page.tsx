@@ -10,9 +10,9 @@ const BASE = "https://www.worldcupmatchday.com";
 const URL = `${BASE}/womens-world-cup-2027/groups`;
 
 export const metadata: Metadata = {
-  title: "2027 Women's World Cup Groups & 64 Matches",
+  title: "2027 Women's World Cup Groups A–H: Official Draw",
   description:
-    "Official 2027 FIFA Women's World Cup Groups A–H, all 64 matches with automatic local kickoff times, post-draw storylines, and interactive knockout simulator.",
+    "Official 2027 FIFA Women's World Cup Groups A–H from the Rio Final Draw: all 32 group slots, group-stage matchdays, local kickoff times & Group of Death guide.",
   keywords: [
     "2027 Women's World Cup groups",
     "2027 Women's World Cup match schedule",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   alternates: buildWwcAlternates("/womens-world-cup-2027/groups", "en"),
   openGraph: {
     images: [WWC2027_OG_IMAGE],
-    title: "2027 Women's World Cup Groups A–H & Full 64-Match Schedule",
+    title: "2027 Women's World Cup Groups A–H — Official Rio Final Draw & Matchdays",
     description:
       "All 8 official Groups A–H from the Dec 11 Rio Final Draw, 48 group-stage matchups (Jun 24–Jul 8), and 16 knockout fixtures (Jul 10–25) across Brazil's 8 stadiums.",
     url: URL,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     images: [WWC2027_OG_IMAGE.url],
     card: "summary_large_image",
-    title: "2027 Women's World Cup Groups & Match Schedule",
+    title: "2027 Women's World Cup Groups A–H: Official Draw",
     description:
       "Official Groups A–H, all 48 group matchups, and the 16-match knockout bracket calendar for Brazil 2027.",
   },
