@@ -313,7 +313,7 @@ export function MatchDetail({
       stoppageTime: e.stoppageMinute || null,
       displayMinute: formatEventDisplayMinute(e),
       minuteLabel: formatEventDisplayMinute(e),
-      teamName: getCanonicalGoalScoringTeam(e, homeKey, awayKey),
+      teamName: getCanonicalGoalScoringTeam(e, homeEnglish, awayEnglish),
       playerTeamName: e.eventType === 'own_goal' ? e.teamKey ?? null : undefined,
       playerName: e.playerName,
       assistName: e.assistPlayerName,

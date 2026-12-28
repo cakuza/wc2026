@@ -59,7 +59,7 @@ const aliasCases: [string, string, string, string, number?, number?][] = [
   ["Abdalvhid Namtvf", "Abduvohid Nematov", "Portugal", "portugal-vs-uzbekistan-jun23", 60],
   ["Alis Skhiri", "Ellyes Skhiri", "Netherlands", "tunisia-vs-netherlands-jun25", 3],
   ["Karim Alaibgvvich", "Kerim Alajbegović", "Bosnia & Herzegovina", "bosnia-vs-qatar-jun24", 29],
-  ["Abvnad", "Sultan Al-Brake", "Bosnia & Herzegovina", "bosnia-vs-qatar-jun24", 34],
+  ["Abvnad", "Mahmoud Abunada", "Bosnia & Herzegovina", "bosnia-vs-qatar-jun24", 34],
   ["Armin Mhmich", "Ermin Mahmić", "Bosnia & Herzegovina", "bosnia-vs-qatar-jun24", 80],
   ["Taplv Maskv", "Thapelo Maseko", "South Africa", "south-africa-vs-south-korea-jun24"],
   ["Nzir Bnbvali", "Nadhir Benbouali", "Algeria", "jordan-vs-algeria-jun22"],
