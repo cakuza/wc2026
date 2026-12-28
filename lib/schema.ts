@@ -20,6 +20,22 @@ export function websiteSchema() {
 }
 
 /**
+ * Rendered once on the canonical homepage alongside websiteSchema() to give
+ * search engines a consistent publisher/organization identity node.
+ */
+export function organizationSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${BASE_URL}/#organization`,
+    name: "WorldCupMatchDay",
+    url: `${BASE_URL}/`,
+    logo: `${BASE_URL}/icon.png`,
+    email: "worldcupmatchday@proton.me",
+  };
+}
+
+/**
  * For substantial, original-editorial pages only (explainer guides), never
  * for thin utility/table pages. datePublished/dateModified must come from
  * real git history, never invented — see callers.

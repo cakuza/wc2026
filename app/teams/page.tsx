@@ -1,6 +1,7 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { TeamsDirectory } from "@/components/TeamsDirectory";
 import { TEAMS } from "@/lib/teams";
 import { MATCHES } from "@/lib/matches";
@@ -10,6 +11,10 @@ import { getTeamTournamentStatus, getTeamStatusLabel } from "@/lib/teamTournamen
 import { getResolvedAwayTeam, getResolvedHomeTeam } from "@/lib/participant-resolution";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "All Teams" },
+];
 
 export const metadata: Metadata = {
   title: "All World Cup 2026 Teams by Confederation",
@@ -43,6 +48,11 @@ export default async function TeamsPage() {
   const statusLabels = Object.fromEntries(TEAMS.map((team) => [team.key, getTeamStatusLabel(team.key, statuses[team.key], snapshot.matches, resolvedParticipants)]));
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <BreadcrumbNav items={breadcrumbs} />
       <h1 className="mb-2 font-heading text-4xl font-extrabold uppercase tracking-wide text-ink">
         All Teams
       </h1>
@@ -78,6 +88,23 @@ export default async function TeamsPage() {
             className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
           >
             2027 FIFA Women&apos;s World Cup in Brazil
+          </Link>
+          .
+        </p>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted">
+          Dedicated UEFA qualification route archives are also preserved for{" "}
+          <Link
+            href="/teams/england/qualification"
+            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+          >
+            England
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/teams/turkey/qualification"
+            className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+          >
+            Turkey
           </Link>
           .
         </p>

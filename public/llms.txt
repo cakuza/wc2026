@@ -1,0 +1,27 @@
+# WorldCupMatchDay
+
+> Independent dual-edition reference covering the 2027 FIFA Women's World Cup in Brazil (June 24 – July 25, 2027) in 8 languages and the complete 104-match 2026 FIFA World Cup Vault archive.
+
+## 2027 FIFA Women's World Cup Brazil
+
+- [2027 Women's World Cup Hub](https://www.worldcupmatchday.com/womens-world-cup-2027): Tournament overview, official dates (June 24 – July 25, 2027), 32-team format, and navigation across 8 languages (EN, TR, ES, FR, DE, PT, AR, JA).
+- [Official Groups A–H](https://www.worldcupmatchday.com/womens-world-cup-2027/groups): All 32 group slots drawn at MAM Rio on December 11, 2026, matchdays, and Group of Death analysis.
+- [64-Match Schedule](https://www.worldcupmatchday.com/womens-world-cup-2027/schedule): Complete fixture calendar with automatic local timezone conversion, filters, and printable wallchart.
+- [Knockout Bracket & Simulator](https://www.worldcupmatchday.com/womens-world-cup-2027/bracket): Official Round of 16 through July 25 Maracanã Final bracket path and interactive predictor.
+- [Final Draw Results & Simulator](https://www.worldcupmatchday.com/womens-world-cup-2027/draw): Official December 11 MAM Rio draw results, pots, and draw simulator.
+- [Qualified Teams (29/32) & Rabat Play-Offs](https://www.worldcupmatchday.com/womens-world-cup-2027/teams): All 29 confirmed qualifiers plus the February 26, 2027 Rabat inter-confederation play-off triple-header.
+- [8 Host Cities & Stadiums](https://www.worldcupmatchday.com/womens-world-cup-2027/stadiums): Official Brazilian stadiums, capacities, match allocations, and June–July climate guide.
+- [Tickets & Travel Guide](https://www.worldcupmatchday.com/womens-world-cup-2027/tickets): Official FIFA sales phases (Phase 3 General Sale & PMA Supporter Tickets), BRL pricing, and 3-city flight distance guide.
+- [How to Watch](https://www.worldcupmatchday.com/womens-world-cup-2027/how-to-watch): Verified official broadcasters and kickoff time zone guide.
+- [Winners & Finals History (1991–2027)](https://www.worldcupmatchday.com/womens-world-cup-2027/winners-history): All 9 past Women's World Cup finals, champions, records, and 2027 group outlook.
+
+## 2026 FIFA World Cup Vault (Archive)
+
+- [2026 World Cup Vault Hub](https://www.worldcupmatchday.com/world-cup-2026): Frozen archive covering the 48-team, 104-match tournament (June 11 – July 19, 2026) won by Spain.
+- [All 104 Archived Results](https://www.worldcupmatchday.com/world-cup-2026/results): Complete match-by-match scores from Estadio Azteca to the Final at New York New Jersey Stadium.
+- [2026 Final Statistics](https://www.worldcupmatchday.com/stats): 308 total goals, Golden Boot winner Kylian Mbappé (10 goals), clean sheets, and team leaderboards.
+- [2026 Top Scorers](https://www.worldcupmatchday.com/stats/top-scorers): Complete archived Golden Boot and goalscorer rankings.
+- [2026 Knockout Bracket](https://www.worldcupmatchday.com/bracket): Completed 32-team knockout bracket including Spain 1–0 Argentina (AET) and England 6–4 France.
+- [2026 Groups A–L](https://www.worldcupmatchday.com/groups): Final group standings across all 12 four-team groups.
+- [Third-Place Qualification Table](https://www.worldcupmatchday.com/world-cup-third-place-qualification): Final ranking of all 12 third-placed teams and the 8 qualifiers for the Round of 32.
+- [Data Sources & Provenance](https://www.worldcupmatchday.com/world-cup-2026-data-sources): Documentation of data providers, reconciliation rules, and archive provenance.

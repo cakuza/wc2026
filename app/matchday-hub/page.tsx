@@ -1,9 +1,14 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
 import { MatchdayHubContent } from "@/components/MatchdayHubContent";
 
 const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Matchday Hub" },
+];
 
 export const metadata: Metadata = {
   title: "Matchday Hub — World Cup 2026 Tools & Schedules",
@@ -23,6 +28,13 @@ export const metadata: Metadata = {
 export default function MatchdayHubPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <div className="mx-auto max-w-4xl px-4 pt-6">
+        <BreadcrumbNav items={breadcrumbs} />
+      </div>
       <MatchdayHubContent />
       <div className="mx-auto max-w-4xl px-4 pb-12">
         <section

@@ -1,15 +1,36 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+import { BreadcrumbNav, breadcrumbLd } from "@/components/BreadcrumbNav";
+
+const BASE_URL = "https://www.worldcupmatchday.com";
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Corrections Policy" },
+];
 
 export const metadata: Metadata = {
   title: "Corrections Policy — WorldCupMatchDay",
   description:
-    "Corrections policy for WorldCupMatchDay, detailing our commitment to accuracy and how to report match data errors.",
-  alternates: { canonical: "https://www.worldcupmatchday.com/corrections-policy" },
+    "Corrections policy for WorldCupMatchDay: how we verify match scores, goalscorer records, and schedules across our 2026 Vault and 2027 Brazil guide.",
+  alternates: { canonical: `${BASE_URL}/corrections-policy` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "Corrections Policy — WorldCupMatchDay",
+    description:
+      "Corrections policy for WorldCupMatchDay: how we verify match scores, goalscorer records, and schedules across our 2026 Vault and 2027 Brazil guide.",
+    url: `${BASE_URL}/corrections-policy`,
+    type: "website",
+  },
 };
 
 export default function CorrectionsPolicyPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(breadcrumbs, BASE_URL)) }}
+      />
+      <BreadcrumbNav items={breadcrumbs} />
       <p className="mb-2 font-heading text-sm font-bold tracking-[0.3em] text-accentText">
         ACCURACY
       </p>
@@ -49,8 +70,49 @@ export default function CorrectionsPolicyPage() {
           </p>
         </section>
 
+        <section>
+          <h2 className="mb-2 font-heading text-sm font-extrabold tracking-widest text-ink uppercase">
+            Scope of Auditable Records
+          </h2>
+          <p>
+            Our correction process covers all factual tournament fields published on
+            WorldCupMatchDay: full-time, extra-time, and penalty shootout scorelines; goalscorer
+            names and minute stamps (including stoppage-time notation, penalties, and own goals);
+            disciplinary cards and lineup records; stadium names and capacities; BRT, UTC, and local
+            timezone kickoff conversions; and 2027 Women&apos;s World Cup group, draw, and Rabat
+            play-off slot assignments.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-2 font-heading text-sm font-extrabold tracking-widest text-ink uppercase">
+            Archive Provenance &amp; Regression Checks
+          </h2>
+          <p>
+            Confirmed corrections are written directly into version-controlled data files alongside
+            a record of the supporting source. Before each release goes live, automated cross-route
+            consistency checks verify that updated scores, goal events, group tables, and player
+            leaderboards remain synchronized across match detail pages, team profiles, schedules,
+            and summary statistics.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="mb-2 font-heading text-sm font-extrabold tracking-widest text-ink uppercase">
+            Substantive Updates &amp; Transparency
+          </h2>
+          <p>
+            Minor typographical fixes or formatting adjustments are applied during regular site
+            maintenance without changing historical meaning. When a material factual correction is
+            made — such as revising a match scoreline, penalty shootout outcome, goalscorer credit,
+            or official tournament kickoff date — we update the affected data record and relevant
+            page timestamp together so readers always know which edition reflects the latest
+            verified status.
+          </p>
+        </section>
+
         <p className="text-xs text-faint">
-          Last updated: 6 December 2026.
+          Last updated: 28 December 2026.
         </p>
       </div>
     </div>

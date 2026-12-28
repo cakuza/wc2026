@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTournamentLiveSnapshot } from "@/lib/liveSnapshot";
@@ -9,8 +10,17 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "World Cup 2026 Match Records",
-  description: "Highest scoring match, biggest win, and other match records from the 2026 World Cup.",
+  description:
+    "2026 FIFA World Cup match records across all 104 games: highest-scoring match (France 4–6 England), biggest wins, 308 total goals & clean sheet totals.",
   alternates: { canonical: "https://www.worldcupmatchday.com/stats/matches" },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "World Cup 2026 Match Records",
+    description:
+      "2026 FIFA World Cup match records across all 104 games: highest-scoring match (France 4–6 England), biggest wins, 308 total goals & clean sheet totals.",
+    url: "https://www.worldcupmatchday.com/stats/matches",
+    type: "website",
+  },
 };
 
 const breadcrumbs = [
@@ -155,6 +165,21 @@ export default async function MatchesStatsPage() {
           began, making both extremes — high-scoring bursts and resolute shutouts — defining
           features of the first 48-team edition. Explore individual player scoring milestones, team
           attack/defense rankings, or the full archived fixture ledger below.
+        </p>
+        <h3 className="mt-5 font-heading text-sm font-extrabold uppercase tracking-wider text-ink">
+          How Match Extremes &amp; Clean Sheets Are Counted
+        </h3>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+          Official match goal totals and winning margins include 90 minutes of regulation play plus
+          any extra time required in knockout rounds, while excluding post-match penalty shootout
+          kicks. Clean sheets credit any side holding its opponent to zero goals through the end of
+          regulation or extra time across all 104 matches. Matches decided on penalties remain
+          archived with their shootout scores alongside the drawn regulation and extra-time line.
+          Expanding to 48 nations added 40 extra fixtures over the previous 32-team format — a
+          contrast you can also compare against the classic 64-match calendar returning for the
+          2027 FIFA Women&apos;s World Cup in Brazil. Every record link above opens the full
+          archived match report with verified scorers, disciplinary bookings, stadium metadata, and
+          chronological match timelines.
         </p>
         <div className="mt-4 flex flex-wrap gap-3 font-heading text-xs font-bold uppercase tracking-wider">
           <Link href="/matches/match-103" className="text-accentText hover:underline">

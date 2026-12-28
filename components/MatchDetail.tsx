@@ -757,9 +757,9 @@ export function MatchDetail({
           {report && (
             <EventSection title="Editorial Match Report" icon="✍">
               <div className="space-y-4">
-                <h3 className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
+                <h2 className="font-heading text-base font-extrabold uppercase tracking-wide text-ink">
                   {report.headline}
-                </h3>
+                </h2>
                 <p className="text-sm font-semibold italic text-muted">
                   {report.dek}
                 </p>
@@ -767,9 +767,9 @@ export function MatchDetail({
                   {report.bodySections.map((sec, i) => (
                     <div key={i} className="space-y-2">
                       {sec.title && (
-                        <h4 className="font-heading text-sm font-bold uppercase text-ink mt-4">
+                        <h3 className="font-heading text-sm font-bold uppercase text-ink mt-4">
                           {sec.title}
-                        </h4>
+                        </h3>
                       )}
                       {sec.paragraphs.map((p, j) => (
                         <p key={j}>{p}</p>
@@ -779,9 +779,9 @@ export function MatchDetail({
                 </div>
                 {report.factualHighlights.length > 0 && (
                   <div className="mt-6 rounded-xl border border-line bg-canvas/20 p-4">
-                    <h5 className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText mb-2">
+                    <h3 className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText mb-2">
                       Factual Highlights
-                    </h5>
+                    </h3>
                     <ul className="list-disc list-inside space-y-1.5 text-xs text-muted">
                       {report.factualHighlights.map((h, i) => (
                         <li key={i}>{h}</li>
