@@ -1,10 +1,27 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+
+const BASE_URL = "https://www.worldcupmatchday.com";
+const DESCRIPTION =
+  "Privacy policy for WorldCupMatchDay, covering Vercel hosting, Vercel Web Analytics & Speed Insights, browser local storage, and Google AdSense cookies.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — WorldCupMatchDay",
-  description:
-    "Privacy policy for WorldCupMatchDay, including third-party hosting, analytics and Google AdSense disclosures.",
-  alternates: { canonical: "https://www.worldcupmatchday.com/privacy" },
+  description: DESCRIPTION,
+  alternates: { canonical: `${BASE_URL}/privacy` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "Privacy Policy — WorldCupMatchDay",
+    description: DESCRIPTION,
+    url: `${BASE_URL}/privacy`,
+    type: "website",
+  },
+  twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
+    card: "summary_large_image",
+    title: "Privacy Policy — WorldCupMatchDay",
+    description: DESCRIPTION,
+  },
 };
 
 const SECTIONS = [
@@ -14,19 +31,19 @@ const SECTIONS = [
   },
   {
     heading: "DATA WE COLLECT",
-    body: "We do not operate user accounts or directly collect profile information. Third-party services used for hosting, analytics and advertising may process technical information such as IP addresses, device/browser information, cookies or similar identifiers. If you email us directly at worldcupmatchday@proton.me, your email address is used only to respond to your message.",
+    body: "We do not operate user accounts, comment forms, or newsletters, and we do not directly collect personal profile information. Our hosting, analytics, and advertising providers (Vercel and Google AdSense) process standard technical request data such as IP addresses, browser and device metadata, page URLs, cookies, and similar identifiers to deliver pages, measure aggregate usage, and serve advertisements. If you email us directly at worldcupmatchday@proton.me, your email address and message are used solely to respond to your inquiry.",
   },
   {
-    heading: "COOKIES",
-    body: "This site may use cookies or similar technologies through third-party services, including Google AdSense if enabled. You can opt out of personalised advertising by visiting Google's Ads Settings at adssettings.google.com.",
+    heading: "COOKIES & LOCAL STORAGE",
+    body: "WorldCupMatchDay stores interface preferences locally in your browser's localStorage (such as light or dark theme, language, edition, and selected timezone) without creating a user profile. In addition, third-party vendors, including Google, use cookies and similar identifiers to serve ads on this site, cap ad frequency, and measure ad performance. Visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland can manage advertising consent choices through the site's Google-certified consent message where applicable.",
   },
   {
-    heading: "GOOGLE ADSENSE",
-    body: "We may use Google AdSense or similar advertising services if advertising is enabled. Google may use cookies and web beacons to collect information about your visits to this and other websites in order to provide advertisements that may be of interest to you. For more information about Google's privacy practices, please visit google.com/policies/privacy.",
+    heading: "GOOGLE ADSENSE & PERSONALIZED ADVERTISING",
+    body: "WorldCupMatchDay uses Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet. Google's use of advertising cookies enables Google and its partners to serve ads to our visitors based on their visit to WorldCupMatchDay and/or other sites on the internet. You can opt out of personalized advertising by visiting Google Ads Settings at adssettings.google.com (or myadcenter.google.com). Alternatively, you can opt out of third-party vendors' use of cookies for personalized advertising by visiting www.aboutads.info (aboutads.info/choices). For more information on how Google uses information from sites that use its services, visit policies.google.com/technologies/partner-sites.",
   },
   {
     heading: "ANALYTICS",
-    body: "We may use analytics provided by hosting or analytics services, such as Vercel Analytics if enabled, to understand how pages are being used. These services may process technical information such as device, browser and visit data according to their own policies.",
+    body: "WorldCupMatchDay uses Vercel Web Analytics and Vercel Speed Insights on worldcupmatchday.com to measure aggregate page views, outbound reference link clicks, and Core Web Vitals performance. Common ad-click tracking query parameters (such as gclid, fbclid, and msclkid) are stripped before telemetry events are sent, and these analytics tools do not use third-party cross-site tracking cookies.",
   },
   {
     heading: "THIRD-PARTY LINKS",
@@ -38,7 +55,7 @@ const SECTIONS = [
   },
   {
     heading: "CHANGES TO THIS POLICY",
-    body: "We may update this privacy policy from time to time. Any changes will be posted on this page with an updated effective date.",
+    body: "We update this privacy policy when our site practices or third-party services change. Any updates will be posted on this page with a revised effective date.",
   },
   {
     heading: "CONTACT",
@@ -62,7 +79,7 @@ export default function PrivacyPage() {
         PRIVACY POLICY
       </h1>
       <p className="mb-8 font-heading text-xs font-bold tracking-widest text-faint">
-        EFFECTIVE: 9 DECEMBER 2026
+        EFFECTIVE: 28 DECEMBER 2026
       </p>
 
       <div className="space-y-7">

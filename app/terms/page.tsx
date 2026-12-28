@@ -1,10 +1,27 @@
+import { DEFAULT_OG_IMAGE } from "@/lib/seoOg";
 import type { Metadata } from "next";
+
+const BASE_URL = "https://www.worldcupmatchday.com";
+const DESCRIPTION =
+  "Terms of use for WorldCupMatchDay — independent coverage of the 2026 FIFA World Cup Vault and the 2027 FIFA Women's World Cup in Brazil. Not affiliated with FIFA.";
 
 export const metadata: Metadata = {
   title: "Terms of Use — WorldCupMatchDay",
-  description:
-    "Terms of use for WorldCupMatchDay — independent coverage of the 2026 FIFA World Cup Vault and the 2027 FIFA Women's World Cup in Brazil. Not affiliated with FIFA.",
-  alternates: { canonical: "https://www.worldcupmatchday.com/terms" },
+  description: DESCRIPTION,
+  alternates: { canonical: `${BASE_URL}/terms` },
+  openGraph: {
+    images: [DEFAULT_OG_IMAGE],
+    title: "Terms of Use — WorldCupMatchDay",
+    description: DESCRIPTION,
+    url: `${BASE_URL}/terms`,
+    type: "website",
+  },
+  twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
+    card: "summary_large_image",
+    title: "Terms of Use — WorldCupMatchDay",
+    description: DESCRIPTION,
+  },
 };
 
 const SECTIONS = [
