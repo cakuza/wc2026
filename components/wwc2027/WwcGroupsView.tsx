@@ -27,11 +27,34 @@ import {
 } from "@/lib/wwc2027/groupsScheduleData";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
 import { getWwcInteractiveCopy } from "@/lib/wwc2027/interactiveI18n";
+import type { Lang } from "@/lib/i18n";
 import {
   extractLangFromPathname,
   localizedWwcHref,
   type WwcSectionPath,
 } from "@/lib/wwc2027/multilingualSeo";
+
+const PREVIEW_CTA: Record<Lang, (g: string) => string> = {
+  en: (g) => `Group ${g} Tactical & Player Preview →`,
+  tr: (g) => `${g} Grubu Taktik & Oyuncu Analizi (EN) →`,
+  es: (g) => `Análisis Táctico y Jugadoras Grupo ${g} (EN) →`,
+  fr: (g) => `Analyse Tactique & Joueuses Groupe ${g} (EN) →`,
+  de: (g) => `Gruppe ${g} Taktik- & Spielerinnen-Vorschau (EN) →`,
+  pt: (g) => `Análise Tática e Jogadoras Grupo ${g} (EN) →`,
+  ar: (g) => `تحليل المجموعة ${g} واللاعبات (EN) ←`,
+  ja: (g) => `グループ${g} 戦術＆注目選手プレビュー (EN) →`,
+};
+
+const STORY_GUIDE_CTA: Record<Lang, (g: string) => string> = {
+  en: (g) => `Full Group ${g} Guide →`,
+  tr: (g) => `${g} Grubu Tam Rehber (EN) →`,
+  es: (g) => `Guía Completa Grupo ${g} (EN) →`,
+  fr: (g) => `Guide Complet Groupe ${g} (EN) →`,
+  de: (g) => `Gruppe ${g} Komplett-Guide (EN) →`,
+  pt: (g) => `Guia Completo Grupo ${g} (EN) →`,
+  ar: (g) => `الدليل الكامل للمجموعة ${g} (EN) ←`,
+  ja: (g) => `グループ${g} 詳細ガイド (EN) →`,
+};
 
 function normalizeQuery(v: string): string {
   return v
@@ -206,16 +229,25 @@ export function WwcGroupsView() {
                 </h3>
                 <p className="mt-1.5 text-xs leading-[1.6] text-muted">{story.body}</p>
               </div>
-              <a
-                href={`#group-${story.anchorGroup.toLowerCase()}`}
-                onClick={() => {
-                  setSelectedGroup("ALL");
-                  setTeamQuery("");
-                }}
-                className="mt-3 inline-flex w-fit font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
-              >
-                {ui.storylineJumpLabel}
-              </a>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <a
+                  href={`#group-${story.anchorGroup.toLowerCase()}`}
+                  onClick={() => {
+                    setSelectedGroup("ALL");
+                    setTeamQuery("");
+                  }}
+                  className="inline-flex w-fit font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
+                >
+                  {ui.storylineJumpLabel}
+                </a>
+                <Link
+                  href={`/womens-world-cup-2027/groups/group-${story.anchorGroup.toLowerCase()}`}
+                  hrefLang={lang !== "en" ? "en" : undefined}
+                  className="wwc-emerald-text inline-flex w-fit font-heading text-xs font-extrabold uppercase tracking-wider hover:underline"
+                >
+                  {(STORY_GUIDE_CTA[lang] ?? STORY_GUIDE_CTA.en)(story.anchorGroup)}
+                </Link>
+              </div>
             </article>
           ))}
         </div>
@@ -438,6 +470,16 @@ export function WwcGroupsView() {
                     );
                   })}
                 </ul>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-line bg-surface px-4 py-2.5 sm:px-5">
+                <Link
+                  href={`/womens-world-cup-2027/groups/group-${grp.group.toLowerCase()}`}
+                  hrefLang={lang !== "en" ? "en" : undefined}
+                  className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline"
+                >
+                  {(PREVIEW_CTA[lang] ?? PREVIEW_CTA.en)(grp.group)}
+                </Link>
               </div>
             </article>
           );

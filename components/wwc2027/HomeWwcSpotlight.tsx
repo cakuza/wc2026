@@ -711,6 +711,23 @@ export function HomeWwcSpotlight() {
             })}
           </div>
 
+          {/* Tactical & Player Group Preview Guides Strip (1-click crawl & reader access) */}
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-line bg-surface px-4 py-2.5 sm:px-5">
+            <span className="me-1 font-heading text-[10px] font-extrabold uppercase tracking-wider text-muted">
+              {lang === "en" ? "Group Tactical & Player Previews:" : "Group Previews (EN):"}
+            </span>
+            {officialDraw.groups.map((grp) => (
+              <Link
+                key={`guide-${grp.group}`}
+                href={`/womens-world-cup-2027/groups/group-${grp.group.toLowerCase()}`}
+                hrefLang={lang !== "en" ? "en" : undefined}
+                className="rounded border border-line bg-surfaceRaised px-2 py-0.5 font-heading text-[10px] font-extrabold uppercase tracking-wider text-ink transition hover:border-accent hover:text-accentText"
+              >
+                Group {grp.group}
+              </Link>
+            ))}
+          </div>
+
           {/* Honest utility links bar beneath official Groups A–H */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surfaceRaised/70 px-4 py-2.5 sm:px-5">
             <Link
