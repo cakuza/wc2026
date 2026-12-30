@@ -96,10 +96,26 @@ function extractJsonLd(html: string): Record<string, unknown>[] {
   return out;
 }
 
+const BANNED_AI_CLICHES = [
+  "delve",
+  "tapestry",
+  "testament",
+  "beacon",
+  "game-changer",
+  "moreover",
+  "furthermore",
+  "in conclusion",
+  "underscores",
+  "unleash",
+  "unlock",
+  "razor-thin",
+] as const;
+
 console.log("=== WWC 2027 Groups A–H Scouting Guides Audit ===\n");
 
 const shingleBySlug = new Map<string, Set<string>>();
 const wordsBySlug = new Map<string, number>();
+let corpusRelentlessCount = 0;
 
 for (const slug of ALL_WWC_GROUP_SLUGS) {
   const relPath = `womens-world-cup-2027/groups/${slug}.html`;
@@ -156,8 +172,16 @@ for (const slug of ALL_WWC_GROUP_SLUGS) {
   const proseOnly = (mainHtml.replace(/<script[\s\S]*?<\/script>/gi, " ").match(/<(p|li|dd)\b[^>]*>[\s\S]*?<\/\1>/gi) ?? [])
     .map((b) => stripTags(b))
     .join(" ");
+  const emDashCount = (proseOnly.match(/—/g) || []).length;
+  check(emDashCount <= 3, `${slug} prose em-dashes <= 3`, `got ${emDashCount}`);
+  const lowerProse = proseOnly.toLowerCase();
+  for (const cliché of BANNED_AI_CLICHES) {
+    const hits = (lowerProse.match(new RegExp(`\\b${cliché}\\b`, "g")) || []).length;
+    check(hits === 0, `${slug} avoids banned AI cliché "${cliché}"`, `got ${hits}`);
+  }
+  corpusRelentlessCount += (lowerProse.match(/\brelentless(?:ly)?\b/g) || []).length;
   shingleBySlug.set(slug, fiveGramShingles(proseOnly));
-  console.log(`  ${slug}: ${proseWords} open prose words | title=${title.length} chars | details=${detailsCount}`);
+  console.log(`  ${slug}: ${proseWords} open prose words | title=${title.length} chars | details=${detailsCount} | em-dashes=${emDashCount}`);
 }
 
 // Audit Rabat Play-Off Finals 6-Team Scouting Guide alongside Groups A–H
@@ -214,9 +238,23 @@ if (existsSync(playoffsFull)) {
   const proseOnly = (mainHtml.replace(/<script[\s\S]*?<\/script>/gi, " ").match(/<(p|li|dd)\b[^>]*>[\s\S]*?<\/\1>/gi) ?? [])
     .map((b) => stripTags(b))
     .join(" ");
+  const emDashCount = (proseOnly.match(/—/g) || []).length;
+  check(emDashCount <= 3, "playoffs prose em-dashes <= 3", `got ${emDashCount}`);
+  const lowerProse = proseOnly.toLowerCase();
+  for (const cliché of BANNED_AI_CLICHES) {
+    const hits = (lowerProse.match(new RegExp(`\\b${cliché}\\b`, "g")) || []).length;
+    check(hits === 0, `playoffs avoids banned AI cliché "${cliché}"`, `got ${hits}`);
+  }
+  corpusRelentlessCount += (lowerProse.match(/\brelentless(?:ly)?\b/g) || []).length;
   shingleBySlug.set("playoffs", fiveGramShingles(proseOnly));
-  console.log(`  playoffs: ${proseWords} open prose words | title=${title.length} chars | details=${detailsCount}`);
+  console.log(`  playoffs: ${proseWords} open prose words | title=${title.length} chars | details=${detailsCount} | em-dashes=${emDashCount}`);
 }
+
+check(
+  corpusRelentlessCount <= 2,
+  "corpus-wide relentless/relentlessly count <= 2 across all 9 guides",
+  `got ${corpusRelentlessCount}`,
+);
 
 const allEditorialSlugs = [...ALL_WWC_GROUP_SLUGS, "playoffs"];
 console.log("\nPairwise 5-gram shingle overlap across all 9 guides (target < 15.0%):");

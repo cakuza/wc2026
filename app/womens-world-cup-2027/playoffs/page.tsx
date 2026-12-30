@@ -49,7 +49,7 @@ const PLAYOFF_FAQS = [
   },
   {
     q: "Which Rabat finalists are chasing a Women's World Cup debut?",
-    a: "Three of the six finalists — Austria, El Salvador, and Venezuela — have never appeared at a senior FIFA Women's World Cup. Because Austria and El Salvador meet directly in Path 1, the Rabat triple-header guarantees a fourth confirmed debutant for Brazil 2027 alongside Iceland, Algeria, and Malawi. If Venezuela also defeats South Africa in Path 2, the 2027 tournament will feature five first-time Women's World Cup nations.",
+    a: "Three of the six finalists (Austria, El Salvador, and Venezuela) have never appeared at a senior FIFA Women's World Cup. Because Austria and El Salvador meet directly in Path 1, the Rabat triple-header guarantees a fourth confirmed debutant for Brazil 2027 alongside Iceland, Algeria, and Malawi. If Venezuela also defeats South Africa in Path 2, the 2027 tournament will feature five first-time Women's World Cup nations.",
   },
 ] as const;
 
@@ -234,7 +234,7 @@ export default function Wwc2027PlayoffsScoutingPage() {
           <p className="mt-3 max-w-[76ch] text-[15px] leading-[1.65] text-muted sm:text-base">
             Three single-leg knockout finals inside seven hours on Friday, 26 February 2027 decide
             the last three tickets to Brazil. Here is how Venezuela, South Africa, Austria, El
-            Salvador, Haiti, and Ghana arrived in Morocco — and what waits in Groups D, A, and E.
+            Salvador, Haiti, and Ghana arrived in Morocco, and what waits in Groups D, A, and E.
           </p>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-faint">
             <span>
@@ -329,7 +329,7 @@ export default function Wwc2027PlayoffsScoutingPage() {
             opens the day at 13:00 UTC on Pitch 3, Path 1 occupies the afternoon window at 16:30 UTC
             on Pitch 2, and Path 3 headlines the evening at 20:00 UTC back on Pitch 3. Each winner
             moves immediately into a pre-assigned Brazil 2027 slot revealed at the December 11
-            Final Draw — giving all six coaching staffs more than two months to scout confirmed
+            Final Draw, giving all six coaching staffs more than two months to scout confirmed
             group-stage opponents, travel corridors, and kickoff temperatures across Northeast,
             Central-West, and Southeast Brazil.
           </p>
@@ -391,8 +391,8 @@ export default function Wwc2027PlayoffsScoutingPage() {
               <p className="mt-2.5 text-sm leading-[1.65] text-muted">
                 Venezuela bypassed the preliminary round after placing third behind Colombia and
                 Argentina in the 2025–26 CONMEBOL Women&apos;s Nations League. Across eight taxing
-                South American qualifiers, La Vinotinto suffered just two defeats — both narrow 1–2
-                losses to Colombia and Argentina — and took the direct final-phase berth ahead of
+                South American qualifiers, La Vinotinto suffered just two defeats (both narrow 1–2
+                losses to Colombia and Argentina) and took the direct final-phase berth ahead of
                 fourth-placed Ecuador by holding a higher FIFA ranking. Attacking leaders Deyna
                 Castellanos and Gabriela García scored three goals apiece during qualifying, giving
                 Ricardo Belli&apos;s side a crisp vertical transition spine and genuine penalty-box
@@ -414,13 +414,13 @@ export default function Wwc2027PlayoffsScoutingPage() {
                 Head Coach: Desiree Ellis · Prior WWC Appearances: 2 (2019, 2023)
               </p>
               <p className="mt-2.5 text-sm leading-[1.65] text-muted">
-                Banyana Banyana took the long road back to global contention — and looked sharper at
+                Banyana Banyana took the long road back to global contention and looked sharper at
                 every hurdle. After exiting the 2026 WAFCON quarter-finals against hosts Morocco,
                 Desiree Ellis&apos;s squad knocked out perennial World Cup qualifiers Nigeria in the
                 CAF Play-In, then swept all three preliminary matches at Complexe Mohammed VI
                 against Chinese Taipei, Ecuador, and Uzbekistan without conceding a single goal.
                 Anchored by goalkeeper Kaylin Swart alongside Gabriela Salgado, Ronnel Donnelly, and
-                Kebotseng Moletsane, South Africa combine unmatched familiarity with these exact
+                Kebotseng Moletsane, South Africa combine hard-earned familiarity with these exact
                 Rabat pitches and the poise gained from reaching the 2023 knockout stage.
               </p>
             </div>
@@ -435,7 +435,7 @@ export default function Wwc2027PlayoffsScoutingPage() {
             organization and rapid wide counters. Staying compact without conceding cheap set-piece
             entries favors Banyana Banyana, who already proved in December that they can control
             knockout tempo in Rabat. Whoever emerges on top takes slot D4 in Brazil alongside
-            Canada, China PR, and Italy — opening against Italy in Fortaleza on June 26 (12:30
+            Canada, China PR, and Italy: opening against Italy in Fortaleza on June 26 (12:30
             BRT, Match #7), meeting China PR in Recife on July 1 (20:00 BRT, Match #23), and closing
             against Canada back in Fortaleza on July 6 (20:00 BRT, Match #39). Read the complete{" "}
             <Link
@@ -506,12 +506,12 @@ export default function Wwc2027PlayoffsScoutingPage() {
               </p>
               <p className="mt-2.5 text-sm leading-[1.65] text-muted">
                 As the highest-ranked side in the entire play-off field, Austria carry unmistakable
-                status as Path 1 favorites. Drawn into a ferocious UEFA League A group alongside
+                status as Path 1 favorites. Drawn into a brutal UEFA League A group alongside
                 former world champions Germany and Norway, Lars Søndergaard&apos;s team finished
                 third before dispatching Kosovo 6–1 on aggregate in Round 1 and neighbors
                 Switzerland 2–1 on aggregate in Round 2 (winning 1–0 away and drawing 1–1 in Vienna
                 on December 5). Ranked eighth among Europe&apos;s eight play-off winners, Austria
-                landed in Rabat rather than claiming an automatic berth — powered by Eileen
+                landed in Rabat rather than claiming an automatic berth, powered by Eileen
                 Campbell, who struck both goals against Switzerland including the equalizer nine
                 minutes from time in Vienna.
               </p>
@@ -549,9 +549,9 @@ export default function Wwc2027PlayoffsScoutingPage() {
             Because neither finalist has ever reached a senior Women&apos;s World Cup, this Pitch 2
             battle guarantees a fourth debutant in Brazil 2027 alongside Iceland, Algeria, and
             Malawi. Expect Austria to pin El Salvador back with disciplined European pressing,
-            patient wide circulation, and relentless box pressure around Campbell; El Salvador&apos;s
+            patient wide circulation, and steady box pressure around Campbell; El Salvador&apos;s
             path runs through defensive compactness, disruption of rhythm, and forcing anxiety into
-            the final quarter-hour where Melendez thrives. The prize is slot A4 alongside host
+            the final quarter-hour where Melendez stands tallest. The prize is slot A4 alongside host
             Brazil, New Zealand, and North Korea: Match #2 against North Korea in Salvador on June
             25 (20:00 BRT), Match #17 versus New Zealand in Recife on June 29 (13:00 BRT), and a
             headline Match #34 date against host Brazil at Estádio Nacional Mané Garrincha in
@@ -620,8 +620,8 @@ export default function Wwc2027PlayoffsScoutingPage() {
                 Head Coach: Pia Sundhage · Prior WWC Appearances: 1 (2023)
               </p>
               <p className="mt-2.5 text-sm leading-[1.65] text-muted">
-                Haiti storm into the evening finale knowing exactly how to navigate an
-                inter-confederation play-off — having defeated Senegal and Chile to qualify for
+                Haiti storm into the evening finale knowing how to handle an
+                inter-confederation play-off, having defeated Senegal and Chile to qualify for
                 2023, where they tested England (0–1), China PR (0–1), and Denmark (0–2) in tight
                 group matches. On December 2, 2026 in Mansfield, Texas, Les Grenadières dismantled
                 Panama 6–0 in the CONCACAF Play-In as Brittany Raphino struck a hat-trick alongside
@@ -645,11 +645,11 @@ export default function Wwc2027PlayoffsScoutingPage() {
               </p>
               <p className="mt-2.5 text-sm leading-[1.65] text-muted">
                 Chasing a first Women&apos;s World Cup return in 20 years, the Black Queens built
-                tremendous momentum during the opening week in Rabat. After a 2026 WAFCON
+                real scoring momentum during the opening week in Rabat. After a 2026 WAFCON
                 quarter-final exit to runners-up Malawi, Kim Björkegren&apos;s squad edged Côte
                 d&apos;Ivoire 2–1 in the CAF Play-In and then produced three consecutive wins in the
                 November 28 – December 5 preliminary round against Ecuador, Uzbekistan, and Papua
-                New Guinea — scoring 13 goals while conceding just one. Ajegipina Zakaria grabbed
+                New Guinea, scoring 13 goals while conceding just one. Ajegipina Zakaria grabbed
                 five goals against Papua New Guinea, while Bénédicte Simon delivered vital strikes
                 against Ecuador and Uzbekistan.
               </p>

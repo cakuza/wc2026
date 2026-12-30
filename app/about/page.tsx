@@ -74,8 +74,8 @@ export default function AboutPage() {
             ).
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
-            Confirmed tournament records — including final scores, goalscorer minutes, shootout
-            outcomes, draw positions, and fixture schedules — are cross-checked against official
+            Confirmed tournament records (including final scores, goalscorer minutes, shootout
+            outcomes, draw positions, and fixture schedules) are cross-checked against official
             FIFA and confederation (UEFA, CONCACAF, CONMEBOL, AFC, CAF, OFC) publications and
             documented sports-data providers before publication. Editorial scouting assessments and
             group previews clearly separate confirmed facts from projections and analytical
@@ -113,7 +113,7 @@ export default function AboutPage() {
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-muted">
             Alongside the archive, our active 2027 FIFA Women&apos;s World Cup section tracks the
-            32-team, 64-match tournament across eight Brazilian host cities in eight languages —
+            32-team, 64-match tournament across eight Brazilian host cities in eight languages,
             covering Groups A–H from the December 11 Rio Final Draw, the February 26 Rabat
             play-off finals, official FIFA ticketing phases, and venue climate data.
           </p>
@@ -148,8 +148,23 @@ export default function AboutPage() {
               <dd className="mt-1">
                 Completed full 104-match / 308-goal canonical audit of the 2026 FIFA World Cup
                 Vault (verifying penalty goals, stoppage-time minutes, extra-time markers, and
-                Golden Boot tallies against official match summaries) and updated publisher and
-                privacy disclosures.
+                Golden Boot tallies against official match summaries), updated publisher and
+                privacy disclosures, and published nine 2027 Women&apos;s World Cup tactical
+                scouting guides covering{" "}
+                <Link
+                  href="/womens-world-cup-2027/groups/group-a"
+                  className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+                >
+                  Groups A–H
+                </Link>{" "}
+                and the{" "}
+                <Link
+                  href="/womens-world-cup-2027/playoffs"
+                  className="font-semibold text-accentText underline underline-offset-2 hover:text-ink"
+                >
+                  26 February Rabat Play-Off Finals
+                </Link>
+                .
               </dd>
             </div>
             <div className="border-s-2 border-lineStrong ps-3">
