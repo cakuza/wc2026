@@ -15,6 +15,7 @@ import {
   WWC2027_STADIUMS,
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+import type { Lang } from "@/lib/i18n";
 import { getLocalizedStadiumCopy } from "@/lib/wwc2027/interactiveI18n";
 import {
   getLocalizedConfederation,
@@ -23,6 +24,70 @@ import {
   getLocalizedUiMisc,
 } from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
+
+const SCOUTING_HUB_COPY: Record<
+  Lang,
+  { eyebrow: string; heading: string; lead: string; playoffsCta: string; groupLabel: (g: string) => string }
+> = {
+  en: {
+    eyebrow: "Editorial Desk Previews",
+    heading: "Editorial Scouting Guides: Groups A–H & Feb 26 Rabat Play-Offs",
+    lead: "In-depth tactical previews covering coaches, key players, availability updates, and advancement projections for all eight Brazil 2027 groups plus the six Rabat play-off finalists.",
+    playoffsCta: "Feb 26 Rabat Play-Offs 6-Team Guide →",
+    groupLabel: (g) => `Group ${g}`,
+  },
+  tr: {
+    eyebrow: "Editöryal Analiz Rehberleri",
+    heading: "Taktik & Oyuncu Rehberleri: A–H Grupları ve 26 Şubat Rabat Play-Off (EN)",
+    lead: "Brezilya 2027'deki sekiz grubun tamamı ve Rabat'taki 6 play-off finalisti için teknik direktör, yıldız oyuncu ve ilerleme beklentilerini kapsayan İngilizce analizler.",
+    playoffsCta: "26 Şub Rabat Play-Off 6 Takım Rehberi (EN) →",
+    groupLabel: (g) => `${g} Grubu`,
+  },
+  pt: {
+    eyebrow: "Guias da Redação",
+    heading: "Guias Táticos: Grupos A–H e Repescagem em Rabat (EN)",
+    lead: "Análises completas em inglês com técnicos, jogadoras-chave, momento e projeções de classificação para os oito grupos do Brasil 2027 e as seis finalistas de Rabat.",
+    playoffsCta: "Guia da Repescagem em Rabat (6 Seleções · EN) →",
+    groupLabel: (g) => `Grupo ${g}`,
+  },
+  es: {
+    eyebrow: "Guías de la Redacción",
+    heading: "Guías Tácticas: Grupos A–H y Repechaje en Rabat (EN)",
+    lead: "Análisis en profundidad en inglés sobre seleccionadores, figuras clave, bajas y pronósticos de los ocho grupos de Brasil 2027 y las seis finalistas de Rabat.",
+    playoffsCta: "Guía del Repechaje en Rabat (6 Selecciones · EN) →",
+    groupLabel: (g) => `Grupo ${g}`,
+  },
+  fr: {
+    eyebrow: "Analyses de la Rédaction",
+    heading: "Guides Tactiques : Groupes A–H et Barrages à Rabat (EN)",
+    lead: "Analyses détaillées en anglais sur les sélectionneurs, joueuses clés, états de forme et pronostics des huit groupes de Brésil 2027 et des six finalistes de Rabat.",
+    playoffsCta: "Guide des Barrages à Rabat (6 Équipes · EN) →",
+    groupLabel: (g) => `Groupe ${g}`,
+  },
+  de: {
+    eyebrow: "Redaktions-Analysen",
+    heading: "Scouting-Guides: Gruppen A–H & Rabat-Playoffs am 26. Feb. (EN)",
+    lead: "Ausführliche englische Vorschauen zu Trainern, Schlüsselspielerinnen, Formkurven und Weiterkommenschancen für alle acht Gruppen und die sechs Rabat-Finalisten.",
+    playoffsCta: "Rabat-Playoffs Guide (6 Teams · EN) →",
+    groupLabel: (g) => `Gruppe ${g}`,
+  },
+  ar: {
+    eyebrow: "أدلة هيئة التحرير",
+    heading: "الأدلة التكتيكية: المجموعات A–H وملحق الرباط 26 فبراير (EN)",
+    lead: "تحليلات مفصلة باللغة الإنجليزية للمدربين وأبرز اللاعبات وتوقعات التأهل للمجموعات الثماني في البرازيل 2027 والمنتخبات الستة في ملحق الرباط.",
+    playoffsCta: "دليل ملحق الرباط (6 منتخبات · EN) ←",
+    groupLabel: (g) => `المجموعة ${g}`,
+  },
+  ja: {
+    eyebrow: "編集部スカウティング",
+    heading: "戦術＆選手ガイド：グループA〜H & 2月26日ラバトPO（EN）",
+    lead: "ブラジル2027の全8グループとラバト大陸間プレーオフ決勝6カ国の監督・注目選手・最新コンディション・突破予想を英語で徹底分析。",
+    playoffsCta: "ラバトPO 6カ国ガイド（EN）→",
+    groupLabel: (g) => `グループ${g}`,
+  },
+};
+
+const WWC_GROUP_LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"] as const;
 
 export interface WwcFaqItem {
   q: string;
@@ -204,6 +269,50 @@ export function WwcHubView({ faqs }: { faqs: WwcFaqItem[] }) {
         <p className="mt-2 max-w-[70ch] text-sm leading-[1.65] text-muted sm:text-[15px]">
           {wwc.hubFormatBody}
         </p>
+      </section>
+
+      {/* Editorial Scouting Guides: Groups A–H & Feb 26 Rabat Play-Offs */}
+      <section
+        aria-labelledby="wwc-scouting-guides-heading"
+        className="mb-9 overflow-hidden rounded-lg border border-lineStrong bg-surface"
+      >
+        <div className="flex flex-col gap-3 border-b border-line bg-surfaceRaised px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="wwc-emerald-text font-heading text-[11px] font-extrabold uppercase tracking-[0.18em]">
+              {SCOUTING_HUB_COPY[lang].eyebrow}
+            </p>
+            <h2
+              id="wwc-scouting-guides-heading"
+              className="mt-1 font-heading text-lg font-extrabold uppercase tracking-wide text-ink sm:text-xl"
+            >
+              {SCOUTING_HUB_COPY[lang].heading}
+            </h2>
+          </div>
+          <Link
+            href="/womens-world-cup-2027/playoffs"
+            hrefLang={lang === "en" ? undefined : "en"}
+            className="shrink-0 rounded-md bg-accent px-4 py-2 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+          >
+            {SCOUTING_HUB_COPY[lang].playoffsCta}
+          </Link>
+        </div>
+        <div className="px-5 py-4">
+          <p className="max-w-[74ch] text-sm leading-[1.6] text-muted">
+            {SCOUTING_HUB_COPY[lang].lead}
+          </p>
+          <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
+            {WWC_GROUP_LETTERS.map((g) => (
+              <Link
+                key={g}
+                href={`/womens-world-cup-2027/groups/group-${g.toLowerCase()}`}
+                hrefLang={lang === "en" ? undefined : "en"}
+                className="rounded-md border border-lineStrong bg-surfaceRaised px-3 py-2 text-center font-heading text-xs font-extrabold uppercase tracking-wider text-ink transition hover:border-accent hover:text-accentText"
+              >
+                {SCOUTING_HUB_COPY[lang].groupLabel(g)}
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Qualified teams preview */}
