@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { AdSenseScript } from "@/components/AdSenseScript";
 import { VercelTelemetry } from "@/components/VercelTelemetry";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -52,8 +52,9 @@ export const metadata: Metadata = {
     "FIFA World Cup 2026", "World Cup 2026", "WC2026", "football", "soccer",
     "World Cup fixtures", "World Cup schedule", "World Cup groups", "World Cup standings"
   ],
-  authors: [{ name: "WorldCupMatchDay" }],
-  creator: "WorldCupMatchDay",
+  authors: [{ name: "WorldCupMatchDay Editorial Desk", url: `${BASE_URL}/about` }],
+  creator: "WorldCupMatchDay Editorial Desk",
+  publisher: "WorldCupMatchDay",
   openGraph: {
     type: "website",
     siteName: "WorldCupMatchDay",
@@ -114,15 +115,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
       </head>
-      {ADSENSE_CLIENT_ID ? (
-        <Script
-          id="google-adsense"
-          async
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-        />
-      ) : null}
       <body className={`${barlow.variable} ${barlowCondensed.variable} font-body bg-canvas text-ink antialiased`}>
         <ThemeProvider>
           <LanguageProvider>
@@ -136,6 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </LanguageProvider>
         </ThemeProvider>
         <VercelTelemetry />
+        <AdSenseScript clientId={ADSENSE_CLIENT_ID} />
       </body>
     </html>
   );
