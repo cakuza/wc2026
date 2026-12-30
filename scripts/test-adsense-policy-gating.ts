@@ -178,8 +178,8 @@ console.log(`  Eligible routes:  ${eligibleRoutes.length}`);
 console.log(`  Excluded routes:  ${excludedRoutes.length}`);
 console.log(`  Files with adsbygoogle.js: ${filesWithAdSenseScript}`);
 
-check(htmlFiles.length === 295, `expected 295 HTML files, got ${htmlFiles.length}`);
-check(eligibleRoutes.length === 259, `expected 259 eligible routes, got ${eligibleRoutes.length}`);
+check(htmlFiles.length === 303, `expected 303 HTML files, got ${htmlFiles.length}`);
+check(eligibleRoutes.length === 267, `expected 267 eligible routes, got ${eligibleRoutes.length}`);
 check(excludedRoutes.length === 36, `expected 36 excluded routes, got ${excludedRoutes.length}`);
 check(
   eligibleRoutes.length + excludedRoutes.length === htmlFiles.length,

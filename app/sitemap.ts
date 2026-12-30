@@ -4,6 +4,7 @@ import { assertWorldCupData } from "@/lib/dataIntegrity";
 import { letterToGroupSlug } from "@/lib/groupSlug";
 import { MATCHES, matchSlug } from "@/lib/matches";
 import { LOCALIZED_LANGS, WWC_SECTION_PATHS } from "@/lib/wwc2027/multilingualSeo";
+import { ALL_WWC_GROUP_SLUGS } from "@/lib/wwc2027/groupScoutingGuides";
 
 const BASE = "https://www.worldcupmatchday.com";
 
@@ -17,8 +18,10 @@ const SITEMAP_DATES = {
   WWC2027_FINAL_DRAW_UPDATE: new Date("2026-12-11T00:00:00Z"),
   WWC2027_WINNERS_HISTORY_LAUNCH: new Date("2026-12-28T00:00:00Z"),
   WWC2027_DEC_2026_UPDATE: new Date("2026-12-28T00:00:00Z"),
+  WWC2027_GROUP_GUIDES_LAUNCH: new Date("2026-12-30T00:00:00Z"),
+  DEC_30_2026_EDITORIAL_UPDATE: new Date("2026-12-30T00:00:00Z"),
   CULTURE_GUIDE_LAUNCH: new Date("2026-12-10T00:00:00Z"),
-  PRIVACY_EFFECTIVE_DATE: new Date("2026-12-09T00:00:00Z"),
+  PRIVACY_EFFECTIVE_DATE: new Date("2026-12-28T00:00:00Z"),
   TERMS_EFFECTIVE_DATE: new Date("2026-12-10T00:00:00Z"),
 } as const;
 
@@ -72,12 +75,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  const wwcGroupGuidePages: MetadataRoute.Sitemap = ALL_WWC_GROUP_SLUGS.map((slug) => ({
+    url: `${BASE}/womens-world-cup-2027/groups/${slug}`,
+    lastModified: SITEMAP_DATES.WWC2027_GROUP_GUIDES_LAUNCH,
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
   return [
     // Verified PR #38 / PR #39 closeout routes + WWC 2027 Official Dec 11 Final Draw & Groups/Schedule routes
     { url: BASE,                                     lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 1.0 },
     { url: `${BASE}/womens-world-cup-2027`,          lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
     { url: `${BASE}/womens-world-cup-2027/schedule`, lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
     { url: `${BASE}/womens-world-cup-2027/groups`,   lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.95 },
+    ...wwcGroupGuidePages,
     { url: `${BASE}/womens-world-cup-2027/bracket`,  lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/draw`,     lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/teams`,    lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
@@ -92,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/world-cup-2026-data-sources`,               lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/faq`,                            lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/contact`,                        lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${BASE}/editorial-policy`,               lastModified: SITEMAP_DATES.SERVER_PARITY_CLOSEOUT, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${BASE}/editorial-policy`,               lastModified: SITEMAP_DATES.DEC_30_2026_EDITORIAL_UPDATE, changeFrequency: "monthly", priority: 0.4 },
 
     // Verified final archive data routes (July 20)
     { url: `${BASE}/groups`,                         lastModified: SITEMAP_DATES.ARCHIVE_DATA_CLOSEOUT, changeFrequency: "monthly", priority: 0.9 },
@@ -115,7 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/qualified-eliminated-teams`,    changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/world-cup-schedule-local-time`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${BASE}/matchday-hub`,                   changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/about`,                          changeFrequency: "monthly", priority: 0.4 },
+    { url: `${BASE}/about`,                          lastModified: SITEMAP_DATES.DEC_30_2026_EDITORIAL_UPDATE, changeFrequency: "monthly", priority: 0.4 },
     { url: `${BASE}/corrections-policy`,             changeFrequency: "weekly",  priority: 0.4 },
 
     // Evergreen / static guides (lastModified omitted)
