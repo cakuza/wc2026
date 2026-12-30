@@ -32,6 +32,32 @@ export function organizationSchema() {
     url: `${BASE_URL}/`,
     logo: `${BASE_URL}/icon.png`,
     email: "worldcupmatchday@proton.me",
+    publishingPrinciples: `${BASE_URL}/editorial-policy`,
+    correctionsPolicy: `${BASE_URL}/corrections-policy`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "editorial",
+      email: "worldcupmatchday@proton.me",
+      url: `${BASE_URL}/contact`,
+    },
+  };
+}
+
+/**
+ * Rendered on /about to tie the publisher overview page directly to the
+ * canonical Organization node.
+ */
+export function aboutPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${BASE_URL}/about#aboutpage`,
+    url: `${BASE_URL}/about`,
+    name: "About WorldCupMatchDay & Editorial Desk",
+    description:
+      "Publisher overview, editorial verification standards, two-edition data architecture, and maintenance log for WorldCupMatchDay.",
+    inLanguage: "en",
+    mainEntity: { "@id": `${BASE_URL}/#organization` },
   };
 }
 
@@ -60,8 +86,21 @@ export function articleSchema({
     description,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: `${BASE_URL}/og-default.png`,
-    author: { "@type": "Organization", name: "WorldCupMatchDay" },
-    publisher: { "@type": "Organization", name: "WorldCupMatchDay" },
+    author: {
+      "@type": "Organization",
+      name: "WorldCupMatchDay Editorial Desk",
+      url: `${BASE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      name: "WorldCupMatchDay",
+      url: `${BASE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${BASE_URL}/icon.png`,
+      },
+    },
     datePublished,
     dateModified,
   };
