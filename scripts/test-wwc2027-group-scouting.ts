@@ -160,13 +160,72 @@ for (const slug of ALL_WWC_GROUP_SLUGS) {
   console.log(`  ${slug}: ${proseWords} open prose words | title=${title.length} chars | details=${detailsCount}`);
 }
 
-console.log("\nPairwise 5-gram shingle overlap (target < 15.0%):");
+// Audit Rabat Play-Off Finals 6-Team Scouting Guide alongside Groups A–H
+const PLAYOFFS_REL = "womens-world-cup-2027/playoffs.html";
+const playoffsFull = join(OUT_DIR, PLAYOFFS_REL);
+check(existsSync(playoffsFull), `${PLAYOFFS_REL} exists`);
+if (existsSync(playoffsFull)) {
+  const html = readFileSync(playoffsFull, "utf8");
+  const mainHtml = extractMain(html);
+  check(mainHtml.length > 0, "playoffs has <main>");
+
+  const h1Count = (html.match(/<h1\b/g) || []).length;
+  check(h1Count === 1, "playoffs has exact 1 <h1>", `got ${h1Count}`);
+
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+  const title = titleMatch ? decodeEntities(titleMatch[1]) : "";
+  check(title.length > 0 && title.length <= 70, "playoffs title <= 70 chars", `len=${title.length} "${title}"`);
+
+  const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/);
+  const ogUrlMatch = html.match(/<meta property="og:url" content="([^"]+)"/);
+  const expectedUrl = `${BASE}/womens-world-cup-2027/playoffs`;
+  check(canonicalMatch?.[1] === expectedUrl, "playoffs canonical matches", `got ${canonicalMatch?.[1]}`);
+  check(ogUrlMatch?.[1] === expectedUrl, "playoffs og:url matches canonical", `got ${ogUrlMatch?.[1]}`);
+
+  const detailsCount = (mainHtml.match(/<details\b/gi) || []).length;
+  check(detailsCount === 0, "playoffs has zero collapsed <details> in <main>", `got ${detailsCount}`);
+
+  const proseWords = extractOpenProseWords(mainHtml);
+  wordsBySlug.set("playoffs", proseWords);
+  check(proseWords >= 1100, "playoffs open prose >= 1100 words", `got ${proseWords}`);
+
+  const ldBlocks = extractJsonLd(html);
+  const bc = ldBlocks.find((b) => b["@type"] === "BreadcrumbList");
+  const art = ldBlocks.find((b) => b["@type"] === "Article");
+  const list = ldBlocks.find((b) => b["@type"] === "ItemList");
+  const faq = ldBlocks.find((b) => b["@type"] === "FAQPage");
+  check(Boolean(bc), "playoffs includes BreadcrumbList JSON-LD");
+  check(
+    Boolean(art) &&
+      (art?.author as Record<string, unknown> | undefined)?.name ===
+        "WorldCupMatchDay Editorial Desk",
+    "playoffs includes Article JSON-LD authored by WorldCupMatchDay Editorial Desk",
+  );
+  const listItems = (list?.itemListElement as Array<Record<string, unknown>> | undefined) ?? [];
+  check(
+    Boolean(list) &&
+      listItems.length === 3 &&
+      listItems.every((it) => typeof it.url === "string" && it.url.length > 0),
+    "playoffs includes ItemList JSON-LD with 3 url-bearing items",
+  );
+  const faqItems = (faq?.mainEntity as Array<Record<string, unknown>> | undefined) ?? [];
+  check(Boolean(faq) && faqItems.length === 4, "playoffs includes FAQPage JSON-LD with 4 Q&As");
+
+  const proseOnly = (mainHtml.replace(/<script[\s\S]*?<\/script>/gi, " ").match(/<(p|li|dd)\b[^>]*>[\s\S]*?<\/\1>/gi) ?? [])
+    .map((b) => stripTags(b))
+    .join(" ");
+  shingleBySlug.set("playoffs", fiveGramShingles(proseOnly));
+  console.log(`  playoffs: ${proseWords} open prose words | title=${title.length} chars | details=${detailsCount}`);
+}
+
+const allEditorialSlugs = [...ALL_WWC_GROUP_SLUGS, "playoffs"];
+console.log("\nPairwise 5-gram shingle overlap across all 9 guides (target < 15.0%):");
 let maxOverlap = 0;
 let maxPair = "";
-for (let i = 0; i < ALL_WWC_GROUP_SLUGS.length; i++) {
-  for (let j = i + 1; j < ALL_WWC_GROUP_SLUGS.length; j++) {
-    const a = ALL_WWC_GROUP_SLUGS[i];
-    const b = ALL_WWC_GROUP_SLUGS[j];
+for (let i = 0; i < allEditorialSlugs.length; i++) {
+  for (let j = i + 1; j < allEditorialSlugs.length; j++) {
+    const a = allEditorialSlugs[i];
+    const b = allEditorialSlugs[j];
     const sA = shingleBySlug.get(a);
     const sB = shingleBySlug.get(b);
     if (!sA || !sB) continue;
@@ -182,9 +241,17 @@ console.log(`  Max pairwise 5-gram Jaccard overlap: ${(maxOverlap * 100).toFixed
 
 const indexHtml = readFileSync(join(OUT_DIR, "index.html"), "utf8");
 const groupsHubHtml = readFileSync(join(OUT_DIR, "womens-world-cup-2027/groups.html"), "utf8");
+const wwcHubHtml = readFileSync(join(OUT_DIR, "womens-world-cup-2027.html"), "utf8");
+const wwcTeamsHtml = readFileSync(join(OUT_DIR, "womens-world-cup-2027/teams.html"), "utf8");
+const wwcDrawHtml = readFileSync(join(OUT_DIR, "womens-world-cup-2027/draw.html"), "utf8");
 const sitemapXml = readFileSync(join(OUT_DIR, "sitemap.xml"), "utf8");
 const sitemapCount = (sitemapXml.match(/<loc>/g) || []).length;
-check(sitemapCount === 280, `sitemap has 280 URLs`, `got ${sitemapCount}`);
+check(sitemapCount === 281, `sitemap has 281 URLs`, `got ${sitemapCount}`);
+
+check(wwcHubHtml.includes("/womens-world-cup-2027/playoffs"), "out/womens-world-cup-2027.html links to /womens-world-cup-2027/playoffs");
+check(wwcTeamsHtml.includes("/womens-world-cup-2027/playoffs"), "out/womens-world-cup-2027/teams.html links to /womens-world-cup-2027/playoffs");
+check(wwcDrawHtml.includes("/womens-world-cup-2027/playoffs"), "out/womens-world-cup-2027/draw.html links to /womens-world-cup-2027/playoffs");
+check(sitemapXml.includes(`<loc>${BASE}/womens-world-cup-2027/playoffs</loc>`), "out/sitemap.xml includes /womens-world-cup-2027/playoffs");
 
 for (const slug of ALL_WWC_GROUP_SLUGS) {
   const href = `/womens-world-cup-2027/groups/${slug}`;

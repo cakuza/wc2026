@@ -12,12 +12,24 @@ import {
   WWC2027_QUALIFIED_TEAMS,
 } from "@/lib/wwc2027/data";
 import { getWwcCopy, wwcCountryName } from "@/lib/wwc2027/i18n";
+import type { Lang } from "@/lib/i18n";
 import {
   getLocalizedPot1Note,
   getLocalizedUiMisc,
 } from "@/lib/wwc2027/localizedData";
 import { extractLangFromPathname, localizedWwcHref, type WwcSectionPath } from "@/lib/wwc2027/multilingualSeo";
 import type { WwcFaqItem } from "@/components/wwc2027/WwcHubView";
+
+const PLAYOFF_GUIDE_CTA: Record<Lang, string> = {
+  en: "Rabat Play-Offs 6-Team Scouting Guide →",
+  tr: "Rabat Play-Off 6 Takım Analiz Rehberi (EN) →",
+  pt: "Guia da Repescagem em Rabat (6 Seleções · EN) →",
+  es: "Guía del Repechaje en Rabat (6 Selecciones · EN) →",
+  fr: "Guide des Barrages à Rabat (6 Équipes · EN) →",
+  de: "Rabat-Playoffs Scouting-Guide (6 Teams · EN) →",
+  ar: "دليل تحليل ملحق الرباط (6 منتخبات · EN) ←",
+  ja: "ラバトPO 6カ国分析ガイド（EN）→",
+};
 
 const POT1_KEY_MAP: Record<string, string> = {
   Brazil: "brazil",
@@ -175,8 +187,15 @@ export function WwcDrawView({ faqs }: { faqs: WwcFaqItem[] }) {
         <p className="mt-2 text-sm leading-[1.65] text-muted">{wwc.drawPlayoffBody}</p>
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link
-            href={wwcHref("/womens-world-cup-2027/teams")}
+            href="/womens-world-cup-2027/playoffs"
+            hrefLang={lang === "en" ? undefined : "en"}
             className="rounded-md bg-accent px-4 py-2.5 font-heading text-xs font-extrabold uppercase tracking-wider text-onAccent transition hover:opacity-90"
+          >
+            {PLAYOFF_GUIDE_CTA[lang]}
+          </Link>
+          <Link
+            href={wwcHref("/womens-world-cup-2027/teams")}
+            className="rounded-md border border-lineStrong bg-surface px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-ink transition hover:border-accent hover:bg-hover"
           >
             {wwc.drawCtaTeams(WWC2027_QUALIFIED_TEAMS.length)}
           </Link>

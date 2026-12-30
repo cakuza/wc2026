@@ -92,6 +92,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/womens-world-cup-2027/bracket`,  lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/draw`,     lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/teams`,    lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
+    { url: `${BASE}/womens-world-cup-2027/playoffs`, lastModified: SITEMAP_DATES.WWC2027_GROUP_GUIDES_LAUNCH, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/stadiums`, lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.85 },
     { url: `${BASE}/womens-world-cup-2027/tickets`,         lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },
     { url: `${BASE}/womens-world-cup-2027/how-to-watch`,    lastModified: SITEMAP_DATES.WWC2027_DEC_2026_UPDATE, changeFrequency: "weekly",  priority: 0.9 },

@@ -164,6 +164,7 @@ interface PlayoffTripleCopy {
   debutVeterans: string;
   brazilPathHeading: (winnerName: string, slot: string) => string;
   openGroupCta: (group: SimGroupLetter) => string;
+  scoutingGuideCta: string;
 }
 
 const COPY: Record<Lang, PlayoffTripleCopy> = {
@@ -186,6 +187,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "2023 Debutants vs 3× WWC Veterans",
     brazilPathHeading: (w, s) => `If ${w} wins (${s}) · Brazil Schedule`,
     openGroupCta: (g) => `Open Group ${g} Table →`,
+    scoutingGuideCta: "Full Rabat Play-Offs Scouting Guide: 6 Teams, Coaches & Key Players →",
   },
   tr: {
     eyebrow: "FIFA Kıtalararası Play-Off Finalleri · 26 Şubat 2027 Cuma",
@@ -206,6 +208,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "2023 Katılımcısı vs 3× Dünya Kupası",
     brazilPathHeading: (w, s) => `${w} kazanırsa (${s}) · Brezilya Maçları`,
     openGroupCta: (g) => `${g} Grubu Tablosunu Aç →`,
+    scoutingGuideCta: "Rabat Play-Off Tam Analiz Rehberi: 6 Takım, Teknik Direktörler & Yıldızlar (EN) →",
   },
   pt: {
     eyebrow: "Finais da Repescagem Mundial FIFA · Sex, 26 Fev 2027",
@@ -226,6 +229,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "Estreante de 2023 vs 3× Copas",
     brazilPathHeading: (w, s) => `Se ${w} vencer (${s}) · Jogos no Brasil`,
     openGroupCta: (g) => `Ver Grupo ${g} →`,
+    scoutingGuideCta: "Guia Completo da Repescagem em Rabat: 6 Seleções, Técnicos e Craques (EN) →",
   },
   es: {
     eyebrow: "Finales del Repechaje Mundial Femenino 2027 · Vie, 26 Feb 2027",
@@ -246,6 +250,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "Debutante 2023 vs 3× Mundialista",
     brazilPathHeading: (w, s) => `Si gana ${w} (${s}) · Sedes en Brasil`,
     openGroupCta: (g) => `Ir al Grupo ${g} →`,
+    scoutingGuideCta: "Guía Táctica del Repechaje en Rabat: 6 Selecciones, Técnicos y Figuras (EN) →",
   },
   fr: {
     eyebrow: "Finales des Barrages Intercontinentaux FIFA · Ven. 26 Fév. 2027",
@@ -266,6 +271,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "Néophyte 2023 vs 3× Mondialiste",
     brazilPathHeading: (w, s) => `Si ${w} gagne (${s}) · Matchs au Brésil`,
     openGroupCta: (g) => `Voir le Groupe ${g} →`,
+    scoutingGuideCta: "Guide Tactique des Barrages à Rabat : 6 Équipes, Sélectionneurs et Stars (EN) →",
   },
   de: {
     eyebrow: "Interkontinentale FIFA-Playoff-Finals · Fr., 26. Feb. 2027",
@@ -286,6 +292,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "WM-Debüt 2023 vs. 3× WM-Erfahrung",
     brazilPathHeading: (w, s) => `Bei Sieg ${w} (${s}) · Spielplan`,
     openGroupCta: (g) => `Zur Gruppe ${g} →`,
+    scoutingGuideCta: "Rabat-Playoffs Scouting-Guide: Alle 6 Teams, Trainer & Schlüsselspielerinnen (EN) →",
   },
   ar: {
     eyebrow: "نهائيات الملحق العالمي للفيفا · الجمعة 26 فبراير 2027",
@@ -306,6 +313,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "ظهور 2023 ضد خبرة 3 مشاركات",
     brazilPathHeading: (w, s) => `في حال فوز ${w} (${s}) · جدول البرازيل`,
     openGroupCta: (g) => `فتح المجموعة ${g} ←`,
+    scoutingGuideCta: "دليل تحليل ملحق الرباط الكامل: المنتخبات الـ6 والمدربون وأبرز النجمات (EN) ←",
   },
   ja: {
     eyebrow: "FIFA大陸間プレーオフ決勝 · 2027年2月26日（金）",
@@ -326,6 +334,7 @@ const COPY: Record<Lang, PlayoffTripleCopy> = {
     debutVeterans: "2023初出場 vs W杯3度出場国",
     brazilPathHeading: (w, s) => `${w} 勝利時 (${s}) · 本大会3試合`,
     openGroupCta: (g) => `グループ${g}順位表へ →`,
+    scoutingGuideCta: "ラバト大陸間プレーオフ完全ガイド：出場6カ国・監督・注目選手分析 (EN) →",
   },
 };
 
@@ -632,6 +641,18 @@ export function WwcPlayoffTripleHeader() {
           );
         })}
       </div>
+
+      {!pathname?.endsWith("/playoffs") ? (
+        <div className="flex items-center justify-between gap-3 border-t border-line bg-surfaceRaised px-4 py-3 sm:px-6">
+          <Link
+            href="/womens-world-cup-2027/playoffs"
+            hrefLang={lang === "en" ? undefined : "en"}
+            className="font-heading text-xs font-extrabold uppercase tracking-wider text-accentText hover:underline sm:text-[13px]"
+          >
+            {copy.scoutingGuideCta}
+          </Link>
+        </div>
+      ) : null}
     </section>
   );
 }
